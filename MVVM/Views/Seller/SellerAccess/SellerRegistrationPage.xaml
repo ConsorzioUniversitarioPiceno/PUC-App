@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PUC.MVVM.Views.Seller.SellerAccess.SellerRegistrationPage"
+             Title="SellerRegistrationPage"
+             BackgroundColor="#F9F9F9">
+
+
+    <ScrollView>
+        
+        <Grid RowDefinitions="auto, *"
+          RowSpacing="15"
+          Margin="20,20,20,20">
+        
+            <Grid Grid.Row="0"
+              RowDefinitions="25*, 25*, 25*, 25*"
+              RowSpacing="15"
+              Margin="20">
+
+                <Label Text="REGISTRAZIONE ESERCENTE"
+                       FontAttributes="Bold"
+                       FontSize="Large"
+                       TextColor="Black"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Start"
+                       Grid.Row="0"/>
+
+                <Image Source="dotnet_bot.png"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Start"
+                       Grid.Row="1"/>
+
+                <Label Text="Crea Account Esercente"
+                       FontSize="Title"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Start"
+                       Grid.Row="2"/>
+
+                <Label Text="Ah boh, non lo so"
+                       FontSize="Medium"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       VerticalOptions="Start"
+                       Grid.Row="3"/>
+
+            </Grid>
+
+            <Grid RowDefinitions="auto, auto, auto, auto, auto, auto, auto, auto"
+                  RowSpacing="20"
+                  Grid.Row="1">
+
+                <Grid Grid.Row="0"
+                      RowDefinitions="auto, *"
+                      RowSpacing="5"
+                      VerticalOptions="Start">
+
+                    <Label Text="Partita IVA"
+                           FontSize="Medium"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Start"
+                           VerticalOptions="Center"
+                           Margin="5,0,0,0"
+                           Grid.Row="0"/>
+
+                    <Border HeightRequest="60"
+                            Stroke="Black"
+                            VerticalOptions="Start"
+                            Grid.Row="1">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                        <Entry Text="{Binding Esercente.PartitaIVA}"
+                               TextColor="Black"
+                               Placeholder="Partita IVA"
+                               FontSize="Medium"
+                               HorizontalOptions="Fill"
+                               VerticalOptions="Center"
+                               Margin="20,0,20,0"/>
+
+                    </Border>
+                </Grid>
+
+                <Button Command="{Binding CercaEsercenteCommand}"
+                        Text="Cerca"
+                        FontAttributes="Bold"
+                        FontSize="Medium"
+                        BackgroundColor="#001f3d"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        WidthRequest="300"
+                        HeightRequest="60"
+                        CornerRadius="50"
+                        Margin="0,10"
+                        Grid.Row="1"/>
+
+                <Grid Grid.Row="2"
+                      RowDefinitions="auto, *"
+                      RowSpacing="5"
+                      Margin="0"
+                      Padding="0"
+                      VerticalOptions="Start">
+
+                    <Label Text="Ragione Sociale"
+                           FontSize="Medium"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Start"
+                           VerticalOptions="Center"
+                           Margin="5,0,0,0"
+                           Grid.Row="0"/>
+
+                    <Border HeightRequest="60"
+                            Stroke="Black"
+                            Margin="0"
+                            Padding="0"
+                            VerticalOptions="Start"
+                            Grid.Row="1">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                        <Entry Text="{Binding Esercente.RagioneSociale}"
+                               TextColor="Black"
+                               Placeholder="Ragione Sociale"
+                               FontSize="Medium"
+                               HorizontalOptions="Fill"
+                               VerticalOptions="Center"
+                               Margin="20,0,20,0"/>
+
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Row="3"
+                      RowDefinitions="auto, *"
+                      RowSpacing="5"
+                      Margin="0"
+                      Padding="0"
+                      VerticalOptions="Start">
+
+                    <Label Text="Indirizzo"
+                           FontSize="Medium"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Start"
+                           VerticalOptions="Center"
+                           Margin="5,0,0,0"
+                           Grid.Row="0"/>
+
+                    <Border HeightRequest="60"
+                            Stroke="Black"
+                            Margin="0"
+                            Padding="0"
+                            VerticalOptions="Start"
+                            Grid.Row="1">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                        <Entry Text="{Binding Esercente.Indirizzo}"
+                               TextColor="Black"
+                               Placeholder="Indirizzo"
+                               FontSize="Medium"
+                               HorizontalOptions="Fill"
+                               VerticalOptions="Center"
+                               Margin="20,0,20,0"/>
+
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Row="4"
+                      RowDefinitions="auto, *"
+                      RowSpacing="5"
+                      Margin="0"
+                      Padding="0"
+                      VerticalOptions="Start">
+
+                    <Label Text="Provincia"
+                           FontSize="Medium"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Start"
+                           VerticalOptions="Center"
+                           Margin="5,0,0,0"
+                           Grid.Row="0"/>
+
+                    <Border HeightRequest="60"
+                            Stroke="Black"
+                            Margin="0"
+                            Padding="0"
+                            VerticalOptions="Start"
+                            Grid.Row="1">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                        <Entry Text="{Binding Esercente.Provincia}"
+                               TextColor="Black"
+                               Placeholder="Provincia"
+                               FontSize="Medium"
+                               HorizontalOptions="Fill"
+                               VerticalOptions="Center"
+                               Margin="20,0,20,0"/>
+
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Row="5"
+                      RowDefinitions="auto, *"
+                      RowSpacing="5"
+                      Margin="0"
+                      Padding="0"
+                      VerticalOptions="Start">
+
+                    <Label Text="Recapito Telefonico"
+                           FontSize="Medium"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Start"
+                           VerticalOptions="Center"
+                           Margin="5,0,0,0"
+                           Grid.Row="0"/>
+
+                    <Border HeightRequest="60"
+                            Stroke="Black"
+                            Margin="0"
+                            Padding="0"
+                            VerticalOptions="Start"
+                            Grid.Row="1">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                        <Entry Text="{Binding Esercente.Telefono}"
+                               TextColor="Black"
+                               Placeholder="Recapito telefonico"
+                               FontSize="Medium"
+                               HorizontalOptions="Fill"
+                               VerticalOptions="Center"
+                               Margin="20,0,20,0"/>
+
+                    </Border>
+                    
+                </Grid>
+
+                <Grid   Grid.Row="6"
+                        RowDefinitions="auto, *"
+                        RowSpacing="5"
+                        VerticalOptions="Start">
+
+                    <Grid   Grid.Row="0"
+                            ColumnDefinitions="auto, *"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Center"
+                            Margin="0">
+
+                        <Label  Text="Abilita inserimento insegna"
+                                FontSize="Medium"
+                                FontAttributes="Bold"
+                                HorizontalOptions="Start"
+                                VerticalOptions="Center"
+                                Margin="5,0,0,0"
+                                Grid.Column="0"/>
+
+                        <CheckBox   IsChecked="{Binding Esercente.AbilitaInsegna}"
+                                    HorizontalOptions="End"
+                                    VerticalOptions="Center"
+                                    Scale="1.5"
+                                    Color="#001f3d"
+                                    Grid.Column="1"/>
+
+                    </Grid>
+                    
+                    <Border HeightRequest="60"
+                            Stroke="Black"
+                            Margin="0"
+                            Padding="0"
+                            VerticalOptions="Start"
+                            Grid.Row="1">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                        <Entry Text="{Binding Esercente.Insegna}"
+                               TextColor="Black"
+                               Placeholder="Nome Attività"
+                               FontSize="Medium"
+                               HorizontalOptions="Fill"
+                               VerticalOptions="Center"
+                               Margin="20,0,20,0"/>
+
+                    </Border>
+                    
+                </Grid>
+
+                <Button Command="{Binding ConfermaDatiCommand}"
+                        Text="Conferma Dati"
+                        FontAttributes="Bold"
+                        FontSize="Large"
+                        BackgroundColor="#001f3d"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        CornerRadius="50"
+                        WidthRequest="300"
+                        HeightRequest="60"
+                        Margin="0,20,0,100"
+                        Grid.Row="7"/>
+
+            </Grid>
+            
+        </Grid>
+
+    </ScrollView>
+
+
+
+
+</ContentPage>

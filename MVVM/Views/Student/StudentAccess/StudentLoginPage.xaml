@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PUC.MVVM.Views.Student.StudentAccess.StudentLoginPage"
+             Title="StudentLoginPage"
+             BackgroundColor="#F9F9F9">
+
+    <Grid RowDefinitions=" 40*, auto, 40*"
+          RowSpacing="15"
+          Margin="20">
+
+
+        <Grid Grid.Row="0"
+              RowDefinitions="25*, 50*, 25*"
+              RowSpacing="5">
+            
+            <Label  Text="LOGIN STUDENTE"
+                    FontAttributes="Bold"
+                    FontSize="Large"
+                    TextColor="Black"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Start"
+                    Grid.Row="0"/>
+            
+            <Image Source="dotnet_bot.png"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Start"
+                   Grid.Row="1"/>
+
+            <Label Text="BOH, non lo so"
+                   FontSize="Medium"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Start"
+                   Grid.Row="2"/>
+            
+        </Grid>
+
+        <Grid Grid.Row="1"
+              RowDefinitions="auto, 50*, auto, 50*"
+              RowSpacing="10"
+              VerticalOptions="Start"
+              Margin="0,0,0,20">
+
+            <Label Text="Email Università"
+                   FontSize="Medium"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Start"
+                   VerticalOptions="Center"
+                   Margin="5,0,0,0"
+                   Grid.Row="0"/>
+
+            <Border 
+                    HeightRequest="50"
+                    Stroke="Black"
+                    Margin="0"
+                    Padding="0"
+                    VerticalOptions="Start"
+                    Grid.Row="1">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+
+                <Entry  Text="{Binding Studente.Email}"
+                        TextColor="Black"
+                        Placeholder="nomecognome@tuauniversità.it"
+                        FontSize="Medium"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Center"
+                        Margin="20,0,20,0"/>
+
+            </Border>
+
+            <Label Text="Password"
+                   FontSize="Medium"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Start"
+                   VerticalOptions="Center"
+                   Margin="5, 10, 0, 0"
+                   Grid.Row="2"/>
+
+            <Border 
+                    HeightRequest="50"
+                    Stroke="Black"
+                    Margin="0"
+                    Padding="0"
+                    VerticalOptions="Start"
+                    Grid.Row="3">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+
+                <Entry   Text="{Binding Studente.Password}"
+                         TextColor="Black"
+                         Placeholder="*******"
+                         IsPassword="True"
+                         BackgroundColor="Transparent"
+                         FontSize="Medium"
+                         HorizontalOptions="Fill"
+                         VerticalOptions="Center"
+                         Margin="20,0, 20, 0"/>
+
+            </Border>
+
+        </Grid>
+
+        <Grid   Grid.Row="2"
+                RowDefinitions="auto, 50*,auto, 50*"
+                RowSpacing="10"
+                VerticalOptions="Start">
+
+            <Button Command="{Binding StudentLoginTapped}"
+                    Text="Login"
+                    FontSize="Large"
+                    FontAttributes="Bold"
+                    Background="#E65C00" 
+                    HorizontalOptions="Center"
+                    VerticalOptions="Start"
+                    CornerRadius="50"
+                    WidthRequest="300"
+                    HeightRequest="60"
+                    Margin="0"
+                    Grid.Row="0"/>
+
+            <BoxView HeightRequest="0.5"
+                     BackgroundColor="Black"
+                     Opacity="0.3"
+                     HorizontalOptions="FillAndExpand"
+                     VerticalOptions="Center"
+                     Margin="0,10" 
+                     Grid.Row="1"/>
+
+            <Label  Text="Se non possiedi un account&#10;effettua la registrazione"
+                    FontAttributes="Bold"
+                    FontSize="Small"
+                    TextColor="Black"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center"
+                    VerticalOptions="Center"
+                    Grid.Row="2"/>
+
+
+            <Grid Grid.Row="3"
+                  RowDefinitions="*"
+                  HorizontalOptions="Center"
+                  VerticalOptions="Center">
+                
+                <Button Command="{Binding CreaAccountStudenteTapped}"
+                        TextColor="Black"
+                        FontAttributes="Bold"
+                        Background="Transparent"
+                        Grid.Row="0"/>
+
+                <Label FontSize ="Medium"
+                       HorizontalTextAlignment="Center">
+
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Crea un account " TextColor="Black"/>
+                            <Span Text="STUDENTE" TextColor="#E65C00" FontAttributes="Bold" TextDecorations="Underline"/>
+                        </FormattedString>
+                    </Label.FormattedText>
+
+                </Label>
+
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+    
+</ContentPage>

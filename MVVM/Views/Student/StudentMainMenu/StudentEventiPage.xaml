@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult" 
+             x:Class="PUC.MVVM.Views.Student.StudentMainMenu.StudentEventiPage"
+             Title="StudentEventiPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
+    
+    <Grid RowDefinitions="auto, auto, *">
+
+        <Border BackgroundColor="#E65C00" 
+                VerticalOptions="Start"
+                Grid.Row="0">
+
+            <Grid ColumnDefinitions=" auto, *, auto"
+                  ColumnSpacing="10"
+                  Margin="20,10,20,10">
+
+                <Label Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
+                       FontFamily="FontAwesomeSolid"
+                       TextColor="White"
+                       FontSize="30"
+                       VerticalOptions="Center" Grid.Column="0">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBackCommand}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+                <Label Text="Eventi" TextColor="white"
+                       FontSize="Title" FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Margin="10" Grid.Column="1"/>
+
+                <Label Text="{ x:Static icons:IconFontRegular.Bell }"
+                       FontFamily="FontAwesomeRegular"
+                       TextColor="White"
+                       FontSize="25"
+                       VerticalOptions="Center" 
+                       Grid.Column="2">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToNotificheCommand}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+            </Grid>
+
+        </Border>
+
+        <Grid ColumnDefinitions="*, auto" ColumnSpacing="20"
+              Margin="20"
+              Grid.Row="1">
+
+            <Border BackgroundColor="White" 
+                    VerticalOptions="Start"
+                    Padding="15,0,15,0"
+                    Grid.Row="0">
+
+                <Grid ColumnDefinitions="*, auto" ColumnSpacing="20">
+
+                    <Entry Text="{Binding SearchKeyText, Mode=TwoWay}" FontSize="Medium"
+                           Placeholder="Cerca un evento" PlaceholderColor="Gray"
+                           HorizontalOptions="Start" VerticalOptions="Center"
+                           Grid.Column="0"/>
+
+                    <Label Text="{x:Static icons:IconFontSolid.MagnifyingGlass}" TextColor="#E65C00"
+                           FontFamily="FontAwesomeSolid" FontSize="Large"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           Grid.Column="1"/>
+
+                </Grid>
+                
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="50" />
+                </Border.StrokeShape>
+
+            </Border>
+
+            <Picker Title="Ordina" TitleColor="Black" 
+                    FontSize="Small" FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    BackgroundColor="Transparent" 
+                    SelectedItem="{Binding SelectedFilter}"
+                    ItemDisplayBinding="{Binding Nome}"
+                    ItemsSource="{Binding FilterList}"
+                    Grid.Column="1">
+
+                <Picker.Items>
+                    <x:String>Data più recente</x:String>
+                    <x:String>Data più vecchia</x:String>
+                    <x:String>Titolo A-Z</x:String>
+                    <x:String>Titolo Z-A</x:String>
+                </Picker.Items>
+
+            </Picker>
+
+        </Grid>
+
+        <ScrollView Grid.Row="2" Margin="20,0,20,0">
+
+            <!--<Border Stroke="Green" 
+                    VerticalOptions="Start">
+
+                <Grid RowDefinitions="auto, auto, *" RowSpacing="10"
+                      ColumnDefinitions="30*, 50*, 20*" ColumnSpacing="20"
+                      Padding="0,10,10,10">
+                   
+                    <Image Source="dotnet_bot.png" 
+                           Aspect="AspectFill"
+                           Grid.Row="0" Grid.RowSpan="3"
+                           Grid.Column="0"/>
+
+                    <Label Text="11/01/2024" TextColor="#E65C00" 
+                           FontSize="Medium" FontAttributes="Bold"
+                           Grid.Row="0" Grid.Column="1"/>
+
+                    <Label Text="Titolo Evento" TextColor="Black"
+                           FontSize="Large" FontAttributes="Bold"
+                           Grid.Row="1" Grid.Column="1"/>
+
+                    <Label Text="Non lo so descrizione evento bello evento, inizia la mattina e finisce la sera, blu giallo rosso rosso basta" TextColor="Black"
+                           FontSize="Small"
+                           Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"/>
+
+                    <Border Background="Green"
+                            StrokeShape="Ellipse"
+                            HeightRequest="50"
+                            WidthRequest="50"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            Grid.Row="0" Grid.RowSpan="2"
+                            Grid.Column="2">
+
+                        <Label Text="{x:Static icons:IconFontRegular.CalendarCheck}" TextColor="White"
+                               FontSize="Large" FontFamily="FontAwesomeRegular" 
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                    </Border>
+
+                </Grid>
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+
+            </Border>-->
+
+
+            <CollectionView x:Name="EventsCollectionView"
+                            ItemsSource="{Binding EventList}">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+                        <Border Stroke="{Binding Evento.StrokeColor}" 
+                            VerticalOptions="Start">
+
+                            <Grid RowDefinitions="auto, auto, *" RowSpacing="10"
+                                  ColumnDefinitions="30*, 50*, 20*" ColumnSpacing="20"
+                                  Padding="0,10,10,10">
+
+                                <Image Source="{Binding Evento.Image}" 
+                                       Aspect="AspectFill"
+                                       Grid.Row="0" Grid.RowSpan="3"
+                                       Grid.Column="0"/>
+
+                                <Label Text="{Binding Evento.Data}" TextColor="#E65C00" 
+                                       FontSize="Medium" FontAttributes="Bold"
+                                       Grid.Row="0" Grid.Column="1"/>
+
+                                <Label Text="{Binding Evento.Titolo}" TextColor="Black"
+                                       FontSize="Large" FontAttributes="Bold"
+                                       Grid.Row="1" Grid.Column="1"/>
+
+                                <Label Text="{Binding Evento.Descrizione}" TextColor="Black"
+                                       FontSize="Small"
+                                       Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"/>
+
+                                <Border IsVisible="{Binding Evento.IsEventBooked}"
+                                        Background="Green"
+                                        StrokeShape="Ellipse"
+                                        HeightRequest="50"
+                                        WidthRequest="50"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"
+                                        Grid.Row="0" Grid.RowSpan="2"
+                                        Grid.Column="2">
+
+                                    <Label Text="{x:Static icons:IconFontRegular.CalendarCheck}" TextColor="White"
+                                           FontSize="Large" FontFamily="FontAwesomeRegular" 
+                                           HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                                </Border>
+
+                            </Grid>
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+
+                        </Border>
+                        
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </ScrollView>
+        
+    </Grid>
+    
+</ContentPage>

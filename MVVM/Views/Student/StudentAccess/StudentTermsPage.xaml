@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SharedViewModels"
+             x:Class="PUC.MVVM.Views.StudentTermsPage"
+             Title="StudentTermsPage">
+
+    <ContentPage.BindingContext>
+        <viewmodels:TermsViewmodel/>
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="auto, auto, 40*, auto, auto" RowSpacing="25"
+          Padding="20" VerticalOptions="StartAndExpand">
+
+        <Image Source="dotnet_bot.png" 
+                HeightRequest="100" 
+                HorizontalOptions="Center" 
+                Grid.Row="0"/>
+
+        <Label Text="Termini e Condizioni"
+                FontSize="24"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center"
+                TextColor="Black" 
+                Grid.Row="1"/>
+
+        <ScrollView Grid.Row="2" >
+
+            <Grid RowDefinitions="auto, auto" RowSpacing="20">
+                
+                <Label Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi."
+                        FontSize="14"
+                        TextColor="Gray"
+                        HorizontalOptions="Center" 
+                        Grid.Row="0"/>
+
+                <Label Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat."
+                        FontSize="14"
+                        TextColor="Gray"
+                        HorizontalOptions="Center" 
+                        Grid.Row="1"/>
+
+            </Grid>
+
+        </ScrollView>    
+            
+        <Grid ColumnDefinitions="Auto, *" VerticalOptions="Start" Padding="10"
+              Grid.Row="3">
+
+            <CheckBox x:Name="TermsCheckBox" Grid.Column="0" VerticalOptions="Center" Color="#E65C00" />
+
+            <Label Text="Accetto i termini condizioni e regolamento"
+                    Grid.Column="1"
+                    FontSize="14"
+                    TextColor="Black"
+                    VerticalTextAlignment="Center"
+                    HorizontalOptions="Start" />
+        </Grid>
+
+        <Button Text="REGISTRATI"
+                Command="{Binding}"
+                FontSize="16"
+                FontAttributes="Bold"
+                BackgroundColor="#E65C00"
+                TextColor="White"
+                CornerRadius="25"
+                HeightRequest="50"
+                HorizontalOptions="Center"
+                WidthRequest="200" 
+                Grid.Row="4"/>
+
+    </Grid>
+
+</ContentPage>

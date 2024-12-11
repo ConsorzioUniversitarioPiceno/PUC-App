@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult" 
+             x:Class="PUC.MVVM.Views.Student.StudentMainMenu.StudentQRCodePage"
+             Title="StudentQRCodePage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
+
+    <Grid RowDefinitions="auto, 15*, 15*, 45*, 20*"
+          ColumnDefinitions="*,auto,*">
+
+        <Border  BackgroundColor="#E65C00" 
+                 VerticalOptions="Start"
+                 Grid.Row="0"
+                 Grid.Column="0" Grid.ColumnSpan="3">
+
+            <Grid  ColumnDefinitions=" auto, *, auto"
+                   ColumnSpacing="10"
+                   Margin="20,10,20,10">
+
+                <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
+                        FontFamily="FontAwesomeSolid"
+                        TextColor="White"
+                        FontSize="30"
+                        VerticalOptions="Center" Grid.Column="0">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBackCommand}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+                <Label  Text="QR CODE" TextColor="white"
+                        FontSize="Title" FontAttributes="Bold"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Margin="10" Grid.Column="1"/>
+
+                <Label  Text="{ x:Static icons:IconFontRegular.Bell }"
+                        FontFamily="FontAwesomeRegular"
+                        TextColor="White"
+                        FontSize="25"
+                        VerticalOptions="Center" 
+                        Grid.Column="2">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToNotificheCommand}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+            </Grid>
+
+        </Border>
+
+        <Label Text="Ecco il tuo QR Code" TextColor="Black"
+               FontSize="Title" FontAttributes="Bold"
+               HorizontalOptions="Center" VerticalOptions="Center"
+               Margin="10,0,10,0"
+               Grid.Row="1"
+               Grid.Column="0" Grid.ColumnSpan="3"/>
+
+        <Label Text="Fai scannerizzare il tuo QRCode per validare la prenotazione all'evento" TextColor="Black"
+               FontSize="Medium"
+               HorizontalOptions="Center" HorizontalTextAlignment="Center"
+               VerticalOptions="Start"
+               Margin="10,0,10,0"
+               Grid.Row="2"
+               Grid.Column="0" Grid.ColumnSpan="3"/>
+
+        <Border Stroke="Black"
+                Grid.Row="3"
+                Grid.Column="1">
+            
+            <Image Source="qrcodeimage.png"
+                   Aspect="AspectFit"
+                   Margin="10"/>
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="20" />
+            </Border.StrokeShape>
+
+        </Border>
+
+        
+    </Grid>
+
+</ContentPage>

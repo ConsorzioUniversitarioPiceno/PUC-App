@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PUC.MVVM.Views.Student.StudentAccess.StudentRegistrationPage"
+             Title="StudentRegistrationPage"
+             BackgroundColor="#F9F9F9">
+
+    <Grid RowDefinitions="60*, auto, 40*"
+          RowSpacing="15"
+          Margin="20,20,20,20">
+
+        <Grid Grid.Row="0"
+              RowDefinitions="25*, 50*, 25*"
+              RowSpacing="5"
+              Margin="0"
+              Padding="0">
+
+            <Label Text="REGISTRAZIONE STUDENTE"
+                   FontAttributes="Bold"
+                   FontSize="Title"
+                   TextColor="Black"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Start"
+                   Grid.Row="0"/>
+
+            <Image Source="dotnet_bot.pn"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Start"
+                   Grid.Row="1"/>
+
+            <Label Text="Completa i campi seguenti"
+                   FontSize="Medium"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Start"
+                   Grid.Row="2"/>
+
+        </Grid>
+
+        <Grid Grid.Row="1"
+              RowDefinitions="auto, auto, auto"
+              RowSpacing="15">
+
+            <Grid Grid.Row="0"
+                  RowDefinitions="auto, *"
+                  RowSpacing="5"
+                  Margin="0"
+                  Padding="0"
+                  VerticalOptions="Start">
+
+                <Label Text="Nome e Cognome"
+                       FontSize="Large"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Start"
+                       VerticalOptions="Center"
+                       Margin="5,0,0,0"
+                       Grid.Row="0"/>
+
+                <Border HeightRequest="60"
+                        Stroke="Black"
+                        Margin="0"
+                        Padding="0"
+                        VerticalOptions="Start"
+                        Grid.Row="1">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+
+                    <Entry Text="{Binding Studente.NomeCognome}"
+                           TextColor="Black"
+                           Placeholder="nome e cognome"
+                           FontSize="Medium"
+                           HorizontalOptions="Fill"
+                           VerticalOptions="Center"
+                           Margin="20,0,20,0"/>
+                    
+                </Border>
+            </Grid>
+
+            <Grid Grid.Row="1"
+                  RowDefinitions="auto, *"
+                  RowSpacing="5"
+                  Margin="0"
+                  Padding="0"
+                  VerticalOptions="Start">
+
+                <Label Text="Email Università"
+                       FontSize="Large"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Start"
+                       VerticalOptions="Center"
+                       Margin="5,0,0,0"
+                       Grid.Row="0"/>
+
+                <Border HeightRequest="60"
+                        Stroke="Black"
+                        Margin="0"
+                        Padding="0"
+                        VerticalOptions="Start"
+                        Grid.Row="1">
+                    
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+
+                    <Entry Text="{Binding Studente.Email}"
+                           TextColor="Black"
+                           Placeholder="nomecognome@tuauniversità.it"
+                           FontSize="Medium"
+                           HorizontalOptions="Fill"
+                           VerticalOptions="Center"
+                           Margin="20,0,20,0"/>
+                    
+                </Border>
+
+            </Grid>
+
+            <Grid Grid.Row="2"
+                  RowDefinitions="auto, *"
+                  RowSpacing="5"
+                  Margin="0"
+                  Padding="0"
+                  VerticalOptions="Start">
+
+                <Label Text="Password"
+                       FontSize="Large"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Start"
+                       VerticalOptions="Start"
+                       Margin="5, 0, 0, 0"
+                       Grid.Row="0"/>
+
+                <Border HeightRequest="60"
+                        Stroke="Black"
+                        Margin="0"
+                        Padding="0"
+                        VerticalOptions="Start"
+                        Grid.Row="1">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+
+                    <Entry Text="{Binding Studente.Password}"
+                           TextColor="Black"
+                           Placeholder="*******"
+                           IsPassword="True"
+                           BackgroundColor="Transparent"
+                           FontSize="Medium"
+                           HorizontalOptions="Fill"
+                           VerticalOptions="Center"
+                           Margin="20,0,20,0"/>
+                </Border>
+
+            </Grid>
+
+        </Grid>
+
+        <Button Command="{Binding CreaNuovoAccountTapped}"
+                Text="Crea Nuovo Account"
+                FontAttributes="Bold"
+                FontSize="Large"
+                Background="#E65C00"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                CornerRadius="50"
+                WidthRequest="300"
+                HeightRequest="60"
+                Margin="0"
+                Grid.Row="2"/>
+        
+    </Grid>
+
+
+</ContentPage>
