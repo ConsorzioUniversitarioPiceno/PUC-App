@@ -52,7 +52,7 @@
 
         <ScrollView Margin="10,0,10,0" Grid.Row="1">
 
-            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto" 
+            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto" 
                   RowSpacing="20" Margin="20">
 
                 <Image Source="dotnet_bot.png"
@@ -250,11 +250,13 @@
                          VerticalOptions="Center"
                          Grid.Row="12"/>
 
+                
                 <Button Command="{Binding PrenotaEventoCommand}"
-                        Text="Prenota"
+                        IsVisible="{Binding Evento.IsEventBooked}"
+                        Text="PRENOTA"
                         FontSize="Medium"
                         FontAttributes="Bold"
-                        Background="#E65C00" 
+                        BackgroundColor="#E65C00" 
                         HorizontalOptions="Center"
                         VerticalOptions="End"
                         CornerRadius="50"
@@ -262,6 +264,43 @@
                         Margin="20"
                         Grid.Row="13"/>
 
+                <Grid IsVisible="{Binding Evento.IsEventBooked}"
+                      RowDefinitions="auto, auto, auto" RowSpacing="10" 
+                      Grid.Row="14" >
+
+                    <Border Background="Red"
+                            StrokeShape="Ellipse"
+                            HeightRequest="50"
+                            WidthRequest="50"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            Grid.Row="0">
+
+                        <Label Text="{x:Static icons:IconFontSolid.CalendarXmark}" TextColor="White"
+                               FontSize="Large" FontFamily="FontAwesomeSolid" 
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                    </Border>
+
+                    <Label Text="CANCELLA PRENOTAZIONE" TextColor="Black"
+                           FontSize="Small" FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.Row="1"/>
+
+                    <Button Text="EVENTO PRENOTATO"
+                            FontSize="Medium"
+                            FontAttributes="Bold"
+                            BackgroundColor="Green" 
+                            HorizontalOptions="Center"
+                            VerticalOptions="End"
+                            CornerRadius="50"
+                            WidthRequest="300"
+                            Margin="20"
+                            Grid.Row="2"/>
+
+                </Grid>
+                
             </Grid>
 
         </ScrollView>

@@ -9,12 +9,13 @@
         <viewmodels:UserRoleSelectionViewModel/>
     </ContentPage.BindingContext>
 
-    <Grid RowDefinitions="20*, 40*, 40*">
+    <Grid RowDefinitions="10*, 30*, 30*, 30*">
 
-        <Image Source="dotnet_bot.png"
-               Grid.Row="0"
-               VerticalOptions="Center"/>
-
+        <Label Text="REGISTRAZIONE" TextColor="Black"
+               FontSize="Large" FontAttributes="Bold"
+               HorizontalOptions="Center" VerticalOptions="Center"
+               Grid.Row="0"/>
+        
         <Grid Grid.Row="1"
               VerticalOptions="Center" 
               RowDefinitions="75*, 25*"
@@ -43,31 +44,60 @@
         </Grid>
 
         <Grid Grid.Row="2"
-              VerticalOptions="Center" 
-              RowDefinitions="75*, 25*"
-              ColumnDefinitions="65*, 35*">
+       VerticalOptions="Center" 
+       RowDefinitions="75*, 25*"
+       ColumnDefinitions="65*, 35*">
 
-            <Image Source="seiunostudente.png"
-                   HorizontalOptions="Center"
-                   VerticalOptions="Center"
-                   Grid.Row="0"
-                   Grid.RowSpan="3"
-                   Grid.Column="0"
-                   Grid.ColumnSpan="2"/>
+            <Image Source="seiunostudente.png" 
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Grid.Row="0"
+            Grid.RowSpan="3"
+            Grid.Column="0"
+            Grid.ColumnSpan="2"/>
 
-            <Button Text="LOGIN"
-                    FontAttributes="Bold"
-                    Background="#E65C00" 
-                    HorizontalOptions="Center"
-                    VerticalOptions="Center"
-                    CornerRadius="50"
-                    WidthRequest="120"
-                    HeightRequest="40"
-                    Grid.Row="1"
-                    Grid.Column="0"
-                    Command="{Binding SonoUnEsercenteTapped}"/>
+            <Button Command="{Binding SonoUnoStudenteTapped}"
+             Text="ENTRA QUI"
+             FontAttributes="Bold"
+             Background="#E65C00" 
+             HorizontalOptions="Center"
+             VerticalOptions="Center"
+             CornerRadius="50"
+             WidthRequest="120"
+             HeightRequest="40"
+             Grid.Row="1"
+             Grid.Column="0"/>
 
         </Grid>
+
+
+        <Grid Grid.Row="3"
+       VerticalOptions="Center" 
+       RowDefinitions="75*, 25*"
+       ColumnDefinitions="65*, 35*">
+
+            <Image Source="seiunostudente.png" 
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Grid.Row="0"
+            Grid.RowSpan="3"
+            Grid.Column="0"
+            Grid.ColumnSpan="2"/>
+
+            <Button Command="{Binding SonoUnoStudenteTapped}"
+             Text="ENTRA QUI"
+             FontAttributes="Bold"
+             Background="#E65C00" 
+             HorizontalOptions="Center"
+             VerticalOptions="Center"
+             CornerRadius="50"
+             WidthRequest="120"
+             HeightRequest="40"
+             Grid.Row="1"
+             Grid.Column="0"/>
+
+        </Grid>
+
 
     </Grid>
 

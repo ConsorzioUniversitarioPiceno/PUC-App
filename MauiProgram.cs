@@ -21,16 +21,6 @@ namespace PUC
         public static MauiApp CreateMauiApp()
         {
 
-//            Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping("Placeholder", (handler, view) =>
-//            {
-//#if ANDROID
-//            var transparentColor = Android.Graphics.Color.Transparent;
-//            handler.PlatformView.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(transparentColor);
-//#elif IOS
-//            handler.PlatformView.BorderStyle = UIKit.UITextBorderStyle.None;
-//#endif
-//            });
-
             Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping("Borderless", (handler, view) =>
             {
 #if ANDROID
@@ -57,6 +47,22 @@ namespace PUC
 #endif
             });
 
+            Microsoft.Maui.Handlers.EditorHandler.Mapper.AppendToMapping("Borderless", (handler, view) =>
+            {
+#if ANDROID
+                handler.PlatformView.Background = null;
+                handler.PlatformView.SetBackgroundColor(Android.Graphics.Color.Transparent);
+                handler.PlatformView.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Colors.Transparent.ToAndroid());
+#elif IOS
+    handler.PlatformView.BackgroundColor = UIKit.UIColor.Clear;
+    handler.PlatformView.Layer.BorderWidth = 0; 
+    handler.PlatformView.Layer.BorderColor = UIKit.UIColor.Clear.CGColor;  
+#endif
+            });
+
+
+
+
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
@@ -72,7 +78,7 @@ namespace PUC
                 });
 
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
             return builder.Build();

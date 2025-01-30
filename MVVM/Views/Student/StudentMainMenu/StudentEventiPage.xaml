@@ -124,7 +124,7 @@
                            FontSize="Large" FontAttributes="Bold"
                            Grid.Row="1" Grid.Column="1"/>
 
-                    <Label Text="Non lo so descrizione evento bello evento, inizia la mattina e finisce la sera, blu giallo rosso rosso basta" TextColor="Black"
+                    <Label Text="Non lo so descrizione evento bello evento, inizia la mattina e finisce la sera, blu giallo rosso rosso" TextColor="Black"
                            FontSize="Small"
                            Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"/>
 
