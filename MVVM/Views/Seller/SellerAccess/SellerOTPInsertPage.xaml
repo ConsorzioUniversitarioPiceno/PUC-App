@@ -10,7 +10,7 @@
     </ContentPage.BindingContext>
 
 
-    <Grid RowDefinitions=" 5*, auto, 20*, 20*, 20*, 35*"
+    <Grid RowDefinitions=" auto, auto, auto, auto, auto, auto"
           RowSpacing="30"
           Margin=" 30,20,30,20">
 
@@ -19,6 +19,7 @@
                FontSize="Title"
                HorizontalOptions="Center"
                VerticalOptions="Center"
+               Margin="0,0,0,50"
                Grid.Row="1" />
 
         <Label Text="Inserisci il numero di cellulare per ricevere il codice OTP"
@@ -34,6 +35,7 @@
         <Border HeightRequest="60"
                 Stroke="Black"
                 VerticalOptions="Start"
+                Margin="0,0,0,50"
                 Grid.Row="3">
 
             <Border.StrokeShape>

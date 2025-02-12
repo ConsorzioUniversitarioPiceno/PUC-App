@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net8.0-android;net8.0-ios;</TargetFrameworks>
+		<TargetFrameworks>net9.0-android;net9.0-ios;</TargetFrameworks>
 		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net9.0-windows10.0.19041.0</TargetFrameworks>
 
 		<OutputType>Exe</OutputType>
@@ -31,12 +31,17 @@
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>
 	</PropertyGroup>
 
+	<PropertyGroup Condition="'$(TargetFramework)'=='net9.0-ios'">
+	  <ProvisioningType>manual</ProvisioningType>
+	  <CodesignKey>Apple Development: Paolo Romanelli (5689J5LYG2)</CodesignKey>
+	  <CodesignProvision></CodesignProvision>
+	</PropertyGroup>
+
 	<ItemGroup>
 		<!-- App Icon -->
-		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
-
+		<MauiIcon Include="Resources\AppIcon\puc_icon.svg" Color="#FFFFFF" />
 		<!-- Splash Screen -->
-		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
+		<MauiSplashScreen Include="Resources\Splash\puc_splash.svg" BaseSize="600,600" />
 
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
@@ -51,27 +56,29 @@
 
 	<ItemGroup>
 
-		<PackageReference Include="CommunityToolkit.Maui" Version="9.1.0" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.1" />
-		<PackageReference Include="Microsoft.Maui.Controls" Version="8.0.91" />
-		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="8.0.91" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="8.0.1" />
-		<PackageReference Include="Microsoft.Maui.Essentials" Version="8.0.91" />
+		<PackageReference Include="CommunityToolkit.Maui" Version="11.0.0" />
+
+		<PackageReference Include="CommunityToolkit.Maui.Core" Version="11.0.0" />
+
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="9.0.1" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="9.0.30" />
+		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="9.0.30" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.1" />
+		<PackageReference Include="Microsoft.Maui.Essentials" Version="9.0.30" />
 
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-		<PackageReference Include="Plugin.Fingerprint" Version="3.0.0-beta.1" />
 		<PackageReference Include="Plugin.Maui.Audio" Version="3.0.1" />
-		<PackageReference Include="System.Data.SqlClient" Version="4.9.0" />
 		<PackageReference Include="Xabe.FFmpeg" Version="5.2.6" />
-		<PackageReference Include="Xamarin.Essentials" Version="1.8.1" />
-		<PackageReference Include="ZXing.Net.Maui" Version="0.4.0" />
-		<PackageReference Include="ZXing.Net.Maui.Controls" Version="0.4.0" />
+
+		<!-- Android-specific packages -->
+		<PackageReference Include="Xamarin.AndroidX.Browser" Version="1.8.0.6" Condition="$(TargetFramework.Contains('-android'))" />
 		
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Folder Include="MVVM\Models\" />
 	  <Folder Include="MVVM\Converters\" />
+	  <Folder Include="MVVM\Models\" />
 	  <Folder Include="MVVM\Shared\" />
 	  <Folder Include="MVVM\ViewModels\EnteViewModels\" />
 	</ItemGroup>
@@ -86,8 +93,20 @@
 	  <Compile Update="MVVM\AppShells\StudentAppShell.xaml.cs">
 	    <DependentUpon>StudentAppShell.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="MVVM\Views\Ente\EnteMainMenu\EnteAddEventoPage.xaml.cs">
+	    <DependentUpon>EnteAddEventoPage.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="MVVM\Views\Seller\SellerMainMenu\SellerSendNotifichePage.xaml.cs">
+	    <DependentUpon>SellerSendNotifichePage.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="MVVM\Views\Seller\SellerMainMenu\SellerOffertePage.xaml.cs">
 	    <DependentUpon>SellerOffertePage.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="MVVM\Views\Student\StudentMainMenu\StudentEventDetailPage.xaml.cs">
+	    <DependentUpon>StudentEventDetailPage.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="MVVM\Views\Student\StudentMainMenu\StudentBusinessDetailPage.xaml.cs">
+	    <DependentUpon>StudentBusinessDetailPage.xaml</DependentUpon>
 	  </Compile>
 	</ItemGroup>
 
@@ -104,16 +123,7 @@
 	  <MauiXaml Update="MVVM\Views\Ente\EnteAccess\EnteTermsPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="MVVM\Views\Ente\EnteHomeMenu\EnteGestioneEventiPage.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="MVVM\Views\Ente\EnteHomeMenu\EnteGestioneProfiloPage.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="MVVM\Views\Ente\EnteHomeMenu\EnteInviaNotificePage.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="MVVM\Views\Ente\EnteHomeMenu\EnteVisualizzaStatistichePage.xaml">
+	  <MauiXaml Update="MVVM\Views\Ente\EnteMainMenu\EnteAddEventoPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Ente\EnteMainMenu\EnteEventiPage.xaml">
@@ -131,22 +141,19 @@
 	  <MauiXaml Update="MVVM\Views\Ente\EnteMainMenu\EnteStatistichePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="MVVM\Views\Seller\SellerHomeMenu\SellerGestioneOffertePage.xaml">
+	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerAddNotificaPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="MVVM\Views\Seller\SellerHomeMenu\SellerGestioneProfilo.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="MVVM\Views\Seller\SellerHomeMenu\SellerInviaNotifica.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="MVVM\Views\Seller\SellerHomeMenu\SellerVisualizzaStatistiche.xaml">
+	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerAddOffertaPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerHomePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerNotifichePage.xaml">
+	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerProfilePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerSendNotifichePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerOffertePage.xaml">
@@ -191,10 +198,10 @@
 	  <MauiXaml Update="MVVM\Views\Student\StudentAccess\StudentTermsPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\BusinessDetailPage.xaml">
+	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentBusinessDetailPageStudentBusinessDetailPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\EventDetailPage.xaml">
+	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentEventDetailPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentEventiPage.xaml">
@@ -216,6 +223,12 @@
 
 	<ItemGroup>
 	  <None Update="MVVM\Views\SharedView\PopupView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </None>
+	  <None Update="MVVM\Views\Student\StudentMainMenu\StudentBusinessMapPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </None>
+	  <None Update="MVVM\Views\Student\StudentMainMenu\StudentFeedbackPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </None>
 	</ItemGroup>

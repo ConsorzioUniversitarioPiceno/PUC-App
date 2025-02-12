@@ -11,15 +11,16 @@
               Margin="40,40,40,300">
 
             <Grid Grid.Row="0"
-                  RowDefinitions="auto, auto, auto, auto" RowSpacing="10">
+                  RowDefinitions="auto, auto, auto, auto" RowSpacing="20">
 
                 <Label Text="REGISTRAZIONE STUDENTE" TextColor="Black"
                        FontSize="Medium" FontAttributes="Bold"
                        HorizontalOptions="Center" VerticalOptions="Center"
+                       Margin="0,0,0,10"
                        Grid.Row="0"/>
-                
-                <Image Source="dotnet_bot.png"  
-                       Aspect="AspectFit" WidthRequest="200"
+
+                <Image Source="logo_studente.png"  
+                       Aspect="AspectFit" WidthRequest="80"
                        Grid.Row="1"/>
 
 
@@ -46,7 +47,9 @@
                 <Border Stroke="Black"
                         Grid.Row="1">
 
-                    <Entry Text="{Binding Studente.Nome}" FontSize="Medium" FontAttributes="Bold" Margin="20,0,20,0"/>
+                    <Entry Text="{Binding Studente.Nome}" 
+                           FontSize="Medium" FontAttributes="Bold" 
+                           Margin="20,0,20,0"/>
 
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="10" />

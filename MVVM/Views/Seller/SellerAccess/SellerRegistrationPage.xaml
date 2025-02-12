@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult" 
              x:Class="PUC.MVVM.Views.Seller.SellerAccess.SellerRegistrationPage"
              Title="SellerRegistrationPage"
              BackgroundColor="#F9F9F9">
@@ -25,9 +26,9 @@
                        VerticalOptions="Start"
                        Grid.Row="0"/>
 
-                <Image Source="dotnet_bot.png"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Start"
+                <Image Source="logo_esercente.png"
+                       Aspect="AspectFit" WidthRequest="100"
+                       HorizontalOptions="Center" VerticalOptions="Start"
                        Grid.Row="1"/>
 
                 <Label Text="Crea Account Esercente"
@@ -122,13 +123,26 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Entry Text="{Binding Esercente.RagioneSociale}"
-                               TextColor="Black"
-                               Placeholder="Ragione Sociale"
-                               FontSize="Medium"
-                               HorizontalOptions="Fill"
-                               VerticalOptions="Center"
-                               Margin="20,0,20,0"/>
+                        <Grid ColumnDefinitions="*, auto">
+
+                            <Entry Text="{Binding Esercente.RagioneSociale}"
+                                   TextColor="Black"
+                                   Placeholder="Ragione Sociale"
+                                   FontSize="Medium"
+                                   HorizontalOptions="Fill"
+                                   VerticalOptions="Center"
+                                   Margin="20,0,20,0"
+                                   Grid.Column="0"/>
+
+                            <Label Text="{ x:Static icons:IconFontRegular.PenToSquare }"
+                                   FontFamily="FontAwesomeRegular"
+                                   TextColor="#001f3d"
+                                   FontSize="30"
+                                   HorizontalOptions="Start" VerticalOptions="Center"
+                                   Margin="0,0,20,0"
+                                   Grid.Column="1"/>
+
+                        </Grid>
 
                     </Border>
                 </Grid>
@@ -159,13 +173,26 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Entry Text="{Binding Esercente.Indirizzo}"
-                               TextColor="Black"
-                               Placeholder="Indirizzo"
-                               FontSize="Medium"
-                               HorizontalOptions="Fill"
-                               VerticalOptions="Center"
-                               Margin="20,0,20,0"/>
+
+                        <Grid ColumnDefinitions="*, auto">
+
+                            <Entry Text="{Binding Esercente.Indirizzo}"
+                                   TextColor="Black"
+                                   Placeholder="Indirizzo"
+                                   FontSize="Medium"
+                                   HorizontalOptions="Fill"
+                                   VerticalOptions="Center"
+                                   Margin="20,0,20,0"/>
+
+                            <Label Text="{ x:Static icons:IconFontRegular.PenToSquare }"
+                                   FontFamily="FontAwesomeRegular"
+                                   TextColor="#001f3d"
+                                   FontSize="30"
+                                   HorizontalOptions="Start" VerticalOptions="Center"
+                                   Margin="0,0,20,0"
+                                   Grid.Column="1"/>
+
+                        </Grid>
 
                     </Border>
                 </Grid>
@@ -196,13 +223,25 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Entry Text="{Binding Esercente.Provincia}"
-                               TextColor="Black"
-                               Placeholder="Provincia"
-                               FontSize="Medium"
-                               HorizontalOptions="Fill"
-                               VerticalOptions="Center"
-                               Margin="20,0,20,0"/>
+                        <Grid ColumnDefinitions="*, auto">
+
+                            <Entry Text="{Binding Esercente.Provincia}"
+                                   TextColor="Black"
+                                   Placeholder="Provincia"
+                                   FontSize="Medium"
+                                   HorizontalOptions="Fill"
+                                   VerticalOptions="Center"
+                                   Margin="20,0,20,0"/>
+
+                            <Label Text="{ x:Static icons:IconFontRegular.PenToSquare }"
+                                   FontFamily="FontAwesomeRegular"
+                                   TextColor="#001f3d"
+                                   FontSize="30"
+                                   HorizontalOptions="Start" VerticalOptions="Center"
+                                   Margin="0,0,20,0"
+                                   Grid.Column="1"/>
+
+                        </Grid>
 
                     </Border>
                 </Grid>
@@ -233,13 +272,26 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Entry Text="{Binding Esercente.Telefono}"
-                               TextColor="Black"
-                               Placeholder="Recapito telefonico"
-                               FontSize="Medium"
-                               HorizontalOptions="Fill"
-                               VerticalOptions="Center"
-                               Margin="20,0,20,0"/>
+                        <Grid ColumnDefinitions="*, auto">
+
+                            <Entry Text="{Binding Esercente.Telefono}"
+                                   TextColor="Black"
+                                   Placeholder="Recapito telefonico"
+                                   FontSize="Medium"
+                                   HorizontalOptions="Fill"
+                                   VerticalOptions="Center"
+                                   Margin="20,0,20,0"/>
+
+
+                            <Label Text="{ x:Static icons:IconFontRegular.PenToSquare }"
+                                   FontFamily="FontAwesomeRegular"
+                                   TextColor="#001f3d"
+                                   FontSize="30"
+                                   HorizontalOptions="Start" VerticalOptions="Center"
+                                   Margin="0,0,20,0"
+                                   Grid.Column="1"/>
+
+                        </Grid>
 
                     </Border>
                     
@@ -256,20 +308,20 @@
                             VerticalOptions="Center"
                             Margin="0">
 
-                        <Label  Text="Abilita inserimento insegna"
-                                FontSize="Medium"
-                                FontAttributes="Bold"
-                                HorizontalOptions="Start"
-                                VerticalOptions="Center"
-                                Margin="5,0,0,0"
-                                Grid.Column="0"/>
-
                         <CheckBox   IsChecked="{Binding Esercente.AbilitaInsegna}"
                                     HorizontalOptions="End"
                                     VerticalOptions="Center"
                                     Scale="1.5"
                                     Color="#001f3d"
-                                    Grid.Column="1"/>
+                                    Grid.Column="0"/>
+
+                        <Label  Text="Abilita Inserimento Nome Insegna"
+                                FontSize="Medium"
+                                FontAttributes="Bold"
+                                HorizontalOptions="Start"
+                                VerticalOptions="Center"
+                                Margin="5,0,0,0"
+                                Grid.Column="1"/>
 
                     </Grid>
                     

@@ -63,52 +63,64 @@
 
         </Border>
 
-        <Border  BackgroundColor="LightGray"
-                 Margin="10,0,10,0"
+        <Border  BackgroundColor="LightGrey"
+                 Margin="10"
+                 Padding="20"
                  Grid.Row="1">
 
-            <Border BackgroundColor="White"
-                    VerticalOptions="Center"
-                    Margin="15"
-                    Grid.Column="1">
+            <VerticalStackLayout>
+            
+                <Border BackgroundColor="White"
+                        VerticalOptions="Center"
+                        Grid.Column="1">
 
-                <Grid ColumnDefinitions="auto,*, auto"
-                      ColumnSpacing="10"
-                      VerticalOptions="Center"
-                      Margin="10,0,10,0">
+                    <Grid ColumnDefinitions="auto,*, auto"
+                          ColumnSpacing="10"
+                          VerticalOptions="Center"
+                          Margin="10,0,10,0">
 
-                    <Label Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="LightGray" FontFamily="FontAwesomeSolid" FontSize="Large" VerticalOptions="Center" Grid.Column="0">
+                        <Label Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="LightGray" FontFamily="FontAwesomeSolid" FontSize="Large" VerticalOptions="Center" Grid.Column="0">
 
-                        <Label.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding TrovaPosizioneCommand}"/>
-                        </Label.GestureRecognizers>
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding TrovaPosizioneCommand}"/>
+                            </Label.GestureRecognizers>
 
-                    </Label>
+                        </Label>
 
-                    <Entry Placeholder="Ascoli Piceno"
-                           PlaceholderColor="LightGray"
-                           FontSize="Medium"
-                           Grid.Column="1"/>
+                        <Entry Placeholder="Ascoli Piceno"
+                               PlaceholderColor="LightGray"
+                               FontSize="Medium"
+                               Grid.Column="1"/>
 
-                    <Label Text="{ x:Static icons:IconFontSolid.MagnifyingGlass }" TextColor="LightGray" FontFamily="FontAwesomeSolid" FontSize="25" VerticalOptions="Center" Grid.Column="2">
+                        <Label Text="{ x:Static icons:IconFontSolid.MagnifyingGlass }" TextColor="LightGray" FontFamily="FontAwesomeSolid" FontSize="25" VerticalOptions="Center" Grid.Column="2">
 
-                        <Label.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding CercaLocalitàCommand}"/>
-                        </Label.GestureRecognizers>
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CercaLocalitàCommand}"/>
+                            </Label.GestureRecognizers>
 
-                    </Label>
+                        </Label>
 
-                </Grid>
+                    </Grid>
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+
+                </Border>
+
+                <Button Command="{Binding StudentLoginTapped}"
+                    Text="CERCA" TextColor="White"
+                    FontSize="Medium" FontAttributes="Bold"
+                    BackgroundColor="#E65C00" 
+                    HorizontalOptions="Fill" VerticalOptions="Center"
+                    CornerRadius="50"
+                    Margin="30,20,30,0" />
+
+            </VerticalStackLayout>
 
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="10" />
                 </Border.StrokeShape>
-
-            </Border>
-
-            <Border.StrokeShape>
-                <RoundRectangle CornerRadius="10" />
-            </Border.StrokeShape>
 
         </Border>
 
@@ -190,9 +202,10 @@
         <ScrollView Grid.Row="3">
 
             <VerticalStackLayout>
+                
                 <Border Stroke="Black"
-                    WidthRequest="350"
-                    HeightRequest="300">
+                        WidthRequest="350"
+                        HeightRequest="300">
 
                     <Grid RowDefinitions="*,auto,*"
                       ColumnDefinitions="*,auto,*"
@@ -234,12 +247,10 @@
                             </Label>
 
                             <Button Command="{Binding ScopriRistoranteCommand}"
-                                    Text="Scopri"
-                                    FontSize="Medium"
-                                    FontAttributes="Bold"
+                                    Text="Scopri" TextColor="White"
+                                    FontSize="Medium" FontAttributes="Bold"
                                     Background="#E65C00" 
-                                    HorizontalOptions="Fill"
-                                    VerticalOptions="End"
+                                    HorizontalOptions="Fill" VerticalOptions="End"
                                     CornerRadius="50"
                                     Margin="0"
                                     Grid.Row="2"/>
@@ -259,7 +270,8 @@
                               Grid.Row="2"
                               Grid.Column="2">
 
-                            <Image Source="scontoprova.png" 
+                            <Image Source="sconto_arancio.png" 
+                                   Margin="0,15,0,0"
                                    Grid.Row="0"/>
 
                             <Label FontSize ="Small"
@@ -361,7 +373,8 @@
                                           Grid.Row="2"
                                           Grid.Column="2">
 
-                                        <Image Source="scontoprova.png" 
+                                        <Image Source="sconto_arancio.png" 
+                                               Margin="0,15,0,0"
                                                Grid.Row="0"/>
 
                                         <Label FontSize ="Small"

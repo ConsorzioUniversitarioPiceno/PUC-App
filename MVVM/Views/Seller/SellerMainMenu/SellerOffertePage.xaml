@@ -1,12 +1,223 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult" 
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerOffertePage"
-             Title="SellerOffertePage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             Title="SellerOffertePage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
+
+    <Grid RowDefinitions="auto, auto, auto, *"
+          RowSpacing="20">
+
+        <Border  BackgroundColor="#1A2A48" 
+                 VerticalOptions="Start"
+                 Grid.Row="0">
+
+            <Grid  ColumnDefinitions=" auto, *, auto"
+                   ColumnSpacing="10"
+                   Margin="20,10,20,10">
+
+                <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft}"
+                        FontFamily="FontAwesomeSolid"
+                        TextColor="White"
+                        FontSize="30"
+                        VerticalOptions="Center" 
+                        Grid.Column="0">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToProfileCommand}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+                <Label   FontSize ="Medium"
+                         HorizontalOptions="Center"
+                         VerticalOptions="Center"
+                         Margin="10" 
+                         Grid.Column="1">
+
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="GESTIONE " TextColor="White" FontAttributes="Bold" />
+                            <Span Text="OFFERTE" TextColor="White" FontAttributes="Bold" />
+                        </FormattedString>
+                    </Label.FormattedText>
+
+                </Label>
+
+                <Label  Text="{ x:Static icons:IconFontRegular.Bell }"
+                        FontFamily="FontAwesomeRegular"
+                        TextColor="White"
+                        FontSize="25"
+                        VerticalOptions="Center" 
+                        Grid.Column="2">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToNotificheCommand}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+            </Grid>
+
+        </Border>
+
+        <Grid ColumnDefinitions="*, auto" ColumnSpacing="20"
+              Margin="20"
+              Grid.Row="1">
+
+            <Border BackgroundColor="White" 
+                    VerticalOptions="Start"
+                    Padding="15,0,15,0"
+                    Grid.Row="0">
+
+                <Grid ColumnDefinitions="*, auto" ColumnSpacing="20">
+
+                    <Entry Text="{Binding SearchKeyText, Mode=TwoWay}" TextColor="#1A2A48"
+                           FontSize="Medium" FontAttributes="Bold"
+                           HorizontalOptions="Fill" VerticalOptions="Center"
+                           Grid.Column="0"/>
+
+                    <Label Text="{x:Static icons:IconFontSolid.MagnifyingGlass}" TextColor="#1A2A48"
+                           FontFamily="FontAwesomeSolid" FontSize="Large"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           Grid.Column="1"/>
+
+                </Grid>
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="50" />
+                </Border.StrokeShape>
+
+            </Border>
+
+            <Picker Title="Ordina" TitleColor="#1A2A48" 
+                    FontSize="Small" FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    BackgroundColor="Transparent" 
+                    SelectedItem="{Binding SelectedFilter}"
+                    ItemDisplayBinding="{Binding Nome}"
+                    ItemsSource="{Binding FilterList}"
+                    Grid.Column="1">
+
+                <Picker.Items>
+                    <x:String>Data più recente</x:String>
+                    <x:String>Data più vecchia</x:String>
+                    <x:String>Titolo A-Z</x:String>
+                    <x:String>Titolo Z-A</x:String>
+                </Picker.Items>
+
+            </Picker>
+
+        </Grid>
+
+        <Border Stroke="#1A2A48" BackgroundColor="#1A2A48"
+                Margin="20,0,20,20"
+                Padding="20"
+                Grid.Row="2">
+
+            <Grid RowDefinitions="*,*"
+                  ColumnDefinitions="auto, *">
+
+                <Border Background="White"
+                        StrokeShape="Ellipse"
+                        HeightRequest="60"
+                        WidthRequest="60"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Grid.Row="0" Grid.RowSpan="2"
+                        Grid.Column="0">
+
+                    <Label Text="{x:Static icons:IconFontRegular.Plus}" TextColor="#1A2A48"
+                                   FontSize="35" FontFamily="FontAwesomeRegular" 
+                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding AddOffertaCommand}" />
+                    </Border.GestureRecognizers>
+
+                </Border>
+
+                <Label Text="Aggiungi Offerta" TextColor="White"
+                       FontSize="Large" FontAttributes="Bold"
+                       HorizontalOptions="Center" VerticalOptions="Center"
+                       Grid.Row="0" Grid.Column="1"/>
+
+                <Label Text="Lorem ipsum dolor sit ametm" TextColor="White"
+                       FontSize="Small" 
+                       HorizontalOptions="Center" VerticalOptions="Center"
+                       Grid.Row="1" Grid.Column="1"/>
+
+            </Grid>
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="20" />
+            </Border.StrokeShape>
+
+        </Border>
+
+        <ScrollView Grid.Row="3">
+
+            <CollectionView ItemsSource="{Binding OfferteList}" >
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout>
+
+                            <BoxView HeightRequest="0.5"
+                                     BackgroundColor="#1A2A48"
+                                     Opacity="0.3"
+                                     HorizontalOptions="FillAndExpand"
+                                     VerticalOptions="Center"/>
+
+                            <Grid RowDefinitions="*,*" 
+                                  ColumnDefinitions="auto, *, auto"
+                                  Margin="20,10,20,10">
+
+                                <Border Background="#1A2A48"
+                                        StrokeShape="Ellipse"
+                                        HeightRequest="50" WidthRequest="50"
+                                        HorizontalOptions="Center" VerticalOptions="Center"
+                                        Margin="0,0,20,0"
+                                        Grid.Row="0" Grid.RowSpan="2"
+                                        Grid.Column="0">
+
+                                    <Label Text="{x:Static icons:IconFontSolid.Pencil}" TextColor="White"
+                                           FontSize="20" FontFamily="FontAwesomeSolid" 
+                                           HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding ModifyOffertaCommand}" />
+                                    </Border.GestureRecognizers>
+
+                                </Border>
+
+                                <Label Text="{Binding Offerta.Nome}" TextColor="#1A2A48"
+                                       FontSize="Large" FontAttributes="Bold"
+                                       HorizontalOptions="Start" VerticalOptions="End"
+                                       Grid.Row="0" Grid.Column="1"/>
+
+                                <Label Text="{Binding Offerta.Descrizione}" TextColor="#1A2A48"
+                                       FontSize="Small" 
+                                       HorizontalOptions="Start" VerticalOptions="Start"
+                                       Grid.Row="1" Grid.Column="1"/>
+
+                                <Label Text="{x:Static icons:IconFontRegular.TrashCan}" TextColor="#1A2A48"
+                                       FontSize="30" FontFamily="FontAwesomeRegular" 
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       Grid.Row="0" Grid.RowSpan="2"
+                                       Grid.Column="2"/>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </ScrollView>
+        
+    </Grid>
+
 </ContentPage>

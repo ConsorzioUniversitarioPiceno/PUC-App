@@ -1,8 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
 using CommunityToolkit.Maui;
-using ZXing.Net.Maui.Controls;
 using Microsoft.Maui;
 using System.Drawing;
+
 
 
 #if IOS
@@ -60,13 +60,35 @@ namespace PUC
 #endif
             });
 
+            Microsoft.Maui.Handlers.DatePickerHandler.Mapper.AppendToMapping("Borderless", (handler, view) =>
+            {
+#if ANDROID
+                handler.PlatformView.Background = null;
+                handler.PlatformView.SetBackgroundColor(Android.Graphics.Color.Transparent);
+                handler.PlatformView.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Colors.Transparent.ToAndroid());
+#elif IOS
+        handler.PlatformView.BackgroundColor = UIKit.UIColor.Clear;
+        handler.PlatformView.Layer.BorderWidth = 0;
+        handler.PlatformView.BorderStyle = UIKit.UITextBorderStyle.None;
+#endif
+            });
 
-
+            Microsoft.Maui.Handlers.TimePickerHandler.Mapper.AppendToMapping("Borderless", (handler, view) =>
+            {
+#if ANDROID
+                handler.PlatformView.Background = null;
+                handler.PlatformView.SetBackgroundColor(Android.Graphics.Color.Transparent);
+                handler.PlatformView.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Colors.Transparent.ToAndroid());
+#elif IOS
+        handler.PlatformView.BackgroundColor = UIKit.UIColor.Clear;
+        handler.PlatformView.Layer.BorderWidth = 0;
+        handler.PlatformView.BorderStyle = UIKit.UITextBorderStyle.None;
+#endif
+            });
 
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
-                .UseBarcodeReader()
                 .UseMauiCommunityToolkit()
                 .ConfigureFonts(fonts =>
                 {

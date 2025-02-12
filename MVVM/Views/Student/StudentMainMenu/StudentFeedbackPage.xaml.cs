@@ -1,8 +1,8 @@
 namespace PUC.MVVM.Views.Student.StudentMainMenu;
 
-public partial class EventDetailPage : ContentPage
+public partial class StudentFeedbackPage : ContentPage
 {
-	public EventDetailPage()
+	public StudentFeedbackPage()
 	{
 		InitializeComponent();
 	}

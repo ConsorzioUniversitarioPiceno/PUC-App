@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult" 
+             x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerProfilePage"
+             Title="SellerProfilePage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
+
+
+    <Grid  RowDefinitions="auto,*" RowSpacing="20">
+
+        <Border  BackgroundColor="#1A2A48" 
+                 VerticalOptions="Start"
+                 Grid.Row="0">
+
+            <Grid  ColumnDefinitions=" auto, *, auto"
+                   ColumnSpacing="10"
+                   Margin="20,10,20,10">
+
+                <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft}"
+                        FontFamily="FontAwesomeSolid"
+                        TextColor="White"
+                        FontSize="30"
+                        VerticalOptions="Center" 
+                        Grid.Column="0">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToProfileCommand}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+                <Label   FontSize ="Medium"
+                         HorizontalOptions="Center"
+                         VerticalOptions="Center"
+                         Margin="10" 
+                         Grid.Column="1">
+
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="GESTIONE PROFILO" TextColor="White" FontAttributes="Bold" />
+                        </FormattedString>
+                    </Label.FormattedText>
+
+                </Label>
+
+                <Label  Text="{ x:Static icons:IconFontRegular.Bell }"
+                        FontFamily="FontAwesomeRegular"
+                        TextColor="White"
+                        FontSize="25"
+                        VerticalOptions="Center" 
+                        Grid.Column="2">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToNotificheCommand}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+            </Grid>
+
+        </Border>
+
+        <ScrollView Grid.Row="1"
+                    Margin="20,0,20,0">
+
+            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto" RowSpacing="20">
+
+                <Grid   RowDefinitions="*,*"
+                        ColumnDefinitions="auto, *" ColumnSpacing="20"
+                        Margin="0,0,0,20"
+                        Grid.Row="0">
+
+                    <Image  Source="seller_profile_icon.png" 
+                            WidthRequest="80" Aspect="AspectFit"
+                            Grid.Row="0" Grid.RowSpan="2"
+                            Grid.Column="0"/>
+
+                    <Label  Text="Modifica il tuo profilo" TextColor="#1A2A48"
+                            FontSize="Large" FontAttributes="Bold"
+                            HorizontalOptions="Start" VerticalOptions="Center"
+                            Grid.Row="0" Grid.Column="1"/>
+
+                    <Label  Text="Modifica il tuo profilo blablablablalblablablablsablablablablalaeaiurh, apeurif,egr5wefwe" TextColor="#1A2A48"
+                            FontSize="Small" FontAttributes="Bold"
+                            HorizontalOptions="Start" VerticalOptions="Start"
+                            Grid.Row="1" Grid.Column="1"/>
+
+                </Grid>
+
+                <Grid RowDefinitions="auto, auto" 
+                      ColumnDefinitions="auto, auto"
+                      Grid.Row="1">
+
+                    <Label  Text="Upload Logo" TextColor="#1A2A48"
+                            FontSize="Medium" FontAttributes="Bold"
+                            HorizontalOptions="Start" 
+                            Grid.Row="0" Grid.Column="0"/>
+
+                    <ImageButton Source="add_image_icon.png"
+                                 WidthRequest="100" HeightRequest="100"
+                                 HorizontalOptions="Start"
+                                 Command="{Binding UploadLogoCommand}"
+                                 Grid.Row="1" Grid.Column="0"/>
+
+                    <Image  Source="{Binding Seller.Logo}"
+                            WidthRequest="100" HeightRequest="100"
+                            HorizontalOptions="Start"
+                            Grid.Row="1" Grid.Column="0"/>
+
+                </Grid>
+
+                <Grid RowDefinitions="auto, auto" 
+                      ColumnDefinitions="auto, auto"
+                      Grid.Row="2">
+
+                    <Label  Text="Upload Foto" TextColor="#1A2A48"
+                            FontSize="Medium" FontAttributes="Bold"
+                            HorizontalOptions="Start" VerticalOptions="Center" 
+                            Grid.Row="0" Grid.Column="0"/>
+
+                    <ImageButton Source="add_image_icon.png"
+                                 WidthRequest="100" HeightRequest="100"
+                                 HorizontalOptions="Start" VerticalOptions="Center"
+                                 Command="{Binding UploadFotoCommand}"
+                                 Grid.Row="1" Grid.Column="0"/>
+
+                    <CollectionView ItemsSource="{Binding UploadedFotoList}"
+                            Grid.Row="1" Grid.Column="1">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10"/>
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Image Source="{Binding}"
+                                       HeightRequest="100"
+                                       WidthRequest="100"
+                                       Aspect="AspectFill"
+                                       Margin="5"/>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                </Grid>
+
+
+                <VerticalStackLayout Grid.Row="3">
+
+                    <Label Text="Nome" TextColor="#1A2A48" 
+                           FontSize="Large" FontAttributes="Bold"/>
+
+                    <Border BackgroundColor="White"
+            		        Stroke="Black"
+                            Margin="0,10,0,0">
+
+                        <Entry Text="{Binding Seller.Nome, Mode=TwoWay}" TextColor="#1A2A48"
+                               FontSize="Medium" FontAttributes="Bold" />
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="4">
+
+                    <Label Text="Indirizzo" TextColor="#1A2A48" 
+                           FontSize="Large" FontAttributes="Bold"/>
+
+                    <Border BackgroundColor="White"
+            		        Stroke="Black"
+                            Margin="0,10,0,0">
+
+                        <Entry Text="{Binding Seller.Indirizzo, Mode=TwoWay}" TextColor="#1A2A48"
+                               FontSize="Medium" FontAttributes="Bold" />
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="5">
+
+                    <Label Text="Descrizione" TextColor="#1A2A48" 
+                           FontSize="Large" FontAttributes="Bold"/>
+
+                    <Border BackgroundColor="White"
+            		        Stroke="Black"
+                            Margin="0,10,0,0">
+
+                        <Editor Text="{Binding Seller.Descrizione, Mode=TwoWay}" TextColor="#1A2A48"
+                                FontSize="Medium" FontAttributes="Bold"
+                                AutoSize="TextChanges" MinimumHeightRequest="150"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="6">
+
+                    <Label Text="Facebook" TextColor="#1A2A48" 
+                           FontSize="Large" FontAttributes="Bold"/>
+
+                    <Border BackgroundColor="White"
+            		        Stroke="Black"
+                            Margin="0,10,0,0">
+
+                        <Entry Text="{Binding Seller.Facebook, Mode=TwoWay}" TextColor="#1A2A48"
+                               FontSize="Medium" FontAttributes="Bold" />
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="7">
+
+                    <Label Text="Instagram" TextColor="#1A2A48" 
+                           FontSize="Large" FontAttributes="Bold"/>
+
+                    <Border BackgroundColor="White"
+            		        Stroke="Black"
+                            Margin="0,10,0,0">
+
+                        <Entry Text="{Binding Seller.Instagram, Mode=TwoWay}" TextColor="#1A2A48"
+                               FontSize="Medium" FontAttributes="Bold" />
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="8">
+
+                    <Label Text="Sito Web" TextColor="#1A2A48" 
+                           FontSize="Large" FontAttributes="Bold"/>
+
+                    <Border BackgroundColor="White"
+            		        Stroke="Black"
+                            Margin="0,10,0,0">
+
+                        <Entry Text="{Binding Seller.SitoWeb, Mode=TwoWay}" TextColor="#1A2A48"
+                               FontSize="Medium" FontAttributes="Bold" />
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="9">
+
+                    <Label Text="WhatsApp" TextColor="#1A2A48" 
+                           FontSize="Large" FontAttributes="Bold"/>
+
+                    <Border BackgroundColor="White"
+            		        Stroke="Black"
+                            Margin="0,10,0,0">
+
+                        <Entry Text="{Binding Seller.WhatsApp, Mode=TwoWay}" TextColor="#1A2A48"
+                               FontSize="Medium" FontAttributes="Bold" />
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="10">
+
+                    <Label Text="Telefono" TextColor="#1A2A48" 
+                           FontSize="Large" FontAttributes="Bold"/>
+
+                    <Border BackgroundColor="White"
+            		        Stroke="Black"
+                            Margin="0,10,0,0">
+
+                        <Entry Text="{Binding Seller.Telefono, Mode=TwoWay}" TextColor="#1A2A48"
+                               FontSize="Medium" FontAttributes="Bold" />
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="11">
+
+                    <Label Text="Email" TextColor="#1A2A48" 
+                           FontSize="Large" FontAttributes="Bold"/>
+
+                    <Border BackgroundColor="White"
+            		        Stroke="Black"
+                            Margin="0,10,0,0">
+
+                        <Entry Text="{Binding Seller.Email, Mode=TwoWay}" TextColor="#1A2A48"
+                               FontSize="Medium" FontAttributes="Bold" />
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+                <ImageButton Source="visualizza_preview.png"
+                             WidthRequest="200" HeightRequest="200"
+                             HorizontalOptions="Center"
+                             Command="{Binding VisualizzaPreviewCommand}"
+                             Grid.Row="12"/>
+
+                <Button Command="{Binding ConfermaProfileCommand}"
+                        Text="CONFERMA"
+                        FontAttributes="Bold"
+                        FontSize="Large"
+                        BackgroundColor="#001f3d"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        CornerRadius="50"
+                        WidthRequest="300"
+                        HeightRequest="60"
+                        Margin="0,0,0,40"
+                        Grid.Row="13"/>
+
+            </Grid>
+
+        </ScrollView>
+            
+    </Grid>
+
+</ContentPage>

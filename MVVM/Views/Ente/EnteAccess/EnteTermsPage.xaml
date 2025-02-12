@@ -5,10 +5,10 @@
              Title="EnteTermsPage">
 
 
-    <Grid RowDefinitions="auto, auto, 40*, auto, auto" RowSpacing="25"
-          Padding="20" VerticalOptions="StartAndExpand">
+    <Grid RowDefinitions="auto, auto, auto, auto, auto" RowSpacing="25"
+          Padding="20,40,20,20" VerticalOptions="StartAndExpand">
 
-        <Image  Source="dotnet_bot.png" 
+        <Image Source="logo.png" 
                 HeightRequest="100" 
                 HorizontalOptions="Center" 
                 Grid.Row="0"/>
@@ -24,13 +24,13 @@
 
             <Grid RowDefinitions="auto, auto" RowSpacing="20">
 
-                <Label  Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi."
+                <Label Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi."
                         FontSize="14"
                         TextColor="Gray"
                         HorizontalOptions="Center" 
                         Grid.Row="0"/>
 
-                <Label  Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat."
+                <Label Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat."
                         FontSize="14"
                         TextColor="Gray"
                         HorizontalOptions="Center" 
@@ -43,9 +43,11 @@
         <Grid ColumnDefinitions="Auto, *" VerticalOptions="Start" Padding="10"
               Grid.Row="3">
 
-            <CheckBox x:Name="TermsCheckBox" Grid.Column="0" VerticalOptions="Center" Color="#C9BC9C" />
+            <CheckBox IsChecked="{Binding IsTermsAccepted}" 
+                      Color="#BBAA80" Scale="1.5" 
+                      VerticalOptions="Center" Grid.Column="0" />
 
-            <Label  Text="Accetto i termini condizioni e regolamento"
+            <Label Text="Accetto i termini condizioni e regolamento"
                     Grid.Column="1"
                     FontSize="14"
                     TextColor="Black"
@@ -53,11 +55,11 @@
                     HorizontalOptions="Start" />
         </Grid>
 
-        <Button Text="INVIA CANDIDATURA"
+        <Button Text="REGISTRATI"
                 Command="{Binding}"
                 FontSize="16"
                 FontAttributes="Bold"
-                BackgroundColor="#C9BC9C"
+                BackgroundColor="#BBAA80"
                 TextColor="White"
                 CornerRadius="25"
                 HeightRequest="50"
@@ -67,4 +69,4 @@
 
     </Grid>
 
-</ContentPage>
+</ContentPage> 

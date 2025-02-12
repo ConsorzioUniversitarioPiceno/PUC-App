@@ -11,8 +11,8 @@
 
     <ScrollView>
 
-        <Grid  RowDefinitions="auto, auto, auto, auto, auto, auto, auto"
-           Margin="0,50,0,20"  Padding="20" RowSpacing="20" VerticalOptions="FillAndExpand" >
+        <Grid  RowDefinitions="auto, auto, auto, auto, auto, auto"
+               Margin="0,40,0,20"  Padding="20" RowSpacing="30" VerticalOptions="FillAndExpand" >
 
             <Label  Text="VERIFICA CODICE"
                     FontSize="20"
@@ -23,7 +23,7 @@
                     Grid.Row="0"/>
 
             <Label  Text="OTP CODE VERIFICATION"
-                    FontSize="20"
+                    FontSize="25"
                     FontAttributes="Bold"
                     HorizontalOptions="Center"
                     TextColor="Black" 
@@ -97,27 +97,38 @@
                     Text="{Binding FullOTP, Mode=TwoWay}" PlaceholderColor="Transparent" FontSize="50"
                     Grid.Row="3"/>
 
-            <Label  Text="{Binding OTPCode.Time, StringFormat='Codice Valido per {0} secondi'}"
-                    FontSize="Medium"
+            <VerticalStackLayout Grid.Row="4">
+
+                <Label  FontSize ="Medium" 
                     HorizontalOptions="Center"
-                    TextColor="#001f3d" 
-                    Grid.Row="4"/>
+                    VerticalOptions="Center">
 
-            <Label Text="Rinvia Codice"
-                    FontSize="Medium"
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Codice Valido per " TextColor="Black"/>
+                            <Span Text="{Binding OTPCode.Time}" TextColor="Black"/>
+                            <Span Text="secondi" TextColor="Black"/>
+                        </FormattedString>
+                    </Label.FormattedText>
+
+                </Label>
+
+                <Label  Text="Rinvia Codice" TextDecorations="Underline"
+                    FontSize="Medium" 
                     HorizontalOptions="Center"
-                    TextColor="#001f3d" 
-                    Grid.Row="5">
+                    TextColor="#1A2A48" >
 
-                <Label.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding ResendCommand}" />
-                </Label.GestureRecognizers>
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ResendCommand}" />
+                    </Label.GestureRecognizers>
 
-            </Label>
+                </Label>
 
-            <Button Text="CONFERMA" FontSize="Medium" BackgroundColor="#001f3d" TextColor="White"
+            </VerticalStackLayout>
+
+            <Button Text="CONFERMA" FontSize="Medium" BackgroundColor="#1A2A48" TextColor="White"
                     FontAttributes="Bold" CornerRadius="50" Padding="15" WidthRequest="300"
-                    Grid.Row="6"/>
+                    Grid.Row="5"/>
 
         </Grid>
 

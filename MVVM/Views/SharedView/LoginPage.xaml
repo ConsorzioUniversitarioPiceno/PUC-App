@@ -5,14 +5,14 @@
              Title="LoginPage"
              BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions=" 40*, auto, 40*"
-       RowSpacing="15"
-       Margin="20">
+    <Grid  RowDefinitions=" 30*, 30*, 40*"
+           RowSpacing="40"
+           Margin="20,20,20,0">
 
 
-        <Grid Grid.Row="0"
-           RowDefinitions="25*, 50*, 25*"
-           RowSpacing="5">
+        <Grid  Grid.Row="0"
+               RowDefinitions="auto, auto, auto"
+               RowSpacing="30">
 
             <Label  Text="LOGIN"
                  FontAttributes="Bold"
@@ -22,40 +22,36 @@
                  VerticalOptions="Start"
                  Grid.Row="0"/>
 
-            <Image Source="dotnet_bot.png"
-                HorizontalOptions="Center"
-                VerticalOptions="Start"
-                Grid.Row="1"/>
+            <Image  Source="logo.png"
+                    WidthRequest="120" Aspect="AspectFit"
+                    HorizontalOptions="Center" VerticalOptions="Start"
+                    Grid.Row="1"/>
 
-            <Label Text="BOH, non lo so"
-                FontSize="Medium"
-                HorizontalOptions="Center"
-                VerticalOptions="Start"
-                Grid.Row="2"/>
+            <Label  Text="BOH, non lo so" TextColor="Black"
+                    FontSize="Medium"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Start"
+                    Grid.Row="2"/>
 
         </Grid>
 
-        <Grid Grid.Row="1"
-           RowDefinitions="auto, 50*, auto, 50*"
-           RowSpacing="10"
-           VerticalOptions="Start"
-           Margin="0,0,0,20">
+        <Grid  Grid.Row="1"
+               RowDefinitions="auto, 50*, auto, 50*"
+               RowSpacing="10"
+               VerticalOptions="Start"
+               Margin="0,0,0,20">
 
-            <Label Text="Email"
-                FontSize="Medium"
-                FontAttributes="Bold"
+            <Label Text="Email" TextColor="Black"
+                FontSize="Medium" FontAttributes="Bold"
                 HorizontalOptions="Start"
                 VerticalOptions="Center"
                 Margin="5,0,0,0"
                 Grid.Row="0"/>
 
-            <Border 
-                 HeightRequest="50"
-                 Stroke="Black"
-                 Margin="0"
-                 Padding="0"
-                 VerticalOptions="Start"
-                 Grid.Row="1">
+            <Border  HeightRequest="50"
+                     Stroke="Black"
+                     VerticalOptions="Start"
+                     Grid.Row="1">
 
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="10" />
@@ -63,43 +59,37 @@
 
                 <Entry  Text="{Binding Studente.Email}"
                      TextColor="Black"
-                     Placeholder="nomecognome@tuauniversità.it"
+                     Placeholder="nomecognome@gmail.com"
                      FontSize="Medium"
-                     HorizontalOptions="Fill"
-                     VerticalOptions="Center"
+                     HorizontalOptions="Fill" VerticalOptions="Center"
                      Margin="20,0,20,0"/>
 
             </Border>
 
-            <Label Text="Password"
-                FontSize="Medium"
-                FontAttributes="Bold"
-                HorizontalOptions="Start"
-                VerticalOptions="Center"
-                Margin="5, 10, 0, 0"
-                Grid.Row="2"/>
+            <Label  Text="Password" TextColor="Black"
+                    FontSize="Medium" FontAttributes="Bold"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"
+                    Margin="5, 10, 0, 0"
+                    Grid.Row="2"/>
 
-            <Border 
-                 HeightRequest="50"
-                 Stroke="Black"
-                 Margin="0"
-                 Padding="0"
-                 VerticalOptions="Start"
-                 Grid.Row="3">
+            <Border  HeightRequest="50"
+                     Stroke="Black"
+                     VerticalOptions="Start"
+                     Grid.Row="3">
 
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="10" />
                 </Border.StrokeShape>
 
                 <Entry   Text="{Binding Studente.Password}"
-                      TextColor="Black"
-                      Placeholder="*******"
-                      IsPassword="True"
-                      BackgroundColor="Transparent"
-                      FontSize="Medium"
-                      HorizontalOptions="Fill"
-                      VerticalOptions="Center"
-                      Margin="20,0, 20, 0"/>
+                         TextColor="Black"
+                         Placeholder="*******"
+                         IsPassword="True"
+                         BackgroundColor="Transparent"
+                         FontSize="Medium"
+                         HorizontalOptions="Fill" VerticalOptions="Center"
+                         Margin="20,0,20,0"/>
 
             </Border>
 
@@ -108,13 +98,13 @@
         <Grid    Grid.Row="2"
                  RowDefinitions="auto, 50*,auto, 50*"
                  RowSpacing="10"
-                 VerticalOptions="Start">
+                 VerticalOptions="Start"
+                 Margin="0,20,0,0">
 
-            <Button  Command="{Binding StudentLoginTapped}"
-                     Text="Login"
-                     FontSize="Large"
-                     FontAttributes="Bold"
-                     Background="#5D6D7E" 
+            <Button  Command="{Binding LoginTappedCommand}"
+                     Text="Login" TextColor="White"
+                     FontSize="Large" FontAttributes="Bold"
+                     Background="#E65C00" 
                      HorizontalOptions="Center"
                      VerticalOptions="Start"
                      CornerRadius="50"
@@ -125,42 +115,26 @@
  
             <BoxView  HeightRequest="0.5"
                       BackgroundColor="Black"
-                      Opacity="0.3"
+                      Opacity="0.5"
                       HorizontalOptions="FillAndExpand"
                       VerticalOptions="Center"
                       Margin="0,10" 
                       Grid.Row="1"/>
 
-            <Label   Text="Se non possiedi un account&#10;effettua la registrazione"
-                     FontAttributes="Bold"
-                     FontSize="Small"
-                     TextColor="Black"
-                     HorizontalOptions="Center"
+            <Label   Text="Se non possiedi un account&#10;effettua la registrazione" TextColor="Black"
+                     FontAttributes="Bold" FontSize="Medium"
+                     HorizontalOptions="Center" VerticalOptions="Center"
                      HorizontalTextAlignment="Center"
-                     VerticalOptions="Center"
                      Grid.Row="2"/>
 
-
-            <Grid  Grid.Row="3"
-                   RowDefinitions="*"
-                   HorizontalOptions="Center"
-                   VerticalOptions="Center">
-
-                <Button  Command="{Binding CreaAccountStudenteTapped}"
-                         TextColor="Black"
-                         FontAttributes="Bold"
-                         Background="Transparent"
-                         HorizontalOptions="Fill"
-                         VerticalOptions="Center"
-                         Grid.Row="0"/>
-
-                <Label Text="Crea un account " TextColor="Black" 
-                       FontSize ="Medium" FontAttributes="Bold"
-                       HorizontalOptions="Center" VerticalOptions="Center" 
-                       HorizontalTextAlignment="Center"
-                       Grid.Row="0"/>
-
-            </Grid>
+            <Label Text="Crea un account" TextColor="Black" TextDecorations="Underline"
+                   FontSize="Medium"
+                   HorizontalOptions="Center" VerticalOptions="Center"
+                   Grid.Row="3">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding CreaAccountTapped}" />
+                </Label.GestureRecognizers>
+            </Label>
 
         </Grid>
 

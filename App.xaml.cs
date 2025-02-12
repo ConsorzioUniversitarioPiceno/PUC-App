@@ -6,6 +6,8 @@ using PUC.MVVM.Views.Student.StudentAccess;
 using PUC.MVVM.Views.Student.StudentMainMenu;
 using PUC.MVVM.Views.Seller.SellerAccess;
 using PUC.MVVM.Views.Ente.EnteAccess;
+using PUC.MVVM.Views.Ente.EnteMainMenu;
+using PUC.MVVM.Views.Seller.SellerMainMenu;
 
 namespace PUC
 {
@@ -14,8 +16,7 @@ namespace PUC
         public App()
         {
             InitializeComponent();
-
-            MainPage = new StudentProfilePage();
+            MainPage = new EnteAddEventoPage();
 
         }
     }
