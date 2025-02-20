@@ -189,6 +189,7 @@
                              FontSize="Large" FontAttributes="Bold"
                              VerticalOptions="Center" 
                              Grid.Column="1"/>
+                 
 
             </Grid>
 

@@ -415,8 +415,8 @@
                     
                 </Grid>
 
-                <Button Command="{Binding PrenotaEventoCommand}"
-                            IsVisible="{Binding Evento.IsEventBooked}"
+                <Button Command="{Binding }"
+                            IsVisible="{Binding }"
                             Text="SALVA"
                             FontSize="Medium"
                             FontAttributes="Bold"
@@ -429,8 +429,6 @@
                             Grid.Row="15"/>
 
             </Grid>
-
-
 
         </ScrollView>
 

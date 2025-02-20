@@ -78,7 +78,6 @@
 
 	<ItemGroup>
 	  <Folder Include="MVVM\Converters\" />
-	  <Folder Include="MVVM\Models\" />
 	  <Folder Include="MVVM\Shared\" />
 	  <Folder Include="MVVM\ViewModels\EnteViewModels\" />
 	</ItemGroup>
