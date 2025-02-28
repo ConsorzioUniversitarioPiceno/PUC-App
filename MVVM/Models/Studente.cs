@@ -22,7 +22,7 @@ namespace PUC.MVVM.Models
         public string? PathQRCode { get; set; }
         public List<string>? CategorieDiInteresse { get; set; }
         public List<Notifica>? NotificheList { get; set; }
-        public List<Attività>? LikedAttività { get; set; }
+        public List<EsCom>? LikedEsCom { get; set; }
         public List<Evento>? BookedEvents { get; set; }
 
     }

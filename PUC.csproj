@@ -41,8 +41,7 @@
 		<!-- App Icon -->
 		<MauiIcon Include="Resources\AppIcon\puc_icon.svg" Color="#FFFFFF" />
 		<!-- Splash Screen -->
-		<MauiSplashScreen Include="Resources\Splash\puc_splash.svg" BaseSize="600,600" />
-
+		<MauiSplashScreen Include="Resources\Splash\splash_puc.svg" Color="#FFFFFF" Resize="UniformToFill" BaseSize="700,900"/>
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
 		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />

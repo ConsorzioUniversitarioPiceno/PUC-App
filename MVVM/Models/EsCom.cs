@@ -1,8 +1,8 @@
 ﻿namespace PUC.MVVM.Models
 {
-    public class Attività
+    public class EsCom
     {
-        public Guid IdAttività { get; set; }
+        public Guid IdEsCom { get; set; }
         public string? PartitaIva { get; set; }
         public string? RagioneSociale { get; set; }
         public string? Telefono { get; set; }
@@ -16,8 +16,8 @@
         public string? Facebook { get; set; }
         public string? Instagram { get; set; }
         public string? TikTok { get; set; }
-        public string? PathLogo { get; set; }
-        public List<string>? FotoPath { get; set; }
+        public Media? EsComLogo { get; set; }
+        public List<Media>? EsComFoto { get; set; }
         public List<Offerta>? OfferteList { get; set; }
         public List<Notifica>? NotificheList { get; set; }
         public List<Statistica>? StatisticheList { get; set; }

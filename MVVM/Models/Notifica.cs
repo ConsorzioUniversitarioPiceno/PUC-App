@@ -7,7 +7,6 @@
         public DateTime DataInvio { get; set; }
         public TimeSpan OraInvio { get; set; }
 
-
     }
 
 }
