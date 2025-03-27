@@ -3,12 +3,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SharedViewModels"
              x:Class="PUC.MVVM.Views.SharedView.UserRoleSelectionPage"
-             BackgroundImageSource="background.svg" BackgroundColor="White">
-
-
-    <ContentPage.BindingContext>
-        <viewmodels:UserRoleSelectionViewModel/>
-    </ContentPage.BindingContext>
+             BackgroundImageSource="background.png" 
+             BackgroundColor="White"
+             NavigationPage.HasNavigationBar="False">
 
     <VerticalStackLayout>
     
@@ -34,7 +31,7 @@
                        Grid.Column="0"
                        Grid.ColumnSpan="2"/>
 
-                <Button Command="{Binding SonoUnoStudenteTapped}"
+                <Button Command="{Binding Sono_Uno_StudenteCommand}"
                         Text="REGISTRATI" TextColor="White"
                         FontAttributes="Bold"
                         Background="#E96C21" 
@@ -57,7 +54,7 @@
                        Grid.Column="0"
                        Grid.ColumnSpan="2"/>
 
-                <Button Command="{Binding SonoUnoStudenteTapped}"
+                <Button Command="{Binding Sono_Un_EsercenteCommand}"
                         Text="REGISTRATI" TextColor="White"
                         FontAttributes="Bold"
                         Background="#1A2A48" 
@@ -80,7 +77,7 @@
                        Grid.Column="0"
                        Grid.ColumnSpan="2"/>
 
-                <Button Command="{Binding SonoUnoStudenteTapped}"
+                <Button Command="{Binding Sono_Un_EnteCommand}"
                         Text="REGISTRATI" TextColor="White"
                         FontAttributes="Bold"
                         Background="#BBAA80" 

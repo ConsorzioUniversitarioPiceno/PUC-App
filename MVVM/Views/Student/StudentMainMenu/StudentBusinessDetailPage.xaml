@@ -8,7 +8,7 @@
              BackgroundColor="White">
 
     <ContentPage.BindingContext>
-        <viewmodels:StudentBusinessDetailViewModel/>
+        <viewmodels:StudentBusinessDetailVM/>
     </ContentPage.BindingContext>
 
     <Grid RowDefinitions="auto,*">

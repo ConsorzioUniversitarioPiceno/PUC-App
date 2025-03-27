@@ -9,7 +9,7 @@
              BackgroundColor="#F9F9F9">
 
     <ContentPage.BindingContext>
-        <viewmodels:SellerStatisticheViewModel/>
+        <viewmodels:SellerStatisticheVM/>
     </ContentPage.BindingContext>
 
     <Grid RowDefinitions="auto, auto, auto, auto, auto, auto, auto"

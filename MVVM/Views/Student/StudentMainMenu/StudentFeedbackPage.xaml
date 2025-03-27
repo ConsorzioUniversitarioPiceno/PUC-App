@@ -8,7 +8,7 @@
              Title="StudentFeedbackPage">
 
     <ContentPage.BindingContext>
-        <viewmodels:StudentFeedbackViewModel/>
+        <viewmodels:StudentFeedbackVM/>
     </ContentPage.BindingContext>
 
     <VerticalStackLayout>

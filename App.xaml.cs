@@ -8,15 +8,19 @@ using PUC.MVVM.Views.Seller.SellerAccess;
 using PUC.MVVM.Views.Ente.EnteAccess;
 using PUC.MVVM.Views.Ente.EnteMainMenu;
 using PUC.MVVM.Views.Seller.SellerMainMenu;
+using PUC.MVVM.Services;
+using PUC.MVVM.ViewModels.SharedViewModels;
 
 namespace PUC
 {
     public partial class App : Application
     {
-        public App()
+        public App(IServiceProvider serviceProvider)
         {
             InitializeComponent();
-            MainPage = new EnteAddEventoPage();
+
+            var splashScreen = serviceProvider.GetRequiredService<SplashScreen>();
+            MainPage = splashScreen;
 
         }
     }

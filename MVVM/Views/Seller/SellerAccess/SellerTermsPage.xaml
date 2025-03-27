@@ -6,11 +6,11 @@
              Title="SellerTermsPage">
 
     <ContentPage.BindingContext>
-        <viewmodels:TermsViewmodel/>
+        <viewmodels:TermsVM/>
     </ContentPage.BindingContext>
 
     <Grid RowDefinitions="auto, auto, auto, auto, auto" RowSpacing="25"
-          Padding="20,40,20,20" VerticalOptions="StartAndExpand">
+          Padding="20,40,20,20" VerticalOptions="Start">
 
         <Image Source="logo.png" 
                 HeightRequest="100" 
@@ -26,19 +26,15 @@
 
         <ScrollView Grid.Row="2" >
 
-            <Grid RowDefinitions="auto, auto" RowSpacing="20">
+            <Grid RowDefinitions="auto" RowSpacing="20">
 
-                <Label Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi."
+                <Label  Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi."
                         FontSize="14"
                         TextColor="Gray"
+                        LineBreakMode="WordWrap" 
+                        MaxLines="1000"
                         HorizontalOptions="Center" 
                         Grid.Row="0"/>
-
-                <Label Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat."
-                        FontSize="14"
-                        TextColor="Gray"
-                        HorizontalOptions="Center" 
-                        Grid.Row="1"/>
 
             </Grid>
 

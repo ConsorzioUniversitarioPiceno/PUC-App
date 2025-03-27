@@ -1,0 +1,60 @@
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Newtonsoft.Json;
+using PUC.CustomResult;
+
+namespace PUC.MVVM.Models
+{
+    public partial class SellerM : ObservableObject
+    {
+        [ObservableProperty]
+        [JsonProperty("partitaIva")]
+        private string _partitaIva;
+
+        [ObservableProperty]
+        private string _username;
+
+        [ObservableProperty]
+        private string _password;
+
+        [ObservableProperty]
+        [JsonProperty("ragSociale")]
+        private string _ragioneSociale;
+
+        [ObservableProperty]
+        [JsonProperty("indirizzo")]
+        private string _indirizzo;
+
+        [ObservableProperty]
+        [JsonProperty("provincia")]
+        private string _provincia;
+
+        [ObservableProperty]
+        [JsonProperty("citta")]
+        private string _città;
+
+        [ObservableProperty]
+        [JsonProperty("cap")]
+        private string _cap;
+
+        [ObservableProperty]
+        [JsonProperty("promoter")]
+        private string _promoter;
+
+        [ObservableProperty]
+        [JsonProperty("editabile")]
+        private bool _editabile;
+
+        [ObservableProperty]
+        private AttivitàM _selectedAttività;
+
+        [ObservableProperty]
+        private List<AttivitàM> _attivitàList;
+    }
+
+    public class SellerApiResult
+    {
+        public bool Esito { get; set; }
+        public SellerM RisultatoSeller { get; set; }
+        public Errore Errore { get; set; }
+    }
+}

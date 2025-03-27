@@ -163,7 +163,7 @@
             </Grid>
 
 
-            <Button Command="{Binding StudentLoginTapped}"
+            <Button Command="{Binding StudentLoginCommand}"
                     Text="CREA NUOVO ACCOUNT" TextColor="White"
                     FontSize="Medium" FontAttributes="Bold"
                     Background="#E65C00" 

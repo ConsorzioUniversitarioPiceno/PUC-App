@@ -7,7 +7,7 @@
              BackgroundColor="White">
 
     <ContentPage.BindingContext>
-        <viewmodels:TermsViewmodel/>
+        <viewmodels:TermsVM/>
     </ContentPage.BindingContext>
 
     <Grid RowDefinitions="auto, auto, auto, auto, auto" RowSpacing="25"

@@ -28,5 +28,7 @@
 	</array>
 	<key>XSAppIconAssets</key>
 	<string>Assets.xcassets/puc_icon.appiconset</string>
+	<key>CFBundleIdentifier</key>
+	<string>it.picenouniversitycard.puc</string>
 </dict>
 </plist>

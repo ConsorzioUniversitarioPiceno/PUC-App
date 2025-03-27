@@ -44,7 +44,7 @@
             <Tab.Icon>
                 <FontImageSource Glyph="{ x:Static icons:IconFontSolid.Map }" FontFamily="FontAwesomeSolid" />
             </Tab.Icon>
-            <ShellContent ContentTemplate="{DataTemplate views:SellerSendNotifichePage}" />
+            <ShellContent ContentTemplate="{DataTemplate views:SellerNotifichePage}" />
         </Tab>
 
         <!-- Quinto Tab: Profilo -->

@@ -2,8 +2,20 @@
 using CommunityToolkit.Maui;
 using Microsoft.Maui;
 using System.Drawing;
-
-
+using PUC.MVVM.Services.ReCaptcha;
+using PUC.MVVM.ViewModels.SharedViewModels;
+using PUC.MVVM.Views.SharedView;
+using PUC.MVVM.Services;
+using PUC.MVVM.ViewModels.SellerViewModels;
+using PUC.MVVM.ViewModels.EnteViewModels;
+using PUC.MVVM.ViewModels.StudentViewModels;
+using PUC.MVVM.Views.Seller.SellerAccess;
+using PUC.MVVM.Views.Seller.SellerMainMenu;
+using PUC.MVVM.Views.Ente.EnteAccess;
+using PUC.MVVM.Views.Ente.EnteMainMenu;
+using PUC.MVVM.Views.Student.StudentAccess;
+using PUC.MVVM.Views;
+using PUC.MVVM.Views.Student.StudentMainMenu;
 
 #if IOS
 using UIKit;
@@ -24,26 +36,26 @@ namespace PUC
             Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping("Borderless", (handler, view) =>
             {
 #if ANDROID
-            handler.PlatformView.Background = null;
-            handler.PlatformView.SetBackgroundColor(Android.Graphics.Color.Transparent);
-            handler.PlatformView.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Colors.Transparent.ToAndroid());
+                handler.PlatformView.Background = null;
+                handler.PlatformView.SetBackgroundColor(Android.Graphics.Color.Transparent);
+                handler.PlatformView.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Colors.Transparent.ToAndroid());
 #elif IOS
-            handler.PlatformView.BackgroundColor = UIKit.UIColor.Clear;
-            handler.PlatformView.Layer.BorderWidth = 0;
-            handler.PlatformView.BorderStyle = UIKit.UITextBorderStyle.None;
+                handler.PlatformView.BackgroundColor = UIKit.UIColor.Clear;
+                handler.PlatformView.Layer.BorderWidth = 0;
+                handler.PlatformView.BorderStyle = UIKit.UITextBorderStyle.None;
 #endif
             });
 
             Microsoft.Maui.Handlers.PickerHandler.Mapper.AppendToMapping("Borderless", (handler, view) =>
             {
 #if ANDROID
-            handler.PlatformView.Background = null;
-            handler.PlatformView.SetBackgroundColor(Android.Graphics.Color.Transparent);
-            handler.PlatformView.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Colors.Transparent.ToAndroid());
+                handler.PlatformView.Background = null;
+                handler.PlatformView.SetBackgroundColor(Android.Graphics.Color.Transparent);
+                handler.PlatformView.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Colors.Transparent.ToAndroid());
 #elif IOS
-            handler.PlatformView.BackgroundColor = UIKit.UIColor.Clear;
-            handler.PlatformView.Layer.BorderWidth = 0;
-            handler.PlatformView.BorderStyle = UIKit.UITextBorderStyle.None;
+                handler.PlatformView.BackgroundColor = UIKit.UIColor.Clear;
+                handler.PlatformView.Layer.BorderWidth = 0;
+                handler.PlatformView.BorderStyle = UIKit.UITextBorderStyle.None;
 #endif
             });
 
@@ -54,9 +66,9 @@ namespace PUC
                 handler.PlatformView.SetBackgroundColor(Android.Graphics.Color.Transparent);
                 handler.PlatformView.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Colors.Transparent.ToAndroid());
 #elif IOS
-    handler.PlatformView.BackgroundColor = UIKit.UIColor.Clear;
-    handler.PlatformView.Layer.BorderWidth = 0; 
-    handler.PlatformView.Layer.BorderColor = UIKit.UIColor.Clear.CGColor;  
+                handler.PlatformView.BackgroundColor = UIKit.UIColor.Clear;
+                handler.PlatformView.Layer.BorderWidth = 0; 
+                handler.PlatformView.Layer.BorderColor = UIKit.UIColor.Clear.CGColor;  
 #endif
             });
 
@@ -67,9 +79,9 @@ namespace PUC
                 handler.PlatformView.SetBackgroundColor(Android.Graphics.Color.Transparent);
                 handler.PlatformView.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Colors.Transparent.ToAndroid());
 #elif IOS
-        handler.PlatformView.BackgroundColor = UIKit.UIColor.Clear;
-        handler.PlatformView.Layer.BorderWidth = 0;
-        handler.PlatformView.BorderStyle = UIKit.UITextBorderStyle.None;
+                handler.PlatformView.BackgroundColor = UIKit.UIColor.Clear;
+                handler.PlatformView.Layer.BorderWidth = 0;
+                handler.PlatformView.BorderStyle = UIKit.UITextBorderStyle.None;
 #endif
             });
 
@@ -80,13 +92,15 @@ namespace PUC
                 handler.PlatformView.SetBackgroundColor(Android.Graphics.Color.Transparent);
                 handler.PlatformView.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Colors.Transparent.ToAndroid());
 #elif IOS
-        handler.PlatformView.BackgroundColor = UIKit.UIColor.Clear;
-        handler.PlatformView.Layer.BorderWidth = 0;
-        handler.PlatformView.BorderStyle = UIKit.UITextBorderStyle.None;
+                handler.PlatformView.BackgroundColor = UIKit.UIColor.Clear;
+                handler.PlatformView.Layer.BorderWidth = 0;
+                handler.PlatformView.BorderStyle = UIKit.UITextBorderStyle.None;
 #endif
             });
 
+
             var builder = MauiApp.CreateBuilder();
+
             builder
                 .UseMauiApp<App>()
                 .UseMauiCommunityToolkit()
@@ -103,7 +117,95 @@ namespace PUC
             builder.Logging.AddDebug();
 #endif
 
-            return builder.Build();
+            builder.Services.AddSingleton<IReCaptchaService>(_ =>
+            {
+#if ANDROID
+                return new Platforms.Android.Services.ReCaptcha.ReCaptchaService();
+#elif IOS
+                return new Platforms.iOS.Services.ReCaptcha.ReCaptchaService();
+#else
+                throw new PlatformNotSupportedException();
+#endif
+            });
+
+            // Registrazione del servizio
+            builder.Services.AddSingleton<IDataPool, DataPool>();
+            builder.Services.AddSingleton<INavigationService, NavigationService>();
+            builder.Services.AddSingleton<IPucPopupService, PucPopupService>();
+
+            #region DI
+
+            // Register ViewModels
+
+            //Shared
+            builder.Services.AddTransient<SplashScreenVM>();
+            builder.Services.AddTransient<LoginVM>();
+            builder.Services.AddTransient<TermsVM>();
+
+            //Seller
+            builder.Services.AddTransient<SellerSignUpVM>();
+
+            //Ente
+            builder.Services.AddTransient<EnteSignUpVM>();
+
+            //Studente
+            builder.Services.AddTransient<StudentSignUpVM>();
+            builder.Services.AddTransient<StudentFeedbackVM>();
+            builder.Services.AddTransient<StudentBusinessDetailVM>();
+
+            // Register Pages
+
+            //Shared Views
+            builder.Services.AddTransient<SplashScreen>();
+            builder.Services.AddTransient<UserRoleSelectionPage>();
+            builder.Services.AddTransient<LoginPage>();
+
+            //Seller Views
+            builder.Services.AddTransient<SellerRegistrationPage>();
+            builder.Services.AddTransient<SellerTermsPage>();
+            builder.Services.AddTransient<SellerHomePage>();
+            builder.Services.AddTransient<SellerOffertePage>();
+            builder.Services.AddTransient<SellerAddOffertaPage>();
+            builder.Services.AddTransient<SellerNotifichePage>();
+            builder.Services.AddTransient<SellerAddNotificaPage>();
+            builder.Services.AddTransient<SellerQRCodePage>();
+            builder.Services.AddTransient<SellerStatistichePage>();
+            builder.Services.AddTransient<SellerProfilePage>();
+
+            //Ente Views
+            builder.Services.AddTransient<EnteRegistrationPage>();
+            builder.Services.AddTransient<EnteTermsPage>();
+            builder.Services.AddTransient<EnteHomePage>();
+            builder.Services.AddTransient<EnteEventiPage>();
+            builder.Services.AddTransient<EnteAddEventoPage>();
+            builder.Services.AddTransient<EnteNotifichePage>();
+            //builder.Services.AddTransient<EnteAddNotificaPage>();
+            builder.Services.AddTransient<EnteQRCodePage>();
+            builder.Services.AddTransient<EnteStatistichePage>();
+            //builder.Services.AddTransient<EnteProfilePage>();
+
+            //Studente Views
+            builder.Services.AddTransient<StudentRegistrationPage>();
+            builder.Services.AddTransient<StudentTermsPage>();
+            builder.Services.AddTransient<StudentHomePage>();
+            builder.Services.AddTransient<StudentBusinessDetailPage>();
+            builder.Services.AddTransient<StudentBusinessMapPage>();
+            builder.Services.AddTransient<StudentEventiPage>();
+            builder.Services.AddTransient<StudentMapsPage>();
+            builder.Services.AddTransient<StudentEventDetailPage>();
+            builder.Services.AddTransient<StudentQRCodePage>();
+            builder.Services.AddTransient<StudentFeedbackPage>();
+            builder.Services.AddTransient<StudentProfilePage>();
+
+            #endregion
+
+            // Risoluzione dell'istanza di App
+            //var app = builder.Services.BuildServiceProvider().GetRequiredService<App>();
+
+            //return builder.Build();
+
+            var app = builder.Build();
+            return app;
         }
     }
 }
