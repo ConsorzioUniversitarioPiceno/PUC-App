@@ -2,94 +2,56 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SharedViewModels"
+             x:DataType="viewmodels:LoginVM"
              x:Class="PUC.MVVM.Views.SharedView.UserRoleSelectionPage"
              BackgroundImageSource="background.png" 
              BackgroundColor="White"
              NavigationPage.HasNavigationBar="False">
 
     <VerticalStackLayout>
-    
+
         <Label  Text="REGISTRAZIONE" TextColor="Black"
                 FontSize="Large" FontAttributes="Bold"
                 HorizontalOptions="Center" VerticalOptions="Center"
                 Margin="40"
                 Grid.Row="0"/>
 
-        
-        <Grid RowDefinitions=" auto, auto, auto" RowSpacing="30"
+        <Grid RowDefinitions="33*, 33*, 33*" RowSpacing="30"
               Margin="30,0,30,0">
 
-            <Grid Grid.Row="0"
-                  VerticalOptions="Center" 
-                  RowDefinitions="80*, 20*"
-                  ColumnDefinitions="50*, 50*">
+            <Grid Grid.Row="0">
 
-                <Image Source="sei_uno_studente.png" 
-                       WidthRequest="350" Aspect="AspectFit"
-                       Grid.Row="0"
-                       Grid.RowSpan="2"
-                       Grid.Column="0"
-                       Grid.ColumnSpan="2"/>
+                <Image  Source="sei_uno_studente.png" 
+                        WidthRequest="350" Aspect="AspectFit"/>
 
-                <Button Command="{Binding Sono_Uno_StudenteCommand}"
-                        Text="REGISTRATI" TextColor="White"
-                        FontAttributes="Bold"
-                        Background="#E96C21" 
-                        WidthRequest="120" HeightRequest="40" CornerRadius="50"
-                        HorizontalOptions="Center" VerticalOptions="End"
-                        Margin="0,0,0,10"
-                        Grid.Row="1" Grid.Column="0"/>
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding Sono_Uno_StudenteCommand}" />
+                </Grid.GestureRecognizers>
 
             </Grid>
 
-            <Grid Grid.Row="1"
-                  VerticalOptions="Center" 
-                  RowDefinitions="80*, 20*"
-                  ColumnDefinitions="50*, 50*">
+            <Grid Grid.Row="1">
 
-                <Image Source="sei_un_esercente.png" 
-                       WidthRequest="350" Aspect="AspectFit"
-                       Grid.Row="0"
-                       Grid.RowSpan="2"
-                       Grid.Column="0"
-                       Grid.ColumnSpan="2"/>
+                <Image  Source="sei_un_esercente.png" 
+                        WidthRequest="350" Aspect="AspectFit"/>
 
-                <Button Command="{Binding Sono_Un_EsercenteCommand}"
-                        Text="REGISTRATI" TextColor="White"
-                        FontAttributes="Bold"
-                        Background="#1A2A48" 
-                        WidthRequest="120" HeightRequest="40" CornerRadius="50"
-                        HorizontalOptions="Center" VerticalOptions="End"
-                        Margin="0,0,0,10"
-                        Grid.Row="1" Grid.Column="0"/>
-
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding Sono_Un_EsercenteCommand}" />
+                </Grid.GestureRecognizers>
             </Grid>
 
-            <Grid Grid.Row="2"
-                  VerticalOptions="Center" 
-                  RowDefinitions="80*, 20*"
-                  ColumnDefinitions="50*, 50*">
+            <Grid Grid.Row="2">
 
-                <Image Source="sei_un_ente.png" 
-                       WidthRequest="350" Aspect="AspectFit"
-                       Grid.Row="0"
-                       Grid.RowSpan="2"
-                       Grid.Column="0"
-                       Grid.ColumnSpan="2"/>
+                <Image  Source="sei_un_ente.png" 
+                WidthRequest="350" Aspect="AspectFit"/>
 
-                <Button Command="{Binding Sono_Un_EnteCommand}"
-                        Text="REGISTRATI" TextColor="White"
-                        FontAttributes="Bold"
-                        Background="#BBAA80" 
-                        WidthRequest="120" HeightRequest="40" CornerRadius="50"
-                        HorizontalOptions="Center" VerticalOptions="End"
-                        Margin="0,0,0,10"
-                        Grid.Row="1" Grid.Column="0"/>
-
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding Sono_Un_EnteCommand}" />
+                </Grid.GestureRecognizers>
             </Grid>
 
         </Grid>
-        
+
     </VerticalStackLayout>
 
 </ContentPage>

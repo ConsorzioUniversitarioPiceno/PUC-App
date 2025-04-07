@@ -4,7 +4,6 @@ namespace PUC.CustomResult
 {
     public class Risposta
     {
-        private readonly string applicazione = "Piceno_University_Card";
 
         /// <summary>
         /// Costruttore predefinito. Imposta Esito a false.
@@ -14,11 +13,6 @@ namespace PUC.CustomResult
             Errore = new Errore();
             Esito = false;
         }
-
-        /// <summary>
-        /// Nome dell'applicazione che ha generato la risposta.
-        /// </summary>
-        public string Applicazione => applicazione;
 
         /// <summary>
         /// Testo aggiuntivo per descrivere il risultato.

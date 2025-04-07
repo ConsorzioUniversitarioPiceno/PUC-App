@@ -3,14 +3,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult" 
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
+             x:DataType="viewmodels:SellerStatisticheVM"
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerStatistichePage"
              Title="SellerStatistichePage"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
-
-    <ContentPage.BindingContext>
-        <viewmodels:SellerStatisticheVM/>
-    </ContentPage.BindingContext>
 
     <Grid RowDefinitions="auto, auto, auto, auto, auto, auto, auto"
           RowSpacing="20">

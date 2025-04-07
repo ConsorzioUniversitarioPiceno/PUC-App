@@ -8,7 +8,11 @@ namespace PUC.MVVM.Utilities
 {
     public static class Constants
     {
-        public static readonly string BaseUrl = "https://pucwsapidev.picenouniversitycard.it/ws-puc";
+#if DEBUG
+        public static readonly string BaseUrl = "http://192.168.1.119:8086/ws-puk-3.4.4";
+#else 
+        public static readonly string BaseUrl = "https://picenouniversitycard.it/";
+#endif
         public static readonly string ReCaptchaSiteKey = DeviceInfo.Platform == DevicePlatform.Android ? "XYZ" : "ZYX";
         public static readonly string ReCaptchaSiteSecretKey = DeviceInfo.Platform == DevicePlatform.Android ? "ABC" : "CBA";
         public const string ReCaptchaVerificationUrl = "https://www.google.com/recaptcha/api/siteverify?secret={0}&response={1}";

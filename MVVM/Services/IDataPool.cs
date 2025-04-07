@@ -17,9 +17,21 @@ namespace PUC.MVVM.Services
         EnteM Ente { get; set; }
         StudenteM Studente { get; set; }
 
+
         Task<Risposta> LoadCategories();
+
         Task<Risposta> CercaEsercente(string partitaIva);
+
         Task<Risposta> ConfermaDati(SellerM seller);
+
         Task<Risposta> Login(UtenteM utente);
+
+        Task<Risposta> InitAppEsercente(UtenteM utente);
+
+        Task<Risposta> InitAppEnte(UtenteM utente);
+
+        Task<Risposta> InitAppStudente(UtenteM utente);
+
+        Task<Risposta> RefreshToken(UtenteM utente);
     }
 }

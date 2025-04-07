@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
+             x:DataType="viewmodels:SellerMainMenuVM"
+             x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerMainMenuPage"
+             Title="SellerMainMenuPage"
+             BackgroundColor="#F9F9F9"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="*, Auto">
+
+        <ContentView Content="{Binding CurrentPage}" Grid.Row="0" />
+
+        <Grid Grid.Row="1" 
+              ColumnDefinitions="19*,19*,24*,19*,19*"
+              Padding="0,10,5,0"
+              BackgroundColor="White">
+
+            <Border Grid.Column="0"
+                    BackgroundColor="Transparent"
+                    Stroke="Transparent"
+                    Padding="0"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+                
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="5">
+
+                    <Label Text="{ x:Static icons:IconFontSolid.House }" TextColor="#001f3d"
+                           FontFamily="FontAwesomeSolid"
+                           FontSize="Large"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.Row="0"/>
+
+                    <Label Text="Home" TextColor="#001f3d"
+                           FontSize="Small"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.Row="1"/>
+
+                </Grid>
+                
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NavigateCommand}" CommandParameter="SellerHome" />
+                </Border.GestureRecognizers>
+            </Border>
+
+            <Border Grid.Column="1"
+                    BackgroundColor="Transparent"
+                    Stroke="Transparent"
+                    Padding="0"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="5">
+
+                    <Label Text="{ x:Static icons:IconFontSolid.Tags }" TextColor="#001f3d"
+                           FontFamily="FontAwesomeSolid"
+                           FontSize="Large"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.Row="0"/>
+
+                    <Label Text="Offerte" TextColor="#001f3d"
+                           FontSize="Small"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.Row="1"/>
+
+                </Grid>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NavigateCommand}" CommandParameter="SellerOfferte" />
+                </Border.GestureRecognizers>
+            </Border>
+
+            <Border Grid.Column="2"
+                    BackgroundColor="Transparent"
+                    Stroke="Transparent"
+                    Padding="0"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                     Margin="0,-40,0,0">
+
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="5">
+
+                    <Border BackgroundColor="#001f3d"
+                            Padding="10"
+                            HeightRequest="60"
+                            WidthRequest="60"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+
+                        <Label Text="{ x:Static icons:IconFontSolid.Qrcode }" TextColor="White"
+                               FontFamily="FontAwesomeSolid"
+                               FontSize="36"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="30" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                    <Label Text="Qr Code" TextColor="#001f3d"
+                           FontSize="Small"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.Row="1"/>
+
+                </Grid>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NavigateCommand}" CommandParameter="SellerQRCode" />
+                </Border.GestureRecognizers>
+            </Border>
+
+            <Border Grid.Column="3"
+                    BackgroundColor="Transparent"
+                    Stroke="Transparent"
+                    Padding="0"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="5">
+
+                    <Label Text="{ x:Static icons:IconFontSolid.Bullhorn }" TextColor="#001f3d"
+                           FontFamily="FontAwesomeSolid"
+                           FontSize="Large"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.Row="0"/>
+
+                    <Label Text="Notifiche" TextColor="#001f3d"
+                           FontSize="Small"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.Row="1"/>
+
+                </Grid>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NavigateCommand}" CommandParameter="SellerNotifiche" />
+                </Border.GestureRecognizers>
+            </Border>
+
+            <Border Grid.Column="4"
+                    BackgroundColor="Transparent"
+                    Stroke="Transparent"
+                    Padding="0"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="5">
+
+                    <Label Text="{ x:Static icons:IconFontSolid.ChartSimple }" TextColor="#001f3d"
+                           FontFamily="FontAwesomeSolid"
+                           FontSize="Large"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.Row="0"/>
+
+                    <Label Text="Statistiche" TextColor="#001f3d"
+                           FontSize="Small"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.Row="1"/>
+
+                </Grid>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NavigateCommand}" CommandParameter="SellerStatistiche" />
+                </Border.GestureRecognizers>
+            </Border>
+            
+        </Grid>
+        
+    </Grid>
+
+</ContentPage>

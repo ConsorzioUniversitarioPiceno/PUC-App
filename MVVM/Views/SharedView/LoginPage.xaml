@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SharedViewModels"
+             x:DataType="viewmodels:LoginVM"
              x:Class="PUC.MVVM.Views.SharedView.LoginPage"
              Title="LoginPage"
              BackgroundColor="#F9F9F9"
@@ -52,7 +53,7 @@
                     <RoundRectangle CornerRadius="10" />
                 </Border.StrokeShape>
 
-                <Entry  Text="{Binding Utente.Email }"
+                <Entry  Text="{Binding Utente.Username }"
                          TextColor="Black"
                          Placeholder="nomecognome@gmail.com"
                          FontSize="Medium"

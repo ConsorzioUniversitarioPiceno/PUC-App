@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
+             x:DataType="viewmodels:SellerSignUpVM"
              x:Class="PUC.MVVM.Views.Seller.SellerAccess.SellerRegistrationPage"
              Title="SellerRegistrationPage"
              BackgroundColor="#F9F9F9"
@@ -235,10 +236,10 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Label  Text="{Binding Seller.RagioneSociale}"
+                        <Editor Text="{Binding Seller.RagioneSociale}"
                                 TextColor="Black"
                                 FontSize="Medium"
-                                LineBreakMode="WordWrap"
+                                AutoSize="TextChanges"
                                 HorizontalOptions="Fill"
                                 VerticalOptions="Center"
                                 Margin="20,0,20,0"/>
@@ -272,10 +273,10 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Label  Text="{Binding Seller.Indirizzo}"
+                        <Editor Text="{Binding Seller.Indirizzo}"
                                 TextColor="Black"
                                 FontSize="Medium"
-                                LineBreakMode="WordWrap"
+                                AutoSize="TextChanges"
                                 HorizontalOptions="Fill"
                                 VerticalOptions="Center"
                                 Margin="20,0,20,0"/>
@@ -309,7 +310,7 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Label  Text="{Binding Seller.Provincia}"
+                        <Entry  Text="{Binding Seller.Provincia}"
                                 TextColor="Black"
                                 FontSize="Medium"
                                 HorizontalOptions="Fill"
@@ -346,7 +347,7 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Label  Text="{Binding Seller.Cap}"
+                        <Entry  Text="{Binding Seller.Cap}"
                                 TextColor="Black"
                                 FontSize="Medium"
                                 HorizontalOptions="Fill"
@@ -383,7 +384,7 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Label  Text="{Binding Seller.Città}"
+                        <Entry  Text="{Binding Seller.Città}"
                                 TextColor="Black"
                                 FontSize="Medium"
                                 HorizontalOptions="Fill"
@@ -411,8 +412,8 @@
                                     Scale="1.5"
                                     Color="#001f3d"
                                     Grid.Column="0"/>
-
-                        <Label  Text="Abilita Inserimento Nome Insegna"
+                        
+                        <Label  Text="Usa Nome Insegna"
                                 FontSize="Medium"
                                 FontAttributes="Bold"
                                 HorizontalOptions="Start"
@@ -421,9 +422,10 @@
                                 Grid.Column="1"/>
 
                     </Grid>
-                    
+
                     <Border HeightRequest="60"
                             Stroke="Black"
+                            IsVisible="{Binding UseInsegna}"
                             Margin="0"
                             Padding="0"
                             VerticalOptions="Start"
@@ -433,17 +435,17 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Entry Text="{Binding Seller.SelectedAttività.NomeInsegna}"
-                               IsEnabled="{Binding UseInsegna}"
-                               TextColor="Black"
-                               Placeholder="Nome Attività"
-                               FontSize="Medium"
-                               HorizontalOptions="Fill"
-                               VerticalOptions="Center"
-                               Margin="20,0,20,0"/>
+                        <Editor Text="{Binding Seller.SelectedAttività.NomeInsegna}"
+                                TextColor="Black"
+                                AutoSize="TextChanges"
+                                Placeholder="Inserisci il nome della tua insegna"
+                                FontSize="Medium"
+                                HorizontalOptions="Fill"
+                                VerticalOptions="Center"
+                                Margin="20,0,20,0"/>
 
                     </Border>
-                    
+
                 </Grid>
 
                 <Grid Grid.Row="8"
@@ -513,9 +515,8 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Entry Text="{Binding Seller.Promoter}"
-                               TextColor="Black"
-                               Placeholder="Codice Promoter"
+                        <Entry Text="{Binding Seller.Promoter}" TextColor="Black"
+                               Placeholder="Codice Promoter" PlaceholderColor="#AAAAAA"
                                FontSize="Medium"
                                HorizontalOptions="Fill"
                                VerticalOptions="Center"

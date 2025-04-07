@@ -2,28 +2,32 @@
 using CommunityToolkit.Maui;
 using Microsoft.Maui;
 using System.Drawing;
+using PUC.MVVM.Services;
 using PUC.MVVM.Services.ReCaptcha;
 using PUC.MVVM.ViewModels.SharedViewModels;
-using PUC.MVVM.Views.SharedView;
-using PUC.MVVM.Services;
 using PUC.MVVM.ViewModels.SellerViewModels;
 using PUC.MVVM.ViewModels.EnteViewModels;
 using PUC.MVVM.ViewModels.StudentViewModels;
+using PUC.MVVM.Views;
+using PUC.MVVM.Views.SharedView;
 using PUC.MVVM.Views.Seller.SellerAccess;
 using PUC.MVVM.Views.Seller.SellerMainMenu;
 using PUC.MVVM.Views.Ente.EnteAccess;
 using PUC.MVVM.Views.Ente.EnteMainMenu;
 using PUC.MVVM.Views.Student.StudentAccess;
-using PUC.MVVM.Views;
 using PUC.MVVM.Views.Student.StudentMainMenu;
+using Plugin.Firebase.CloudMessaging;
+using Microsoft.Maui.LifecycleEvents;
+
+
 
 #if IOS
-using UIKit;
-using Foundation;
-#endif
-
-#if ANDROID
-using Microsoft.Maui.Controls.Compatibility.Platform.Android;
+    using UIKit;
+    using Foundation;
+    using Plugin.Firebase.Core.Platforms.iOS;
+#elif ANDROID
+    using Microsoft.Maui.Controls.Compatibility.Platform.Android;
+    using Plugin.Firebase.Core.Platforms.Android;
 #endif
 
 namespace PUC
@@ -104,6 +108,7 @@ namespace PUC
             builder
                 .UseMauiApp<App>()
                 .UseMauiCommunityToolkit()
+                .RegisterFirebaseServices()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -117,6 +122,9 @@ namespace PUC
             builder.Logging.AddDebug();
 #endif
 
+
+            #region DI
+
             builder.Services.AddSingleton<IReCaptchaService>(_ =>
             {
 #if ANDROID
@@ -128,12 +136,11 @@ namespace PUC
 #endif
             });
 
+
             // Registrazione del servizio
             builder.Services.AddSingleton<IDataPool, DataPool>();
             builder.Services.AddSingleton<INavigationService, NavigationService>();
             builder.Services.AddSingleton<IPucPopupService, PucPopupService>();
-
-            #region DI
 
             // Register ViewModels
 
@@ -154,6 +161,9 @@ namespace PUC
             builder.Services.AddTransient<StudentBusinessDetailVM>();
 
             // Register Pages
+
+            //MainMenu Views 
+            builder.Services.AddTransient<SellerMainMenuPage>();
 
             //Shared Views
             builder.Services.AddTransient<SplashScreen>();
@@ -199,13 +209,28 @@ namespace PUC
 
             #endregion
 
-            // Risoluzione dell'istanza di App
-            //var app = builder.Services.BuildServiceProvider().GetRequiredService<App>();
-
-            //return builder.Build();
-
             var app = builder.Build();
             return app;
+        }
+
+        public static MauiAppBuilder RegisterFirebaseServices(this MauiAppBuilder builder)
+        {
+            builder.ConfigureLifecycleEvents(events =>
+            {
+#if IOS
+                events.AddiOS(iOS => iOS.WillFinishLaunching((_, __) => 
+                {
+                    CrossFirebase.Initialize();
+                    FirebaseCloudMessagingImplementation.Initialize();
+                    return false;
+                }));
+#elif ANDROID
+                events.AddAndroid(android => android.OnCreate((activity, _) =>
+                    CrossFirebase.Initialize(activity)));
+#endif
+            });
+
+            return builder;
         }
     }
 }

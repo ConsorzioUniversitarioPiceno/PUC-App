@@ -17,7 +17,7 @@ public partial class SplashScreen : ContentPage
 
         if (BindingContext is SplashScreenVM viewModel)
         {
-            await viewModel.InitApp();
+            await viewModel.Init_App();
         }
     }
 }   

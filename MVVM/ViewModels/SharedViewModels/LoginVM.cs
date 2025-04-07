@@ -1,6 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Maui.Storage;
 using PUC.CustomResult;
+using PUC.MVVM.AppShells;
 using PUC.MVVM.Models;
 using PUC.MVVM.Services;
 using PUC.MVVM.Services.ReCaptcha;
@@ -41,42 +43,45 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
         private async Task Login_()
         {
             Risposta objRisposta = new Risposta();
-
-            if (string.IsNullOrWhiteSpace(Utente.Username) || string.IsNullOrWhiteSpace(Utente.Password))
-            {
-                await pucPopupService.ShowAlertAsync("Attenzione", "Inserire username e password");
-                return;
-            }
-
             try
             {
-                objRisposta = await dataPool.Login(Utente);
 
-                if (!objRisposta.Esito)
+                if (string.IsNullOrWhiteSpace(Utente.Username) || string.IsNullOrWhiteSpace(Utente.Password))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Credenziali non valide");
+                    await pucPopupService.ShowAlertAsync("Attenzione", "Inserire username e password");
                     return;
                 }
-                else
+
+                Utente.Password = PasswordHasher.HashPassword(Utente.Password);
+                Utente.TokenFMC = await TokenGenerator.GenerateToken();
+
+                objRisposta = await dataPool.Login(Utente);
+
+                if (objRisposta.Esito)
                 {
-                    await SecureStorage.SetAsync("username", Utente.Username);
-                    await SecureStorage.SetAsync("password", Utente.Password);
-                    await SecureStorage.SetAsync("TipoAccount", Utente.TipoAccount);
+                    await SecureStorage.SetAsync("pucTipoAccount", Utente.TipoAccount);
+                    await SecureStorage.SetAsync("pucToken", Utente.AuthToken);
+                    await SecureStorage.SetAsync("pucRefreshToken", Utente.RefreshToken);
 
                     switch (Utente.TipoAccount)
                     {
                         case "Esercente":
-                            await navigation.NavigateToPage<SellerHomePage>();
+                            await navigation.NavigateToPage<SellerAppShell>();
                             break;
 
                         case "Ente":
-                            await navigation.NavigateToPage<EnteHomePage>();
+                            await navigation.NavigateToPage<EnteAppShell>();
                             break;
 
                         case "Studente":
-                            await navigation.NavigateToPage<StudentHomePage>();
+                            await navigation.NavigateToPage<StudentAppShell>();
                             break;
                     }
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Credenziali non valide");
+                    return;
                 }
             }
             catch (Exception ex)

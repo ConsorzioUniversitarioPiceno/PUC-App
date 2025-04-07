@@ -10,6 +10,7 @@ using PUC.MVVM.Views.Ente.EnteMainMenu;
 using PUC.MVVM.Views.Seller.SellerMainMenu;
 using PUC.MVVM.Services;
 using PUC.MVVM.ViewModels.SharedViewModels;
+using PUC.MVVM.ViewModels.SellerViewModels;
 
 namespace PUC
 {
@@ -21,7 +22,6 @@ namespace PUC
 
             var splashScreen = serviceProvider.GetRequiredService<SplashScreen>();
             MainPage = splashScreen;
-
         }
     }
 }

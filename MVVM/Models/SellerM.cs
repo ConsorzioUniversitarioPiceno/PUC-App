@@ -6,15 +6,17 @@ namespace PUC.MVVM.Models
 {
     public partial class SellerM : ObservableObject
     {
-        [ObservableProperty]
-        [JsonProperty("partitaIva")]
-        private string _partitaIva;
 
         [ObservableProperty]
+        [JsonProperty("username")]
         private string _username;
 
         [ObservableProperty]
         private string _password;
+
+        [ObservableProperty]
+        [JsonProperty("partitaIva")]
+        private string _partitaIva;
 
         [ObservableProperty]
         [JsonProperty("ragSociale")]

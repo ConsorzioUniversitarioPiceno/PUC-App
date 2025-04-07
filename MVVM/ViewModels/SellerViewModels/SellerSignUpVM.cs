@@ -17,6 +17,7 @@ using Microsoft.Maui.Layouts;
 using System.Collections.ObjectModel;
 using PUC.MVVM.Views.Seller.SellerMainMenu;
 using PUC.MVVM.Views.SharedView;
+using PUC.MVVM.ViewModels.SharedViewModels;
 
 namespace PUC.MVVM.ViewModels.SellerViewModels
 {
@@ -96,7 +97,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Errore nel caricamento delle categorie");
+                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
+                    objRisposta.Esito = false;
+                    await navigation.NavigateToPage<LoginPage>();
                 }
 
                 return objRisposta;
@@ -131,6 +134,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 //    return;
                 //}
 
+                if (string.IsNullOrEmpty(Seller.PartitaIva))
+                {
+                    await pucPopupService.ShowAlertAsync("Attenzione", "Inserire la Partita IVA");
+                    return objRisposta;
+                }
+
                 objRisposta = await dataPool.CercaEsercente(Seller.PartitaIva);
 
                 if (objRisposta.Esito)
@@ -152,7 +161,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Partita IVA non valida");
+                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
                 }
 
                 return objRisposta;
@@ -190,10 +199,20 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     return objRisposta;
                 }
 
-                if( Seller.SelectedAttività.SelectedCategoria == null)
+                if (Seller.SelectedAttività.SelectedCategoria == null)
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Seleziona una categoria.");
                     return objRisposta;
+                }
+
+                if (UseInsegna && string.IsNullOrWhiteSpace(Seller.SelectedAttività.NomeInsegna))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci il nome della tua insegna!");
+                    return objRisposta;
+                }
+                else if(!UseInsegna)
+                {
+                    Seller.SelectedAttività.NomeInsegna = string.Empty;
                 }
 
                 objRisposta = await dataPool.ConfermaDati(Seller);
@@ -205,7 +224,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Si è verificato un errore durante la registrazione. Riprova.");
+                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
                     return objRisposta;
                 }
 
