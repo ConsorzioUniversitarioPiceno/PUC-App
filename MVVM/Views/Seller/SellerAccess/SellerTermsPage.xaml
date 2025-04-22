@@ -1,41 +1,34 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SharedViewModels"
-             x:DataType="viewmodels:TermsVM"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
+             x:DataType="viewmodels:SellerSignUpVM"
              x:Class="PUC.MVVM.Views.Seller.SellerAccess.SellerTermsPage"
-             Title="SellerTermsPage">
+             Title="SellerTermsPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto, auto, auto, auto, auto" RowSpacing="25"
-          Padding="20,40,20,20" VerticalOptions="Start">
+    <Grid RowDefinitions="auto, auto, *, auto, auto" RowSpacing="20"
+          Padding="20" VerticalOptions="Start">
 
         <Image Source="logo.png" 
-                HeightRequest="100" 
+                HeightRequest="80" 
                 HorizontalOptions="Center" 
                 Grid.Row="0"/>
 
         <Label  Text="Termini e Condizioni"
-                FontSize="24"
+                FontSize="Large"
                 FontAttributes="Bold"
                 HorizontalTextAlignment="Center"
                 TextColor="Black" 
                 Grid.Row="1"/>
 
-        <ScrollView Grid.Row="2" >
+        <Grid RowDefinitions="*"
+              Grid.Row="2">
 
-            <Grid RowDefinitions="auto" RowSpacing="20">
-
-                <Label  Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi."
-                        FontSize="14"
-                        TextColor="Gray"
-                        LineBreakMode="WordWrap" 
-                        MaxLines="1000"
-                        HorizontalOptions="Center" 
-                        Grid.Row="0"/>
-
-            </Grid>
-
-        </ScrollView>
+            <WebView  Source="{Binding UrlPDFTerms}"/>
+                
+        </Grid>
 
         <Grid ColumnDefinitions="Auto, *" VerticalOptions="Start" Padding="10"
               Grid.Row="3">
@@ -53,15 +46,14 @@
         </Grid>
 
         <Button Text="REGISTRATI"
-                Command="{Binding}"
-                FontSize="16"
+                Command="{Binding Registrati_Command}"
+                FontSize="Medium"
                 FontAttributes="Bold"
                 BackgroundColor="#001f3d"
                 TextColor="White"
                 CornerRadius="25"
-                HeightRequest="50"
                 HorizontalOptions="Center"
-                WidthRequest="200" 
+                WidthRequest="150" 
                 Grid.Row="4"/>
 
     </Grid>

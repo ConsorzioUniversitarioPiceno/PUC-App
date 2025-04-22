@@ -1,41 +1,36 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult" 
+             x:DataType="viewmodels:SellerHomePageVM"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerHomePage"
-             Title="SellerHomePage"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
     <Grid RowDefinitions="auto, auto, 80*, 20*"
-          RowSpacing="20">
+          RowSpacing="10">
 
-        <Border BackgroundColor="#1A2A48" 
-             VerticalOptions="Start"
-             Grid.Row="0">
+        <Border  BackgroundColor="#1A2A48" 
+                 VerticalOptions="Start"
+                 Grid.Row="0">
 
-            <Grid ColumnDefinitions=" auto, *, auto"
-               ColumnSpacing="10"
-               Margin="20,10,20,10">
+            <Grid  ColumnDefinitions=" auto, *, auto, auto" ColumnSpacing="10"
+                   RowDefinitions="auto,auto"
+                   Margin="10,15,10,15">
 
-                <Label Text="{ x:Static icons:IconFontSolid.CircleUser }"
-                    FontFamily="FontAwesomeSolid"
-                    TextColor="White"
-                    FontSize="30"
-                    VerticalOptions="Center" 
-                    Grid.Column="0">
+                <Image Source="user_icon.png"
+                       VerticalOptions="Center"
+                       Grid.Row="0" Grid.RowSpan="2" Grid.Column="0">
+                    
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoTo_Profile_Command}"/>
+                    </Image.GestureRecognizers>
+                </Image>
 
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToProfileCommand}"/>
-                    </Label.GestureRecognizers>
-
-                </Label>
-
-                <Label   FontSize ="Title"
-                         HorizontalOptions="Start"
-                         VerticalOptions="Center"
-                         Margin="10" 
-                         Grid.Column="1">
+                <Label  FontSize ="Medium"
+                        HorizontalOptions="Start" VerticalOptions="Center"
+                        Grid.Row="0" Grid.Column="1">
 
                     <Label.FormattedText>
                         <FormattedString>
@@ -46,15 +41,41 @@
 
                 </Label>
 
+                <Label  FontSize ="Small"
+                        HorizontalOptions="Start" VerticalOptions="Start"
+                        Grid.Row="1" Grid.Column="1">
+
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="White" FontFamily="FontAwesomeSolid"/>
+                            <Span Text="{Binding Seller.SelectedAttività.Città, StringFormat= ' {0}'}" TextColor="#E96C21" FontAttributes="Bold" />
+                            <Span Text=" - " TextColor="White" />
+                            <Span Text="{Binding Seller.SelectedAttività.NomeInsegna}" TextColor="White" />
+                        </FormattedString>
+                    </Label.FormattedText>
+
+                </Label>
+
+                <Image Source="store_icon.png"
+                       WidthRequest="40" 
+                       Aspect="AspectFit"
+                       Grid.Row="0" Grid.Column="2">
+
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoTo_ListaAttività_Command}"/>
+                    </Image.GestureRecognizers>
+                </Image>
+
                 <Label Text="{ x:Static icons:IconFontRegular.Bell }"
-                    FontFamily="FontAwesomeRegular"
-                    TextColor="White"
-                    FontSize="25"
-                    VerticalOptions="Center" 
-                    Grid.Column="2">
+                        FontFamily="FontAwesomeRegular"
+                        TextColor="White"
+                        FontSize="25"
+                        VerticalOptions="Center" 
+                        Margin="10"
+                        Grid.Row="0" Grid.Column="3">
 
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToNotificheCommand}"/>
+                        <TapGestureRecognizer Command="{Binding GoTo_Notifiche_Command}"/>
                     </Label.GestureRecognizers>
 
                 </Label>
@@ -63,7 +84,7 @@
 
         </Border>
 
-        <Grid   RowDefinitions="auto, auto, auto" RowSpacing="15"
+        <Grid   RowDefinitions="auto, auto, auto" RowSpacing="20"
                 Margin="30,0,30,0"
                 Grid.Row="1">
 
@@ -71,42 +92,32 @@
                    WidthRequest="100" Aspect="AspectFit"
                    Grid.Row="0"/>
 
-            <Label Text="Lorem Ipsum dolor sit" TextColor="#1A2A48"
+            <Label Text="I tuoi strumenti" TextColor="#1A2A48"
                    FontSize="Large" FontAttributes="Bold"
                    HorizontalOptions="Center" VerticalOptions="Center"
                    Grid.Row="1"/>
-
-            <Label Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." TextColor="#1A2A48"
-                   FontSize="Small"
-                   HorizontalOptions="Center" VerticalOptions="Center"
-                   HorizontalTextAlignment="Center"
-                   Grid.Row="2"/>
-
+            
         </Grid>
 
         <Grid RowDefinitions="*,*" RowSpacing="20"
               ColumnDefinitions="*,*" ColumnSpacing="20"
-              Margin="30,0,30,20"
+              Margin="20,0,20,0"
               Grid.Row="2">
 
             <ImageButton Source="gestione_offerte_esercente.png"
-                         WidthRequest="150" Aspect="AspectFit"
-                         Command="{Binding GoToGestioneOfferteCommand}"
+                         Command="{Binding GoTo_GestioneOfferte_Command}"
                          Grid.Row="0" Grid.Column="0"/>
 
             <ImageButton Source="invia_notifica_esercente.png"
-                         WidthRequest="150" Aspect="AspectFit"
-                         Command="{Binding GoToInviaNotificheCommand}"
+                         Command="{Binding GoTo_GestioneNotifiche_Command}"
                          Grid.Row="0" Grid.Column="1"/>
 
-            <ImageButton Source="gestione_profilo_esercente.png"
-                         WidthRequest="150" Aspect="AspectFit"
-                         Command="{Binding GoToGestioneProfioCommand}"
+            <ImageButton Source="gestione_attivita_esercente.png"
+                         Command="{Binding GoTo_GestioneInsegna_Command}"
                          Grid.Row="1" Grid.Column="0"/>
 
             <ImageButton Source="visualizza_statistiche_esercente.png"
-                         WidthRequest="150" Aspect="AspectFit"
-                         Command="{Binding GoToVisualizzaStatistiche}"
+                         Command="{Binding GoTo_VisualizzaStatistiche_Command}"
                          Grid.Row="1" Grid.Column="1"/>
 
 
@@ -114,4 +125,4 @@
 
     </Grid>
 
-</ContentPage>
+</ContentView>

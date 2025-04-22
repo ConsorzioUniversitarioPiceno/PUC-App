@@ -21,8 +21,7 @@
 
             <Grid Grid.Row="0">
 
-                <Image  Source="sei_uno_studente.png" 
-                        WidthRequest="350" Aspect="AspectFit"/>
+                <Image  Source="sei_uno_studente.png" />
 
                 <Grid.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding Sono_Uno_StudenteCommand}" />
@@ -32,8 +31,7 @@
 
             <Grid Grid.Row="1">
 
-                <Image  Source="sei_un_esercente.png" 
-                        WidthRequest="350" Aspect="AspectFit"/>
+                <Image  Source="sei_un_esercente.png" />
 
                 <Grid.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding Sono_Un_EsercenteCommand}" />
@@ -42,8 +40,7 @@
 
             <Grid Grid.Row="2">
 
-                <Image  Source="sei_un_ente.png" 
-                WidthRequest="350" Aspect="AspectFit"/>
+                <Image  Source="sei_un_ente.png" />
 
                 <Grid.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding Sono_Un_EnteCommand}" />

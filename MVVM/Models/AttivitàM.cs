@@ -1,64 +1,86 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Newtonsoft.Json;
 using System.Collections.ObjectModel;
 
 namespace PUC.MVVM.Models
 {
     public partial class AttivitàM : ObservableObject
     {
+        [ObservableProperty]
+        private bool _isSelected;
 
         [ObservableProperty]
-        private Guid _idInsegna;
+        [JsonProperty("id")]
+        private string _idInsegna;
 
         [ObservableProperty]
+        [JsonProperty("nomeInsegna")]
         private string? _nomeInsegna;
 
         [ObservableProperty]
+        [JsonProperty("indirizzo")]
         private string? _indirizzo;
 
         [ObservableProperty]
+        [JsonProperty("provincia")]
         private string? _provincia;
 
         [ObservableProperty]
+        [JsonProperty("citta")] 
         private string? _città;
 
         [ObservableProperty]
+        [JsonProperty("cap")] 
+        private string? _cap;
+
+        [ObservableProperty]
+        [JsonProperty("telefono")]
         private string? _telefono;
 
         [ObservableProperty]
+        [JsonProperty("email")]
         private string? _email;
 
         [ObservableProperty]
+        [JsonProperty("descrizione")]
         private string? _descrizione;
 
         [ObservableProperty]
+        [JsonProperty("sitoWeb")]
         private string? _sitoWeb;
 
         [ObservableProperty]
+        [JsonProperty("whatsapp")]
         private string? _whatsApp;
 
         [ObservableProperty]
+        [JsonProperty("facebook")]
         private string? _facebook;
 
         [ObservableProperty]
+        [JsonProperty("instagram")]
         private string? _instagram;
 
-        [ObservableProperty]
-        private string? _tikTok;
+        //[ObservableProperty]
+        //[JsonProperty("")]
+        //private string? _tikTok;
 
         [ObservableProperty]
+        [JsonProperty("rating")]
         private int? _rating;
 
         [ObservableProperty]
+        [JsonProperty("categoria")]
         private CategorieM _selectedCategoria;
 
         [ObservableProperty]
         private ObservableCollection<CategorieM>? _categorie;
 
         [ObservableProperty]
-        private MediaM? _sellerLogo;
+        private MediaM? _logo;
 
         [ObservableProperty]
-        private ObservableCollection<MediaM>? _sellerFoto;
+        private ObservableCollection<MediaM>? _fotoList;
 
         [ObservableProperty]
         private ObservableCollection<OffertaM>? _offerteList;

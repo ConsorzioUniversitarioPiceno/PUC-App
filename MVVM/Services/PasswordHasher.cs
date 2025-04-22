@@ -11,6 +11,8 @@ namespace PUC.MVVM.Services
     {
         public static string HashPassword(string password)
         {
+            password = password.Trim();
+
             using (var sha256 = SHA256.Create())
             {
                 var hashedBytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(password));

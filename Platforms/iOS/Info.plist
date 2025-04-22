@@ -20,18 +20,21 @@
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationPortraitUpsideDown</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	
+	<key>UIRequiresFullScreen</key>
+	<true/>
+
+	<key>NSCameraUsageDescription</key>
+	<string>Questa app necessita dell'accesso alla fotocamera per scattare foto</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Questa app necessita dell'accesso alla galleria per selezionare foto</string>
+
 	<key>XSAppIconAssets</key>
 	<string>Assets.xcassets/puc_icon.appiconset</string>
 	
@@ -40,6 +43,8 @@
 	
 	<key>CFBundleShortVersionString</key>
 	<string>1.0.0.1</string>
+	
+	
 	
 </dict>
 </plist>

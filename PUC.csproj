@@ -103,6 +103,9 @@
 	  <Compile Update="MVVM\Views\Ente\EnteMainMenu\EnteAddEventoPage.xaml.cs">
 	    <DependentUpon>EnteAddEventoPage.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="MVVM\Views\Seller\SellerMainMenu\SellerAddAttivitàPage.xaml.cs">
+	    <DependentUpon>SellerAddAttivitàPage.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="MVVM\Views\Seller\SellerMainMenu\SellerNotifichePage.xaml.cs">
 	    <DependentUpon>SellerNotifichePage.xaml</DependentUpon>
 	  </Compile>
@@ -148,13 +151,22 @@
 	  <MauiXaml Update="MVVM\Views\Ente\EnteMainMenu\EnteStatistichePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerAddAttivitàPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerAddNotificaPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerAddOffertaPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerAttivitàPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerHomePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerListaAttivitàPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerMainMenuPage.xaml">

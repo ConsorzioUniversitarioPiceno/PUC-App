@@ -35,9 +35,9 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
         }
         public async Task Init_App()
         {
-            Utente.TipoAccount = await SecureStorage.GetAsync("pucTipoAccount");
-            Utente.AuthToken = await SecureStorage.GetAsync("pucToken");
-            Utente.RefreshToken = await SecureStorage.GetAsync("pucRefreshToken");
+            Utente.TipoAccount = await SecureStorage.GetAsync("pucTipoAccount") ?? string.Empty;
+            Utente.AuthToken = await SecureStorage.GetAsync("pucAuthToken") ?? string.Empty;
+            Utente.RefreshToken = await SecureStorage.GetAsync("pucRefreshToken") ?? string.Empty;
 
             await Task.Delay(1500).ContinueWith(t =>
             {
@@ -53,21 +53,29 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                         Risposta objRisposta = new Risposta();
                         try
                         {
-
+                            dataPool.Utente = Utente;
                             switch (Utente.TipoAccount)
                             {
-                                case "Esercente":
-                                    objRisposta = await dataPool.InitAppEsercente(Utente);
-                                    await navigation.NavigateToPage<SellerHomePage>();
-                                    break;
+                                case "ESERCENTE":
+                                    objRisposta = await dataPool.LoadAttività();
+                                    if (objRisposta.Esito)
+                                    {
+                                        await navigation.NavigateToPage<SellerMainMenuPage>();
+                                    }
+                                    else
+                                    {
+                                        await pucPopupService.ShowAlertAsync("Attenzione", objRisposta.Errore.Messaggio);
+                                        await navigation.NavigateToPage<LoginPage>();
+                                    }
+                                        break;
 
-                                case "Ente":
-                                    objRisposta = await dataPool.InitAppEnte(Utente);
+                                case "ENTE":
+                                    //objRisposta = await dataPool.InitMenuEnte(Utente);
                                     await navigation.NavigateToPage<EnteHomePage>();
                                     break;
 
-                                case "Studente":
-                                    objRisposta = await dataPool.InitAppStudente(Utente);
+                                case "STUDENTE":
+                                    //objRisposta = await dataPool.InitMenuStudente(Utente);
                                     await navigation.NavigateToPage<StudentHomePage>();
                                     break;
                             }

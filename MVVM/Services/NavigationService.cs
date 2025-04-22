@@ -16,6 +16,12 @@ namespace PUC.MVVM.Services
             pucPopupService = cPucPopupService;
         }
 
+        public Task<ContentView> GetPageAsync<T>() where T : ContentView
+        {
+            ContentView page = serviceProvider.GetRequiredService<T>();
+            return Task.FromResult(page);
+        }
+
         public async Task NavigateToPage<T>() where T : Page
         {
             var destinationPage = serviceProvider.GetRequiredService<T>();

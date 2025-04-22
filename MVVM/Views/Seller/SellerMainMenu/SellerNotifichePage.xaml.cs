@@ -1,6 +1,6 @@
 namespace PUC.MVVM.Views.Seller.SellerMainMenu;
 
-public partial class SellerNotifichePage : ContentPage
+public partial class SellerNotifichePage : ContentView
 {
 	public SellerNotifichePage()
 	{

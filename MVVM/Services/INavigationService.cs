@@ -8,6 +8,7 @@ namespace PUC.MVVM.Services
 {
     public interface INavigationService
     {
+        Task<ContentView> GetPageAsync<T>() where T : ContentView;
         Task NavigateToPage<T>() where T : Page;
         void GoToPage(Page destinationPage);
         Task NavigateToPage(Page destinationPage);

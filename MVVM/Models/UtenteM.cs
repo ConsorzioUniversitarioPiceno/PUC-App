@@ -17,17 +17,18 @@ namespace PUC.MVVM.Models
         public string _password;
 
         [ObservableProperty]
+        [JsonProperty("tipo")]
         public string _tipoAccount;
 
         [ObservableProperty]
         public string _tokenFMC;
 
         [ObservableProperty]
-        [JsonProperty("authtoken")]
+        [JsonProperty("access")]
         public string _authToken;
 
         [ObservableProperty]
-        [JsonProperty("refreshtoken")]
+        [JsonProperty("refresh")]
         public string _refreshToken;
     }
 }

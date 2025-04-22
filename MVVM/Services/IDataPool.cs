@@ -16,22 +16,32 @@ namespace PUC.MVVM.Services
         SellerM Seller { get; set; }
         EnteM Ente { get; set; }
         StudenteM Studente { get; set; }
+        RegolamentoM Regolamento { get; set; }
 
-
-        Task<Risposta> LoadCategories();
-
-        Task<Risposta> CercaEsercente(string partitaIva);
-
-        Task<Risposta> ConfermaDati(SellerM seller);
-
+    #region Shared Methods
         Task<Risposta> Login(UtenteM utente);
+        Task<Risposta> RefreshToken(string refreshToken);
 
-        Task<Risposta> InitAppEsercente(UtenteM utente);
+    #endregion
 
-        Task<Risposta> InitAppEnte(UtenteM utente);
+    #region Seller Methods
 
-        Task<Risposta> InitAppStudente(UtenteM utente);
+        Task<Risposta> LoadCategories(bool isSignUp);
+        Task<Risposta> CercaEsercente(string partitaIva);
+        Task<Risposta> GetUrlRegolamento(string tipoAccount);
+        Task<Risposta> RegistraEsercente();
+        Task<Risposta> LoadAttività();
+        Task<Risposta> AddAttività();
+        Task<Risposta> DeleteAttività(AttivitàM deletableAttività);
 
-        Task<Risposta> RefreshToken(UtenteM utente);
+    #endregion
+
+    #region Ente Methods
+
+    #endregion
+
+    #region Student Methods
+
+    #endregion
     }
 }

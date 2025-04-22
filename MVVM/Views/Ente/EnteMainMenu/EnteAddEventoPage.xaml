@@ -253,7 +253,7 @@
             <BoxView HeightRequest="0.5"
                      BackgroundColor="Black"
                      Opacity="0.3"
-                     HorizontalOptions="FillAndExpand" VerticalOptions="Center"
+                     HorizontalOptions="Fill" VerticalOptions="Center"
                      Grid.Row="14"/>
 
             <Grid ColumnDefinitions="*, auto"

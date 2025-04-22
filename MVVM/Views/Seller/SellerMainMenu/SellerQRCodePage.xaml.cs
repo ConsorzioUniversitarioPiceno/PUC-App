@@ -1,6 +1,6 @@
 namespace PUC.MVVM.Views.Seller.SellerMainMenu;
 
-public partial class SellerQRCodePage : ContentPage
+public partial class SellerQRCodePage : ContentView
 {
 	public SellerQRCodePage()
 	{

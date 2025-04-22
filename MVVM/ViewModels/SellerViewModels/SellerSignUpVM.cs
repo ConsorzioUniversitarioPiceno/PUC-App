@@ -1,23 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using PUC.MVVM.Views;
-using PUC.MVVM.Models;
+﻿using PUC.MVVM.Models;
 using PUC.MVVM.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using System.Runtime.CompilerServices;
 using PUC.CustomResult;
-using Newtonsoft.Json;
 using PUC.MVVM.Services.ReCaptcha;
-using PUC.MVVM.Utilities;
-using Microsoft.Maui.Layouts;
 using System.Collections.ObjectModel;
-using PUC.MVVM.Views.Seller.SellerMainMenu;
 using PUC.MVVM.Views.SharedView;
-using PUC.MVVM.ViewModels.SharedViewModels;
+using PUC.MVVM.Views.Seller.SellerAccess;
+
 
 namespace PUC.MVVM.ViewModels.SellerViewModels
 {
@@ -55,6 +45,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [ObservableProperty]
         private bool _useInsegna;
 
+        [ObservableProperty]
+        private bool _isTermsAccepted;
+
+        [ObservableProperty]
+        private string _urlPDFTerms;
+
         public SellerSignUpVM(IReCaptchaService reCaptchaService, IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
             reCaptcha = reCaptchaService;
@@ -72,6 +68,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
             //Categorie = new ObservableCollection<CategorieM>();
 
+            Load_Terms();
             Load_Categories();
         }
 
@@ -84,12 +81,35 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [RelayCommand]
         public async Task PIvaUsed_GoToLogin_() { await navigation.NavigateToPage<LoginPage>(); }
 
+        private async Task Load_Terms()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                objRisposta = await dataPool.GetUrlRegolamento("ESERCENTE");
+
+                if (objRisposta.Esito)
+                {
+                    UrlPDFTerms = objRisposta.Text;
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpViewModel - 1.0: {ex.Message}");
+            }
+        }
+
         private async Task<Risposta> Load_Categories()
         {
             Risposta objRisposta = new Risposta();
             try
             {
-                objRisposta = await dataPool.LoadCategories();
+                objRisposta = await dataPool.LoadCategories(true);
 
                 if (objRisposta.Esito)
                 {
@@ -107,7 +127,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpViewModel - 1.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpViewModel - 2.0: {ex.Message}");
 
                 return objRisposta;
             }
@@ -161,7 +181,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
+                    await pucPopupService.ShowAlertAsync("Errore", "Partita iva non valida");
                 }
 
                 return objRisposta;
@@ -169,53 +189,111 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpViewModel - 2.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpViewModel - 3.0: {ex.Message}");
                 return objRisposta;
             }
         }
 
         [RelayCommand]
-        public async Task<Risposta> Conferma_Dati()
+        public async Task Get_Regolamento()
         {
             Risposta objRisposta = new Risposta();
             try
             {
+                if (string.IsNullOrWhiteSpace(Seller.Username))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci la PEC");
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(Pwd1))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci la Password");
+                    return;
+                }
 
                 if (Pwd1.Length >= 8)
                 {
-                    if (Pwd1 == Pwd2)
+                    if (Pwd1.Trim() == Pwd2.Trim())
                     {
                         Seller.Password = PasswordHasher.HashPassword(Pwd1);
                     }
                     else
                     {
                         await pucPopupService.ShowAlertAsync("Errore", "Le password non corrispondono.");
-                        return objRisposta;
+                        return;
                     }
                 }
                 else
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "La password deve essere di almeno 8 caratteri.");
-                    return objRisposta;
+                    return;
                 }
 
-                if (Seller.SelectedAttività.SelectedCategoria == null)
+                if (string.IsNullOrWhiteSpace(Seller.RagioneSociale))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci la Ragione Sociale");
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.Indirizzo))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci l'indirizzo");
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.Provincia))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci la Provincia");
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.Cap))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci il CAP della tua città");
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.SelectedCategoria.NomeCategoria))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Seleziona una categoria.");
-                    return objRisposta;
+                    return;
                 }
 
                 if (UseInsegna && string.IsNullOrWhiteSpace(Seller.SelectedAttività.NomeInsegna))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci il nome della tua insegna!");
-                    return objRisposta;
+                    return;
                 }
-                else if(!UseInsegna)
+                else if (!UseInsegna)
                 {
                     Seller.SelectedAttività.NomeInsegna = string.Empty;
                 }
 
-                objRisposta = await dataPool.ConfermaDati(Seller);
+                dataPool.Seller = Seller;
+                await navigation.NavigateToPage<SellerTermsPage>();
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpViewModel - 4.0: {ex.Message}");
+            }
+        }
+        
+        [RelayCommand]
+        public async Task<Risposta> Registrati_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+
+                if (!IsTermsAccepted)
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Devi accettare i Termini e Condizioni per proseguire");
+                    return objRisposta;
+                }
+
+                objRisposta = await dataPool.RegistraEsercente();
 
                 if (objRisposta.Esito)
                 {
@@ -233,7 +311,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpViewModel - 3.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpViewModel - 5.0: {ex.Message}");
                 return objRisposta;
             }
         }

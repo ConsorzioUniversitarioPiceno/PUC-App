@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Newtonsoft.Json;
 using PUC.CustomResult;
+using System.Collections.ObjectModel;
 
 namespace PUC.MVVM.Models
 {
@@ -8,7 +9,7 @@ namespace PUC.MVVM.Models
     {
 
         [ObservableProperty]
-        [JsonProperty("username")]
+        [JsonProperty("pec")]
         private string _username;
 
         [ObservableProperty]
@@ -50,7 +51,10 @@ namespace PUC.MVVM.Models
         private AttivitàM _selectedAttività;
 
         [ObservableProperty]
-        private List<AttivitàM> _attivitàList;
+        private AttivitàM _newAttività;
+
+        [ObservableProperty]
+        private ObservableCollection<AttivitàM> _attivitàList;
     }
 
     public class SellerApiResult

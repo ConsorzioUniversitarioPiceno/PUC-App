@@ -33,5 +33,7 @@ namespace PUC.CustomResult
         /// Dettagli sugli errori verificatisi durante l'operazione.
         /// </summary>
         public Errore Errore { get; set; }
+
+        public MemoryStream Stream { get; set; }
     }
 }

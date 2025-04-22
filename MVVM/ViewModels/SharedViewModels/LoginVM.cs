@@ -30,6 +30,9 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
         [ObservableProperty]
         private UtenteM _utente;
 
+        [ObservableProperty]
+        private bool _isPwdHidden = true;
+
         public LoginVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
             dataPool = cDataPool;
@@ -38,6 +41,9 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
 
             Utente = new UtenteM();
         }
+
+        [RelayCommand]
+        public void ShowPwd() { IsPwdHidden = !IsPwdHidden; }
 
         [RelayCommand]
         private async Task Login_()
@@ -52,6 +58,8 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                     return;
                 }
 
+                IsPwdHidden = true;
+
                 Utente.Password = PasswordHasher.HashPassword(Utente.Password);
                 Utente.TokenFMC = await TokenGenerator.GenerateToken();
 
@@ -59,28 +67,40 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
 
                 if (objRisposta.Esito)
                 {
-                    await SecureStorage.SetAsync("pucTipoAccount", Utente.TipoAccount);
-                    await SecureStorage.SetAsync("pucToken", Utente.AuthToken);
-                    await SecureStorage.SetAsync("pucRefreshToken", Utente.RefreshToken);
+
+                    Utente = dataPool.Utente;
 
                     switch (Utente.TipoAccount)
                     {
-                        case "Esercente":
-                            await navigation.NavigateToPage<SellerAppShell>();
+                        case "ESERCENTE":
+
+                            objRisposta = await dataPool.LoadAttività();
+
+                            if (objRisposta.Esito)
+                            {
+                                await navigation.NavigateToPage<SellerMainMenuPage>();
+                            }
+                            else
+                            {
+                                await pucPopupService.ShowAlertAsync("Attenzione", objRisposta.Errore.Messaggio);
+                                await navigation.NavigateToPage<LoginPage>();
+                            }
+
                             break;
 
-                        case "Ente":
+                        case "ENTE":
                             await navigation.NavigateToPage<EnteAppShell>();
                             break;
 
-                        case "Studente":
+                        case "STUDENTE":
                             await navigation.NavigateToPage<StudentAppShell>();
                             break;
                     }
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Credenziali non valide");
+                    Utente.Password = string.Empty;
+                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
                     return;
                 }
             }

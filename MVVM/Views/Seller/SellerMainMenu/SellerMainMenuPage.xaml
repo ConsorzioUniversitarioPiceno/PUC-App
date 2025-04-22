@@ -15,7 +15,7 @@
 
         <Grid Grid.Row="1" 
               ColumnDefinitions="19*,19*,24*,19*,19*"
-              Padding="0,10,5,0"
+              Padding="0,10,5,5"
               BackgroundColor="White">
 
             <Border Grid.Column="0"
@@ -35,7 +35,7 @@
                            Grid.Row="0"/>
 
                     <Label Text="Home" TextColor="#001f3d"
-                           FontSize="Small"
+                           FontSize="Caption"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
                            Grid.Row="1"/>
@@ -64,7 +64,7 @@
                            Grid.Row="0"/>
 
                     <Label Text="Offerte" TextColor="#001f3d"
-                           FontSize="Small"
+                           FontSize="Caption"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
                            Grid.Row="1"/>
@@ -106,7 +106,7 @@
                     </Border>
 
                     <Label Text="Qr Code" TextColor="#001f3d"
-                           FontSize="Small"
+                           FontSize="Caption"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
                            Grid.Row="1"/>
@@ -135,7 +135,7 @@
                            Grid.Row="0"/>
 
                     <Label Text="Notifiche" TextColor="#001f3d"
-                           FontSize="Small"
+                           FontSize="Caption"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
                            Grid.Row="1"/>
@@ -164,7 +164,7 @@
                            Grid.Row="0"/>
 
                     <Label Text="Statistiche" TextColor="#001f3d"
-                           FontSize="Small"
+                           FontSize="Caption"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
                            Grid.Row="1"/>

@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PUC.CustomResult;
 using PUC.MVVM.Services;
 using PUC.MVVM.Views.Seller.SellerMainMenu;
 using System;
@@ -13,42 +14,67 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
     public partial class SellerMainMenuVM : ObservableObject
     {
         private readonly INavigationService navigation;
+        private readonly IPucPopupService pucPopupService;
 
         [ObservableProperty]
-        private ContentPage _currentPage;
+        private ContentView _currentPage;
 
-        public SellerMainMenuVM(INavigationService cNavigation)
+        public SellerMainMenuVM(INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
             navigation = cNavigation;
+            pucPopupService = cPucPopupService;
+
             InitializeCurrentPageAsync();
         }
 
         private async Task InitializeCurrentPageAsync()
         {
-            await navigation.NavigateToPage<SellerHomePage>();
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                CurrentPage = await navigation.GetPageAsync<SellerHomePage>();
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - 1.0: {ex.Message}");
+                return;
+            }
+            
         }
 
         [RelayCommand]
         private async Task Navigate(string pageName)
         {
-            switch (pageName)
+            Risposta objRisposta = new Risposta();
+            try
             {
-                case "SellerHome":
-                    await navigation.NavigateToPage<SellerHomePage>();
-                    break;
-                case "SellerOfferte":
-                    await navigation.NavigateToPage<SellerOffertePage>();
-                    break;
-                case "SellerQRCode":
-                    await navigation.NavigateToPage<SellerQRCodePage>();
-                    break;
-                case "SellerStatistiche":
-                    await navigation.NavigateToPage<SellerNotifichePage>();
-                    break;
-                case "SellerProfile":
-                    await navigation.NavigateToPage<SellerStatistichePage>();
-                    break;
+                switch (pageName)
+                {
+                    case "SellerHome":
+                        CurrentPage = await navigation.GetPageAsync<SellerHomePage>();
+                        break;
+                    case "SellerOfferte":
+                        CurrentPage = await navigation.GetPageAsync<SellerOffertePage>();
+                        break;
+                    case "SellerQRCode":
+                        CurrentPage = await navigation.GetPageAsync<SellerQRCodePage>();
+                        break;
+                    case "SellerStatistiche":
+                        CurrentPage = await navigation.GetPageAsync<SellerNotifichePage>();
+                        break;
+                    case "SellerProfile":
+                        CurrentPage = await navigation.GetPageAsync<SellerStatistichePage>();
+                        break;
+                }
             }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - 2.0: {ex.Message}");
+                return;
+            }
+
         }
     }
 }

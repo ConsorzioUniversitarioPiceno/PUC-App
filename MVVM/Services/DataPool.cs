@@ -10,6 +10,11 @@ using PUC.MVVM.Utilities;
 using Newtonsoft.Json;
 using System.Collections.ObjectModel;
 using Plugin.Firebase.CloudMessaging;
+using System.Net.Http;
+using System.Net.Http.Headers;
+
+
+
 
 namespace PUC.MVVM.Services
 {
@@ -32,27 +37,152 @@ namespace PUC.MVVM.Services
 
         [ObservableProperty]
         private StudenteM _studente;
+
+        [ObservableProperty]
+        private RegolamentoM _regolamento;
+
+
+
         public DataPool()
         {
             Utente = new UtenteM();
 
             Seller = new SellerM
             {
+                Promoter = string.Empty,
                 SelectedAttività = new AttivitàM
+                {
+                    NomeInsegna = string.Empty,
+                    Categorie = new ObservableCollection<CategorieM>(),
+                    SelectedCategoria = new CategorieM()
+                    {
+                        NomeCategoria = string.Empty
+                    },
+                    FotoList = new ObservableCollection<MediaM>()
+
+                },
+                NewAttività = new AttivitàM
                 {
                     Categorie = new ObservableCollection<CategorieM>(),
                     SelectedCategoria = new CategorieM()
-
-                }
-            }; 
+                    {
+                        NomeCategoria = string.Empty
+                    },
+                    FotoList = new ObservableCollection<MediaM>()
+                },
+                //AttivitàList = new ObservableCollection<AttivitàM>()
+            };
 
             Attività = new AttivitàM();
             Ente = new EnteM();
+            Regolamento = new RegolamentoM();
             Studente = new StudenteM();
         }
 
+    #region Shared Methods
 
-        public async Task<Risposta> LoadCategories()
+        public async Task<Risposta> Login(UtenteM utente)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                Utente = utente;
+
+                var requestBody = new
+                {
+                    username = utente.Username,
+                    password = utente.Password,
+                    fcmToken = utente.TokenFMC
+                };
+
+                string url = $"{Constants.BaseUrl}/api/auth";
+
+                using (HttpClient client = new HttpClient())
+                {
+                    // Serializzazione del body della richiesta in formato JSON
+                    string jsonBody = JsonConvert.SerializeObject(requestBody);
+                    HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+                    // Invio della richiesta POST
+                    HttpResponseMessage response = await client.PostAsync(url, content);
+                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                    if (objRisposta.Esito)
+                    {
+                        var responseObject = JsonConvert.DeserializeObject<UtenteM>(objRisposta.Text);
+
+                        Utente.AuthToken = responseObject.AuthToken;
+                        Utente.RefreshToken = responseObject.RefreshToken;
+                        Utente.TipoAccount = responseObject.TipoAccount;
+
+                        await SecureStorage.SetAsync("pucTipoAccount", Utente.TipoAccount);
+                        await SecureStorage.SetAsync("pucAuthToken", Utente.AuthToken);
+                        await SecureStorage.SetAsync("pucRefreshToken", Utente.RefreshToken);
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("Login", "1.1", ex.Message);
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> RefreshToken(string refreshToken)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                var requestBody = new
+                {
+                    refresh = refreshToken
+                };
+
+                string url = $"{Constants.BaseUrl}/api/refresh";
+
+                using (HttpClient client = new HttpClient())
+                {
+
+                    string jsonBody = JsonConvert.SerializeObject(requestBody);
+                    HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+                    HttpResponseMessage response = await client.PostAsync(url, content);
+                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                    if (objRisposta.Esito)
+                    {
+                        var responseObject = JsonConvert.DeserializeObject<UtenteM>(objRisposta.Text);
+
+                        Utente.AuthToken = responseObject.AuthToken;
+                        Utente.RefreshToken = responseObject.RefreshToken;
+
+                        await SecureStorage.SetAsync("pucAuthToken", Utente.AuthToken);
+                        await SecureStorage.SetAsync("pucRefreshToken", Utente.RefreshToken);
+                    }
+
+                }
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("RefreshToken", "1.0", ex.Message);
+                return objRisposta;
+            }
+        }
+
+    #endregion
+
+    #region Seller Methods
+
+        public async Task<Risposta> LoadCategories(bool isSignUp)
         {
             Risposta objRisposta = new Risposta();
 
@@ -67,8 +197,17 @@ namespace PUC.MVVM.Services
 
                     if (objRisposta.Esito)
                     {
-                        CategorieM categorie = JsonConvert.DeserializeObject<CategorieM>(objRisposta.Text);
-                        Seller.SelectedAttività.Categorie = new ObservableCollection<CategorieM> { categorie };
+                        var categorie = JsonConvert.DeserializeObject<ObservableCollection<CategorieM>>(objRisposta.Text);
+
+                        if (isSignUp)
+                        {
+                            Seller.SelectedAttività.Categorie = categorie;
+                        }
+                        else
+                        {
+                            Seller.NewAttività.Categorie = categorie;
+                            Seller.SelectedAttività.Categorie = categorie;
+                        }
                     }
 
                     return objRisposta;
@@ -77,7 +216,7 @@ namespace PUC.MVVM.Services
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("LoadCategories", "1.2", ex.Message);
+                objRisposta.Errore = new Errore("LoadCategories", "1.0", ex.Message);
 
                 return objRisposta;
             }
@@ -100,20 +239,12 @@ namespace PUC.MVVM.Services
                     {
                         var tempSeller = JsonConvert.DeserializeObject<SellerM>(objRisposta.Text);
 
-                        if (Seller.SelectedAttività.SelectedCategoria.NomeCategoria != null)
+                        Seller.SelectedAttività.SelectedCategoria = new CategorieM
                         {
-                            Seller.SelectedAttività.SelectedCategoria.NomeCategoria = string.Empty;
-                        }
-
-                        if (Seller.SelectedAttività.NomeInsegna != null)
-                        {
-                            Seller.SelectedAttività.NomeInsegna = string.Empty;
-                        }
-
-                        if (Seller.Promoter != null)
-                        {
-                            Seller.Promoter = string.Empty;
-                        }
+                            NomeCategoria = string.Empty
+                        };
+                        Seller.SelectedAttività.NomeInsegna = string.Empty;
+                        Seller.Promoter = string.Empty;
 
                         if (tempSeller != null)
                         {
@@ -147,7 +278,38 @@ namespace PUC.MVVM.Services
             return objRisposta;
         }
 
-        public async Task<Risposta> ConfermaDati(SellerM seller)
+        public async Task<Risposta> GetUrlRegolamento(string tipoAccount)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                string url = $"{Constants.BaseUrl}/api/esercenti/regolamento/esercente?{tipoAccount}";
+
+                using (HttpClient client = new HttpClient())
+                {
+                    HttpResponseMessage response = await client.GetAsync(url);
+                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                    if (objRisposta.Esito)
+                    {
+                        Regolamento = JsonConvert.DeserializeObject<RegolamentoM>(objRisposta.Text);
+                        objRisposta.Text = Regolamento.Valore;
+                    }
+
+                    return objRisposta;
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("GetRegolamento", "1.0", ex.Message);
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> RegistraEsercente()
         {
             Risposta objRisposta = new Risposta();
 
@@ -155,17 +317,17 @@ namespace PUC.MVVM.Services
             {
                 var requestBody = new
                 {
-                    username = seller.Username,
-                    hashPassword = seller.Password,
-                    partitaIva = seller.PartitaIva,
-                    ragSociale = seller.RagioneSociale,
-                    indirizzo = seller.Indirizzo,
-                    citta = seller.Città,
-                    provincia = seller.Provincia,
-                    cap = seller.Cap,
-                    promoter = string.IsNullOrEmpty(seller.Promoter) ? null : seller.Promoter,
-                    insegna = string.IsNullOrEmpty(seller.SelectedAttività.NomeInsegna) ? null : seller.SelectedAttività.NomeInsegna,
-                    categoria = new { nomeCategoria = seller.SelectedAttività.SelectedCategoria.NomeCategoria }
+                    username = Seller.Username,
+                    hashPassword = Seller.Password,
+                    partitaIva = Seller.PartitaIva,
+                    ragSociale = Seller.RagioneSociale,
+                    indirizzo = Seller.Indirizzo,
+                    citta = Seller.Città,
+                    provincia = Seller.Provincia,
+                    cap = Seller.Cap,
+                    promoter = string.IsNullOrEmpty(Seller.Promoter) ? null : Seller.Promoter,
+                    insegna = string.IsNullOrEmpty(Seller.SelectedAttività.NomeInsegna) ? null : Seller.SelectedAttività.NomeInsegna,
+                    categoria = new { nomeCategoria = Seller.SelectedAttività.SelectedCategoria.NomeCategoria }
                 };
 
                 // URL dell'endpoint
@@ -180,7 +342,7 @@ namespace PUC.MVVM.Services
                     // Invio della richiesta POST
                     HttpResponseMessage response = await client.PostAsync(url, content);
 
-                    objRisposta =  await HttpResponseHandler.HandleResponseAsync(response);
+                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
                 }
 
                 return objRisposta;
@@ -194,37 +356,35 @@ namespace PUC.MVVM.Services
             }
         }
 
-        public async Task<Risposta> Login(UtenteM utente)
+        public async Task<Risposta> LoadAttività()
         {
             Risposta objRisposta = new Risposta();
 
             try
             {
-                var requestBody = new
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Esito)
                 {
-                    username = utente.Username,
-                    hashPassword = utente.Password,
-                    tokenFMC = utente.TokenFMC
-                };
-
-                string url = $"{Constants.BaseUrl}/api/auth";
-
-                using (HttpClient client = new HttpClient())
+                    await SelectAttività();
+                }
+                else if (objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
                 {
-                    // Serializzazione del body della richiesta in formato JSON
-                    string jsonBody = JsonConvert.SerializeObject(requestBody);
-                    HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
 
-                    // Invio della richiesta POST
-                    HttpResponseMessage response = await client.PostAsync(url, content);
-                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
-
-                    if (objRisposta.Esito)
+                    if (refreshResponse.Esito)
                     {
-                        var responseObject = JsonConvert.DeserializeObject<UtenteM>(objRisposta.Text);
+                        objRisposta = await ExecuteRequest();
 
-                        Utente.AuthToken = responseObject.AuthToken;
-                        Utente.RefreshToken = responseObject.RefreshToken;
+                        if (objRisposta.Esito)
+                        {
+                            await SelectAttività();
+                        }
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore = refreshResponse.Errore;
                     }
                 }
 
@@ -234,18 +394,94 @@ namespace PUC.MVVM.Services
             {
                 // Gestione delle eccezioni
                 objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("Login", "1.1", ex.Message);
+                objRisposta.Errore = new Errore("InitMenuEsercente", "1.1", ex.Message);
                 return objRisposta;
             }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/insegne/escom_insegne";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            Seller.AttivitàList = JsonConvert.DeserializeObject<ObservableCollection<AttivitàM>>(objRisposta.Text);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("LoadAttività", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+
+            async Task SelectAttività()
+            {
+                string idSelectedAttivita = await SecureStorage.GetAsync("pucIdSelectedAttivita");
+
+                if (!string.IsNullOrEmpty(idSelectedAttivita))
+                {
+                    // Trova l'attività corrispondente in Seller.AttivitàList
+                    var selectedAttivita = Seller.AttivitàList.FirstOrDefault(a => a.IdInsegna == idSelectedAttivita);
+
+                    if (selectedAttivita != null)
+                    {
+                        selectedAttivita.IsSelected = true;
+                        // Imposta Seller.SelectedAttività
+                        Seller.SelectedAttività = selectedAttivita;
+                    }
+                }
+                else
+                {
+                    // Se non esiste "idselectedattivita", prendi il primo elemento di Seller.AttivitàList
+                    if (Seller.AttivitàList.Any())
+                    {
+                        Seller.SelectedAttività = Seller.AttivitàList.First();
+
+                        // Salva il suo IdInsegna come "idselectedattivita" nello SecureStorage
+                        await SecureStorage.SetAsync("pucIdSelectedAttivita", Seller.SelectedAttività.IdInsegna);
+                    }
+                }
+            }
+
         }
 
-        public async Task<Risposta> InitAppEsercente(UtenteM utente)
+        public async Task<Risposta> AddAttività()
         {
             Risposta objRisposta = new Risposta();
 
             try
             {
+                objRisposta = await ExecuteRequest();
 
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore = refreshResponse.Errore;
+                    }
+                }
 
                 return objRisposta;
             }
@@ -253,87 +489,154 @@ namespace PUC.MVVM.Services
             {
                 // Gestione delle eccezioni
                 objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("AutoLogin", "1.1", ex.Message);
+                objRisposta.Errore = new Errore("AddAttività", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    var requestBody = new
+                    {
+                        nomeInsegna = Seller.NewAttività.NomeInsegna,
+                        sitoWeb = string.IsNullOrEmpty(Seller.NewAttività.SitoWeb) ? string.Empty : Seller.NewAttività.SitoWeb,
+                        facebook = string.IsNullOrEmpty(Seller.NewAttività.Facebook) ? string.Empty : Seller.NewAttività.Facebook,
+                        telefono = string.IsNullOrEmpty(Seller.NewAttività.Telefono) ? string.Empty : Seller.NewAttività.Telefono,
+                        whatsapp = string.IsNullOrEmpty(Seller.NewAttività.WhatsApp) ? string.Empty : Seller.NewAttività.WhatsApp,
+                        descrizione = string.IsNullOrEmpty(Seller.NewAttività.Descrizione) ? string.Empty : Seller.NewAttività.Descrizione,
+                        nomeCategoria = Seller.NewAttività.SelectedCategoria != null ? Seller.NewAttività.SelectedCategoria.NomeCategoria : string.Empty,
+                        email = string.IsNullOrEmpty(Seller.NewAttività.Email) ? string.Empty : Seller.NewAttività.Email,
+                        instagram = string.IsNullOrEmpty(Seller.NewAttività.Instagram) ? string.Empty : Seller.NewAttività.Instagram,
+                        indirizzo = string.IsNullOrEmpty(Seller.NewAttività.Indirizzo) ? string.Empty : Seller.NewAttività.Indirizzo,
+                        logo = Seller.NewAttività.Logo != null ? new
+                        {
+                            base64 = Seller.NewAttività.Logo.Base64String,
+                            isLogo = Seller.NewAttività.Logo.IsLogo,
+                            nome = Seller.NewAttività.Logo.FileName
+                        } : null,
+                        foto = Seller.NewAttività.FotoList?.Select(foto => new
+                        {
+                            base64 = foto.Base64String,
+                            isLogo = foto.IsLogo,
+                            nome = foto.FileName
+                        }).ToList()
+
+                    };
+
+                    string url = $"{Constants.BaseUrl}/api/insegne/aggiungi_insegna";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        // Serializzazione del body della richiesta in formato JSON
+                        string jsonBody = JsonConvert.SerializeObject(requestBody);
+                        HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+                        // Invio della richiesta POST
+                        HttpResponseMessage response = await client.PostAsync(url, content);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("AddAttività", "1.0", ex.Message);
+                }
+
                 return objRisposta;
             }
         }
 
-        public async Task<Risposta> InitAppEnte(UtenteM utente)
+        public async Task<Risposta> DeleteAttività(AttivitàM deletableAttività)
         {
             Risposta objRisposta = new Risposta();
 
             try
             {
+                objRisposta = await ExecuteRequest();
 
+                if (objRisposta.Esito)
+                {
+                    Seller.AttivitàList.Remove(deletableAttività);
+                }
+                else if (objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+
+                        if (objRisposta.Esito)
+                        {
+                            Seller.AttivitàList.Remove(deletableAttività);
+                        }
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore = refreshResponse.Errore;
+                    }
+                }
 
                 return objRisposta;
+
             }
             catch (Exception ex)
             {
                 // Gestione delle eccezioni
                 objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("AutoLogin", "1.1", ex.Message);
+                objRisposta.Errore = new Errore("DeleteAttività", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/insegne/elimina_insegna/{deletableAttività.IdInsegna}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.DeleteAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("DeleteAttività", "1.0", ex.Message);
+                }
+
                 return objRisposta;
             }
         }
 
-        public async Task<Risposta> InitAppStudente(UtenteM utente)
-        {
-            Risposta objRisposta = new Risposta();
+        #endregion
 
-            try
-            {
+        #region Ente Methods
+
+        #endregion
+
+        #region Student Methods
+
+        #endregion
 
 
-                return objRisposta;
-            }
-            catch (Exception ex)
-            {
-                // Gestione delle eccezioni
-                objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("AutoLogin", "1.1", ex.Message);
-                return objRisposta;
-            }
-        }
 
-        public async Task<Risposta> RefreshToken(UtenteM utente)
-        {
-            Risposta objRisposta = new Risposta();
-            try
-            {
-                //var requestBody = new
-                //{
-                //    refreshToken = utente.RefreshToken
-                //};
-                //string url = $"{Constants.BaseUrl}/api/auth/refresh";
-                //using (HttpClient client = new HttpClient())
-                //{
-                //    // Serializzazione del body della richiesta in formato JSON
-                //    string jsonBody = JsonConvert.SerializeObject(requestBody);
-                //    HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
-                //    // Invio della richiesta POST
-                //    HttpResponseMessage response = await client.PostAsync(url, content);
-                //    if (response.IsSuccessStatusCode)
-                //    {
-                //        // Se la risposta è positiva, impostiamo Esito a true
-                //        objRisposta.Esito = true;
-                //    }
-                //    else
-                //    {
-                //        // In caso di errore, impostiamo Esito a false e memorizziamo l'errore
-                //        objRisposta.Esito = false;
-                //        objRisposta.Errore = new Errore("RefreshToken", "1.0", "Errore durante il refresh del token.");
-                //    }
-                //}
-                return objRisposta;
-            }
-            catch (Exception ex)
-            {
-                // Gestione delle eccezioni
-                objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("RefreshToken", "1.0", ex.Message);
-                return objRisposta;
-            }
-        }
+
+
+
     }
 }

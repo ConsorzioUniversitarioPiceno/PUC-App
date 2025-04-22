@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,13 +12,26 @@ namespace PUC.MVVM.Models
     {
 
         [ObservableProperty]
-        private Guid _idMedia;
+        [JsonProperty("base64")]
+        private string? _base64String;
 
         [ObservableProperty]
-        private string? _mediaName;
+        [JsonProperty("isLogo")]
+        private bool _isLogo;
 
         [ObservableProperty]
-        private string? _mediaPath;
+        [JsonProperty("nome")]
+        private string? _fileName;
+
+        [ObservableProperty]
+        public ImageSource _imageFile;
 
     }
+
+    //[ObservableProperty]
+    //public FileResult _mediaFile;
+
+    //[ObservableProperty]
+    //private string? _mediaPath;
+
 }

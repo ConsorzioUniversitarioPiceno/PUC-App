@@ -10,7 +10,7 @@
              NavigationPage.HasNavigationBar="False">
 
     <ScrollView>
-        
+
         <Grid RowDefinitions="auto, *"
           RowSpacing="15"
           Margin="20,20,20,20">
@@ -23,7 +23,7 @@
                        HorizontalOptions="Center" VerticalOptions="Start"
                        Grid.Row="0"/>
 
-                <Label Text="Crea Account Esercente"
+                <Label Text="Crea Account Esercente" TextColor="#001f3d"
                        FontSize="Title"
                        FontAttributes="Bold"
                        HorizontalOptions="Center"
@@ -36,7 +36,7 @@
                       RowSpacing="5"
                       VerticalOptions="Start">
 
-                    <Label Text="Partita IVA"
+                    <Label Text="Partita IVA" TextColor="#001f3d"
                            FontSize="Medium"
                            FontAttributes="Bold"
                            HorizontalOptions="Start"
@@ -68,7 +68,7 @@
                 <Button IsVisible="{Binding IsSearchPIVAVisible}" 
                         Command="{Binding Cerca_EsercenteCommand}"
                         Grid.Row="3"
-                        Text="Cerca"
+                        Text="Cerca" TextColor="White"
                         FontAttributes="Bold" 
                         FontSize="Medium"
                         BackgroundColor="#001f3d"
@@ -90,7 +90,7 @@
                       RowSpacing="5"
                       VerticalOptions="Start">
 
-                    <Label Text="Username (Email PEC)"
+                    <Label Text="Username (Email PEC)" TextColor="#001f3d"
                            FontSize="Medium"
                            FontAttributes="Bold"
                            HorizontalOptions="Start"
@@ -107,8 +107,7 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Entry Text="{Binding Seller.Username}"
-                               TextColor="Black"
+                        <Entry Text="{Binding Seller.Username}" TextColor="#001f3d"
                                Placeholder="Inserisci la tua PEC"
                                FontSize="Medium"
                                HorizontalOptions="Fill"
@@ -123,7 +122,7 @@
                       RowSpacing="5"
                       VerticalOptions="Start">
 
-                    <Label Text="Password"
+                    <Label Text="Password" TextColor="#001f3d"
                            FontSize="Medium"
                            FontAttributes="Bold"
                            HorizontalOptions="Start"
@@ -144,8 +143,7 @@
                         <Grid ColumnDefinitions="*, auto">
                             
                             <Entry Text="{Binding Pwd1}"
-                                   IsPassword="{Binding IsPwd1Hidden}"
-                                   TextColor="Black"
+                                   IsPassword="{Binding IsPwd1Hidden}" TextColor="#001f3d"
                                    Placeholder="Inserisci password"
                                    FontSize="Medium"
                                    HorizontalOptions="Fill"
@@ -170,7 +168,7 @@
                     </Border>
 
                     <Border HeightRequest="60"
-                            Stroke="Black"
+                            Stroke="#001f3d"
                             VerticalOptions="Start"
                             Grid.Row="2">
 
@@ -180,9 +178,8 @@
 
                         <Grid ColumnDefinitions="*, auto">
 
-                            <Entry Text="{Binding Pwd2}"
+                            <Entry Text="{Binding Pwd2}" TextColor="#001f3d"
                                    IsPassword="{Binding IsPwd2Hidden}"
-                                   TextColor="Black"
                                    Placeholder="Conferma password"
                                    FontSize="Medium"
                                    HorizontalOptions="Fill"
@@ -190,9 +187,8 @@
                                    Margin="20,0,20,0"
                                    Grid.Column="0"/>
 
-                            <Label Text="{ x:Static icons:IconFontRegular.Eye }"
+                            <Label Text="{ x:Static icons:IconFontRegular.Eye }" TextColor="#001f3d"
                                    FontFamily="FontAwesomeRegular"
-                                   TextColor="#001f3d"
                                    FontSize="30"
                                    HorizontalOptions="Start" VerticalOptions="Center"
                                    Margin="0,0,20,0"
@@ -217,7 +213,7 @@
                       Padding="0"
                       VerticalOptions="Start">
 
-                    <Label Text="Ragione Sociale"
+                    <Label Text="Ragione Sociale" TextColor="#001f3d"
                            FontSize="Medium"
                            FontAttributes="Bold"
                            HorizontalOptions="Start"
@@ -226,7 +222,7 @@
                            Grid.Row="0"/>
 
                     <Border MinimumHeightRequest="60"
-                            Stroke="Black"
+                            Stroke="#001f3d"
                             Margin="0"
                             Padding="0"
                             VerticalOptions="Start"
@@ -236,8 +232,7 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Editor Text="{Binding Seller.RagioneSociale}"
-                                TextColor="Black"
+                        <Editor Text="{Binding Seller.RagioneSociale}" TextColor="#001f3d"
                                 FontSize="Medium"
                                 AutoSize="TextChanges"
                                 HorizontalOptions="Fill"
@@ -254,7 +249,7 @@
                       Padding="0"
                       VerticalOptions="Start">
 
-                    <Label Text="Indirizzo"
+                    <Label Text="Indirizzo" TextColor="#001f3d"
                            FontSize="Medium"
                            FontAttributes="Bold"
                            HorizontalOptions="Start"
@@ -263,7 +258,7 @@
                            Grid.Row="0"/>
 
                     <Border MinimumHeightRequest="60"
-                            Stroke="Black"
+                            Stroke="#001f3d"
                             Margin="0"
                             Padding="0"
                             VerticalOptions="Start"
@@ -273,8 +268,7 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Editor Text="{Binding Seller.Indirizzo}"
-                                TextColor="Black"
+                        <Editor Text="{Binding Seller.Indirizzo}" TextColor="#001f3d"
                                 FontSize="Medium"
                                 AutoSize="TextChanges"
                                 HorizontalOptions="Fill"
@@ -291,7 +285,7 @@
                       Padding="0"
                       VerticalOptions="Start">
 
-                    <Label Text="Provincia"
+                    <Label Text="Provincia" TextColor="#001f3d"
                            FontSize="Medium"
                            FontAttributes="Bold"
                            HorizontalOptions="Start"
@@ -300,7 +294,7 @@
                            Grid.Row="0"/>
 
                     <Border HeightRequest="60"
-                            Stroke="Black"
+                            Stroke="#001f3d"
                             Margin="0"
                             Padding="0"
                             VerticalOptions="Start"
@@ -310,8 +304,7 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Entry  Text="{Binding Seller.Provincia}"
-                                TextColor="Black"
+                        <Entry  Text="{Binding Seller.Provincia}" TextColor="#001f3d"
                                 FontSize="Medium"
                                 HorizontalOptions="Fill"
                                 VerticalOptions="Center"
@@ -328,7 +321,7 @@
                       Padding="0"
                       VerticalOptions="Start">
 
-                    <Label Text="Cap"
+                    <Label Text="Cap" TextColor="#001f3d"
                            FontSize="Medium"
                            FontAttributes="Bold"
                            HorizontalOptions="Start"
@@ -337,7 +330,7 @@
                            Grid.Row="0"/>
 
                     <Border HeightRequest="60"
-                            Stroke="Black"
+                            Stroke="#001f3d"
                             Margin="0"
                             Padding="0"
                             VerticalOptions="Start"
@@ -347,8 +340,7 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Entry  Text="{Binding Seller.Cap}"
-                                TextColor="Black"
+                        <Entry  Text="{Binding Seller.Cap}" TextColor="#001f3d"
                                 FontSize="Medium"
                                 HorizontalOptions="Fill"
                                 VerticalOptions="Center"
@@ -365,7 +357,7 @@
                       Padding="0"
                       VerticalOptions="Start">
 
-                    <Label Text="Città"
+                    <Label Text="Città" TextColor="#001f3d"
                            FontSize="Medium"
                            FontAttributes="Bold"
                            HorizontalOptions="Start"
@@ -374,7 +366,7 @@
                            Grid.Row="0"/>
 
                     <Border HeightRequest="60"
-                            Stroke="Black"
+                            Stroke="#001f3d"
                             Margin="0"
                             Padding="0"
                             VerticalOptions="Start"
@@ -384,8 +376,7 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Entry  Text="{Binding Seller.Città}"
-                                TextColor="Black"
+                        <Entry  Text="{Binding Seller.Città}" TextColor="#001f3d"
                                 FontSize="Medium"
                                 HorizontalOptions="Fill"
                                 VerticalOptions="Center"
@@ -412,8 +403,8 @@
                                     Scale="1.5"
                                     Color="#001f3d"
                                     Grid.Column="0"/>
-                        
-                        <Label  Text="Usa Nome Insegna"
+
+                        <Label  Text="Usa Nome Insegna" TextColor="#001f3d"
                                 FontSize="Medium"
                                 FontAttributes="Bold"
                                 HorizontalOptions="Start"
@@ -424,7 +415,7 @@
                     </Grid>
 
                     <Border HeightRequest="60"
-                            Stroke="Black"
+                            Stroke="#001f3d"
                             IsVisible="{Binding UseInsegna}"
                             Margin="0"
                             Padding="0"
@@ -435,8 +426,7 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Editor Text="{Binding Seller.SelectedAttività.NomeInsegna}"
-                                TextColor="Black"
+                        <Editor Text="{Binding Seller.SelectedAttività.NomeInsegna}" TextColor="#001f3d"
                                 AutoSize="TextChanges"
                                 Placeholder="Inserisci il nome della tua insegna"
                                 FontSize="Medium"
@@ -455,7 +445,7 @@
                       Padding="0"
                       VerticalOptions="Start">
 
-                    <Label Text="Categoria"
+                    <Label Text="Categoria" TextColor="#001f3d"
                            FontSize="Medium"
                            FontAttributes="Bold"
                            HorizontalOptions="Start"
@@ -464,7 +454,7 @@
                            Grid.Row="0"/>
 
                     <Border HeightRequest="60"
-                            Stroke="Black"
+                            Stroke="#001f3d"
                             Margin="0"
                             Padding="20,0,0,0"
                             VerticalOptions="Start"
@@ -475,6 +465,7 @@
                         </Border.StrokeShape>
 
                         <Picker Title="Scegli una categoria" TitleColor="#001f3d"
+                                TextColor="#001f3d"
                                 FontSize="Medium" FontAttributes="Bold"
                                 HorizontalOptions="Start"
                                 VerticalOptions="Center"
@@ -496,7 +487,7 @@
                       Padding="0"
                       VerticalOptions="Start">
 
-                    <Label Text="Codice Promoter"
+                    <Label Text="Codice Promoter" TextColor="#001f3d"
                            FontSize="Medium"
                            FontAttributes="Bold"
                            HorizontalOptions="Start"
@@ -505,7 +496,7 @@
                            Grid.Row="0"/>
 
                     <Border HeightRequest="60"
-                            Stroke="Black"
+                            Stroke="#001f3d"
                             Margin="0"
                             Padding="0"
                             VerticalOptions="Start"
@@ -515,8 +506,8 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Entry Text="{Binding Seller.Promoter}" TextColor="Black"
-                               Placeholder="Codice Promoter" PlaceholderColor="#AAAAAA"
+                        <Entry Text="{Binding Seller.Promoter}" TextColor="#001f3d"
+                               Placeholder="Codice Promoter" PlaceholderColor="#001f3d"
                                FontSize="Medium"
                                HorizontalOptions="Fill"
                                VerticalOptions="Center"
@@ -527,8 +518,8 @@
                 </Grid>
 
                 <Button Grid.Row="10"
-                        Command="{Binding Conferma_DatiCommand}"
-                        Text="Conferma Dati"
+                        Command="{Binding Get_RegolamentoCommand}"
+                        Text="Conferma Dati"  TextColor="White"
                         FontAttributes="Bold"
                         FontSize="Large"
                         BackgroundColor="#001f3d"
@@ -576,7 +567,7 @@
                       Padding="0"
                       VerticalOptions="Start">
 
-                    <Label Text="Ragione Sociale"
+                    <Label Text="Ragione Sociale" TextColor="#001f3d"
                            FontSize="Medium"
                            FontAttributes="Bold"
                            HorizontalOptions="Start"
@@ -596,8 +587,9 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
+                        <!--TextColor="#AAAAAA"-->
                         <Label  Text="{Binding Seller.RagioneSociale}"
-                                TextColor="#AAAAAA"
+                                TextColor="Black"
                                 FontSize="Medium"
                                 LineBreakMode="WordWrap"
                                 HorizontalOptions="Fill"
@@ -614,7 +606,7 @@
                       Padding="0"
                       VerticalOptions="Start">
 
-                    <Label Text="Indirizzo"
+                    <Label Text="Indirizzo" TextColor="#001f3d"
                            FontSize="Medium"
                            FontAttributes="Bold"
                            HorizontalOptions="Start"
@@ -652,7 +644,7 @@
                       Padding="0"
                       VerticalOptions="Start">
 
-                    <Label Text="Provincia"
+                    <Label Text="Provincia" TextColor="#001f3d"
                            FontSize="Medium"
                            FontAttributes="Bold"
                            HorizontalOptions="Start"
@@ -690,7 +682,7 @@
                       Padding="0"
                       VerticalOptions="Start">
 
-                    <Label Text="Cap"
+                    <Label Text="Cap" TextColor="#001f3d"
                            FontSize="Medium"
                            FontAttributes="Bold"
                            HorizontalOptions="Start"
@@ -728,7 +720,7 @@
                       Padding="0"
                       VerticalOptions="Start">
 
-                    <Label Text="Città"
+                    <Label Text="Città" TextColor="#001f3d"
                            FontSize="Medium"
                            FontAttributes="Bold"
                            HorizontalOptions="Start"
@@ -760,7 +752,7 @@
                 </Grid>
 
                 <Button Command="{Binding PIvaUsed_GoToLogin_Command}"
-                        Text="Vai al Login"
+                        Text="Vai al Login"  TextColor="White"
                         FontAttributes="Bold"
                         FontSize="Large"
                         BackgroundColor="#001f3d"

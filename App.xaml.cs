@@ -1,16 +1,4 @@
-﻿using PUC.CustomResult;
-using PUC.MVVM.AppShells;
-using PUC.MVVM.Views;
-using PUC.MVVM.Views.SharedView;
-using PUC.MVVM.Views.Student.StudentAccess;
-using PUC.MVVM.Views.Student.StudentMainMenu;
-using PUC.MVVM.Views.Seller.SellerAccess;
-using PUC.MVVM.Views.Ente.EnteAccess;
-using PUC.MVVM.Views.Ente.EnteMainMenu;
-using PUC.MVVM.Views.Seller.SellerMainMenu;
-using PUC.MVVM.Services;
-using PUC.MVVM.ViewModels.SharedViewModels;
-using PUC.MVVM.ViewModels.SellerViewModels;
+﻿using PUC.MVVM.Views.SharedView;
 
 namespace PUC
 {
@@ -20,8 +8,10 @@ namespace PUC
         {
             InitializeComponent();
 
-            var splashScreen = serviceProvider.GetRequiredService<SplashScreen>();
-            MainPage = splashScreen;
+            var mainPage = serviceProvider.GetRequiredService<SplashScreen>();
+            //var mainPage = serviceProvider.GetRequiredService<>();
+            MainPage = mainPage;
+            
         }
     }
 }

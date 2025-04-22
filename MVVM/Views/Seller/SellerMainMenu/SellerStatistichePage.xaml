@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult" 
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
              x:DataType="viewmodels:SellerStatisticheVM"
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerStatistichePage"
-             Title="SellerStatistichePage"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
@@ -169,4 +168,4 @@
 
     </Grid>
     
-</ContentPage>
+</ContentView>
