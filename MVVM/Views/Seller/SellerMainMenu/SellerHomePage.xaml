@@ -43,7 +43,7 @@
 
                 <Label  FontSize ="Small"
                         HorizontalOptions="Start" VerticalOptions="Start"
-                        Grid.Row="1" Grid.Column="1">
+                        Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3">
 
                     <Label.FormattedText>
                         <FormattedString>

@@ -91,10 +91,11 @@
                              Margin="20,0,20,0"
                              Grid.Column="0"/>
 
-                    <Label  Text="{ x:Static icons:IconFontRegular.Eye }"
+                    <Label  Text="{ x:Static icons:IconFontRegular.EyeSlash }"
+                            IsVisible="{Binding PwdEyeSlash}"
                             FontFamily="FontAwesomeRegular"
                             TextColor="Black"
-                            FontSize="30"
+                            FontSize="20"
                             HorizontalOptions="Start" VerticalOptions="Center"
                             Margin="0,0,20,0"
                             Grid.Column="1">
@@ -103,6 +104,21 @@
                             <TapGestureRecognizer Command="{Binding ShowPwdCommand}"/>
                         </Label.GestureRecognizers>
                         
+                    </Label>
+
+                    <Label  Text="{ x:Static icons:IconFontRegular.Eye }"
+                            IsVisible="{Binding PwdEye}"
+                            FontFamily="FontAwesomeRegular"
+                            TextColor="Black"
+                            FontSize="20"
+                            HorizontalOptions="Start" VerticalOptions="Center"
+                            Margin="0,0,20,0"
+                            Grid.Column="1">
+
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ShowPwdCommand}"/>
+                        </Label.GestureRecognizers>
+
                     </Label>
 
                 </Grid>

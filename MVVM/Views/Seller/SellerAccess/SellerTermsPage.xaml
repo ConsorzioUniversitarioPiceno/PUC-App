@@ -26,7 +26,7 @@
         <Grid RowDefinitions="*"
               Grid.Row="2">
 
-            <WebView  Source="{Binding UrlPDFTerms}"/>
+            <WebView  Source="{Binding UrlTerms}"/>
                 
         </Grid>
 
@@ -37,7 +37,7 @@
                       Color="#001f3d" Scale="1.5" 
                       VerticalOptions="Center" Grid.Column="0" />
 
-            <Label Text="Accetto i termini condizioni e regolamento"
+            <Label Text="Accetto i Termini e Condizioni del regolamento"
                     Grid.Column="1"
                     FontSize="14"
                     TextColor="Black"
@@ -45,8 +45,8 @@
                     HorizontalOptions="Start" />
         </Grid>
 
-        <Button Text="REGISTRATI"
-                Command="{Binding Registrati_Command}"
+        <Button Text="CONTINUA"
+                Command="{Binding GoTo_Informativa_Command}"
                 FontSize="Medium"
                 FontAttributes="Bold"
                 BackgroundColor="#001f3d"

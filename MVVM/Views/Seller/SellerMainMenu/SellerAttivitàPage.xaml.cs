@@ -9,4 +9,15 @@ public partial class SellerAttivitàPage : ContentPage
 		InitializeComponent();
         BindingContext = viewModel;
     }
+
+    protected async override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if (BindingContext is SellerAttivitàVM viewModel)
+        {
+            await viewModel.Get_Detail_Attività();
+            await viewModel.Load_Categories();
+        }
+    }
 }

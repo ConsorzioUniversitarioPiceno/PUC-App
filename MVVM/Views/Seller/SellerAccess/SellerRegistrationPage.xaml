@@ -107,8 +107,7 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Entry Text="{Binding Seller.Username}" TextColor="#001f3d"
-                               Placeholder="Inserisci la tua PEC"
+                        <Label Text="{Binding Seller.Username}" TextColor="#001f3d"
                                FontSize="Medium"
                                HorizontalOptions="Fill"
                                VerticalOptions="Center"
@@ -151,10 +150,11 @@
                                    Margin="20,0,20,0"
                                    Grid.Column="0"/>
                             
-                            <Label Text="{ x:Static icons:IconFontRegular.Eye }"
+                            <Label Text="{ x:Static icons:IconFontRegular.EyeSlash }"
+                                   IsVisible="{Binding PwdEyeSlash1}"
                                    FontFamily="FontAwesomeRegular"
                                    TextColor="#001f3d"
-                                   FontSize="30"
+                                   FontSize="20"
                                    HorizontalOptions="Start" VerticalOptions="Center"
                                    Margin="0,0,20,0"
                                    Grid.Column="1">
@@ -163,6 +163,21 @@
                                     <TapGestureRecognizer Command="{Binding ShowPwd1Command}"/>
                                 </Label.GestureRecognizers>
                             </Label>
+
+                            <Label Text="{ x:Static icons:IconFontRegular.Eye }"
+                                   IsVisible="{Binding PwdEye1}"
+                                   FontFamily="FontAwesomeRegular"
+                                   TextColor="#001f3d"
+                                   FontSize="20"
+                                   HorizontalOptions="Start" VerticalOptions="Center"
+                                   Margin="0,0,20,0"
+                                   Grid.Column="1">
+
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowPwd1Command}"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+
                         </Grid>
 
                     </Border>
@@ -187,9 +202,23 @@
                                    Margin="20,0,20,0"
                                    Grid.Column="0"/>
 
-                            <Label Text="{ x:Static icons:IconFontRegular.Eye }" TextColor="#001f3d"
+                            <Label Text="{ x:Static icons:IconFontRegular.EyeSlash }" TextColor="#001f3d"
+                                   IsVisible="{Binding PwdEyeSlash2}"
                                    FontFamily="FontAwesomeRegular"
-                                   FontSize="30"
+                                   FontSize="20"
+                                   HorizontalOptions="Start" VerticalOptions="Center"
+                                   Margin="0,0,20,0"
+                                   Grid.Column="1">
+
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowPwd2Command}"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+
+                            <Label Text="{ x:Static icons:IconFontRegular.Eye }" TextColor="#001f3d"
+                                   IsVisible="{Binding PwdEye2}"
+                                   FontFamily="FontAwesomeRegular"
+                                   FontSize="20"
                                    HorizontalOptions="Start" VerticalOptions="Center"
                                    Margin="0,0,20,0"
                                    Grid.Column="1">
@@ -232,9 +261,8 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Editor Text="{Binding Seller.RagioneSociale}" TextColor="#001f3d"
+                        <Label Text="{Binding Seller.RagioneSociale}" TextColor="#001f3d"
                                 FontSize="Medium"
-                                AutoSize="TextChanges"
                                 HorizontalOptions="Fill"
                                 VerticalOptions="Center"
                                 Margin="20,0,20,0"/>
@@ -587,9 +615,8 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <!--TextColor="#AAAAAA"-->
                         <Label  Text="{Binding Seller.RagioneSociale}"
-                                TextColor="Black"
+                                TextColor="#AAAAAA"
                                 FontSize="Medium"
                                 LineBreakMode="WordWrap"
                                 HorizontalOptions="Fill"

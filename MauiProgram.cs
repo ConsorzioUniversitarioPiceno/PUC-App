@@ -153,6 +153,7 @@ namespace PUC
             builder.Services.AddTransient<SellerSignUpVM>();
             builder.Services.AddTransient<SellerMainMenuVM>();
             builder.Services.AddTransient<SellerHomePageVM>();
+            builder.Services.AddTransient<SellerProfileVM>();
             builder.Services.AddTransient<SellerAttivitàVM>();
             //Ente
             builder.Services.AddTransient<EnteSignUpVM>();
@@ -175,6 +176,7 @@ namespace PUC
             //Seller Views
             builder.Services.AddTransient<SellerRegistrationPage>();
             builder.Services.AddTransient<SellerTermsPage>();
+            builder.Services.AddTransient<SellerInformativaPage>();
             builder.Services.AddTransient<SellerHomePage>();
             builder.Services.AddTransient<SellerProfilePage>();
             builder.Services.AddTransient<SellerListaAttivitàPage>(); 

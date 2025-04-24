@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
+             x:DataType="viewmodels:SellerSignUpVM"
+             x:Class="PUC.MVVM.Views.Seller.SellerAccess.SellerInformativaPage"
+             Title="SellerInformativaPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
+
+    <Grid RowDefinitions="auto, auto, *, auto, auto" RowSpacing="20"
+          Padding="20" VerticalOptions="Start">
+
+        <Image Source="logo.png" 
+                HeightRequest="80" 
+                HorizontalOptions="Center" 
+                Grid.Row="0"/>
+
+        <Label  Text="Informativa"
+                FontSize="Large"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center"
+                TextColor="Black" 
+                Grid.Row="1"/>
+
+        <Grid RowDefinitions="*"
+              Grid.Row="2">
+
+            <WebView  Source="{Binding UrlInformativa}"/>
+
+        </Grid>
+
+        <Grid ColumnDefinitions="Auto, *" VerticalOptions="Start" Padding="10"
+              Grid.Row="3">
+
+            <CheckBox IsChecked="{Binding IsInformativaAccepted}" 
+                      Color="#001f3d" Scale="1.5" 
+                      VerticalOptions="Center" Grid.Column="0" />
+
+            <Label Text="Accetto i termini dell'Informativa"
+                    Grid.Column="1"
+                    FontSize="14"
+                    TextColor="Black"
+                    VerticalTextAlignment="Center"
+                    HorizontalOptions="Start" />
+        </Grid>
+
+        <Button Text="REGISTRATI"
+                Command="{Binding Registrati_Command}"
+                FontSize="Medium"
+                FontAttributes="Bold"
+                BackgroundColor="#001f3d"
+                TextColor="White"
+                CornerRadius="25"
+                HorizontalOptions="Center"
+                WidthRequest="150" 
+                Grid.Row="4"/>
+
+    </Grid>
+
+</ContentPage>

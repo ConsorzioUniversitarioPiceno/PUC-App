@@ -25,5 +25,14 @@ namespace PUC.MVVM.Utilities
             }
         }
 
+        public static ImageSource ConvertBase64ToImageSource(string base64String)
+        {
+            if (string.IsNullOrEmpty(base64String))
+                return null;
+
+            byte[] imageBytes = Convert.FromBase64String(base64String);
+            return ImageSource.FromStream(() => new MemoryStream(imageBytes));
+        }
+
     }
 }

@@ -20,6 +20,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [ObservableProperty]
         private SellerM _seller;
 
+        [ObservableProperty]
+        private bool _isCategorieVisible;
+
+        [ObservableProperty]
+        private string _categorieButtonTxt = "Modifica Categoria";
+
         public SellerAttivitàVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
             navigation = cNavigation;
@@ -27,13 +33,11 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             pucPopupService = cPucPopupService;
 
             Seller = dataPool.Seller;
-
-            Load_Categories();
         }
 
         [RelayCommand] public async Task GoBack_() { await navigation.GoBack(); }
 
-        private async Task<Risposta> Load_Categories()
+        public async Task<Risposta> Load_Categories()
         {
             Risposta objRisposta = new Risposta();
             try
@@ -145,7 +149,30 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         #endregion
 
+
         #region AddAttività
+
+        public void Reset_NewAttività()
+        {
+            dataPool.Seller.NewAttività.NomeInsegna = string.Empty;
+            dataPool.Seller.NewAttività.Indirizzo = string.Empty;
+            dataPool.Seller.NewAttività.Città = string.Empty;
+            dataPool.Seller.NewAttività.Descrizione = string.Empty;
+            dataPool.Seller.NewAttività.SelectedCategoria = new CategorieM
+            {
+                NomeCategoria = string.Empty
+            };
+            dataPool.Seller.NewAttività.Telefono = string.Empty;
+            dataPool.Seller.NewAttività.Email = string.Empty;
+            dataPool.Seller.NewAttività.SitoWeb = string.Empty;
+            dataPool.Seller.NewAttività.WhatsApp = string.Empty;
+            dataPool.Seller.NewAttività.Facebook = string.Empty;
+            dataPool.Seller.NewAttività.Instagram = string.Empty;
+            dataPool.Seller.NewAttività.Logo = null;
+            dataPool.Seller.NewAttività.FotoList = null;
+
+            Seller.NewAttività = dataPool.Seller.NewAttività;
+        }
 
         [RelayCommand]
         public async Task<Risposta> UploadFoto_AddPage_(string? isLogoParam)
@@ -393,6 +420,35 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     return objRisposta;
                 }
 
+                if (string.IsNullOrWhiteSpace(Seller.NewAttività.Indirizzo))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci l'indirizzo l'Attività");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.NewAttività.Città))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci la città in cui è situata l'Attività");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.NewAttività.Descrizione))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci una descrizione per l'Attività");
+                    return objRisposta;
+                }
+
+                if (Seller.NewAttività.SelectedCategoria == null)
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Scegli una categoria per l'Attività");
+                    return objRisposta;
+                }
+                else if (string.IsNullOrWhiteSpace(Seller.NewAttività.SelectedCategoria.NomeCategoria))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Scegli una categoria per l'Attività");
+                    return objRisposta;
+                }
+
                 dataPool.Seller.NewAttività = Seller.NewAttività;
 
                 objRisposta = await dataPool.AddAttività();
@@ -427,7 +483,51 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         #endregion
 
+
         #region ModifyAttività
+
+        public async Task<Risposta> Get_Detail_Attività()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                objRisposta = await dataPool.GetDetailAttività();
+
+                if (objRisposta.Esito)
+                {
+                    Seller.SelectedAttività = dataPool.Seller.SelectedAttività;
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
+                    objRisposta.Esito = false;
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - 1.0: {ex.Message}");
+                await navigation.GoBack();
+            }
+
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public void ShowCategorie_()
+        {
+            IsCategorieVisible = !IsCategorieVisible;
+
+            if (IsCategorieVisible)
+            {
+                CategorieButtonTxt = "Annulla Modifica";
+            }
+            else
+            {
+                CategorieButtonTxt = "Modifica Categoria";
+            }
+        }
 
         [RelayCommand]
         public async Task<Risposta> UploadFoto_ModifyPage_(string? isLogoParam)
@@ -686,7 +786,40 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.NomeInsegna))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci il nome dell'Attività");
+                    return objRisposta;
+                }
 
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.Città))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci il nome dell'Attività");
+                    return objRisposta;
+                }
+
+                dataPool.Seller.SelectedAttività = Seller.SelectedAttività;
+
+                objRisposta = await dataPool.AddAttività();
+
+                if (objRisposta.Esito)
+                {
+                    await pucPopupService.ShowAlertAsync("Successo", "Punto Vendita aggiunto con successo");
+
+                    objRisposta = await dataPool.LoadAttività();
+                    if (!objRisposta.Esito)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
+                    }
+
+                    await navigation.NavigateToPage<SellerMainMenuPage>();
+
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
+                    return objRisposta;
+                }
             }
             catch (Exception ex)
             {
@@ -699,7 +832,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         #endregion
 
-
+        //finisci ConfermaModificheAttività_
+        //imposta a small i text per le selezioni in login registrazione, le 3 page di attività
     }
 }
 

@@ -33,6 +33,12 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
         [ObservableProperty]
         private bool _isPwdHidden = true;
 
+        [ObservableProperty]
+        private bool _pwdEye;
+
+        [ObservableProperty]
+        private bool _pwdEyeSlash = true;
+
         public LoginVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
             dataPool = cDataPool;
@@ -43,7 +49,21 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
         }
 
         [RelayCommand]
-        public void ShowPwd() { IsPwdHidden = !IsPwdHidden; }
+        public void ShowPwd() 
+        { 
+            IsPwdHidden = !IsPwdHidden;
+
+            if (IsPwdHidden)
+            {
+                PwdEyeSlash = true;
+                PwdEye = false;
+            }
+            else
+            {
+                PwdEyeSlash = false;
+                PwdEye = true;
+            }
+        }
 
         [RelayCommand]
         private async Task Login_()
@@ -83,7 +103,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                             else
                             {
                                 await pucPopupService.ShowAlertAsync("Attenzione", objRisposta.Errore.Messaggio);
-                                await navigation.NavigateToPage<LoginPage>();
+                                return;
                             }
 
                             break;

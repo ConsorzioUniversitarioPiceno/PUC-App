@@ -12,7 +12,7 @@ namespace PUC.MVVM.Models
     {
 
         [ObservableProperty]
-        [JsonProperty("base64")]
+        [JsonProperty("immagine")]
         private string? _base64String;
 
         [ObservableProperty]
@@ -35,3 +35,5 @@ namespace PUC.MVVM.Models
     //private string? _mediaPath;
 
 }
+
+//standardizzare i nomi nelle chiamate e risposte json noemcategoria in addinsegna e da immagine a base64 in dettaglio insegna

@@ -34,22 +34,40 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         private string _pwd1;
 
         [ObservableProperty]
+        private bool _pwdEye1;
+
+        [ObservableProperty]
+        private bool _pwdEyeSlash1 = true;
+
+        [ObservableProperty]
         private bool _isPwd1Hidden = true;
 
         [ObservableProperty]
         private string _pwd2;
 
         [ObservableProperty]
+        private bool _pwdEye2;
+
+        [ObservableProperty]
+        private bool _pwdEyeSlash2 = true;
+
+        [ObservableProperty]
         private bool _isPwd2Hidden = true;
 
         [ObservableProperty]
-        private bool _useInsegna;
+        private bool _useInsegna; 
 
         [ObservableProperty]
         private bool _isTermsAccepted;
 
         [ObservableProperty]
-        private string _urlPDFTerms;
+        private bool _isInformativaAccepted;
+
+        [ObservableProperty]
+        private string _urlTerms;
+
+        [ObservableProperty]
+        private string _urlInformativa;
 
         public SellerSignUpVM(IReCaptchaService reCaptchaService, IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
@@ -65,23 +83,46 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     Categorie = new ObservableCollection<CategorieM>()
                 }
             };
-
-            //Categorie = new ObservableCollection<CategorieM>();
-
-            Load_Terms();
-            Load_Categories();
         }
 
         [RelayCommand]
-        public void ShowPwd1() { IsPwd1Hidden = !IsPwd1Hidden; }
+        public void ShowPwd1() 
+        { 
+            IsPwd1Hidden = !IsPwd1Hidden;
+
+            if (IsPwd1Hidden)
+            {
+                PwdEyeSlash1 = true;
+                PwdEye1 = false;
+            }
+            else
+            {
+                PwdEyeSlash1 = false;
+                PwdEye1 = true;
+            }
+        }
 
         [RelayCommand]
-        public void ShowPwd2() { IsPwd2Hidden = !IsPwd2Hidden; }
+        public void ShowPwd2() 
+        { 
+            IsPwd2Hidden = !IsPwd2Hidden;
+
+            if (IsPwd2Hidden)
+            {
+                PwdEyeSlash2 = true;
+                PwdEye2 = false;
+            }
+            else
+            {
+                PwdEyeSlash2 = false;
+                PwdEye2 = true;
+            }
+        }
 
         [RelayCommand]
         public async Task PIvaUsed_GoToLogin_() { await navigation.NavigateToPage<LoginPage>(); }
 
-        private async Task Load_Terms()
+        public async Task Load_Terms()
         {
             Risposta objRisposta = new Risposta();
             try
@@ -90,7 +131,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                 if (objRisposta.Esito)
                 {
-                    UrlPDFTerms = objRisposta.Text;
+                    UrlTerms = objRisposta.Text;
                 }
                 else
                 {
@@ -104,7 +145,30 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
         }
 
-        private async Task<Risposta> Load_Categories()
+        public async Task Load_Informativa()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                objRisposta = await dataPool.GetUrlInformativa("ESERCENTE");
+
+                if (objRisposta.Esito)
+                {
+                    UrlInformativa = objRisposta.Text;
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpViewModel - 1.0: {ex.Message}");
+            }
+        }
+
+        public async Task<Risposta> Load_Categories()
         {
             Risposta objRisposta = new Risposta();
             try
@@ -279,7 +343,19 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpViewModel - 4.0: {ex.Message}");
             }
         }
-        
+
+        [RelayCommand]
+        public async Task GoTo_Informativa_()
+        {
+            if (!IsTermsAccepted)
+            {
+                await pucPopupService.ShowAlertAsync("Errore", "Devi accettare i Termini e Condizioni per proseguire");
+                return;
+            }
+
+            await navigation.NavigateToPage<SellerInformativaPage>();
+        }
+
         [RelayCommand]
         public async Task<Risposta> Registrati_()
         {
@@ -287,9 +363,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             try
             {
 
-                if (!IsTermsAccepted)
+                if (!IsInformativaAccepted)
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Devi accettare i Termini e Condizioni per proseguire");
+                    await pucPopupService.ShowAlertAsync("Errore", "Devi accettare l'Informativa per proseguire");
                     return objRisposta;
                 }
 

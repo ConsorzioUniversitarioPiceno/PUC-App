@@ -10,7 +10,7 @@
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto, auto, auto, auto"
+    <Grid RowDefinitions="auto, auto, *, auto"
           RowSpacing="20">
 
         <Border  BackgroundColor="#1A2A48" 
@@ -42,9 +42,9 @@
 
         </Border>
 
-        <Grid RowDefinitions="auto,auto" RowSpacing="5"
+        <Grid RowDefinitions="auto,auto"
               ColumnDefinitions="25*, 75*" ColumnSpacing="10"
-              Margin="0,20,0,20"
+              Margin="0,10,0,0"
               Grid.Row="1">
 
             <Image Source="store_blue_icon.png" 
@@ -52,11 +52,11 @@
 
 
             <Label Text="Gestisci i Punti Vendita" TextColor="#1A2A48"
-                   FontSize="Large" FontAttributes="Bold"
+                   FontSize="Medium" FontAttributes="Bold"
                    Grid.Row="0" Grid.Column="1"/>
 
             <Label Text="Scegli il punto vendita da gestire nell'app" TextColor="#1A2A48"
-                   FontSize="Medium"
+                   FontSize="Small"
                    Margin="0,0,20,0"
                    Grid.Row="1" Grid.Column="1"/>
 
@@ -85,8 +85,8 @@
                                     <Label.FormattedText>
                                         <FormattedString>
                                             <Span Text="{Binding NomeInsegna}" TextColor="#1A2A48" FontSize ="Medium" FontAttributes="Bold"/>
-                                            <Span Text=" - " TextColor="#1A2A48" FontSize ="Medium" FontAttributes="Bold" />
-                                            <Span Text="{Binding Città}" TextColor="#1A2A48" FontSize ="Medium" FontAttributes="Bold"/>
+                                            <Span Text=" - " TextColor="#1A2A48" FontSize ="Medium"  />
+                                            <Span Text="{Binding Città}" TextColor="#1A2A48" FontSize ="Medium" />
                                         </FormattedString>
                                     </Label.FormattedText>
 
@@ -123,28 +123,29 @@
         </ScrollView>
 
         <Border Stroke="#1A2A48" BackgroundColor="#1A2A48"
-                Margin="20,0,20,20"
-                Padding="20"
+                WidthRequest="300"
+                HorizontalOptions="Center" VerticalOptions="Center"
+                Margin="0,20,0,40" Padding="20"
                 Grid.Row="3">
 
             <Grid ColumnDefinitions="auto, *">
 
                 <Border Background="White"
                         StrokeShape="Ellipse"
-                        HeightRequest="60"
-                        WidthRequest="60"
+                        HeightRequest="50"
+                        WidthRequest="50"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
                         Grid.Column="0">
 
                     <Label Text="{x:Static icons:IconFontRegular.Plus}" TextColor="#1A2A48"
-                                   FontSize="35" FontFamily="FontAwesomeRegular" 
+                                   FontSize="Large" FontFamily="FontAwesomeRegular" 
                                    HorizontalOptions="Center" VerticalOptions="Center"/>
 
                 </Border>
 
                 <Label Text="Nuovo Punto Vendita" TextColor="White"
-                       FontSize="Large" FontAttributes="Bold"
+                       FontSize="Medium" FontAttributes="Bold"
                        HorizontalOptions="Center" VerticalOptions="Center"
                        Grid.Column="1"/>
 

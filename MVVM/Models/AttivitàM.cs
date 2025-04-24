@@ -61,10 +61,6 @@ namespace PUC.MVVM.Models
         [JsonProperty("instagram")]
         private string? _instagram;
 
-        //[ObservableProperty]
-        //[JsonProperty("")]
-        //private string? _tikTok;
-
         [ObservableProperty]
         [JsonProperty("rating")]
         private int? _rating;

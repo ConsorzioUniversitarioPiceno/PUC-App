@@ -9,4 +9,14 @@ public partial class SellerRegistrationPage : ContentPage
         InitializeComponent();
         BindingContext = viewModel;
     }
+
+    protected async override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if (BindingContext is SellerSignUpVM viewModel)
+        {
+            await viewModel.Load_Categories();
+        }
+    }
 }
