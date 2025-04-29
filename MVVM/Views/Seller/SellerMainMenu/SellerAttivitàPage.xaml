@@ -12,8 +12,8 @@
 
     <Grid  RowDefinitions="auto,*">
 
-        <Border  BackgroundColor="#1A2A48" 
-                 VerticalOptions="Start"
+        <Border  BackgroundColor="#1A2A48" Stroke="#1A2A48"
+                 Margin="-1" 
                  Grid.Row="0">
 
             <Grid  ColumnDefinitions=" auto, *"
@@ -33,7 +33,7 @@
                 </Label>
 
                 <Label   Text="MODIFICA INSEGNA" TextColor="White" 
-                         FontAttributes="Bold" FontSize ="Medium"
+                         FontAttributes="Bold" FontSize ="Small"
                          HorizontalOptions="Center"
                          VerticalOptions="Center"
                          Margin="10" 
@@ -295,7 +295,7 @@
                                             Margin="5">
 
                                         <Label Text="{x:Static icons:IconFontSolid.Xmark}" TextColor="Black"
-                                               FontSize="Large" FontFamily="FontAwesomeSolid" 
+                                               FontSize="Medium" FontFamily="FontAwesomeSolid" 
                                                HorizontalOptions="Center" VerticalOptions="Center"/>
 
 
@@ -395,7 +395,8 @@
                             Grid.Row="1">
 
                         <Entry Text="{Binding Seller.SelectedAttività.WhatsApp, Mode=TwoWay}" TextColor="#1A2A48"
-                               FontSize="Small" FontAttributes="Bold" Margin="10,0,0,0"/>
+                               FontSize="Small" FontAttributes="Bold" 
+                               Keyboard="Numeric" Margin="10,0,0,0"/>
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
@@ -418,7 +419,8 @@
                             Grid.Row="1">
 
                         <Entry Text="{Binding Seller.SelectedAttività.Telefono, Mode=TwoWay}" TextColor="#1A2A48"
-                               FontSize="Small" FontAttributes="Bold" Margin="10,0,0,0"/>
+                               FontSize="Small" FontAttributes="Bold" 
+                               Keyboard="Numeric" Margin="10,0,0,0"/>
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
@@ -451,7 +453,7 @@
 
                 </Grid>
 
-                <Image  Grid.Row="15"
+                <!--<Image  Grid.Row="15"
                         Source="visualizza_preview_seller.png"
                         WidthRequest="150" Aspect="AspectFit"
                         HorizontalOptions="Center"
@@ -461,7 +463,7 @@
                         <TapGestureRecognizer Command="{Binding VisualizzaPreview_Command}" />
                     </Image.GestureRecognizers>
                     
-                </Image>
+                </Image>-->
 
                 <Button Grid.Row="16"
                         Command="{Binding ConfermaModificheAttività_Command}"

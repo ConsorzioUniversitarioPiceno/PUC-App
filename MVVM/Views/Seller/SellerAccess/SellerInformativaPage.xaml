@@ -26,18 +26,18 @@
         <Grid RowDefinitions="*"
               Grid.Row="2">
 
-            <WebView  Source="{Binding UrlInformativa}"/>
+            <WebView  Source="{Binding Seller.Informativa.Valore}"/>
 
         </Grid>
 
         <Grid ColumnDefinitions="Auto, *" VerticalOptions="Start" Padding="10"
               Grid.Row="3">
 
-            <CheckBox IsChecked="{Binding IsInformativaAccepted}" 
+            <CheckBox IsChecked="{Binding Seller.InformativaPrivacy}" 
                       Color="#001f3d" Scale="1.5" 
                       VerticalOptions="Center" Grid.Column="0" />
 
-            <Label Text="Accetto i termini dell'Informativa"
+            <Label Text="Letto ed Approvato"
                     Grid.Column="1"
                     FontSize="14"
                     TextColor="Black"
@@ -47,7 +47,7 @@
 
         <Button Text="REGISTRATI"
                 Command="{Binding Registrati_Command}"
-                FontSize="Medium"
+                FontSize="Small"
                 FontAttributes="Bold"
                 BackgroundColor="#001f3d"
                 TextColor="White"

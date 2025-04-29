@@ -2,17 +2,16 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult" 
-             x:DataType="viewmodels:SellerHomePageVM"
+             x:DataType="viewmodels:SellerMainMenuVM"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerHomePage"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto, auto, 80*, 20*"
-          RowSpacing="10">
+    <Grid RowDefinitions="auto, auto, 80*, 20*" RowSpacing="10">
 
-        <Border  BackgroundColor="#1A2A48" 
-                 VerticalOptions="Start"
+        <Border  BackgroundColor="#1A2A48" Stroke="#1A2A48"
+                 Margin="-1"
                  Grid.Row="0">
 
             <Grid  ColumnDefinitions=" auto, *, auto, auto" ColumnSpacing="10"
@@ -104,21 +103,41 @@
               Margin="20,0,20,0"
               Grid.Row="2">
 
-            <ImageButton Source="gestione_offerte_esercente.png"
-                         Command="{Binding GoTo_GestioneOfferte_Command}"
-                         Grid.Row="0" Grid.Column="0"/>
+            <Image Source="gestione_offerte_esercente.png"
+                            Grid.Row="0" Grid.Column="0">
 
-            <ImageButton Source="invia_notifica_esercente.png"
-                         Command="{Binding GoTo_GestioneNotifiche_Command}"
-                         Grid.Row="0" Grid.Column="1"/>
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GoTo_GestioneOfferte_Command}" />
+                </Image.GestureRecognizers>
 
-            <ImageButton Source="gestione_attivita_esercente.png"
-                         Command="{Binding GoTo_GestioneInsegna_Command}"
-                         Grid.Row="1" Grid.Column="0"/>
+            </Image>
 
-            <ImageButton Source="visualizza_statistiche_esercente.png"
-                         Command="{Binding GoTo_VisualizzaStatistiche_Command}"
-                         Grid.Row="1" Grid.Column="1"/>
+            <Image Source="invia_notifica_esercente.png"
+                            Grid.Row="0" Grid.Column="1">
+
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GoTo_GestioneNotifiche_Command}" />
+                </Image.GestureRecognizers>
+
+            </Image>
+
+            <Image Source="gestione_attivita_esercente.png"
+                        Grid.Row="1" Grid.Column="0">
+
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GoTo_GestioneAttività_Command}" />
+                </Image.GestureRecognizers>
+
+            </Image>
+
+            <Image Source="visualizza_statistiche_esercente.png"
+                    Grid.Row="1" Grid.Column="1">
+
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GoTo_VisualizzaStatistiche_Command}" />
+                </Image.GestureRecognizers>
+
+            </Image>
 
 
         </Grid>

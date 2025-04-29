@@ -60,14 +60,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [ObservableProperty]
         private bool _isTermsAccepted;
 
-        [ObservableProperty]
-        private bool _isInformativaAccepted;
-
-        [ObservableProperty]
-        private string _urlTerms;
-
-        [ObservableProperty]
-        private string _urlInformativa;
 
         public SellerSignUpVM(IReCaptchaService reCaptchaService, IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
@@ -131,7 +123,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                 if (objRisposta.Esito)
                 {
-                    UrlTerms = objRisposta.Text;
+                    Seller.Regolamento = dataPool.Seller.Regolamento;
                 }
                 else
                 {
@@ -154,7 +146,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                 if (objRisposta.Esito)
                 {
-                    UrlInformativa = objRisposta.Text;
+                    Seller.Informativa = dataPool.Seller.Informativa;
                 }
                 else
                 {
@@ -280,7 +272,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 {
                     if (Pwd1.Trim() == Pwd2.Trim())
                     {
-                        Seller.Password = PasswordHasher.HashPassword(Pwd1);
+                        Seller.Password = Pwd1;
                     }
                     else
                     {
@@ -362,12 +354,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
-
-                if (!IsInformativaAccepted)
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "Devi accettare l'Informativa per proseguire");
-                    return objRisposta;
-                }
+                dataPool.Seller.Informativa = Seller.Informativa;
 
                 objRisposta = await dataPool.RegistraEsercente();
 

@@ -10,14 +10,14 @@
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto, auto, *, auto"
-          RowSpacing="20">
+    <Grid RowDefinitions="auto, auto, *, auto" RowSpacing="20">
 
-        <Border  BackgroundColor="#1A2A48" 
-                 Padding="15"
+        <Border  BackgroundColor="#1A2A48" Stroke="#1A2A48"
+                 Margin="-1"
                  Grid.Row="0">
 
-            <Grid  ColumnDefinitions=" auto, *, auto">
+            <Grid  ColumnDefinitions=" auto, *"
+                   Margin="20,15,20,15">
 
                 <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
                         FontFamily="FontAwesomeSolid"
@@ -33,8 +33,8 @@
                 </Label>
 
                 <Label   Text="GESTIONE PUNTI VENDITA " TextColor="White"
-                         FontSize ="Medium" FontAttributes="Bold"
-                         HorizontalOptions="Center"
+                         FontSize ="Small" FontAttributes="Bold"
+                         HorizontalOptions="Center" VerticalOptions="Center"
                          Margin="5" 
                          Grid.Column="1"/>
 
@@ -69,31 +69,30 @@
                     <DataTemplate x:DataType="models:AttivitàM">
                         <VerticalStackLayout>
 
-                            <Grid ColumnDefinitions="auto, *, auto"
+                            <Grid ColumnDefinitions="auto, *, auto" 
                                   Margin="20,10,20,10">
 
                                 <RadioButton IsChecked="{Binding IsSelected}"
-                                                TextColor="#1A2A48" FontSize="Medium" FontAttributes="Bold"
+                                                TextColor="#1A2A48" FontSize="Small" FontAttributes="Bold"
                                                 InputTransparent="True" 
                                                 Grid.Column="0"/>
 
                                 <Label  HorizontalOptions="Start"
 		                                VerticalOptions="Center"
-                                        LineBreakMode="TailTruncation"
 		                                Grid.Column="1">
 
                                     <Label.FormattedText>
                                         <FormattedString>
-                                            <Span Text="{Binding NomeInsegna}" TextColor="#1A2A48" FontSize ="Medium" FontAttributes="Bold"/>
-                                            <Span Text=" - " TextColor="#1A2A48" FontSize ="Medium"  />
-                                            <Span Text="{Binding Città}" TextColor="#1A2A48" FontSize ="Medium" />
+                                            <Span Text="{Binding NomeInsegna}" TextColor="#1A2A48" FontSize ="Small" FontAttributes="Bold"/>
+                                            <Span Text=" - " TextColor="#1A2A48" FontSize ="Small"  />
+                                            <Span Text="{Binding Città}" TextColor="#1A2A48" FontSize ="Small" />
                                         </FormattedString>
                                     </Label.FormattedText>
 
                                 </Label>
 
                                 <Label Text="{x:Static icons:IconFontRegular.TrashCan}" TextColor="#1A2A48"
-                                       FontSize="Title" FontFamily="FontAwesomeRegular" 
+                                       FontSize="Medium" FontFamily="FontAwesomeRegular" 
                                        HorizontalOptions="Center" VerticalOptions="Center"
                                        Grid.Column="2">
 
@@ -123,12 +122,11 @@
         </ScrollView>
 
         <Border Stroke="#1A2A48" BackgroundColor="#1A2A48"
-                WidthRequest="300"
                 HorizontalOptions="Center" VerticalOptions="Center"
                 Margin="0,20,0,40" Padding="20"
                 Grid.Row="3">
 
-            <Grid ColumnDefinitions="auto, *">
+            <Grid ColumnDefinitions="auto, *" ColumnSpacing="20">
 
                 <Border Background="White"
                         StrokeShape="Ellipse"
@@ -145,8 +143,8 @@
                 </Border>
 
                 <Label Text="Nuovo Punto Vendita" TextColor="White"
-                       FontSize="Medium" FontAttributes="Bold"
-                       HorizontalOptions="Center" VerticalOptions="Center"
+                       FontSize="Small" FontAttributes="Bold"
+                       VerticalOptions="Center"
                        Grid.Column="1"/>
 
             </Grid>

@@ -16,7 +16,6 @@ namespace PUC.MVVM.Services
         SellerM Seller { get; set; }
         EnteM Ente { get; set; }
         StudenteM Studente { get; set; }
-        RegolamentoM Regolamento { get; set; }
 
     #region Shared Methods
         Task<Risposta> Login(UtenteM utente);
@@ -27,15 +26,17 @@ namespace PUC.MVVM.Services
 
         #region Seller Methods
 
-        Task<Risposta> LoadSeller();
+        Task<Risposta> LoadSeller(); 
+        Task<Risposta> ModifySeller();
         Task<Risposta> LoadCategories(bool isSignUp);
         Task<Risposta> CercaEsercente(string partitaIva);
         Task<Risposta> GetUrlRegolamento(string tipoAccount);
         Task<Risposta> GetUrlInformativa(string tipoAccount);
         Task<Risposta> RegistraEsercente();
         Task<Risposta> LoadAttività();
-        Task<Risposta> AddAttività();
         Task<Risposta> GetDetailAttività();
+        Task<Risposta> AddAttività();
+        Task<Risposta> ModifyAttività();
         Task<Risposta> DeleteAttività(AttivitàM deletableAttività);
 
     #endregion

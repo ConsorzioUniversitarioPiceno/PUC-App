@@ -9,4 +9,19 @@ public partial class SellerMainMenuPage : ContentPage
 		InitializeComponent();
         BindingContext = viewModel;
     }
+
+    protected async override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if (BindingContext is SellerMainMenuVM viewModel)
+        {
+            await viewModel.InitializeCurrentPageAsync();
+        }
+    }
+
+    protected override bool OnBackButtonPressed()
+    {
+        return true;
+    }
 }

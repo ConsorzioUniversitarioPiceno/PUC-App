@@ -80,8 +80,10 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
 
                 IsPwdHidden = true;
 
-                Utente.Password = PasswordHasher.HashPassword(Utente.Password);
                 Utente.TokenFMC = await TokenGenerator.GenerateToken();
+
+                await SecureStorage.SetAsync("pucFCMToken", Utente.TokenFMC);
+                await SecureStorage.SetAsync("pucUsername", Utente.Username);
 
                 objRisposta = await dataPool.Login(Utente);
 
@@ -102,6 +104,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                             }
                             else
                             {
+                                Utente.Password = string.Empty;
                                 await pucPopupService.ShowAlertAsync("Attenzione", objRisposta.Errore.Messaggio);
                                 return;
                             }

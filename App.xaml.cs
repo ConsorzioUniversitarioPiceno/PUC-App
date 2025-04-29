@@ -1,4 +1,5 @@
-﻿using PUC.MVVM.Views.SharedView;
+﻿using PUC.MVVM.Views.Seller.SellerMainMenu;
+using PUC.MVVM.Views.SharedView;
 
 namespace PUC
 {
@@ -9,7 +10,7 @@ namespace PUC
             InitializeComponent();
 
             var mainPage = serviceProvider.GetRequiredService<SplashScreen>();
-            //var mainPage = serviceProvider.GetRequiredService<>();
+            //var mainPage = serviceProvider.GetRequiredService<SplashScreen>();
             MainPage = mainPage;
             
         }

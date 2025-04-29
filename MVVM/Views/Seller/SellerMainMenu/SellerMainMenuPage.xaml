@@ -15,7 +15,7 @@
 
         <Grid Grid.Row="1" 
               ColumnDefinitions="19*,19*,24*,19*,19*"
-              Padding="0,10,5,5"
+              Padding="0,5,0,5"
               BackgroundColor="White">
 
             <Border Grid.Column="0"
@@ -25,16 +25,16 @@
                     HorizontalOptions="Center"
                     VerticalOptions="Center">
                 
-                <Grid RowDefinitions="Auto,Auto" RowSpacing="5">
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
 
-                    <Label Text="{ x:Static icons:IconFontSolid.House }" TextColor="#001f3d"
+                    <Label Text="{ x:Static icons:IconFontSolid.House }" TextColor="{Binding HomeIconColor}"
                            FontFamily="FontAwesomeSolid"
                            FontSize="Large"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
                            Grid.Row="0"/>
 
-                    <Label Text="Home" TextColor="#001f3d"
+                    <Label Text="Home" TextColor="{Binding HomeIconColor}"
                            FontSize="Caption"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
@@ -54,16 +54,16 @@
                     HorizontalOptions="Center"
                     VerticalOptions="Center">
 
-                <Grid RowDefinitions="Auto,Auto" RowSpacing="5">
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
 
-                    <Label Text="{ x:Static icons:IconFontSolid.Tags }" TextColor="#001f3d"
+                    <Label Text="{ x:Static icons:IconFontSolid.Tags }" TextColor="{Binding OfferteIconColor}"
                            FontFamily="FontAwesomeSolid"
                            FontSize="Large"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
                            Grid.Row="0"/>
 
-                    <Label Text="Offerte" TextColor="#001f3d"
+                    <Label Text="Offerte" TextColor="{Binding OfferteIconColor}"
                            FontSize="Caption"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
@@ -84,9 +84,9 @@
                     VerticalOptions="Center"
                      Margin="0,-40,0,0">
 
-                <Grid RowDefinitions="Auto,Auto" RowSpacing="5">
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
 
-                    <Border BackgroundColor="#001f3d"
+                    <Border BackgroundColor="{Binding QrCodeIconColor}"
                             Padding="10"
                             HeightRequest="60"
                             WidthRequest="60"
@@ -105,7 +105,7 @@
 
                     </Border>
 
-                    <Label Text="Qr Code" TextColor="#001f3d"
+                    <Label Text="Qr Code" TextColor="{Binding QrCodeIconColor}"
                            FontSize="Caption"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
@@ -125,16 +125,16 @@
                     HorizontalOptions="Center"
                     VerticalOptions="Center">
 
-                <Grid RowDefinitions="Auto,Auto" RowSpacing="5">
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
 
-                    <Label Text="{ x:Static icons:IconFontSolid.Bullhorn }" TextColor="#001f3d"
+                    <Label Text="{ x:Static icons:IconFontSolid.Bullhorn }" TextColor="{Binding NotificheIconColor}"
                            FontFamily="FontAwesomeSolid"
                            FontSize="Large"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
                            Grid.Row="0"/>
 
-                    <Label Text="Notifiche" TextColor="#001f3d"
+                    <Label Text="Notifiche" TextColor="{Binding NotificheIconColor}"
                            FontSize="Caption"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
@@ -154,16 +154,16 @@
                     HorizontalOptions="Center"
                     VerticalOptions="Center">
 
-                <Grid RowDefinitions="Auto,Auto" RowSpacing="5">
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
 
-                    <Label Text="{ x:Static icons:IconFontSolid.ChartSimple }" TextColor="#001f3d"
+                    <Label Text="{ x:Static icons:IconFontSolid.ChartSimple }" TextColor="{Binding StatisticheIconColor}"
                            FontFamily="FontAwesomeSolid"
                            FontSize="Large"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
                            Grid.Row="0"/>
 
-                    <Label Text="Statistiche" TextColor="#001f3d"
+                    <Label Text="Statistiche" TextColor="{Binding StatisticheIconColor}"
                            FontSize="Caption"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"

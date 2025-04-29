@@ -39,13 +39,7 @@ namespace PUC.MVVM.Services
         private EnteM _ente;
 
         [ObservableProperty]
-        private StudenteM _studente; 
-
-        [ObservableProperty]
-        private RegolamentoM _regolamento;
-
-        [ObservableProperty]
-        private InformativaM _informativa;
+        private StudenteM _studente;
 
 
 
@@ -76,16 +70,17 @@ namespace PUC.MVVM.Services
                     },
                     FotoList = new ObservableCollection<MediaM>()
                 },
-                //AttivitàList = new ObservableCollection<AttivitàM>()
+                Regolamento = new RegolamentoM(),
+                Informativa = new InformativaM(),
             };
 
             Attività = new AttivitàM();
+
             Ente = new EnteM();
-            Regolamento = new RegolamentoM();
             Studente = new StudenteM();
         }
 
-    #region Shared Methods
+        #region Shared Methods
 
         public async Task<Risposta> Login(UtenteM utente)
         {
@@ -184,7 +179,6 @@ namespace PUC.MVVM.Services
             }
         }
 
-
         public async Task<Risposta> Logout()
         {
             Risposta objRisposta = new Risposta();
@@ -225,7 +219,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/logout";
+                    string url = $"{Constants.BaseUrl}/api/logout?token={Utente.TokenFMC}";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -250,40 +244,151 @@ namespace PUC.MVVM.Services
         #endregion
 
         #region Seller 
+
         public async Task<Risposta> LoadSeller()
         {
             Risposta objRisposta = new Risposta();
 
             try
             {
-                string url = $"{Constants.BaseUrl}/api/esercenti/ListaCategoriaEsCom";
+                objRisposta = await ExecuteRequest();
 
-                using (HttpClient client = new HttpClient())
+                if (objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
                 {
-                    HttpResponseMessage response = await client.GetAsync(url);
-                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
 
-                    if (objRisposta.Esito)
+                    if (refreshResponse.Esito)
                     {
-                        var tempSeller = JsonConvert.DeserializeObject<SellerM>(objRisposta.Text);
-
-                        if(tempSeller != null)
-                        {
-                            Seller.Username = tempSeller.Username;
-                            Seller.RagioneSociale = tempSeller.RagioneSociale;
-                            Seller.Indirizzo = tempSeller.Indirizzo;
-                            Seller.Provincia = tempSeller.Provincia;
-                            Seller.Cap = tempSeller.Cap;
-                        }
+                        objRisposta = await ExecuteRequest();
                     }
-
-                    return objRisposta;
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore = refreshResponse.Errore;
+                    }
                 }
+
+                return objRisposta;
             }
             catch (Exception ex)
             {
+                // Gestione delle eccezioni
                 objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("LoadCategories", "1.0", ex.Message);
+                objRisposta.Errore = new Errore("LoadAttività", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/insegne/escom-anagrafica";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            var tempSeller = JsonConvert.DeserializeObject<SellerM>(objRisposta.Text);
+
+                            if (tempSeller != null)
+                            {
+                                Seller.Città = tempSeller.Città;
+                                Seller.RagioneSociale = tempSeller.RagioneSociale;
+                                Seller.Indirizzo = tempSeller.Indirizzo;
+                                Seller.Provincia = tempSeller.Provincia;
+                                Seller.Cap = tempSeller.Cap;
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("LoadCategories", "1.0", ex.Message);
+
+                }
+
+                return objRisposta;
+            }
+
+        }
+
+        public async Task<Risposta> ModifySeller()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore = refreshResponse.Errore;
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("AddAttività", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    var requestBody = new
+                    {
+                        password = string.IsNullOrEmpty(Seller.Password) ? null : Seller.Password,
+                        citta = Seller.Città,
+                        indirizzo = Seller.Indirizzo,
+                        provincia = Seller.Provincia,
+                        cap = Seller.Cap
+                    };
+
+                    string url = $"{Constants.BaseUrl}/api/insegne/modifica-anagrafica";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        // Serializzazione del body della richiesta in formato JSON
+                        string jsonBody = JsonConvert.SerializeObject(requestBody);
+                        HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+                        // Invio della richiesta POST
+                        HttpResponseMessage response = await client.PostAsync(url, content);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("AddAttività", "1.0", ex.Message);
+                }
 
                 return objRisposta;
             }
@@ -346,10 +451,7 @@ namespace PUC.MVVM.Services
                     {
                         var tempSeller = JsonConvert.DeserializeObject<SellerM>(objRisposta.Text);
 
-                        Seller.SelectedAttività.SelectedCategoria = new CategorieM
-                        {
-                            NomeCategoria = string.Empty
-                        };
+                        Seller.SelectedAttività.SelectedCategoria = null;
                         Seller.SelectedAttività.NomeInsegna = string.Empty;
                         Seller.Promoter = string.Empty;
 
@@ -400,8 +502,7 @@ namespace PUC.MVVM.Services
 
                     if (objRisposta.Esito)
                     {
-                        Regolamento = JsonConvert.DeserializeObject<RegolamentoM>(objRisposta.Text);
-                        objRisposta.Text = Regolamento.Valore;
+                        Seller.Regolamento = JsonConvert.DeserializeObject<RegolamentoM>(objRisposta.Text);
                     }
 
                     return objRisposta;
@@ -431,8 +532,7 @@ namespace PUC.MVVM.Services
 
                     if (objRisposta.Esito)
                     {
-                        Informativa = JsonConvert.DeserializeObject<InformativaM>(objRisposta.Text);
-                        objRisposta.Text = Informativa.Valore;
+                        Seller.Informativa = JsonConvert.DeserializeObject<InformativaM>(objRisposta.Text);
                     }
 
                     return objRisposta;
@@ -455,6 +555,7 @@ namespace PUC.MVVM.Services
             {
                 var requestBody = new
                 {
+                    informativaPrivacy = Seller.InformativaPrivacy,
                     username = Seller.Username,
                     hashPassword = Seller.Password,
                     partitaIva = Seller.PartitaIva,
@@ -582,12 +683,25 @@ namespace PUC.MVVM.Services
                         // Imposta Seller.SelectedAttività
                         Seller.SelectedAttività = selectedAttivita;
                     }
+                    else
+                    {
+                        // Se selectedAttivita è null ergo l'id dell'insegna non corrisponde con nessun id della lista, prendi il primo elemento di Seller.AttivitàList
+                        if (Seller.AttivitàList.Any())
+                        {
+                            Seller.AttivitàList.First().IsSelected = true;
+                            Seller.SelectedAttività = Seller.AttivitàList.First();
+
+                            // Salva il suo IdInsegna come "idselectedattivita" nello SecureStorage
+                            await SecureStorage.SetAsync("pucIdSelectedAttivita", Seller.SelectedAttività.IdInsegna);
+                        }
+                    }
                 }
                 else
                 {
                     // Se non esiste "idselectedattivita", prendi il primo elemento di Seller.AttivitàList
                     if (Seller.AttivitàList.Any())
                     {
+                        Seller.AttivitàList.First().IsSelected = true;
                         Seller.SelectedAttività = Seller.AttivitàList.First();
 
                         // Salva il suo IdInsegna come "idselectedattivita" nello SecureStorage
@@ -666,7 +780,7 @@ namespace PUC.MVVM.Services
                                         {
                                             Base64String = (string)fotoJson["immagine"],
                                             IsLogo = (bool)fotoJson["isLogo"],
-                                            FileName = $"image_{fotoJson["id"]}",
+                                            FileName = $"image_{fotoJson["id"]}.{fotoJson["estensione"]}",
                                             ImageFile = Base64Converter.ConvertBase64ToImageSource((string)fotoJson["immagine"])
                                         };
 
@@ -749,27 +863,120 @@ namespace PUC.MVVM.Services
                         telefono = string.IsNullOrEmpty(Seller.NewAttività.Telefono) ? string.Empty : Seller.NewAttività.Telefono,
                         whatsapp = string.IsNullOrEmpty(Seller.NewAttività.WhatsApp) ? string.Empty : Seller.NewAttività.WhatsApp,
                         descrizione = Seller.NewAttività.Descrizione,
-                        nome_categoria =  Seller.NewAttività.SelectedCategoria.NomeCategoria,
+                        nome_categoria = Seller.NewAttività.SelectedCategoria.NomeCategoria,
                         email = string.IsNullOrEmpty(Seller.NewAttività.Email) ? string.Empty : Seller.NewAttività.Email,
                         instagram = string.IsNullOrEmpty(Seller.NewAttività.Instagram) ? string.Empty : Seller.NewAttività.Instagram,
                         citta = Seller.NewAttività.Città,
                         indirizzo = Seller.NewAttività.Indirizzo,
                         logo = Seller.NewAttività.Logo != null ? new
                         {
-                            base64 = Seller.NewAttività.Logo.Base64String,
+                            immagine = Seller.NewAttività.Logo.Base64String,
                             isLogo = Seller.NewAttività.Logo.IsLogo,
                             nome = Seller.NewAttività.Logo.FileName
                         } : null,
-                        foto = Seller.NewAttività.FotoList?.Select(foto => new
+                        foto = Seller.NewAttività.FotoList != null && Seller.NewAttività.FotoList.Any() ? Seller.NewAttività.FotoList.Select(foto => new
                         {
-                            base64 = foto.Base64String,
+                            immagine = foto.Base64String,
                             isLogo = foto.IsLogo,
                             nome = foto.FileName
                         }).ToList()
-
+                       : null
                     };
 
                     string url = $"{Constants.BaseUrl}/api/insegne/aggiungi_insegna";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        // Serializzazione del body della richiesta in formato JSON
+                        string jsonBody = JsonConvert.SerializeObject(requestBody);
+                        HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+                        // Invio della richiesta POST
+                        HttpResponseMessage response = await client.PostAsync(url, content);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("AddAttività", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> ModifyAttività()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore = refreshResponse.Errore;
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("AddAttività", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    var requestBody = new
+                    {
+                        id = Seller.SelectedAttività.IdInsegna,
+                        nomeInsegna = Seller.SelectedAttività.NomeInsegna,
+                        sitoWeb = Seller.SelectedAttività.SitoWeb,
+                        facebook = Seller.SelectedAttività.Facebook,
+                        telefono = Seller.SelectedAttività.Telefono,
+                        whatsapp = Seller.SelectedAttività.WhatsApp,
+                        descrizione = Seller.SelectedAttività.Descrizione,
+                        nome_categoria = Seller.SelectedAttività.SelectedCategoria?.NomeCategoria,
+                        email = Seller.SelectedAttività.Email,
+                        instagram = Seller.SelectedAttività.Instagram,
+                        citta = Seller.SelectedAttività.Città,
+                        indirizzo = Seller.SelectedAttività.Indirizzo,
+                        logo = Seller.SelectedAttività.Logo != null ? new
+                        {
+                            immagine = Seller.SelectedAttività.Logo.Base64String,
+                            isLogo = Seller.SelectedAttività.Logo.IsLogo,
+                            nome = Seller.SelectedAttività.Logo.FileName
+                        } : null,
+                        foto = Seller.SelectedAttività.FotoList?.Select(foto => new
+                        {
+                            immagine = foto.Base64String,
+                            isLogo = foto.IsLogo,
+                            nome = foto.FileName
+                        }).ToList()
+                    };
+
+                    string url = $"{Constants.BaseUrl}/api/insegne/modifica-insegna";
 
                     using (HttpClient client = new HttpClient())
                     {

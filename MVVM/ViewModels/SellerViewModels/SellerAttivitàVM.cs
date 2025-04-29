@@ -158,10 +158,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             dataPool.Seller.NewAttività.Indirizzo = string.Empty;
             dataPool.Seller.NewAttività.Città = string.Empty;
             dataPool.Seller.NewAttività.Descrizione = string.Empty;
-            dataPool.Seller.NewAttività.SelectedCategoria = new CategorieM
-            {
-                NomeCategoria = string.Empty
-            };
+            dataPool.Seller.NewAttività.SelectedCategoria = null;
             dataPool.Seller.NewAttività.Telefono = string.Empty;
             dataPool.Seller.NewAttività.Email = string.Empty;
             dataPool.Seller.NewAttività.SitoWeb = string.Empty;
@@ -526,6 +523,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             else
             {
                 CategorieButtonTxt = "Modifica Categoria";
+                Seller.SelectedAttività.SelectedCategoria = null;
             }
         }
 
@@ -792,19 +790,31 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     return objRisposta;
                 }
 
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.Indirizzo))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci l'indirizzo l'Attività");
+                    return objRisposta;
+                }
+
                 if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.Città))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci il nome dell'Attività");
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci la città in cui è situata l'Attività");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.Descrizione))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci una descrizione per l'Attività");
                     return objRisposta;
                 }
 
                 dataPool.Seller.SelectedAttività = Seller.SelectedAttività;
 
-                objRisposta = await dataPool.AddAttività();
+                objRisposta = await dataPool.ModifyAttività();
 
                 if (objRisposta.Esito)
                 {
-                    await pucPopupService.ShowAlertAsync("Successo", "Punto Vendita aggiunto con successo");
+                    await pucPopupService.ShowAlertAsync("Successo", "Punto Vendita modificato con successo");
 
                     objRisposta = await dataPool.LoadAttività();
                     if (!objRisposta.Esito)
@@ -832,8 +842,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         #endregion
 
-        //finisci ConfermaModificheAttività_
-        //imposta a small i text per le selezioni in login registrazione, le 3 page di attività
+        //vedi ste cazzo di foto
+
     }
 }
 

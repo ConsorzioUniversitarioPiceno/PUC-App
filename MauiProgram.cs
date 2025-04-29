@@ -152,7 +152,6 @@ namespace PUC
             //Seller
             builder.Services.AddTransient<SellerSignUpVM>();
             builder.Services.AddTransient<SellerMainMenuVM>();
-            builder.Services.AddTransient<SellerHomePageVM>();
             builder.Services.AddTransient<SellerProfileVM>();
             builder.Services.AddTransient<SellerAttivitàVM>();
             //Ente

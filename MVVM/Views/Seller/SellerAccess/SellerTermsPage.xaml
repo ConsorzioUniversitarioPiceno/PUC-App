@@ -26,7 +26,7 @@
         <Grid RowDefinitions="*"
               Grid.Row="2">
 
-            <WebView  Source="{Binding UrlTerms}"/>
+            <WebView  Source="{Binding Seller.Regolamento.Valore}"/>
                 
         </Grid>
 
@@ -45,9 +45,9 @@
                     HorizontalOptions="Start" />
         </Grid>
 
-        <Button Text="CONTINUA"
+        <Button Text="Continua"
                 Command="{Binding GoTo_Informativa_Command}"
-                FontSize="Medium"
+                FontSize="Small"
                 FontAttributes="Bold"
                 BackgroundColor="#001f3d"
                 TextColor="White"

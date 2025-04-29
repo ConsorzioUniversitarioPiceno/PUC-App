@@ -12,8 +12,8 @@
 
     <Grid  RowDefinitions="auto,*">
 
-        <Border  BackgroundColor="#1A2A48" 
-                 VerticalOptions="Start"
+        <Border  BackgroundColor="#1A2A48" Stroke="#1A2A48"
+                 Margin="-1"
                  Grid.Row="0">
 
             <Grid  ColumnDefinitions=" auto, *"
@@ -33,9 +33,8 @@
                 </Label>
 
                 <Label   Text="AGGIUNGI INSEGNA" TextColor="White" 
-                         FontAttributes="Bold" FontSize ="Medium"
-                         HorizontalOptions="Center"
-                         VerticalOptions="Center"
+                         FontAttributes="Bold" FontSize ="Small"
+                         HorizontalOptions="Center" VerticalOptions="Center"
                          Margin="10" 
                          Grid.Column="1"/>
 
@@ -259,7 +258,7 @@
                                             Margin="5">
 
                                         <Label Text="{x:Static icons:IconFontSolid.Xmark}" TextColor="Black"
-                                               FontSize="Large" FontFamily="FontAwesomeSolid" 
+                                               FontSize="Small" FontFamily="FontAwesomeSolid" 
                                                HorizontalOptions="Center" VerticalOptions="Center"/>
 
 
@@ -432,7 +431,7 @@
 
                         <Picker Title="Scegli una categoria" TitleColor="#001f3d"
                                 TextColor="#001f3d"
-                                FontSize="Medium" FontAttributes="Bold"
+                                FontSize="Small" FontAttributes="Bold"
                                 HorizontalOptions="Center" HorizontalTextAlignment="Center" VerticalOptions="Center"
                                 BackgroundColor="Transparent" 
                                 SelectedItem="{Binding Seller.NewAttività.SelectedCategoria}"
@@ -449,7 +448,7 @@
                         Command="{Binding Add_Attività_Command}"
                         Text="Aggiungi"
                         FontAttributes="Bold"
-                        FontSize="Medium"
+                        FontSize="Small"
                         BackgroundColor="#001f3d"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"

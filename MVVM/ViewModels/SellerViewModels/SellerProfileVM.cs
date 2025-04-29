@@ -20,10 +20,19 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         private SellerM _seller;
 
         [ObservableProperty]
+        private UtenteM _utente;
+
+        [ObservableProperty]
         private bool _isPwdVisible;
 
         [ObservableProperty]
         private string _pwdButtonTxt = "Modifica Password";
+
+        [ObservableProperty]
+        private string _pwd1;
+
+        [ObservableProperty]
+        private string _pwd2;
 
         public SellerProfileVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
@@ -32,6 +41,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             pucPopupService = cPucPopupService;
 
             Seller = dataPool.Seller;
+            Utente = dataPool.Utente;
         }
 
         [RelayCommand] public async Task GoBack_() { await navigation.GoBack(); }
@@ -44,6 +54,10 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             if (IsPwdVisible)
             {
                 PwdButtonTxt = "Annulla Modifica";
+
+                Pwd1 = string.Empty;
+                Pwd2 = string.Empty;
+
             }
             else
             {
@@ -56,18 +70,18 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
-                //objRisposta = await dataPool.LoadSeller();
+                objRisposta = await dataPool.LoadSeller();
 
-                //if (objRisposta.Esito)
-                //{
-                //    Seller = dataPool.Seller;
-                //}
-                //else
-                //{
-                //    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
-                //    objRisposta.Esito = false;
-                //    await navigation.GoBack();
-                //}
+                if (objRisposta.Esito)
+                {
+                    Seller = dataPool.Seller;
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
+                    objRisposta.Esito = false;
+                    await navigation.GoBack();
+                }
 
                 return objRisposta;
             }
@@ -81,6 +95,76 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         [RelayCommand]
+        public async Task<Risposta> Modify_Profile_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                if (IsPwdVisible)
+                {
+                    if (string.IsNullOrWhiteSpace(Pwd1))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Inserisci la Password");
+                        return objRisposta;
+                    }
+
+                    if (Pwd1.Length >= 8)
+                    {
+                        if (Pwd1.Trim() == Pwd2.Trim())
+                        {
+                            Seller.Password = Pwd1;
+                        }
+                        else
+                        {
+                            await pucPopupService.ShowAlertAsync("Errore", "Le password non corrispondono.");
+                            return objRisposta;
+                        }
+                    }
+                    else
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "La password deve essere di almeno 8 caratteri.");
+                        return objRisposta;
+                    }
+
+                    dataPool.Seller.Password = Pwd1;
+                }
+
+                dataPool.Seller.Città = Seller.Città;
+                dataPool.Seller.Indirizzo = Seller.Indirizzo;
+                dataPool.Seller.Provincia = Seller.Provincia;
+                dataPool.Seller.Cap = Seller.Cap;
+
+                objRisposta = await dataPool.ModifySeller();
+
+                if (objRisposta.Esito)
+                {
+                    await pucPopupService.ShowAlertAsync("Successo", "Profilo aggiornato con successo");
+
+                    objRisposta = await dataPool.LoadAttività();
+                    if (!objRisposta.Esito)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
+                    }
+
+                    await navigation.NavigateToPage<SellerMainMenuPage>();
+
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
+                    return objRisposta;
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - 1.0: {ex.Message}");
+            }
+
+            return objRisposta;
+        }
+
+        [RelayCommand]
         public async Task<Risposta> Logout_()
         {
             Risposta objRisposta = new Risposta();
@@ -91,6 +175,14 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 if (objRisposta.Esito)
                 {
                     dataPool.Seller = new();
+                    dataPool.Utente = new();
+
+                    await SecureStorage.SetAsync("pucTipoAccount", string.Empty);
+                    await SecureStorage.SetAsync("pucAuthToken", string.Empty);
+                    await SecureStorage.SetAsync("pucRefreshToken", string.Empty);
+                    await SecureStorage.SetAsync("pucFCMToken", string.Empty);
+                    await SecureStorage.SetAsync("pucUsername", string.Empty);
+
                     await navigation.NavigateToPage<LoginPage>();
                 }
                 else
@@ -112,5 +204,3 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
     }
 }
-// manca l'endpoit per ricevere le info
-// testare il logout

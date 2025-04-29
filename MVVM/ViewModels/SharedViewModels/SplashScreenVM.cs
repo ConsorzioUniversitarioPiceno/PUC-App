@@ -38,13 +38,15 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
             Utente.TipoAccount = await SecureStorage.GetAsync("pucTipoAccount") ?? string.Empty;
             Utente.AuthToken = await SecureStorage.GetAsync("pucAuthToken") ?? string.Empty;
             Utente.RefreshToken = await SecureStorage.GetAsync("pucRefreshToken") ?? string.Empty;
+            Utente.TokenFMC = await SecureStorage.GetAsync("pucFCMToken") ?? string.Empty;
+            Utente.Username = await SecureStorage.GetAsync("pucUsername") ?? string.Empty;
 
             await Task.Delay(1500).ContinueWith(t =>
             {
                 MainThread.InvokeOnMainThreadAsync(async () =>
                 {
 
-                    if (string.IsNullOrEmpty(Utente.AuthToken) || string.IsNullOrEmpty(Utente.RefreshToken) || string.IsNullOrEmpty(Utente.TipoAccount))
+                    if (string.IsNullOrEmpty(Utente.AuthToken) || string.IsNullOrEmpty(Utente.RefreshToken) || string.IsNullOrEmpty(Utente.TipoAccount) || string.IsNullOrEmpty(Utente.TokenFMC) || string.IsNullOrEmpty(Utente.Username))
                     {
                         await navigation.NavigateToPage<LoginPage>();
                     }
@@ -65,6 +67,13 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                                     else
                                     {
                                         await pucPopupService.ShowAlertAsync("Attenzione", objRisposta.Errore.Messaggio);
+
+                                        await SecureStorage.SetAsync("pucTipoAccount", string.Empty);
+                                        await SecureStorage.SetAsync("pucAuthToken", string.Empty);
+                                        await SecureStorage.SetAsync("pucRefreshToken", string.Empty);
+                                        await SecureStorage.SetAsync("pucFCMToken", string.Empty);
+                                        await SecureStorage.SetAsync("pucUsername", string.Empty);
+
                                         await navigation.NavigateToPage<LoginPage>();
                                     }
                                         break;
