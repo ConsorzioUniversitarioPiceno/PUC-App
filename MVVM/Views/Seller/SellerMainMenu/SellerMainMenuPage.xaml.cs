@@ -16,7 +16,8 @@ public partial class SellerMainMenuPage : ContentPage
 
         if (BindingContext is SellerMainMenuVM viewModel)
         {
-            await viewModel.InitializeCurrentPageAsync();
+            //await viewModel.Load_Offerte();
+            await viewModel.InitializeMainMenu();
         }
     }
 

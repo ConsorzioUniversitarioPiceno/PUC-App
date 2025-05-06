@@ -171,6 +171,7 @@ namespace PUC
             builder.Services.AddTransient<SplashScreen>();
             builder.Services.AddTransient<UserRoleSelectionPage>();
             builder.Services.AddTransient<LoginPage>();
+            builder.Services.AddTransient<RecuperoPasswordPopup>(); 
 
             //Seller Views
             builder.Services.AddTransient<SellerRegistrationPage>();
@@ -180,8 +181,9 @@ namespace PUC
             builder.Services.AddTransient<SellerProfilePage>();
             builder.Services.AddTransient<SellerListaAttivitàPage>(); 
             builder.Services.AddTransient<SellerAddAttivitàPage>();
-            builder.Services.AddTransient<SellerOffertePage>();
+            builder.Services.AddTransient<SellerOffertePage>(); 
             builder.Services.AddTransient<SellerAddOffertaPage>();
+            builder.Services.AddTransient<SellerOffertaDetailPage>();
             builder.Services.AddTransient<SellerNotifichePage>();
             builder.Services.AddTransient<SellerAddNotificaPage>();
             builder.Services.AddTransient<SellerQRCodePage>();

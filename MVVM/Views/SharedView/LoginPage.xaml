@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SharedViewModels"
              xmlns:icons="clr-namespace:PUC.CustomResult"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SharedViewModels"
              x:DataType="viewmodels:LoginVM"
              x:Class="PUC.MVVM.Views.SharedView.LoginPage"
              Title="LoginPage"
@@ -12,7 +12,7 @@
     <ScrollView>
         
         <Grid  RowDefinitions=" auto, auto, auto"
-               RowSpacing="20"
+               RowSpacing="30"
                Margin="20,20,20,0">
 
 
@@ -154,25 +154,31 @@
                        Grid.Row="2">
                 
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding Crea_AccountCommand}" />
+                        <TapGestureRecognizer Command="{Binding Crea_Account_Command}" />
                     </Label.GestureRecognizers>
                 </Label>
 
-                <Label   Text="Hai dimenticato le tue credenziali?" TextColor="Black" TextDecorations="Underline" 
+                <Label   Text="Password dimenticata?" TextColor="Black" TextDecorations="Underline" 
                          FontAttributes="Bold" FontSize="Small"
                          HorizontalOptions="Center" VerticalOptions="Center"
                          HorizontalTextAlignment="Center"
-                         Grid.Row="3"/>
+                         Grid.Row="3">
 
-                <Image  Source="logo_carisap.png" Aspect="AspectFit"
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding Show_RecuperaPWD_Command}" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <Image  Source="logo_carisap.png" 
+                        MaximumWidthRequest="250" Aspect="AspectFit"
                         HorizontalOptions="Center" VerticalOptions="Start"
-                        Margin="20,40,20,0"
+                        Margin="20,60,20,0"
                         Grid.Row="4"/>
+                
             </Grid>
 
         </Grid>
         
     </ScrollView>
     
-
 </ContentPage>

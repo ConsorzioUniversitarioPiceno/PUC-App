@@ -2,8 +2,9 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult" 
-             x:DataType="viewmodels:SellerMainMenuVM"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
+             xmlns:page="clr-namespace:PUC.MVVM.Views.Seller.SellerMainMenu"
+             x:DataType="viewmodels:SellerMainMenuVM"
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerHomePage"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
@@ -107,7 +108,7 @@
                             Grid.Row="0" Grid.Column="0">
 
                 <Image.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding GoTo_GestioneOfferte_Command}" />
+                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:SellerMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="SellerOfferte" />
                 </Image.GestureRecognizers>
 
             </Image>
@@ -116,7 +117,7 @@
                             Grid.Row="0" Grid.Column="1">
 
                 <Image.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding GoTo_GestioneNotifiche_Command}" />
+                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:SellerMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="SellerNotifiche" />
                 </Image.GestureRecognizers>
 
             </Image>
@@ -134,7 +135,7 @@
                     Grid.Row="1" Grid.Column="1">
 
                 <Image.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding GoTo_VisualizzaStatistiche_Command}" />
+                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:SellerMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="SellerStatistiche" />
                 </Image.GestureRecognizers>
 
             </Image>

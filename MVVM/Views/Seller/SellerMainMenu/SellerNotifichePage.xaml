@@ -15,44 +15,22 @@
                  VerticalOptions="Start"
                  Grid.Row="0">
 
-            <Grid  ColumnDefinitions=" auto, *, auto"
+            <Grid  ColumnDefinitions="*, auto"
                    ColumnSpacing="10"
                    Margin="20,10,20,10">
 
-                <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
-                        FontFamily="FontAwesomeSolid"
-                        TextColor="White"
-                        FontSize="30"
-                        VerticalOptions="Center" 
-                        Grid.Column="0">
-
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToProfileCommand}"/>
-                    </Label.GestureRecognizers>
-
-                </Label>
-
-                <Label   FontSize ="Medium"
-                         HorizontalOptions="Center"
-                         VerticalOptions="Center"
+                <Label  Text="INVIA NOTIFICHE" TextColor="White"
+                         FontSize ="Small" FontAttributes="Bold"
+                         HorizontalOptions="Center" VerticalOptions="Center"
                          Margin="10" 
-                         Grid.Column="1">
-
-                    <Label.FormattedText>
-                        <FormattedString>
-                            <Span Text="INVIA " TextColor="White" FontAttributes="Bold" />
-                            <Span Text="NOTIFICHE" TextColor="White" FontAttributes="Bold" />
-                        </FormattedString>
-                    </Label.FormattedText>
-
-                </Label>
+                         Grid.Column="0"/>
 
                 <Label  Text="{ x:Static icons:IconFontRegular.Bell }"
                         FontFamily="FontAwesomeRegular"
                         TextColor="White"
                         FontSize="25"
                         VerticalOptions="Center" 
-                        Grid.Column="2">
+                        Grid.Column="1">
 
                     <Label.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding GoToNotificheCommand}"/>

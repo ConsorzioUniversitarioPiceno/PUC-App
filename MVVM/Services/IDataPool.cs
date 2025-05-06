@@ -12,41 +12,62 @@ namespace PUC.MVVM.Services
     {
         Uri Endpoint { get; set; }
         UtenteM Utente { get; set; }
-        AttivitàM Attività { get; set; }
         SellerM Seller { get; set; }
+        AttivitàM Attività { get; set; }
+        OffertaM Offerta { get; set; }
         EnteM Ente { get; set; }
         StudenteM Studente { get; set; }
 
-    #region Shared Methods
+        #region Shared Methods
         Task<Risposta> Login(UtenteM utente);
-        Task<Risposta> Logout();
         Task<Risposta> RefreshToken(string refreshToken);
+        Task<Risposta> Logout();
+        Task<Risposta> SendRecoveryEmail(string email);
+        Task<Risposta> DeleteAccount();
 
         #endregion
 
         #region Seller Methods
 
-        Task<Risposta> LoadSeller(); 
-        Task<Risposta> ModifySeller();
+        #region SellerAccesso
         Task<Risposta> LoadCategories(bool isSignUp);
         Task<Risposta> CercaEsercente(string partitaIva);
         Task<Risposta> GetUrlRegolamento(string tipoAccount);
         Task<Risposta> GetUrlInformativa(string tipoAccount);
         Task<Risposta> RegistraEsercente();
+        #endregion
+
+        #region SellerProfile
+        Task<Risposta> LoadSeller();
+        Task<Risposta> ModifySeller();
+        #endregion
+
+        #region SellerAttività
         Task<Risposta> LoadAttività();
         Task<Risposta> GetDetailAttività();
         Task<Risposta> AddAttività();
         Task<Risposta> ModifyAttività();
         Task<Risposta> DeleteAttività(AttivitàM deletableAttività);
+        #endregion
 
-    #endregion
+        #region SellerOfferte
+        Task<Risposta> LoadOfferte();
+        Task<Risposta> AddOfferta();
+        Task<Risposta> ModifyOfferta();
+        Task<Risposta> DeleteOfferta(OffertaM deletableOfferta);
+        #endregion
 
-    #region Ente Methods
+        #region SellerNotifiche
+        #endregion
 
-    #endregion
+        #endregion
 
-    #region Student Methods
+        #region Ente Methods
 
-    #endregion
+        #endregion
+
+        #region Student Methods
+
+        #endregion
     }
 }

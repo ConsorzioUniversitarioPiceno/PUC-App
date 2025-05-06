@@ -1,4 +1,5 @@
-﻿using PUC.CustomResult;
+﻿using CommunityToolkit.Maui.Views;
+using PUC.CustomResult;
 using PUC.MVVM.Views;
 using PUC.MVVM.Views.SharedView;
 
@@ -9,6 +10,8 @@ namespace PUC.MVVM.Services
 
         private readonly IServiceProvider serviceProvider;
         private readonly IPucPopupService pucPopupService;
+
+        private Popup activePopup;
 
         public NavigationService(IServiceProvider cServiceProvider, IPucPopupService cPucPopupService)
         {
@@ -54,6 +57,20 @@ namespace PUC.MVVM.Services
             }
         }
 
+        public async Task ShowPopupAsync<T>() where T : Popup
+        {
+            activePopup = serviceProvider.GetRequiredService<T>();
+            await Application.Current.MainPage.ShowPopupAsync(activePopup);
+        }
+
+        public async Task ClosePopupAsync()
+        {
+            if (activePopup != null)
+            {
+                await activePopup.CloseAsync();
+                activePopup = null;
+            }
+        }
 
         public void GoToPage(Page destinationPage)
         {
@@ -124,26 +141,6 @@ namespace PUC.MVVM.Services
             if (Application.Current.MainPage is NavigationPage navigationPage)
             {
                 await navigationPage.Navigation.PopAsync();
-            }
-            else
-            {
-                await pucPopupService.ShowAlertAsync("Attenzione", "Non è possibile tornare indietro da questo punto, se necessario riavviare l'app");
-            }
-        }
-
-        public async Task GoBackTwice()
-        {
-            if (Application.Current.MainPage is NavigationPage navigationPage)
-            {
-                var navigationStack = navigationPage.Navigation.NavigationStack;
-                if (navigationStack.Count > 1)
-                {
-                    await navigationPage.Navigation.PopAsync();
-                    if (navigationStack.Count > 2)
-                    {
-                        await navigationPage.Navigation.PopAsync();
-                    }
-                }
             }
             else
             {

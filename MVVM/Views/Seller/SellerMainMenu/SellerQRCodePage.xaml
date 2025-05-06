@@ -2,6 +2,8 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult" 
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
+             x:DataType="viewmodels:SellerMainMenuVM"
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerQRCodePage"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
@@ -14,34 +16,22 @@
                  Grid.Row="0"
                  Grid.Column="0" Grid.ColumnSpan="3">
 
-            <Grid  ColumnDefinitions=" auto, *, auto"
+            <Grid  ColumnDefinitions=" *, auto"
                    ColumnSpacing="10"
                    Margin="20,10,20,10">
 
-                <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
-                        FontFamily="FontAwesomeSolid"
-                        TextColor="White"
-                        FontSize="30"
-                        VerticalOptions="Center" Grid.Column="0">
-
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoBackCommand}"/>
-                    </Label.GestureRecognizers>
-
-                </Label>
-
                 <Label  Text="QR CODE" TextColor="white"
-                        FontSize="Title" FontAttributes="Bold"
+                        FontSize="Small" FontAttributes="Bold"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
-                        Margin="10" Grid.Column="1"/>
+                        Margin="10" Grid.Column="0"/>
 
                 <Label  Text="{ x:Static icons:IconFontRegular.Bell }"
                         FontFamily="FontAwesomeRegular"
                         TextColor="White"
                         FontSize="25"
                         VerticalOptions="Center" 
-                        Grid.Column="2">
+                        Grid.Column="1">
 
                     <Label.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding GoToNotificheCommand}"/>

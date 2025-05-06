@@ -20,7 +20,7 @@ namespace PUC.MVVM.Models
         private string _partitaIva;
 
         [ObservableProperty]
-        [JsonProperty("ragSociale")]
+        [JsonProperty("ragione_sociale")]
         private string _ragioneSociale;
 
         [ObservableProperty]
@@ -65,6 +65,7 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         private ObservableCollection<AttivitàM> _attivitàList;
+
     }
 
     public class SellerApiResult

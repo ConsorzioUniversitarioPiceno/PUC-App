@@ -112,7 +112,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     {
                         if (Pwd1.Trim() == Pwd2.Trim())
                         {
-                            Seller.Password = Pwd1;
+                            Seller.Password = Pwd1.Trim();
                         }
                         else
                         {
@@ -126,7 +126,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         return objRisposta;
                     }
 
-                    dataPool.Seller.Password = Pwd1;
+                    dataPool.Seller.Password = Seller.Password;
                 }
 
                 dataPool.Seller.Città = Seller.Città;
@@ -174,8 +174,43 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                 if (objRisposta.Esito)
                 {
-                    dataPool.Seller = new();
-                    dataPool.Utente = new();
+
+                    await SecureStorage.SetAsync("pucTipoAccount", string.Empty);
+                    await SecureStorage.SetAsync("pucAuthToken", string.Empty);
+                    await SecureStorage.SetAsync("pucRefreshToken", string.Empty);
+                    await SecureStorage.SetAsync("pucFCMToken", string.Empty);
+                    await SecureStorage.SetAsync("pucUsername", string.Empty);
+
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
+                    objRisposta.Esito = false;
+                    await navigation.GoBack();
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - 2.0: {ex.Message}");
+
+                return objRisposta;
+            }
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> Delete_Account_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                objRisposta = await dataPool.DeleteAccount();
+
+                if (objRisposta.Esito)
+                {
 
                     await SecureStorage.SetAsync("pucTipoAccount", string.Empty);
                     await SecureStorage.SetAsync("pucAuthToken", string.Empty);

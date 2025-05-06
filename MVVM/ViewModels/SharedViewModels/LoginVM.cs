@@ -39,6 +39,9 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
         [ObservableProperty]
         private bool _pwdEyeSlash = true;
 
+        [ObservableProperty]
+        private string _recoveryEmail;
+
         public LoginVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
             dataPool = cDataPool;
@@ -79,6 +82,8 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                 }
 
                 IsPwdHidden = true;
+
+                Utente.Password = Utente.Password.Trim();
 
                 Utente.TokenFMC = await TokenGenerator.GenerateToken();
 
@@ -136,7 +141,56 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
         }
 
         [RelayCommand]
-        private async Task Crea_Account()
+        private async Task Show_RecuperaPWD_()
+        {
+            await navigation.ShowPopupAsync<RecuperoPasswordPopup>();
+        }
+
+        [RelayCommand]
+        private async Task Send_RecoveryEmail_()
+        {
+            Risposta objRisposta = new Risposta();
+
+            if (string.IsNullOrWhiteSpace(RecoveryEmail))
+            {
+                await pucPopupService.ShowAlertAsync("Attenzione", "Inserire l'email per il recupero della password");
+                return;
+            }
+
+            string emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+            if (!System.Text.RegularExpressions.Regex.IsMatch(RecoveryEmail, emailPattern))
+            {
+                await pucPopupService.ShowAlertAsync("Attenzione", "Inserire un indirizzo email valido");
+                return;
+            }
+
+            objRisposta = await dataPool.SendRecoveryEmail(RecoveryEmail);
+
+            if (objRisposta.Esito)
+            {
+                await pucPopupService.ShowAlertAsync("Successo", "Email inviata con successo");
+                RecoveryEmail = string.Empty;
+
+                await navigation.ClosePopupAsync();
+            }
+            else
+            {
+                await pucPopupService.ShowAlertAsync("Attenzione", objRisposta.Errore.Messaggio);
+                return;
+            }
+        }
+
+        [RelayCommand]
+        private async Task ChiudiPopup_()
+        {
+            await navigation.ClosePopupAsync();
+        }
+
+
+        #region ChooseRole
+
+        [RelayCommand]
+        private async Task Crea_Account_()
         {
             await navigation.NavigateToPage<UserRoleSelectionPage>();
         }
@@ -158,5 +212,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
         {
             await navigation.NavigateToPage<StudentRegistrationPage>();
         }
+
+        #endregion
     }
 }

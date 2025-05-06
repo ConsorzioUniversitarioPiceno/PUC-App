@@ -272,7 +272,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 {
                     if (Pwd1.Trim() == Pwd2.Trim())
                     {
-                        Seller.Password = Pwd1;
+                        Seller.Password = Pwd1.Trim();
                     }
                     else
                     {

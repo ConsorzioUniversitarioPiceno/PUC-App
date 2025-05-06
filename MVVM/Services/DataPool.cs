@@ -30,10 +30,13 @@ namespace PUC.MVVM.Services
         private UtenteM _utente;
 
         [ObservableProperty]
+        private SellerM _seller;
+
+        [ObservableProperty]
         private AttivitàM _attività;
 
         [ObservableProperty]
-        private SellerM _seller;
+        private OffertaM _offerta;
 
         [ObservableProperty]
         private EnteM _ente;
@@ -58,7 +61,14 @@ namespace PUC.MVVM.Services
                     {
                         NomeCategoria = string.Empty,
                     },
-                    FotoList = new ObservableCollection<MediaM>()
+                    FotoList = new ObservableCollection<MediaM>(),
+                    NewOfferta = new OffertaM()
+                    {
+                        HasNoExpiration = false,
+                        CanExpire = true,
+                    },
+                    SelectedOfferta = new OffertaM(),
+                    OfferteList = new ObservableCollection<OffertaM>(),
 
                 },
                 NewAttività = new AttivitàM
@@ -68,16 +78,19 @@ namespace PUC.MVVM.Services
                     {
                         NomeCategoria = string.Empty,
                     },
-                    FotoList = new ObservableCollection<MediaM>()
+                    FotoList = new ObservableCollection<MediaM>(),
+                    OfferteList = new ObservableCollection<OffertaM>(),
                 },
                 Regolamento = new RegolamentoM(),
                 Informativa = new InformativaM(),
             };
 
             Attività = new AttivitàM();
+            Offerta = new OffertaM();
 
             Ente = new EnteM();
             Studente = new StudenteM();
+
         }
 
         #region Shared Methods
@@ -92,9 +105,9 @@ namespace PUC.MVVM.Services
 
                 var requestBody = new
                 {
-                    username = utente.Username,
-                    password = utente.Password,
-                    fcmToken = utente.TokenFMC
+                    username = Utente.Username,
+                    password = Utente.Password,
+                    fcmToken = Utente.TokenFMC
                 };
 
                 string url = $"{Constants.BaseUrl}/api/auth";
@@ -187,7 +200,38 @@ namespace PUC.MVVM.Services
             {
                 objRisposta = await ExecuteRequest();
 
-                if (objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                if (objRisposta.Esito)
+                {
+                    Utente = new UtenteM();
+
+                    Seller = new SellerM
+                    {
+                        Promoter = string.Empty,
+                        SelectedAttività = new AttivitàM
+                        {
+                            NomeInsegna = string.Empty,
+                            Categorie = new ObservableCollection<CategorieM>(),
+                            SelectedCategoria = new CategorieM()
+                            {
+                                NomeCategoria = string.Empty,
+                            },
+                            FotoList = new ObservableCollection<MediaM>()
+
+                        },
+                        NewAttività = new AttivitàM
+                        {
+                            Categorie = new ObservableCollection<CategorieM>(),
+                            SelectedCategoria = new CategorieM()
+                            {
+                                NomeCategoria = string.Empty,
+                            },
+                            FotoList = new ObservableCollection<MediaM>()
+                        },
+                        Regolamento = new RegolamentoM(),
+                        Informativa = new InformativaM(),
+                    };
+                }
+                else if (objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
                 {
                     Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
 
@@ -241,86 +285,32 @@ namespace PUC.MVVM.Services
             }
         }
 
-        #endregion
-
-        #region Seller 
-
-        public async Task<Risposta> LoadSeller()
+        public async Task<Risposta> SendRecoveryEmail(string email)
         {
             Risposta objRisposta = new Risposta();
 
             try
             {
-                objRisposta = await ExecuteRequest();
+                string url = $"{Constants.BaseUrl}/api/esercenti/recupero-password/{email}";
 
-                if (objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                using (HttpClient client = new HttpClient())
                 {
-                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+                    HttpResponseMessage response = await client.GetAsync(url);
+                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
 
-                    if (refreshResponse.Esito)
-                    {
-                        objRisposta = await ExecuteRequest();
-                    }
-                    else
-                    {
-                        objRisposta.Esito = false;
-                        objRisposta.Errore = refreshResponse.Errore;
-                    }
+                    return objRisposta;
                 }
-
-                return objRisposta;
             }
             catch (Exception ex)
             {
-                // Gestione delle eccezioni
                 objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("LoadAttività", "1.1", ex.Message);
-                return objRisposta;
-            }
-
-            async Task<Risposta> ExecuteRequest()
-            {
-                Risposta objRisposta = new Risposta();
-
-                try
-                {
-                    string url = $"{Constants.BaseUrl}/api/insegne/escom-anagrafica";
-
-                    using (HttpClient client = new HttpClient())
-                    {
-                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
-
-                        HttpResponseMessage response = await client.GetAsync(url);
-                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
-
-                        if (objRisposta.Esito)
-                        {
-                            var tempSeller = JsonConvert.DeserializeObject<SellerM>(objRisposta.Text);
-
-                            if (tempSeller != null)
-                            {
-                                Seller.Città = tempSeller.Città;
-                                Seller.RagioneSociale = tempSeller.RagioneSociale;
-                                Seller.Indirizzo = tempSeller.Indirizzo;
-                                Seller.Provincia = tempSeller.Provincia;
-                                Seller.Cap = tempSeller.Cap;
-                            }
-                        }
-                    }
-                }
-                catch (Exception ex)
-                {
-                    objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("LoadCategories", "1.0", ex.Message);
-
-                }
+                objRisposta.Errore = new Errore("SendRecoveryEmail", "1.0", ex.Message);
 
                 return objRisposta;
             }
-
         }
 
-        public async Task<Risposta> ModifySeller()
+        public async Task<Risposta> DeleteAccount()
         {
             Risposta objRisposta = new Risposta();
 
@@ -328,7 +318,38 @@ namespace PUC.MVVM.Services
             {
                 objRisposta = await ExecuteRequest();
 
-                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                if (objRisposta.Esito)
+                {
+                    Utente = new UtenteM();
+
+                    Seller = new SellerM
+                    {
+                        Promoter = string.Empty,
+                        SelectedAttività = new AttivitàM
+                        {
+                            NomeInsegna = string.Empty,
+                            Categorie = new ObservableCollection<CategorieM>(),
+                            SelectedCategoria = new CategorieM()
+                            {
+                                NomeCategoria = string.Empty,
+                            },
+                            FotoList = new ObservableCollection<MediaM>()
+
+                        },
+                        NewAttività = new AttivitàM
+                        {
+                            Categorie = new ObservableCollection<CategorieM>(),
+                            SelectedCategoria = new CategorieM()
+                            {
+                                NomeCategoria = string.Empty,
+                            },
+                            FotoList = new ObservableCollection<MediaM>()
+                        },
+                        Regolamento = new RegolamentoM(),
+                        Informativa = new InformativaM(),
+                    };
+                }
+                else if (objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
                 {
                     Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
 
@@ -344,12 +365,13 @@ namespace PUC.MVVM.Services
                 }
 
                 return objRisposta;
+
             }
             catch (Exception ex)
             {
                 // Gestione delle eccezioni
                 objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("AddAttività", "1.1", ex.Message);
+                objRisposta.Errore = new Errore("Logout", "1.1", ex.Message);
                 return objRisposta;
             }
 
@@ -359,40 +381,33 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    var requestBody = new
-                    {
-                        password = string.IsNullOrEmpty(Seller.Password) ? null : Seller.Password,
-                        citta = Seller.Città,
-                        indirizzo = Seller.Indirizzo,
-                        provincia = Seller.Provincia,
-                        cap = Seller.Cap
-                    };
-
-                    string url = $"{Constants.BaseUrl}/api/insegne/modifica-anagrafica";
+                    string url = $"{Constants.BaseUrl}";
 
                     using (HttpClient client = new HttpClient())
                     {
                         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
 
-                        // Serializzazione del body della richiesta in formato JSON
-                        string jsonBody = JsonConvert.SerializeObject(requestBody);
-                        HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
-
-                        // Invio della richiesta POST
-                        HttpResponseMessage response = await client.PostAsync(url, content);
+                        HttpResponseMessage response = await client.DeleteAsync(url);
                         objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
                     }
                 }
                 catch (Exception ex)
                 {
                     // Gestione delle eccezioni
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("AddAttività", "1.0", ex.Message);
+                    objRisposta.Errore = new Errore("Logout", "1.0", ex.Message);
                 }
 
                 return objRisposta;
             }
         }
+
+        #endregion
+
+        #region Seller Methods
+
+        #region SellerAccesso
 
         public async Task<Risposta> LoadCategories(bool isSignUp)
         {
@@ -557,9 +572,9 @@ namespace PUC.MVVM.Services
                 {
                     informativaPrivacy = Seller.InformativaPrivacy,
                     username = Seller.Username,
-                    hashPassword = Seller.Password,
+                    password = Seller.Password,
                     partitaIva = Seller.PartitaIva,
-                    ragSociale = Seller.RagioneSociale,
+                    ragione_sociale = Seller.RagioneSociale,
                     indirizzo = Seller.Indirizzo,
                     citta = Seller.Città,
                     provincia = Seller.Provincia,
@@ -595,6 +610,162 @@ namespace PUC.MVVM.Services
             }
         }
 
+        #endregion
+
+        #region SellerProfile
+
+        public async Task<Risposta> LoadSeller()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore = refreshResponse.Errore;
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("LoadAttività", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/insegne/escom-anagrafica";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            var tempSeller = JsonConvert.DeserializeObject<SellerM>(objRisposta.Text);
+
+                            if (tempSeller != null)
+                            {
+                                Seller.Città = tempSeller.Città;
+                                Seller.RagioneSociale = tempSeller.RagioneSociale;
+                                Seller.Indirizzo = tempSeller.Indirizzo;
+                                Seller.Provincia = tempSeller.Provincia;
+                                Seller.Cap = tempSeller.Cap;
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("LoadCategories", "1.0", ex.Message);
+
+                }
+
+                return objRisposta;
+            }
+
+        }
+
+        public async Task<Risposta> ModifySeller()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore = refreshResponse.Errore;
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("AddAttività", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    var requestBody = new
+                    {
+                        password = string.IsNullOrEmpty(Seller.Password) ? null : Seller.Password,
+                        citta = Seller.Città,
+                        indirizzo = Seller.Indirizzo,
+                        provincia = Seller.Provincia,
+                        cap = Seller.Cap
+                    };
+
+                    string url = $"{Constants.BaseUrl}/api/insegne/modifica-anagrafica";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        // Serializzazione del body della richiesta in formato JSON
+                        string jsonBody = JsonConvert.SerializeObject(requestBody);
+                        HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+                        // Invio della richiesta POST
+                        HttpResponseMessage response = await client.PostAsync(url, content);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("AddAttività", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        #endregion
+
+        #region SellerAttività
         public async Task<Risposta> LoadAttività()
         {
             Risposta objRisposta = new Risposta();
@@ -741,7 +912,7 @@ namespace PUC.MVVM.Services
             {
                 // Gestione delle eccezioni
                 objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("InitMenuEsercente", "1.1", ex.Message);
+                objRisposta.Errore = new Errore("GetDetailAttività", "1.1", ex.Message);
                 return objRisposta;
             }
 
@@ -809,7 +980,7 @@ namespace PUC.MVVM.Services
                 {
                     // Gestione delle eccezioni
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("LoadAttività", "1.0", ex.Message);
+                    objRisposta.Errore = new Errore("GetDetailAttività", "1.0", ex.Message);
                 }
 
                 return objRisposta;
@@ -938,7 +1109,7 @@ namespace PUC.MVVM.Services
             {
                 // Gestione delle eccezioni
                 objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("AddAttività", "1.1", ex.Message);
+                objRisposta.Errore = new Errore("ModifyAttività", "1.1", ex.Message);
                 return objRisposta;
             }
 
@@ -995,7 +1166,7 @@ namespace PUC.MVVM.Services
                 {
                     // Gestione delle eccezioni
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("AddAttività", "1.0", ex.Message);
+                    objRisposta.Errore = new Errore("ModifyAttività", "1.0", ex.Message);
                 }
 
                 return objRisposta;
@@ -1072,6 +1243,318 @@ namespace PUC.MVVM.Services
                 return objRisposta;
             }
         }
+
+        #endregion
+
+        #region SellerOfferte
+
+        public async Task<Risposta> LoadOfferte()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore = refreshResponse.Errore;
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("LoadOfferte", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/insegne/lista_offerte?page=&size=&{Seller.SelectedAttività.IdInsegna}&scadute=&ricerca=";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            var tempSeller = JsonConvert.DeserializeObject<ObservableCollection<OffertaM>>(objRisposta.Text);
+
+                            if (tempSeller != null)
+                            {
+                                
+                            }
+                            else
+                            {
+                                objRisposta.Esito = false;
+                                objRisposta.Errore = new Errore("LoadOfferte", "1.0", "Errore nella deserializzazione dell'attività.");
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("LoadOfferte", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> AddOfferta()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore = refreshResponse.Errore;
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("AddOfferta", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    var requestBody = new
+                    {
+                        idInsegna = Seller.SelectedAttività.IdInsegna,
+                        dataInizio = Seller.SelectedAttività.NewOfferta.DataInizio,
+                        dataScadenza = Seller.SelectedAttività.NewOfferta.DataFine,
+                        notifica = Seller.SelectedAttività.NewOfferta.SendNotifica,
+                        omaggio = Seller.SelectedAttività.NewOfferta.IsOmaggio,
+                        scontoValore = Seller.SelectedAttività.NewOfferta.ScontoEuro,
+                        scontox100 = Seller.SelectedAttività.NewOfferta.ScontoPercentuale,
+                        titolo = Seller.SelectedAttività.NewOfferta.Titolo,
+                        descrizione = Seller.SelectedAttività.NewOfferta.Descrizione
+                    };
+
+                    string url = $"{Constants.BaseUrl}/api/insegne/aggiungi_offerta";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        // Serializzazione del body della richiesta in formato JSON
+                        string jsonBody = JsonConvert.SerializeObject(requestBody);
+                        HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+                        // Invio della richiesta POST
+                        HttpResponseMessage response = await client.PostAsync(url, content);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("AddOfferta", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> ModifyOfferta()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore = refreshResponse.Errore;
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("AddOfferta", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    var requestBody = new
+                    {
+                        dataInizio = Seller.SelectedAttività.SelectedOfferta.DataInizio,
+                        dataScadenza = Seller.SelectedAttività.SelectedOfferta.DataFine,
+                        notifica = Seller.SelectedAttività.SelectedOfferta.SendNotifica,
+                        omaggio = Seller.SelectedAttività.SelectedOfferta.IsOmaggio,
+                        scontoValore = Seller.SelectedAttività.SelectedOfferta.ScontoEuro,
+                        scontox100 = Seller.SelectedAttività.SelectedOfferta.ScontoPercentuale,
+                        titolo = Seller.SelectedAttività.SelectedOfferta.Titolo,
+                        descrizione = Seller.SelectedAttività.SelectedOfferta.Descrizione
+                    };
+
+                    string url = $"{Constants.BaseUrl}/api/insegne/modifica-offerta/{Seller.SelectedAttività.SelectedOfferta.IdOfferta}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        // Serializzazione del body della richiesta in formato JSON
+                        string jsonBody = JsonConvert.SerializeObject(requestBody);
+                        HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+                        // Invio della richiesta POST
+                        HttpResponseMessage response = await client.PostAsync(url, content);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("AddOfferta", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> DeleteOfferta(OffertaM deletableOfferta)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Esito)
+                {
+                    Seller.SelectedAttività.OfferteList.Remove(deletableOfferta);
+                }
+                else if (objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+
+                        if (objRisposta.Esito)
+                        {
+                            Seller.SelectedAttività.OfferteList.Remove(deletableOfferta);
+                        }
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore = refreshResponse.Errore;
+                    }
+                }
+
+                return objRisposta;
+
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("DeleteOfferta", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/insegne/elimina_offerta/{deletableOfferta.IdOfferta}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.DeleteAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("DeleteOfferta", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        #endregion
+
+        #region SellerNotifiche
+
+        #endregion
+
 
         #endregion
 

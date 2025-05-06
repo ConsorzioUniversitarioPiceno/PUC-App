@@ -66,7 +66,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                                     }
                                     else
                                     {
-                                        await pucPopupService.ShowAlertAsync("Attenzione", objRisposta.Errore.Messaggio);
+                                        await pucPopupService.ShowAlertAsync("Attenzione", "Sessione scaduta");
 
                                         await SecureStorage.SetAsync("pucTipoAccount", string.Empty);
                                         await SecureStorage.SetAsync("pucAuthToken", string.Empty);

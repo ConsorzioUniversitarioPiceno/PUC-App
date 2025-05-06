@@ -79,13 +79,19 @@ namespace PUC.MVVM.Models
         private ObservableCollection<MediaM>? _fotoList;
 
         [ObservableProperty]
-        private ObservableCollection<OffertaM>? _offerteList;
-
-        [ObservableProperty]
         private ObservableCollection<NotificaM>? _notificheList;
 
         [ObservableProperty]
         private ObservableCollection<StatisticaM>? _statisticheList;
+
+        [ObservableProperty]
+        private OffertaM _selectedOfferta;
+
+        [ObservableProperty]
+        private OffertaM _newOfferta;
+
+        [ObservableProperty]
+        private ObservableCollection<OffertaM> _offerteList;
 
     }
 

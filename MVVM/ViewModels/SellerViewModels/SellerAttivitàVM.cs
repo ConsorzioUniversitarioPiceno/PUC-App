@@ -75,6 +75,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         public async Task<Risposta> Select_Attività_(AttivitàM selectedAttività)
         {
             Risposta objRisposta = new Risposta();
+            Risposta objRispostaLoadAttività = new Risposta();
+
             try
             {
                 foreach (var attività in Seller.AttivitàList)
@@ -85,6 +87,14 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 selectedAttività.IsSelected = true;
 
                 Seller.SelectedAttività = selectedAttività;
+                dataPool.Seller.SelectedAttività = selectedAttività;
+
+                objRispostaLoadAttività = await dataPool.LoadOfferte();
+
+                if (!objRispostaLoadAttività.Esito)
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", objRispostaLoadAttività.Errore.Messaggio);
+                }
 
                 await SecureStorage.SetAsync("pucIdSelectedAttivita", Seller.SelectedAttività.IdInsegna);
 
@@ -104,6 +114,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         public async Task<Risposta> Delete_Attività_(AttivitàM deletableAttività)
         {
             Risposta objRisposta = new Risposta();
+            Risposta objRispostaLoadAttività = new Risposta();
             try
             {
                 if (deletableAttività == Seller.SelectedAttività)
@@ -126,10 +137,10 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 {
                     Seller = dataPool.Seller;
 
-                    objRisposta = await dataPool.LoadAttività();
-                    if (!objRisposta.Esito)
+                    objRispostaLoadAttività = await dataPool.LoadAttività();
+                    if (!objRispostaLoadAttività.Esito)
                     {
-                        await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
+                        await pucPopupService.ShowAlertAsync("Errore", objRispostaLoadAttività.Errore.Messaggio);
                     }
                 }
                 else
@@ -409,6 +420,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         public async Task<Risposta> Add_Attività_()
         {
             Risposta objRisposta = new Risposta();
+            Risposta objRispostaLoadAttività = new Risposta();
             try
             {
                 if (string.IsNullOrWhiteSpace(Seller.NewAttività.NomeInsegna))
@@ -454,10 +466,10 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 {
                     await pucPopupService.ShowAlertAsync("Successo", "Punto Vendita aggiunto con successo");
 
-                    objRisposta = await dataPool.LoadAttività();
-                    if (!objRisposta.Esito)
+                    objRispostaLoadAttività = await dataPool.LoadAttività();
+                    if (!objRispostaLoadAttività.Esito)
                     {
-                        await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
+                        await pucPopupService.ShowAlertAsync("Errore", objRispostaLoadAttività.Errore.Messaggio);
                     }
 
                     await navigation.NavigateToPage<SellerMainMenuPage>();
@@ -782,6 +794,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         public async Task<Risposta> ConfermaModificheAttività_()
         {
             Risposta objRisposta = new Risposta();
+            Risposta objRispostaLoadAttività = new Risposta();
             try
             {
                 if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.NomeInsegna))
@@ -816,10 +829,10 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 {
                     await pucPopupService.ShowAlertAsync("Successo", "Punto Vendita modificato con successo");
 
-                    objRisposta = await dataPool.LoadAttività();
-                    if (!objRisposta.Esito)
+                    objRispostaLoadAttività = await dataPool.LoadAttività();
+                    if (!objRispostaLoadAttività.Esito)
                     {
-                        await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
+                        await pucPopupService.ShowAlertAsync("Errore", objRispostaLoadAttività.Errore.Messaggio);
                     }
 
                     await navigation.NavigateToPage<SellerMainMenuPage>();

@@ -13,7 +13,7 @@
     <Grid  RowDefinitions="auto,*">
 
         <Border  BackgroundColor="#1A2A48" Stroke="#1A2A48"
-                 Margin="-1"
+                 Margin="-2"
                  Grid.Row="0">
 
             <Grid  ColumnDefinitions=" auto, *"

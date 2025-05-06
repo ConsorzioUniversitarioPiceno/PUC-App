@@ -34,7 +34,7 @@
                            VerticalOptions="Center"
                            Grid.Row="0"/>
 
-                    <Label Text="Home" TextColor="{Binding HomeIconColor}"
+                    <Label Text="Home" TextColor="#1A2A48"
                            FontSize="Caption"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
@@ -63,7 +63,7 @@
                            VerticalOptions="Center"
                            Grid.Row="0"/>
 
-                    <Label Text="Offerte" TextColor="{Binding OfferteIconColor}"
+                    <Label Text="Offerte" TextColor="#1A2A48"
                            FontSize="Caption"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
@@ -82,11 +82,11 @@
                     Padding="0"
                     HorizontalOptions="Center"
                     VerticalOptions="Center"
-                     Margin="0,-40,0,0">
+                    Margin="0,-40,0,0">
 
                 <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
 
-                    <Border BackgroundColor="{Binding QrCodeIconColor}"
+                    <Border BackgroundColor="#1A2A48"
                             Padding="10"
                             HeightRequest="60"
                             WidthRequest="60"
@@ -105,7 +105,7 @@
 
                     </Border>
 
-                    <Label Text="Qr Code" TextColor="{Binding QrCodeIconColor}"
+                    <Label Text="Qr Code" TextColor="#1A2A48"
                            FontSize="Caption"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
@@ -134,7 +134,7 @@
                            VerticalOptions="Center"
                            Grid.Row="0"/>
 
-                    <Label Text="Notifiche" TextColor="{Binding NotificheIconColor}"
+                    <Label Text="Notifiche" TextColor="#1A2A48"
                            FontSize="Caption"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
@@ -163,7 +163,7 @@
                            VerticalOptions="Center"
                            Grid.Row="0"/>
 
-                    <Label Text="Statistiche" TextColor="{Binding StatisticheIconColor}"
+                    <Label Text="Statistiche" TextColor="#1A2A48"
                            FontSize="Caption"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
