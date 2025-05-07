@@ -17,12 +17,17 @@ public partial class SellerMainMenuPage : ContentPage
         if (BindingContext is SellerMainMenuVM viewModel)
         {
             //await viewModel.Load_Offerte();
-            await viewModel.InitializeMainMenu();
+            await viewModel.Navigate(null);
         }
     }
 
     protected override bool OnBackButtonPressed()
     {
+        if (BindingContext is SellerMainMenuVM viewModel)
+        {
+            viewModel.Navigate("SellerHome");
+        }
+
         return true;
     }
 }

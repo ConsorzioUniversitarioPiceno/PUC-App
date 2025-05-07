@@ -164,14 +164,14 @@ namespace PUC
 
             // Register Pages
 
-            //MainMenu Views 
-            builder.Services.AddTransient<SellerMainMenuPage>();
-
             //Shared Views
             builder.Services.AddTransient<SplashScreen>();
             builder.Services.AddTransient<UserRoleSelectionPage>();
             builder.Services.AddTransient<LoginPage>();
             builder.Services.AddTransient<RecuperoPasswordPopup>(); 
+
+            //MainMenu Views 
+            builder.Services.AddTransient<SellerMainMenuPage>();
 
             //Seller Views
             builder.Services.AddTransient<SellerRegistrationPage>();

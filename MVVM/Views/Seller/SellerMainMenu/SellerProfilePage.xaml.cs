@@ -4,9 +4,9 @@ namespace PUC.MVVM.Views.Seller.SellerMainMenu;
 
 public partial class SellerProfilePage : ContentPage
 {
-	public SellerProfilePage(SellerProfileVM viewModel)
-	{
-		InitializeComponent();
+    public SellerProfilePage(SellerProfileVM viewModel)
+    {
+        InitializeComponent();
         BindingContext = viewModel;
     }
 
@@ -17,5 +17,15 @@ public partial class SellerProfilePage : ContentPage
         {
             await viewModel.Load_Seller();
         }
+    }
+
+    protected override bool OnBackButtonPressed()
+    {
+        if (BindingContext is SellerProfileVM viewModel)
+        {
+            viewModel.GoBack_();
+        }
+
+        return true;
     }
 }

@@ -20,6 +20,7 @@
                    Margin="10,15,10,15">
 
                 <Image Source="user_icon.png"
+                       WidthRequest="60" Aspect="AspectFit"
                        VerticalOptions="Center"
                        Grid.Row="0" Grid.RowSpan="2" Grid.Column="0">
                     

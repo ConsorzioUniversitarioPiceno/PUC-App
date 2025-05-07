@@ -105,6 +105,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
 
                             if (objRisposta.Esito)
                             {
+                                dataPool.Seller.MainMenuPage = "SellerHome";
                                 await navigation.NavigateToPage<SellerMainMenuPage>();
                             }
                             else

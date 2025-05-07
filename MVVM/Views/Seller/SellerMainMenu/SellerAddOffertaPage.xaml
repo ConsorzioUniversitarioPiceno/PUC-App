@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult" 
              xmlns:models="clr-namespace:PUC.MVVM.Models"
+             xmlns:page="clr-namespace:PUC.MVVM.Views.Seller.SellerMainMenu"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
              x:DataType="viewmodels:SellerMainMenuVM"
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerAddOffertaPage"
@@ -17,7 +18,7 @@
                 Margin="-2"
                 Grid.Row="0">
 
-            <Grid  ColumnDefinitions=" auto, *"
+            <Grid  ColumnDefinitions=" 15*, 70*, 15*"
                    ColumnSpacing="10"
                    Margin="20,10,20,10">
 
@@ -29,7 +30,8 @@
                         Grid.Column="0">
 
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoBack_Command}"/>
+                        <TapGestureRecognizer Command="{Binding GoBack_ToMainMenu_Command}" 
+                                              CommandParameter="SellerOfferte"/>
                     </Label.GestureRecognizers>
 
                 </Label>
@@ -48,7 +50,7 @@
         <ScrollView Grid.Row="1">
 
             <Grid RowDefinitions="auto, auto, auto, auto, auto, auto, auto, auto, auto, auto,
-                                  auto, auto, auto, auto, auto, auto, auto" RowSpacing="20" 
+                                  auto, auto, auto, auto, auto, auto, auto" RowSpacing="15" 
                   Margin="10,30,10,40">
 
                 <Grid Grid.Row="0"
@@ -89,12 +91,14 @@
                         <Grid Padding="10,0,10,5">
                             
                             <Entry Text="{Binding Seller.SelectedAttività.NewOfferta.Titolo, Mode=TwoWay}" TextColor="#1A2A48"
-                                   Placeholder="MyTitolo" PlaceholderColor="Grey"
-                                   FontSize="Small" FontAttributes="Bold" MaxLength="50" />
+                                   Placeholder="Il tuo Titolo" PlaceholderColor="Grey"
+                                   FontSize="Small" FontAttributes="Bold" MaxLength="50" 
+                                   Margin="0,0,0,5"/>
 
                             <Label Text="max 50 caratteri" TextColor="#1A2A48" 
                                    FontSize="Micro" FontAttributes="Bold"
-                                   HorizontalOptions="End" VerticalOptions="End"/>
+                                   HorizontalOptions="End" VerticalOptions="End"
+                                   Margin="0,5,0,0"/>
                             
                         </Grid>
 
@@ -122,9 +126,10 @@
                         <Grid Padding="10,0,10,5">
 
                             <Editor Text="{Binding Seller.SelectedAttività.NewOfferta.Descrizione, Mode=TwoWay}" TextColor="#1A2A48"
-                                    Placeholder="Inserisci qui la descrizione della tua offerta" PlaceholderColor="Grey"
+                                    Placeholder="Inserisci la descrizione della tua offerta" PlaceholderColor="Grey"
                                     FontSize="Small" FontAttributes="Bold" MaxLength="2000"
-                                    AutoSize="TextChanges" MinimumHeightRequest="100"/>
+                                    AutoSize="TextChanges" MinimumHeightRequest="100"
+                                    Margin="0,0,0,5"/>
 
                             <Label Text="max 2000 caratteri" TextColor="#1A2A48" 
                                    FontSize="Micro" FontAttributes="Bold"
@@ -233,22 +238,31 @@
                          HorizontalOptions="Fill" VerticalOptions="Center"/>
 
                 <Grid Grid.Row="9"
-                      ColumnDefinitions="*, auto"
+                      ColumnDefinitions="auto, *, auto"
                       Margin="10,0,20,0">
 
                     <RadioButton IsChecked="{Binding Seller.SelectedAttività.NewOfferta.IsPercentage}" 
-                                 InputTransparent="True"
-                                 Content="  Percentuale di Sconto" TextColor="#1A2A48" 
+                                 InputTransparent="True" TextColor="#1A2A48" 
                                  FontSize="Small" FontAttributes="Bold" 
                                  Grid.Column="0"/>
+
+                    <Label  Text="Percentuale di Sconto" TextColor="#1A2A48" 
+                            FontSize="Small" FontAttributes="Bold"
+                            HorizontalOptions="Start" VerticalOptions="Center" Margin="0,0,0,2"
+                            Grid.Column="1"/>
+
+                    <Label  Text="max: 99%" TextColor="#1A2A48" 
+                            FontSize="Micro" FontAttributes="Bold"
+                            HorizontalOptions="Start" VerticalOptions="End"
+                            Grid.Column="1"/>
 
                     <Border IsEnabled="{Binding Seller.SelectedAttività.NewOfferta.IsPercentage}"
                             BackgroundColor="{Binding PercentageBgColor}"
                             Padding="10,0,10,0"
-                            Grid.Column="1">
+                            HorizontalOptions="Center"
+                            Grid.Column="2">
 
-                        <Grid ColumnDefinitions="auto,auto" 
-		                      HorizontalOptions="Center" VerticalOptions="Center">
+                        <Grid ColumnDefinitions="auto,auto">
 
                             <Entry  Text="{Binding Seller.SelectedAttività.NewOfferta.ScontoPercentuale}" TextColor="#1A2A48"
                                     Placeholder="10" PlaceholderColor="#999999"
@@ -283,20 +297,28 @@
                          HorizontalOptions="Fill" VerticalOptions="Center"/>
 
                 <Grid Grid.Row="11"
-                      ColumnDefinitions="*, auto"
+                      ColumnDefinitions="auto, *, auto"
                       Margin="10,0,20,0">
 
                     <RadioButton IsChecked="{Binding Seller.SelectedAttività.NewOfferta.IsEuro}"
-                                 InputTransparent="True"
-                                 Content="  Valore di Sconto in Euro" TextColor="#1A2A48" 
+                                 InputTransparent="True" TextColor="#1A2A48" 
                                  FontSize="Small" FontAttributes="Bold"
-                                 HorizontalOptions="Start" VerticalOptions="Center"
                                  Grid.Column="0"/>
+
+                    <Label  Text="Valore di Sconto in Euro" TextColor="#1A2A48" 
+                            FontSize="Small" FontAttributes="Bold"
+                            HorizontalOptions="Start" VerticalOptions="Center" Margin="0,0,0,2"
+                            Grid.Column="1"/>
+
+                    <Label  Text="max: 999,99€" TextColor="#1A2A48" 
+                            FontSize="Micro" FontAttributes="Bold"
+                            HorizontalOptions="Start" VerticalOptions="End"
+                            Grid.Column="1"/>
 
                     <Border IsEnabled="{Binding Seller.SelectedAttività.NewOfferta.IsEuro}"
                             BackgroundColor="{Binding EuroBgColor}"
                             Padding="10,0,10,0"
-                            Grid.Column="1">
+                            Grid.Column="2">
 
                         <Grid ColumnDefinitions="auto,auto"
 		                      HorizontalOptions="Center" VerticalOptions="Center">
@@ -333,14 +355,20 @@
                          Opacity="0.3"
                          HorizontalOptions="Fill" VerticalOptions="Center"/>
 
-                <Grid Grid.Row="13">
+                <Grid Grid.Row="13"
+                      ColumnDefinitions="auto, *"
+                      Margin="10,0,20,0">
 
                     <RadioButton IsChecked="{Binding Seller.SelectedAttività.NewOfferta.IsOmaggio}"
-                                 InputTransparent="True"
-                                 Content="  Omaggio" TextColor="#1A2A48" 
+                                 InputTransparent="True" TextColor="#1A2A48" 
                                  FontSize="Small" FontAttributes="Bold"
-                                 HorizontalOptions="Start" VerticalOptions="Center"
-                                 Margin="10,0,20,0"/>
+                                 VerticalOptions="Center"
+                                 Grid.Column="0"/>
+
+                    <Label  Text="Omaggio" TextColor="#1A2A48" 
+                            FontSize="Small" FontAttributes="Bold"
+                            HorizontalOptions="Start" VerticalOptions="Center"
+                            Grid.Column="1"/>
 
                     <Grid.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding ChangeTipoOfferta_Command}" CommandParameter="Omaggio"/>
@@ -358,14 +386,20 @@
                       ColumnDefinitions="*,auto"
                       Margin="20,0,20,0">
 
-                    <Label Text="Invia Notifica" TextColor="#1A2A48"
+                    <!--TextColor="#1A2A48"-->
+                    <Label Text="Invia Notifica" TextColor="#D3D3D3"
                            FontSize="Small" FontAttributes="Bold" 
                            VerticalOptions="Center"
                            Grid.Column="0"/>
 
-                    <CheckBox IsChecked="{Binding Seller.SelectedAttività.NewOfferta.SendNotifica} " Color="#1A2A48"
+                    <CheckBox IsChecked="{Binding Seller.SelectedAttività.NewOfferta.SendNotifica} " Color="#D3D3D3"
+                              IsEnabled="False"
                               VerticalOptions="Center" 
                               Grid.Column="1"/>
+
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SendNotifica_Flag_Command}" />
+                    </Grid.GestureRecognizers>
 
                 </Grid>
 

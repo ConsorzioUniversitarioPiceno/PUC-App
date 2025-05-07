@@ -44,7 +44,11 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Utente = dataPool.Utente;
         }
 
-        [RelayCommand] public async Task GoBack_() { await navigation.GoBack(); }
+        [RelayCommand] public async Task GoBack_() 
+        {
+            dataPool.Seller.MainMenuPage = "SellerHome";
+            await navigation.GoBack(); 
+        }
 
         [RelayCommand]
         public void ShowPwd_()
@@ -146,6 +150,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
                     }
 
+                    dataPool.Seller.MainMenuPage = "SellerHome";
                     await navigation.NavigateToPage<SellerMainMenuPage>();
 
                 }

@@ -62,35 +62,31 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         [RelayCommand] public async Task GoBack_() { await navigation.GoBack(); }
 
-        #region MainMenu
-        public async Task InitializeMainMenu()
-        {
-            Risposta objRisposta = new Risposta();
-            try
-            {
-                HomeIconColor = "#1A2A48";
-                OfferteIconColor = "#999999";
-                NotificheIconColor = "#999999";
-                StatisticheIconColor = "#999999";
-
-                CurrentPage = await navigation.GetPageAsync<SellerHomePage>();
-            }
-            catch (Exception ex)
-            {
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - 1.0: {ex.Message}");
-                await navigation.NavigateToPage<LoginPage>();
-                return;
-            }
-
+        [RelayCommand] 
+        public async Task GoBack_ToMainMenu_(string pageName) 
+        { 
+            dataPool.Seller.MainMenuPage = pageName;
+            await navigation.GoBack();
         }
 
         [RelayCommand]
-        private async Task Navigate(string pageName)
+        public async Task Navigate(string? pageName)
         {
             Risposta objRisposta = new Risposta();
+
             try
             {
+
+                if (string.IsNullOrWhiteSpace(pageName))
+                {
+                    pageName = dataPool.Seller.MainMenuPage;
+
+                    if (string.IsNullOrWhiteSpace(pageName))
+                    {
+                        pageName = "SellerHome";
+                    }
+                }
+
                 switch (pageName)
                 {
                     case "SellerHome":
@@ -153,7 +149,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         }
 
-        #endregion
+
 
         #region Homepage
 
@@ -203,7 +199,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Seller.SelectedAttività.NewOfferta.DataInizio = DateTime.Today;
             Seller.SelectedAttività.NewOfferta.DataFine = DateTime.Today.AddDays(30);
 
-            await navigation.NavigateToPage<SellerAddOffertaPage>(); 
+            await navigation.NavigateToPage<SellerAddOffertaPage>();
         }
 
         [RelayCommand]
@@ -211,7 +207,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         {
             Seller.SelectedAttività.NewOfferta.HasNoExpiration = !Seller.SelectedAttività.NewOfferta.HasNoExpiration;
 
-            if(Seller.SelectedAttività.NewOfferta.HasNoExpiration == true)
+            if (Seller.SelectedAttività.NewOfferta.HasNoExpiration == true)
             {
                 Seller.SelectedAttività.NewOfferta.CanExpire = false;
                 OffertaDateColor = "#D3D3D3";
@@ -221,6 +217,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 Seller.SelectedAttività.NewOfferta.CanExpire = true;
                 OffertaDateColor = "#1A2A48";
             }
+        }
+
+        [RelayCommand]
+        public void SendNotifica_Flag_()
+        {
+            Seller.SelectedAttività.NewOfferta.SendNotifica = !Seller.SelectedAttività.NewOfferta.SendNotifica;
         }
 
         [RelayCommand]

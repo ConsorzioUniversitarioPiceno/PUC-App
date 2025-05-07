@@ -9,4 +9,14 @@ public partial class SellerOffertaDetailPage : ContentPage
 		InitializeComponent();
         BindingContext = viewModel;
     }
+
+    protected override bool OnBackButtonPressed()
+    {
+        if (BindingContext is SellerMainMenuVM viewModel)
+        {
+            viewModel.GoBack_ToMainMenu_("SellerOfferte");
+        }
+
+        return true;
+    }
 }

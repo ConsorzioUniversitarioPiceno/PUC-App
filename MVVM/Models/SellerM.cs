@@ -7,6 +7,8 @@ namespace PUC.MVVM.Models
 {
     public partial class SellerM : ObservableObject
     {
+        [ObservableProperty]
+        private string _mainMenuPage;
 
         [ObservableProperty]
         [JsonProperty("pec")]

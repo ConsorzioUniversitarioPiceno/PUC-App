@@ -2,6 +2,7 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult" 
+             xmlns:page="clr-namespace:PUC.MVVM.Views.Seller.SellerMainMenu"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
              x:DataType="viewmodels:SellerMainMenuVM"
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerOffertePage"
@@ -9,21 +10,43 @@
              BackgroundColor="#F9F9F9">
 
     <Grid RowDefinitions="auto, auto, auto, *"
-          RowSpacing="20">
+          RowSpacing="10">
 
-        <Border  BackgroundColor="#1A2A48" 
-                 VerticalOptions="Start"
-                 Margin="-2"
-                 Grid.Row="0">
+        <Border BackgroundColor="#1A2A48" 
+                VerticalOptions="Start"
+                Margin="-2"
+                Grid.Row="0">
 
-            <Label  Text="GESTIONE OFFERTE" TextColor="White" 
-                    FontSize ="Small" FontAttributes="Bold"
-                    HorizontalOptions="Center" VerticalOptions="Center"
-                    Margin="20" 
-                    Grid.Column="0"/>
+            <Grid  ColumnDefinitions=" 15*, 70*, 15*"
+                   ColumnSpacing="10"
+                   Margin="20,10,20,10">
+
+                <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
+                        FontFamily="FontAwesomeSolid"
+                        TextColor="White"
+                        FontSize="30"
+                        VerticalOptions="Center" 
+                        Grid.Column="0">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:SellerMainMenuPage}},
+                                                        Path=BindingContext.NavigateCommand}"
+                                              CommandParameter="SellerHome"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+                <Label  Text="GESTIONE OFFERTE" TextColor="White"
+                        FontAttributes="Bold" FontSize ="Small"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Margin="10" 
+                        Grid.Column="1"/>
+
+            </Grid>
 
         </Border>
-
+        
         <Grid ColumnDefinitions="*, auto" ColumnSpacing="20"
               Margin="20"
               Grid.Row="1">
@@ -64,10 +87,8 @@
                     Grid.Column="1">
 
                 <Picker.Items>
-                    <x:String>Data più recente</x:String>
-                    <x:String>Data più vecchia</x:String>
-                    <x:String>Titolo A-Z</x:String>
-                    <x:String>Titolo Z-A</x:String>
+                    <x:String>Data Decorrenza</x:String>
+                    <x:String>Data Scadenza</x:String>
                 </Picker.Items>
 
             </Picker>
@@ -75,31 +96,28 @@
         </Grid>
 
         <Border Stroke="#1A2A48" BackgroundColor="#1A2A48"
-                Margin="30,0,30,20"
-                Padding="20"
+                Margin="40,0,40,20"
+                Padding="20,10,20,10"
                 Grid.Row="2">
 
-            <Grid RowDefinitions="auto"
-                  ColumnDefinitions="auto, *" ColumnSpacing="40">
+            <Grid ColumnDefinitions="auto, *" ColumnSpacing="10">
 
                 <Border Background="White"
                         StrokeShape="Ellipse"
-                        HeightRequest="40"
-                        WidthRequest="40"
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center"
-                        Grid.Row="0" Grid.Column="0">
+                        HeightRequest="40" WidthRequest="40"
+                        HorizontalOptions="Center" VerticalOptions="Center"
+                        Grid.Column="0">
 
                     <Label Text="{x:Static icons:IconFontRegular.Plus}" TextColor="#1A2A48"
-                                   FontSize="25" FontFamily="FontAwesomeRegular" 
-                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+                           FontSize="25" FontFamily="FontAwesomeRegular" 
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
 
                 </Border>
 
                 <Label Text="Aggiungi Offerta" TextColor="White"
                        FontSize="Medium" FontAttributes="Bold"
-                       VerticalOptions="Center"
-                       Grid.Row="0" Grid.Column="1"/>
+                       HorizontalOptions="Center" VerticalOptions="Center"
+                       Grid.Column="1"/>
 
             </Grid>
 
@@ -139,7 +157,7 @@
                                         Grid.Column="0">
 
                                     <Label Text="{x:Static icons:IconFontSolid.Pencil}" TextColor="White"
-                                           FontSize="20" FontFamily="FontAwesomeSolid" 
+                                           FontSize="Medium" FontFamily="FontAwesomeSolid" 
                                            HorizontalOptions="Center" VerticalOptions="Center"/>
 
                                     <Border.GestureRecognizers>
@@ -159,7 +177,7 @@
                                        Grid.Row="1" Grid.Column="1"/>
 
                                 <Label Text="{x:Static icons:IconFontRegular.TrashCan}" TextColor="#1A2A48"
-                                       FontSize="30" FontFamily="FontAwesomeRegular" 
+                                       FontSize="Large" FontFamily="FontAwesomeRegular" 
                                        HorizontalOptions="Center" VerticalOptions="Center"
                                        Grid.Row="0" Grid.RowSpan="2"
                                        Grid.Column="2"/>

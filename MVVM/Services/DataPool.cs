@@ -45,7 +45,6 @@ namespace PUC.MVVM.Services
         private StudenteM _studente;
 
 
-
         public DataPool()
         {
             Utente = new UtenteM();

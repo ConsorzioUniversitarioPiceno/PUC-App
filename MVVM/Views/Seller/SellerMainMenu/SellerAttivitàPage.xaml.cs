@@ -20,4 +20,14 @@ public partial class SellerAttivitàPage : ContentPage
             await viewModel.Load_Categories();
         }
     }
+
+    protected override bool OnBackButtonPressed()
+    {
+        if (BindingContext is SellerAttivitàVM viewModel)
+        {
+            viewModel.GoBack_();
+        }
+
+        return true;
+    }
 }

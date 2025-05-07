@@ -9,4 +9,14 @@ public partial class SellerListaAttivitàPage : ContentPage
 		InitializeComponent();
         BindingContext = viewModel;
     }
+
+    protected override bool OnBackButtonPressed()
+    {
+        if (BindingContext is SellerAttivitàVM viewModel)
+        {
+            viewModel.GoBack_();
+        }
+
+        return true;
+    }
 }

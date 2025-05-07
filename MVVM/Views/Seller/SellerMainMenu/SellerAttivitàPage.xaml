@@ -53,7 +53,7 @@
                         ColumnDefinitions="auto, *" ColumnSpacing="20"
                         Margin="0,0,0,20">
 
-                    <Image  Source="seller_profile_icon.png" 
+                    <Image  Source="store_blue_pencil_icon.png" 
                             WidthRequest="80" Aspect="AspectFit"
                             Grid.Row="0" Grid.RowSpan="2"
                             Grid.Column="0"/>

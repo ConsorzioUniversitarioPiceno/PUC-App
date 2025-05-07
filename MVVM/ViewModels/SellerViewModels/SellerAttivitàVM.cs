@@ -35,7 +35,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Seller = dataPool.Seller;
         }
 
-        [RelayCommand] public async Task GoBack_() { await navigation.GoBack(); }
+        [RelayCommand] 
+        public async Task GoBack_() 
+        { 
+            dataPool.Seller.MainMenuPage = "SellerHome"; 
+            await navigation.GoBack(); 
+        }
 
         public async Task<Risposta> Load_Categories()
         {
@@ -472,7 +477,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         await pucPopupService.ShowAlertAsync("Errore", objRispostaLoadAttività.Errore.Messaggio);
                     }
 
-                    await navigation.NavigateToPage<SellerMainMenuPage>();
+                    await navigation.GoBack();
 
                 }
                 else
@@ -835,6 +840,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         await pucPopupService.ShowAlertAsync("Errore", objRispostaLoadAttività.Errore.Messaggio);
                     }
 
+                    dataPool.Seller.MainMenuPage = "SellerHome";
                     await navigation.NavigateToPage<SellerMainMenuPage>();
 
                 }
