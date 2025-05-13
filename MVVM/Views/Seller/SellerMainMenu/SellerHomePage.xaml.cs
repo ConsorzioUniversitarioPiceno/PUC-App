@@ -4,9 +4,8 @@ namespace PUC.MVVM.Views.Seller.SellerMainMenu;
 
 public partial class SellerHomePage : ContentView
 {
-	public SellerHomePage(SellerMainMenuVM viewModel)
+	public SellerHomePage()
 	{
 		InitializeComponent();
-        BindingContext = viewModel;
     }
 }

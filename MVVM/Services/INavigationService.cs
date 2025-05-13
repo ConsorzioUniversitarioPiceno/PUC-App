@@ -9,7 +9,7 @@ namespace PUC.MVVM.Services
 {
     public interface INavigationService
     {
-        Task<ContentView> GetPageAsync<T>() where T : ContentView;
+        ContentView GetPageAsync<T>() where T : ContentView;
         Task NavigateToPage<T>() where T : Page;
         Task ShowPopupAsync<T>() where T : Popup;
         Task ClosePopupAsync();

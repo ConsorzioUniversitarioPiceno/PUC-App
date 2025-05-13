@@ -51,7 +51,7 @@ namespace PUC.MVVM.Services
         #endregion
 
         #region SellerOfferte
-        Task<Risposta> LoadOfferte();
+        Task<Risposta> LoadOfferte(int page, int size, bool scadute, string chiave, string sort);
         Task<Risposta> AddOfferta();
         Task<Risposta> ModifyOfferta();
         Task<Risposta> DeleteOfferta(OffertaM deletableOfferta);

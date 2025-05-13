@@ -7,11 +7,15 @@
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerMainMenuPage"
              Title="SellerMainMenuPage"
              BackgroundColor="#F9F9F9"
-             NavigationPage.HasNavigationBar="False">
+             NavigationPage.HasNavigationBar="false">
 
     <Grid RowDefinitions="*, Auto">
 
         <ContentView Content="{Binding CurrentPage}" Grid.Row="0" />
+
+        <ActivityIndicator IsRunning="{Binding IsLoading}" Grid.Row="0"
+                           MaximumWidthRequest="200" MaximumHeightRequest="200"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
 
         <Grid Grid.Row="1" 
               ColumnDefinitions="19*,19*,24*,19*,19*"

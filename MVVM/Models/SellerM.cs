@@ -50,10 +50,6 @@ namespace PUC.MVVM.Models
         private bool _editabile;
 
         [ObservableProperty]
-        [JsonProperty("informativaPrivacy")]
-        private bool _informativaPrivacy;
-
-        [ObservableProperty]
         private RegolamentoM _regolamento;
 
         [ObservableProperty]

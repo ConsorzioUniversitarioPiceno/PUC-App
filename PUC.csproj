@@ -37,8 +37,8 @@
 		<!-- App Icon -->
 		<MauiIcon Include="Resources\AppIcon\puc_icon.svg" Color="#FFFFFF" />
 
-		<!-- Splash Screen BaseSize="450,400" -->
-		<MauiSplashScreen Include="Resources\Splash\wannabe_puc_splash.svg" BaseSize="519,445" Color="#FFFFFF" />
+		<!-- Splash Screen  -->
+		<MauiSplashScreen Include="Resources\Splash\splash_logo.svg" BaseSize="300,256" Color="#FFFFFF" />
 		
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
@@ -51,6 +51,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <AndroidResource Remove="Platforms\Android\Resources\values\styles.xml" />
+	</ItemGroup>
+
+	<ItemGroup>
 	  <AndroidResource Include="Platforms\Android\Resources\xml\network_security_config.xml" />
 	</ItemGroup>
 
@@ -59,7 +63,7 @@
 		<PackageReference Include="CommunityToolkit.Maui" Version="11.2.0" />
 		<PackageReference Include="CommunityToolkit.Maui.Core" Version="11.2.0" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
-		
+
 		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="9.0.3" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="9.0.50" />
 		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="9.0.50" />
@@ -88,6 +92,12 @@
 
 	<ItemGroup Condition="'$(TargetFramework)' == 'net9.0-ios'">
 		<AppleAppService Include="GoogleService-Info.plist" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <AndroidResource Update="Platforms\Android\Resources\values\strings.xml">
+	    <Generator></Generator>
+	  </AndroidResource>
 	</ItemGroup>
 
 	<ItemGroup>

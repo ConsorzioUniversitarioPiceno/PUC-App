@@ -7,6 +7,7 @@ using PUC.MVVM.Utilities;
 using PUC.MVVM.Views.Seller.SellerMainMenu;
 using PUC.MVVM.Views.SharedView;
 using System.Collections.ObjectModel;
+using System.Text.RegularExpressions;
 
 namespace PUC.MVVM.ViewModels.SellerViewModels
 {
@@ -112,25 +113,27 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         return objRisposta;
                     }
 
-                    if (Pwd1.Length >= 8)
+                    string password = Pwd1.Trim();
+                    string confirmPassword = Pwd2.Trim();
+
+                    // Verifica se la password soddisfa i criteri di sicurezza
+                    string pattern = @"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#\$%\^&\*])(?=.{8,})";
+
+                    if (!Regex.IsMatch(password, pattern))
                     {
-                        if (Pwd1.Trim() == Pwd2.Trim())
-                        {
-                            Seller.Password = Pwd1.Trim();
-                        }
-                        else
-                        {
-                            await pucPopupService.ShowAlertAsync("Errore", "Le password non corrispondono.");
-                            return objRisposta;
-                        }
-                    }
-                    else
-                    {
-                        await pucPopupService.ShowAlertAsync("Errore", "La password deve essere di almeno 8 caratteri.");
+                        await pucPopupService.ShowAlertAsync("Errore", "La password deve contenere almeno 8 caratteri, inclusi una lettera maiuscola, una minuscola, un numero e un carattere speciale.");
                         return objRisposta;
                     }
 
-                    dataPool.Seller.Password = Seller.Password;
+                    // Verifica se le password corrispondono
+                    if (password != confirmPassword)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Le password non corrispondono.");
+                        return objRisposta;
+                    }
+
+                    dataPool.Seller.Password = password;
+
                 }
 
                 dataPool.Seller.Città = Seller.Città;

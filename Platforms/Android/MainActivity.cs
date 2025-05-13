@@ -6,7 +6,7 @@ using Android.Views;
 using Firebase;
 using Plugin.Firebase.CloudMessaging;
 
-namespace PUC
+namespace PUC.Platforms.Android
 {
 
     [Activity(Theme = "@style/Maui.SplashTheme",
@@ -19,7 +19,8 @@ namespace PUC
         protected override void OnCreate(Bundle savedInstanceState)
         {
             base.OnCreate(savedInstanceState);
-            Window.SetSoftInputMode(Android.Views.SoftInput.AdjustResize);
+            Window.SetSoftInputMode(SoftInput.AdjustResize);
+
             HandleIntent(Intent);
             CreateNotificationChannelIfNeeded();
         }

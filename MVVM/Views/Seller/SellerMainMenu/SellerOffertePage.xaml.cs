@@ -4,9 +4,18 @@ namespace PUC.MVVM.Views.Seller.SellerMainMenu;
 
 public partial class SellerOffertePage : ContentView
 {
-	public SellerOffertePage(SellerMainMenuVM viewModel)
-	{
-		InitializeComponent();
-        BindingContext = viewModel;
+    public SellerOffertePage()
+    {
+        InitializeComponent();
+
     }
+
+    private async void OnRemainingItemsThresholdReached(object sender, EventArgs e)
+    {
+        if (BindingContext is SellerMainMenuVM viewModel)
+        {
+            await viewModel.Load_Offerte();
+        }
+    }
+
 }

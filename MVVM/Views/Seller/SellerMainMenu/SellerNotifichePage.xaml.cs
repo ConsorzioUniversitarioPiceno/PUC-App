@@ -4,9 +4,8 @@ namespace PUC.MVVM.Views.Seller.SellerMainMenu;
 
 public partial class SellerNotifichePage : ContentView
 {
-	public SellerNotifichePage(SellerMainMenuVM viewModel)
+	public SellerNotifichePage()
 	{
 		InitializeComponent();
-        BindingContext = viewModel;
     }
 }

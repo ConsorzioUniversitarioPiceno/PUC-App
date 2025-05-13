@@ -4,6 +4,7 @@
              xmlns:icons="clr-namespace:PUC.CustomResult" 
              xmlns:models="clr-namespace:PUC.MVVM.Models"
              xmlns:page="clr-namespace:PUC.MVVM.Views.Seller.SellerMainMenu"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
              x:DataType="viewmodels:SellerMainMenuVM"
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerAddOffertaPage"
@@ -152,22 +153,29 @@
                          HorizontalOptions="Fill" VerticalOptions="Center"/>
 
                 <Grid Grid.Row="5"
+                      RowDefinitions="*,auto"
                       ColumnDefinitions="*,auto"
                       Margin="20,0,20,0">
 
                     <Label Text="Nessuna Scadenza" TextColor="#1A2A48"
                            FontSize="Small" FontAttributes="Bold" 
                            VerticalOptions="Center"
-                           Grid.Column="0"/>
+                           Grid.Row="0" Grid.Column="0"/>
 
                     <CheckBox IsChecked="{Binding Seller.SelectedAttività.NewOfferta.HasNoExpiration}" Color="#1A2A48"
                               InputTransparent="True" 
-                              Scale="1.5"
-                              VerticalOptions="Center" 
-                              Grid.Column="1"/>
+                              Scale="1"
+                              VerticalOptions="Start" 
+                              Grid.Row="0" Grid.Column="1"/>
+
+                    <Label Text="La prima offerta non puo avere una scadenza" TextColor="Red"
+                           IsVisible="{Binding IsFirstOfferta}"
+                           FontSize="Small"
+                           VerticalOptions="Center"
+                           Grid.Row="1" Grid.Column="0" />
 
                     <Grid.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding HasExpiratonDate_Command}" />
+                        <TapGestureRecognizer Command="{Binding HasExpiratonDate_Command}"/>
                     </Grid.GestureRecognizers>
 
                 </Grid>
@@ -197,7 +205,7 @@
                                Grid.Column="0"/>
 
                         <DatePicker TextColor="{Binding OffertaDateColor}"
-                                    Date="{Binding Seller.SelectedAttività.NewOfferta.DataInizio}"
+                                    Date="{Binding Seller.SelectedAttività.NewOfferta.DataInizio, Mode=TwoWay}"
                                     FontSize="Small" FontAttributes="Bold"
                                     VerticalOptions="Center"
                                     Grid.Column="1"/>
@@ -215,11 +223,12 @@
                                Grid.Column="3"/>
 
                         <DatePicker TextColor="{Binding OffertaDateColor}"
-                                    Date="{Binding Seller.SelectedAttività.NewOfferta.DataFine}"
+                                    BackgroundColor="Black"
+                                    Date="{Binding Seller.SelectedAttività.NewOfferta.DataFine, Mode=TwoWay}"
                                     FontSize="Small" FontAttributes="Bold"
                                     VerticalOptions="Center"
                                     Grid.Column="4"/>
-
+                            
                         <!--<Label Text="{ x:Static icons:IconFontRegular.Calendar }" TextColor="{Binding OffertaDateColor}"
                                FontFamily="FontAwesomeRegular"
                                FontSize="Small"
@@ -285,7 +294,7 @@
                     </Border>
 
                     <Grid.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding ChangeTipoOfferta_Command}" CommandParameter="Percentuale"/>
+                        <TapGestureRecognizer Command="{Binding ChangeTipoOfferta_Command}" CommandParameter="PercentualeAdd"/>
                     </Grid.GestureRecognizers>
 
                 </Grid>
@@ -344,7 +353,7 @@
                     </Border>
 
                     <Grid.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding ChangeTipoOfferta_Command}" CommandParameter="Euro"/>
+                        <TapGestureRecognizer Command="{Binding ChangeTipoOfferta_Command}" CommandParameter="EuroAdd"/>
                     </Grid.GestureRecognizers>
 
                 </Grid>
@@ -371,7 +380,7 @@
                             Grid.Column="1"/>
 
                     <Grid.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding ChangeTipoOfferta_Command}" CommandParameter="Omaggio"/>
+                        <TapGestureRecognizer Command="{Binding ChangeTipoOfferta_Command}" CommandParameter="OmaggioAdd"/>
                     </Grid.GestureRecognizers>
 
                 </Grid>

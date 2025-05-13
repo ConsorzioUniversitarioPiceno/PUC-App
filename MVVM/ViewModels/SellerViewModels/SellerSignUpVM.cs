@@ -7,6 +7,7 @@ using PUC.MVVM.Services.ReCaptcha;
 using System.Collections.ObjectModel;
 using PUC.MVVM.Views.SharedView;
 using PUC.MVVM.Views.Seller.SellerAccess;
+using System.Text.RegularExpressions;
 
 
 namespace PUC.MVVM.ViewModels.SellerViewModels
@@ -55,10 +56,13 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         private bool _isPwd2Hidden = true;
 
         [ObservableProperty]
-        private bool _useInsegna; 
+        private bool _useInsegna;
 
         [ObservableProperty]
         private bool _isTermsAccepted;
+
+        [ObservableProperty]
+        private bool _isInformativaAccepted;
 
 
         public SellerSignUpVM(IReCaptchaService reCaptchaService, IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
@@ -195,26 +199,14 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
-                //var captchaToken = await reCaptcha.Verify(Constants.ReCaptchaSiteKey);
-
-                //if (string.IsNullOrEmpty(captchaToken))
-                //{
-                //    ShowPopup.ShowErrorPopup("Verifica reCAPTCHA fallita");
-                //    return;
-                //}
-
-                //bool isValidCaptcha = await reCaptcha.Validate(captchaToken);
-                //if (!isValidCaptcha)
-                //{
-                //    ShowPopup.ShowErrorPopup("Validazione reCAPTCHA non riuscita");
-                //    return;
-                //}
-
                 if (string.IsNullOrEmpty(Seller.PartitaIva))
                 {
                     await pucPopupService.ShowAlertAsync("Attenzione", "Inserire la Partita IVA");
                     return objRisposta;
                 }
+
+
+                await navigation.NavigateToPage(new LoadingPage());
 
                 objRisposta = await dataPool.CercaEsercente(Seller.PartitaIva);
 
@@ -234,9 +226,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         IsSearchPIVAVisible = false;
                         IsPIVAUsed = true;
                     }
+
+                    await navigation.GoBack();
                 }
                 else
                 {
+                    await navigation.GoBack();
                     await pucPopupService.ShowAlertAsync("Errore", "Partita iva non valida");
                 }
 
@@ -268,23 +263,26 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     return;
                 }
 
-                if (Pwd1.Length >= 8)
+                string password = Pwd1.Trim();
+                string confirmPassword = Pwd2.Trim();
+
+                // Verifica se la password soddisfa i criteri di sicurezza
+                string pattern = @"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#\$%\^&\*])(?=.{8,})";
+
+                if (!Regex.IsMatch(password, pattern))
                 {
-                    if (Pwd1.Trim() == Pwd2.Trim())
-                    {
-                        Seller.Password = Pwd1.Trim();
-                    }
-                    else
-                    {
-                        await pucPopupService.ShowAlertAsync("Errore", "Le password non corrispondono.");
-                        return;
-                    }
-                }
-                else
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "La password deve essere di almeno 8 caratteri.");
+                    await pucPopupService.ShowAlertAsync("Errore", "La password deve contenere almeno 8 caratteri, inclusi una lettera maiuscola, una minuscola, un numero e un carattere speciale.");
                     return;
                 }
+
+                // Verifica se le password corrispondono
+                if (password != confirmPassword)
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Le password non corrispondono.");
+                    return;
+                }
+
+                Seller.Password = password;
 
                 if (string.IsNullOrWhiteSpace(Seller.RagioneSociale))
                 {
@@ -354,13 +352,19 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
+                if (!IsInformativaAccepted)
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Devi accettare l'Informativa sulla privacy per proseguire");
+                    return objRisposta;
+                }
+
                 dataPool.Seller.Informativa = Seller.Informativa;
 
                 objRisposta = await dataPool.RegistraEsercente();
 
                 if (objRisposta.Esito)
                 {
-                    await pucPopupService.ShowAlertAsync("Successo", "Registrazione completata con successo. Verrai trasportato alla schermata di login.");
+                    await pucPopupService.ShowAlertAsync("Successo", "Registrazione completata con successo. Le sarà inviata un'email di verifica all'indirizzo PEC fornito, contenente un link per completare la procedura. La verifica deve essere effettuata entro 15 giorni.");
                     await navigation.NavigateToPage<LoginPage>();
                 }
                 else

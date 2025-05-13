@@ -569,7 +569,7 @@ namespace PUC.MVVM.Services
             {
                 var requestBody = new
                 {
-                    informativaPrivacy = Seller.InformativaPrivacy,
+                    informativaPrivacy = "true",
                     username = Seller.Username,
                     password = Seller.Password,
                     partitaIva = Seller.PartitaIva,
@@ -1247,7 +1247,7 @@ namespace PUC.MVVM.Services
 
         #region SellerOfferte
 
-        public async Task<Risposta> LoadOfferte()
+        public async Task<Risposta> LoadOfferte(int page = 0, int size = 20, bool scadute = false, string chiave = "", string sort = "")
         {
             Risposta objRisposta = new Risposta();
 
@@ -1286,27 +1286,40 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/insegne/lista_offerte?page=&size=&{Seller.SelectedAttività.IdInsegna}&scadute=&ricerca=";
+                    string url = $"{Constants.BaseUrl}/api/insegne/lista_offerte?page={page}&size={size}&idInsegna={Seller.SelectedAttività.IdInsegna}&scadute={scadute}&ricerca={chiave}&sort={sort}";
 
                     using (HttpClient client = new HttpClient())
                     {
                         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
 
                         HttpResponseMessage response = await client.GetAsync(url);
+
                         objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
 
                         if (objRisposta.Esito)
-                        {
-                            var tempSeller = JsonConvert.DeserializeObject<ObservableCollection<OffertaM>>(objRisposta.Text);
+                        { 
+                            var jsonResponse = JObject.Parse(objRisposta.Text);
+                            var contentArray = jsonResponse["content"]?.ToString();
 
-                            if (tempSeller != null)
+                            // Deserializza i nuovi elementi
+                            var nuoveOfferte = JsonConvert.DeserializeObject<ObservableCollection<OffertaM>>(contentArray);
+                            objRisposta.Risultato = nuoveOfferte;
+
+                            // Se prima pagina, inizializza la lista (se necessario)
+                            if (page == 0)
                             {
-                                
+                                Seller.SelectedAttività.OfferteList = nuoveOfferte ?? new ObservableCollection<OffertaM>();
                             }
-                            else
+                            // Se pagina successiva, aggiungi i nuovi elementi alla lista esistente
+                            else if (nuoveOfferte != null && nuoveOfferte.Count > 0)
                             {
-                                objRisposta.Esito = false;
-                                objRisposta.Errore = new Errore("LoadOfferte", "1.0", "Errore nella deserializzazione dell'attività.");
+                                if (Seller.SelectedAttività.OfferteList == null)
+                                    Seller.SelectedAttività.OfferteList = new ObservableCollection<OffertaM>();
+
+                                foreach (var offerta in nuoveOfferte)
+                                {
+                                    Seller.SelectedAttività.OfferteList.Add(offerta);
+                                }
                             }
                         }
                     }
@@ -1364,12 +1377,12 @@ namespace PUC.MVVM.Services
                     var requestBody = new
                     {
                         idInsegna = Seller.SelectedAttività.IdInsegna,
-                        dataInizio = Seller.SelectedAttività.NewOfferta.DataInizio,
-                        dataScadenza = Seller.SelectedAttività.NewOfferta.DataFine,
+                        dataInizio = Seller.SelectedAttività.NewOfferta.DataInizio?.ToString("yyyy-MM-dd"),
+                        dataScadenza = Seller.SelectedAttività.NewOfferta.DataFine?.ToString("yyyy-MM-dd"),
                         notifica = Seller.SelectedAttività.NewOfferta.SendNotifica,
                         omaggio = Seller.SelectedAttività.NewOfferta.IsOmaggio,
-                        scontoValore = Seller.SelectedAttività.NewOfferta.ScontoEuro,
-                        scontox100 = Seller.SelectedAttività.NewOfferta.ScontoPercentuale,
+                        scontoValore = string.IsNullOrEmpty(Seller.SelectedAttività.NewOfferta.ScontoEuro)? null : Seller.SelectedAttività.NewOfferta.ScontoEuro,
+                        scontoX100 = string.IsNullOrEmpty(Seller.SelectedAttività.NewOfferta.ScontoPercentuale)? null : Seller.SelectedAttività.NewOfferta.ScontoPercentuale,
                         titolo = Seller.SelectedAttività.NewOfferta.Titolo,
                         descrizione = Seller.SelectedAttività.NewOfferta.Descrizione
                     };
@@ -1441,12 +1454,12 @@ namespace PUC.MVVM.Services
                 {
                     var requestBody = new
                     {
-                        dataInizio = Seller.SelectedAttività.SelectedOfferta.DataInizio,
-                        dataScadenza = Seller.SelectedAttività.SelectedOfferta.DataFine,
-                        notifica = Seller.SelectedAttività.SelectedOfferta.SendNotifica,
+                        dataInizio = Seller.SelectedAttività.SelectedOfferta.DataInizio?.ToString("yyyy-MM-dd"),
+                        dataScadenza = Seller.SelectedAttività.SelectedOfferta.DataFine?.ToString("yyyy-MM-dd"),
+                        notifica = false,
                         omaggio = Seller.SelectedAttività.SelectedOfferta.IsOmaggio,
-                        scontoValore = Seller.SelectedAttività.SelectedOfferta.ScontoEuro,
-                        scontox100 = Seller.SelectedAttività.SelectedOfferta.ScontoPercentuale,
+                        scontoValore = string.IsNullOrEmpty(Seller.SelectedAttività.NewOfferta.ScontoEuro) ? null : Seller.SelectedAttività.NewOfferta.ScontoEuro,
+                        scontoX100 = string.IsNullOrEmpty(Seller.SelectedAttività.NewOfferta.ScontoPercentuale) ? null : Seller.SelectedAttività.NewOfferta.ScontoPercentuale,
                         titolo = Seller.SelectedAttività.SelectedOfferta.Titolo,
                         descrizione = Seller.SelectedAttività.SelectedOfferta.Descrizione
                     };

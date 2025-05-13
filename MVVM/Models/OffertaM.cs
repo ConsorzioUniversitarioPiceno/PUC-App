@@ -1,16 +1,20 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Newtonsoft.Json;
 
 namespace PUC.MVVM.Models
 {
     public partial class OffertaM : ObservableObject
     {
         [ObservableProperty]
+        [JsonProperty("id")]
         private string _idOfferta;
 
         [ObservableProperty]
+        [JsonProperty("titolo")]
         private string _titolo;
 
         [ObservableProperty]
+        [JsonProperty("descrizione")]
         private string _descrizione;
 
         [ObservableProperty]
@@ -20,27 +24,33 @@ namespace PUC.MVVM.Models
         private bool _canExpire;
 
         [ObservableProperty]
+        [JsonProperty("dataInizio")]
         private DateTime? _dataInizio;
 
         [ObservableProperty]
+        [JsonProperty("dataScadenza")]
         private DateTime? _dataFine;
 
         [ObservableProperty]
+        [JsonProperty("omaggio")]
         private bool _isOmaggio;
 
         [ObservableProperty]
         private bool _isPercentage;
 
         [ObservableProperty]
+        [JsonProperty("scontoX100")]
         private string? _scontoPercentuale;
 
         [ObservableProperty]
         private bool _isEuro;
 
         [ObservableProperty]
+        [JsonProperty("scontoValore")]
         private string? _scontoEuro;
 
         [ObservableProperty]
+        [JsonProperty("notifica")]
         private bool _sendNotifica;
 
     }

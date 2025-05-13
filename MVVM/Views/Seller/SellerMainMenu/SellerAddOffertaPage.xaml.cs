@@ -10,6 +10,15 @@ public partial class SellerAddOffertaPage : ContentPage
         BindingContext = viewModel;
     }
 
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if (BindingContext is SellerMainMenuVM viewModel)
+        {
+            viewModel.InitilizeAddOfferta();
+        }
+    }
     protected override bool OnBackButtonPressed()
     {
         if (BindingContext is SellerMainMenuVM viewModel)

@@ -19,10 +19,16 @@ namespace PUC.MVVM.Services
             pucPopupService = cPucPopupService;
         }
 
-        public Task<ContentView> GetPageAsync<T>() where T : ContentView
+        //public Task<ContentView> GetPageAsync<T>() where T : ContentView
+        //{
+        //    ContentView page = serviceProvider.GetRequiredService<T>();
+        //    return Task.FromResult(page);
+        //}
+
+        public ContentView GetPageAsync<T>() where T : ContentView
         {
             ContentView page = serviceProvider.GetRequiredService<T>();
-            return Task.FromResult(page);
+            return page;
         }
 
         public async Task NavigateToPage<T>() where T : Page
@@ -79,10 +85,6 @@ namespace PUC.MVVM.Services
 
         public async Task NavigateToPage(Page destinationPage)
         {
-            var loadingView = new LoadingPage();
-
-            await Application.Current.MainPage.Navigation.PushAsync(loadingView);
-
             if (Application.Current.MainPage is NavigationPage navigationPage)
             {
                 await navigationPage.PushAsync(destinationPage);
@@ -90,11 +92,6 @@ namespace PUC.MVVM.Services
             else
             {
                 Application.Current.MainPage = new NavigationPage(destinationPage);
-            }
-
-            if (Application.Current.MainPage.Navigation.NavigationStack.Contains(loadingView))
-            {
-                Application.Current.MainPage.Navigation.RemovePage(loadingView);
             }
         }
 

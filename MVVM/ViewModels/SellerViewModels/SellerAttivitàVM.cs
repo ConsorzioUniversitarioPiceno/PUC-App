@@ -94,13 +94,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 Seller.SelectedAttività = selectedAttività;
                 dataPool.Seller.SelectedAttività = selectedAttività;
 
-                objRispostaLoadAttività = await dataPool.LoadOfferte();
-
-                if (!objRispostaLoadAttività.Esito)
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", objRispostaLoadAttività.Errore.Messaggio);
-                }
-
                 await SecureStorage.SetAsync("pucIdSelectedAttivita", Seller.SelectedAttività.IdInsegna);
 
                 objRisposta.Esito = true;

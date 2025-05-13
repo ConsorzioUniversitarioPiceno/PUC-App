@@ -33,7 +33,7 @@
         <Grid ColumnDefinitions="Auto, *" VerticalOptions="Start" Padding="10"
               Grid.Row="3">
 
-            <CheckBox IsChecked="{Binding Seller.InformativaPrivacy}" 
+            <CheckBox IsChecked="{Binding IsInformativaAccepted}" 
                       Color="#001f3d" Scale="1.5" 
                       VerticalOptions="Center" Grid.Column="0" />
 
