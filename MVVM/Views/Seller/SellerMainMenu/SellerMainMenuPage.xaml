@@ -81,6 +81,7 @@
             </Border>
 
             <Border Grid.Column="2"
+                    IsEnabled="False"
                     BackgroundColor="Transparent"
                     Stroke="Transparent"
                     Padding="0"
@@ -123,6 +124,7 @@
             </Border>
 
             <Border Grid.Column="3"
+                    IsEnabled="False"
                     BackgroundColor="Transparent"
                     Stroke="Transparent"
                     Padding="0"
@@ -152,6 +154,7 @@
             </Border>
 
             <Border Grid.Column="4"
+                    IsEnabled="False"
                     BackgroundColor="Transparent"
                     Stroke="Transparent"
                     Padding="0"

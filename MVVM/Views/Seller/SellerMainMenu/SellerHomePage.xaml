@@ -106,7 +106,7 @@
               Grid.Row="2">
 
             <Image Source="gestione_offerte_esercente.png"
-                            Grid.Row="0" Grid.Column="0">
+                   Grid.Row="0" Grid.Column="0">
 
                 <Image.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:SellerMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="SellerOfferte" />
@@ -114,8 +114,9 @@
 
             </Image>
 
-            <Image Source="invia_notifica_esercente.png"
-                            Grid.Row="0" Grid.Column="1">
+            <Image Source="invia_notifica_esercente_grigia.png"
+                   IsEnabled="False"
+                   Grid.Row="0" Grid.Column="1">
 
                 <Image.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:SellerMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="SellerNotifiche" />
@@ -124,7 +125,7 @@
             </Image>
 
             <Image Source="gestione_attivita_esercente.png"
-                        Grid.Row="1" Grid.Column="0">
+                   Grid.Row="1" Grid.Column="0">
 
                 <Image.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding GoTo_GestioneAttività_Command}" />
@@ -132,8 +133,9 @@
 
             </Image>
 
-            <Image Source="visualizza_statistiche_esercente.png"
-                    Grid.Row="1" Grid.Column="1">
+            <Image Source="visualizza_statistiche_esercente_grigia.png"
+                   IsEnabled="False"
+                   Grid.Row="1" Grid.Column="1">
 
                 <Image.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:SellerMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="SellerStatistiche" />

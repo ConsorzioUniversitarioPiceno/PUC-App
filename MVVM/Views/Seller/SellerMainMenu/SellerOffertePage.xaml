@@ -10,15 +10,14 @@
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto, auto, auto, *, auto" RowSpacing="10">
+    <Grid RowDefinitions="auto, auto, auto, *, auto" RowSpacing="0">
 
         <Border BackgroundColor="#1A2A48" 
                 VerticalOptions="Start"
                 Margin="-2"
                 Grid.Row="0">
 
-            <Grid  ColumnDefinitions=" 15*, 70*, 15*"
-                   ColumnSpacing="10"
+            <Grid  ColumnDefinitions=" 15*, 70*, 15*" ColumnSpacing="10"
                    Margin="20,10,20,10">
 
                 <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
@@ -51,17 +50,34 @@
                 BackgroundColor="White" 
                 Padding="20,0,20,0" Margin="20">
 
-            <Grid ColumnDefinitions="*, auto" ColumnSpacing="20">
+            <Grid ColumnDefinitions="*, auto, auto" ColumnSpacing="20">
 
                 <Entry Text="{Binding ChiaveOfferta, Mode=TwoWay}" TextColor="#1A2A48"
                         FontSize="Medium" FontAttributes="Bold"
                         HorizontalOptions="Fill" VerticalOptions="Center"
                         Grid.Column="0"/>
+                
+
+                <Border Background="White"
+                        StrokeShape="Ellipse"
+                        HeightRequest="30" WidthRequest="30"
+                        HorizontalOptions="Center" VerticalOptions="Center"
+                        Grid.Column="1">
+
+                    <Label Text="{x:Static icons:IconFontSolid.Xmark}" TextColor="#1A2A48"
+                            FontSize="Medium" FontFamily="FontAwesomeSolid" 
+                            HorizontalOptions="Center" VerticalOptions="Center"/>
+                    
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding Reset_ChiaveCommand}" />
+                    </Border.GestureRecognizers>
+
+                </Border>
 
                 <Label Text="{x:Static icons:IconFontSolid.MagnifyingGlass}" TextColor="#1A2A48"
                         FontFamily="FontAwesomeSolid" FontSize="Large"
                         HorizontalOptions="Center" VerticalOptions="Center"
-                        Grid.Column="1">
+                        Grid.Column="2">
 
                     <Label.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding Load_OfferteCommand}" />
@@ -78,7 +94,7 @@
         </Border>
 
         <Border Stroke="#1A2A48" BackgroundColor="#1A2A48"
-                Margin="40,0,40,20"
+                Margin="20,0,20,10"
                 Padding="20,10,20,10"
                 Grid.Row="2">
 
@@ -86,12 +102,12 @@
 
                 <Border Background="White"
                         StrokeShape="Ellipse"
-                        HeightRequest="40" WidthRequest="40"
+                        HeightRequest="30" WidthRequest="30"
                         HorizontalOptions="Center" VerticalOptions="Center"
                         Grid.Column="0">
 
                     <Label Text="{x:Static icons:IconFontRegular.Plus}" TextColor="#1A2A48"
-                           FontSize="25" FontFamily="FontAwesomeRegular" 
+                           FontSize="15" FontFamily="FontAwesomeRegular" 
                            HorizontalOptions="Center" VerticalOptions="Center"/>
 
                 </Border>
@@ -115,72 +131,86 @@
 
         <ScrollView Grid.Row="3">
 
-            <CollectionView ItemsSource="{Binding Seller.SelectedAttività.OfferteList}" 
-                            RemainingItemsThreshold="1"
-                            RemainingItemsThresholdReached= "OnRemainingItemsThresholdReached"
-                            MaximumHeightRequest="450"
-                            VerticalOptions="Start">
+            <Grid RowDefinitions=" auto,*">
+                
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="#1A2A48"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill"
+                         VerticalOptions="Center"
+                         Margin="0,0,0,2"
+                         Grid.Row="0"/>
 
-                <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="models:OffertaM">
-                        <VerticalStackLayout>
+                <CollectionView ItemsSource="{Binding Seller.SelectedAttività.OfferteList}" 
+                                RemainingItemsThreshold="1"
+                                RemainingItemsThresholdReached= "OnRemainingItemsThresholdReached"
+                                MaximumHeightRequest="550"
+                                VerticalOptions="Start"
+                                Grid.Row="1">
 
-                            <BoxView HeightRequest="0.5"
-                                     BackgroundColor="#1A2A48"
-                                     Opacity="0.3"
-                                     HorizontalOptions="Fill"
-                                     VerticalOptions="Center"/>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:OffertaM">
+                            <VerticalStackLayout>
 
-                            <Grid RowDefinitions="*,*" 
-                                  ColumnDefinitions="auto, *, auto"
-                                  Margin="20,10,20,10">
+                                <Grid RowDefinitions="*,*" 
+                                      ColumnDefinitions="auto, *, auto"
+                                      Margin="20,10,20,10">
 
-                                <Border Background="#1A2A48"
-                                        StrokeShape="Ellipse"
-                                        HeightRequest="50" WidthRequest="50"
-                                        HorizontalOptions="Center" VerticalOptions="Center"
-                                        Margin="0,0,20,0"
-                                        Grid.Row="0" Grid.RowSpan="2"
-                                        Grid.Column="0">
+                                    <Border BackgroundColor="#1A2A48"
+                                            StrokeShape="Ellipse"
+                                            HeightRequest="50" WidthRequest="50"
+                                            HorizontalOptions="Center" VerticalOptions="Center"
+                                            Margin="0,0,20,0"
+                                            Grid.Row="0" Grid.RowSpan="2"
+                                            Grid.Column="0">
 
-                                    <Label Text="{x:Static icons:IconFontSolid.Pencil}" TextColor="White"
-                                           FontSize="Medium" FontFamily="FontAwesomeSolid" 
-                                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                                        <Label Text="{x:Static icons:IconFontSolid.Pencil}" TextColor="White"
+                                               FontSize="Medium" FontFamily="FontAwesomeSolid" 
+                                               HorizontalOptions="Center" VerticalOptions="Center"/>
 
-                                </Border>
+                                    </Border>
 
-                                <Label Text="{Binding Titolo}" TextColor="#1A2A48"
-                                       FontSize="Medium" FontAttributes="Bold"
-                                       HorizontalOptions="Start" VerticalOptions="End"
-                                       Grid.Row="0" Grid.Column="1"/>
+                                    <Label Text="{Binding Titolo}" TextColor="{Binding OffertaColor}"
+                                           FontSize="Medium" FontAttributes="Bold"
+                                           HorizontalOptions="Start" VerticalOptions="End"
+                                           Grid.Row="0" Grid.Column="1"/>
 
-                                <Label Text="{Binding Descrizione}" TextColor="#1A2A48"
-                                       FontSize="Small" 
-                                       HorizontalOptions="Start" VerticalOptions="Start"
-                                       Grid.Row="1" Grid.Column="1"/>
+                                    <Label Text="{Binding Descrizione}" TextColor="{Binding OffertaColor}"
+                                           FontSize="Small" 
+                                           HorizontalOptions="Start" VerticalOptions="Start"
+                                           Grid.Row="1" Grid.Column="1"/>
 
-                                <Label Text="{x:Static icons:IconFontRegular.TrashCan}" TextColor="#1A2A48"
-                                       FontSize="Large" FontFamily="FontAwesomeRegular" 
-                                       HorizontalOptions="Center" VerticalOptions="Center"
-                                       Grid.Row="0" Grid.RowSpan="2"
-                                       Grid.Column="2">
+                                    <Label Text="{x:Static icons:IconFontRegular.TrashCan}" TextColor="#1A2A48"
+                                           FontSize="Large" FontFamily="FontAwesomeRegular" 
+                                           HorizontalOptions="Center" VerticalOptions="Center"
+                                           Grid.Row="0" Grid.RowSpan="2"
+                                           Grid.Column="2">
 
-                                    <Label.GestureRecognizers>
-                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SellerMainMenuVM}}, Path=DeleteOfferta_Command}" CommandParameter="{Binding .}"/>
-                                    </Label.GestureRecognizers>
-                                </Label>
+                                        <Label.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SellerMainMenuVM}}, Path=Delete_Offerta_Command}" CommandParameter="{Binding .}"/>
+                                        </Label.GestureRecognizers>
+                                    </Label>
 
-                                <Grid.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SellerMainMenuVM}}, Path=SelectOfferta_Command}" CommandParameter="{Binding .}"/>
-                                </Grid.GestureRecognizers>
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SellerMainMenuVM}}, Path=SelectOfferta_Command}" CommandParameter="{Binding .}"/>
+                                    </Grid.GestureRecognizers>
 
-                            </Grid>
+                                </Grid>
 
-                        </VerticalStackLayout>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
+                                <BoxView HeightRequest="0.5"
+                                         BackgroundColor="#1A2A48"
+                                         Opacity="0.3"
+                                         HorizontalOptions="Fill"
+                                         VerticalOptions="Center"/>
 
-            </CollectionView>
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+            </Grid>
+            
 
         </ScrollView>
 

@@ -854,8 +854,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         #endregion
 
-        //vedi ste cazzo di foto
-
     }
 }
 

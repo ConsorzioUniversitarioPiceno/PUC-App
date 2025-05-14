@@ -18,6 +18,9 @@ namespace PUC.MVVM.Models
         private string _descrizione;
 
         [ObservableProperty]
+        private string _offertaColor;
+
+        [ObservableProperty]
         private bool _hasNoExpiration;
 
         [ObservableProperty]
@@ -55,12 +58,5 @@ namespace PUC.MVVM.Models
 
     }
 
-    public enum TipoOfferta
-    {
-        Nessuno,
-        Omaggio,
-        ScontoPercentuale,
-        ScontoEuro
-    }
 
 }
