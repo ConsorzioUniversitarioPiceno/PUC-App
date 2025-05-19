@@ -61,6 +61,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                             {
                                 case "ESERCENTE":
                                     objRisposta = await dataPool.LoadAttività();
+
                                     if (objRisposta.Esito)
                                     {
                                         dataPool.Seller.MainMenuPage = "SellerHome";
@@ -79,7 +80,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                                         await navigation.NavigateToPage<LoginPage>();
                                     }
                                         break;
-
+                                     
                                 case "ENTE":
                                     //objRisposta = await dataPool.InitMenuEnte(Utente);
                                     await navigation.NavigateToPage<EnteHomePage>();
@@ -94,7 +95,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                         catch (Exception ex)
                         {
                             objRisposta.Esito = false;
-                            await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SplashScreenViewModel - 1.0: {ex.Message}");
+                            await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SplashScreenVM - InitApp: {ex.Message}");
                         }
                     }
 

@@ -1,5 +1,4 @@
 using PUC.CustomResult;
-using PUC.MVVM.Services.ReCaptcha;
 using PUC.MVVM.ViewModels.SharedViewModels;
 
 namespace PUC.MVVM.Views.SharedView;

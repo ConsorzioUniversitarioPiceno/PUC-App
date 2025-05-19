@@ -3,7 +3,6 @@ using PUC.MVVM.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PUC.CustomResult;
-using PUC.MVVM.Services.ReCaptcha;
 using System.Collections.ObjectModel;
 using PUC.MVVM.Views.SharedView;
 using PUC.MVVM.Views.Seller.SellerAccess;
@@ -14,7 +13,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 {
     public partial class SellerSignUpVM : ObservableObject
     {
-        private readonly IReCaptchaService reCaptcha;
         private readonly IDataPool dataPool;
         private readonly INavigationService navigation;
         private readonly IPucPopupService pucPopupService;
@@ -65,9 +63,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         private bool _isInformativaAccepted;
 
 
-        public SellerSignUpVM(IReCaptchaService reCaptchaService, IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
+        public SellerSignUpVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
-            reCaptcha = reCaptchaService;
             navigation = cNavigation;
             dataPool = cDataPool;
             pucPopupService = cPucPopupService;
@@ -131,13 +128,14 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
             }
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpViewModel - 1.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpVM - LoadTerms: {ex.Message}");
+                await navigation.NavigateToPage<LoginPage>();
             }
         }
 
@@ -154,13 +152,14 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
             }
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpViewModel - 1.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpVM - LoadInformativa: {ex.Message}");
+                await navigation.NavigateToPage<LoginPage>();
             }
         }
 
@@ -177,9 +176,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
-                    objRisposta.Esito = false;
-                    await navigation.NavigateToPage<LoginPage>();
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
 
                 return objRisposta;
@@ -187,8 +184,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpViewModel - 2.0: {ex.Message}");
-
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpVM - LoadCategories: {ex.Message}");
+                await navigation.NavigateToPage<LoginPage>();
                 return objRisposta;
             }
         }
@@ -204,7 +201,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     await pucPopupService.ShowAlertAsync("Attenzione", "Inserire la Partita IVA");
                     return objRisposta;
                 }
-
 
                 await navigation.NavigateToPage(new LoadingPage());
 
@@ -232,7 +228,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 else
                 {
                     await navigation.GoBack();
-                    await pucPopupService.ShowAlertAsync("Errore", "Partita iva non valida");
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
 
                 return objRisposta;
@@ -240,7 +236,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpViewModel - 3.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpVM - CercaInfoEsercente: {ex.Message}");
                 return objRisposta;
             }
         }
@@ -330,7 +326,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpViewModel - 4.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpVM - 4.0: {ex.Message}");
             }
         }
 
@@ -369,8 +365,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
-                    return objRisposta;
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
 
                 return objRisposta;
@@ -378,7 +373,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpViewModel - 5.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpVM - Registrati: {ex.Message}");
                 return objRisposta;
             }
         }

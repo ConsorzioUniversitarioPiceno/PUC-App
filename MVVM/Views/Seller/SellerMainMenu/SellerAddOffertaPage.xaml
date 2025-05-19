@@ -168,7 +168,7 @@
                               VerticalOptions="Start" 
                               Grid.Row="0" Grid.Column="1"/>
 
-                    <Label Text="La prima offerta non puo avere una scadenza" TextColor="Red"
+                    <Label Text="La prima offerta non può avere una scadenza" TextColor="Red"
                            IsVisible="{Binding IsFirstOfferta}"
                            FontSize="Small"
                            VerticalOptions="Center"

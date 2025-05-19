@@ -60,7 +60,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [ObservableProperty]
         private string? _chiaveOfferta = string.Empty;
         [ObservableProperty]
-        private string? _chiaveOffertaOld = string.Empty;
+        private string? _chiaveOffertaOld;
         [ObservableProperty]
         private bool _isFirstOfferta;
         [ObservableProperty]
@@ -124,6 +124,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                         Seller.SelectedAttività.NewOfferta = new OffertaM();
                         CurrentOffertePage = 0;
+                        ChiaveOffertaOld = null;
                         await Load_Offerte();
 
                         OfferteIconColor = "#1A2A48";
@@ -154,7 +155,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - 2.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Navigate: {ex.Message}");
+                await navigation.NavigateToPage<LoginPage>();
                 return;
             }
         }
@@ -178,12 +180,19 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [RelayCommand]
         public async Task<Risposta> Load_Offerte()
         {
-            if (ChiaveOfferta.Trim() != ChiaveOffertaOld.Trim())
+            if (ChiaveOffertaOld == null || ChiaveOfferta.Trim() != ChiaveOffertaOld.Trim())
             {
                 CurrentOffertePage = 0;
                 HasMoreItems = true;
                 ChiaveOffertaOld = ChiaveOfferta;
-                Seller.SelectedAttività.OfferteList.Clear();
+                if(Seller.SelectedAttività.OfferteList != null && Seller.SelectedAttività.OfferteList.Any())
+                {
+                    Seller.SelectedAttività.OfferteList.Clear();
+                }
+                else
+                {
+                    Seller.SelectedAttività.OfferteList = new ObservableCollection<OffertaM>();
+                }
             }
 
             if (IsOfferteLoading || !HasMoreItems) return new Risposta();
@@ -226,16 +235,15 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     Seller.SelectedAttività.OfferteList = dataPool.Seller.SelectedAttività.OfferteList;
                 }
                 else
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
-                    objRisposta.Esito = false;
-                    await navigation.NavigateToPage<LoginPage>();
+                { 
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
             }
             catch(Exception ex)
             {
                 objRisposta.Esito = false;
                 await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Load_Offerte: {ex.Message}");
+                await navigation.NavigateToPage<LoginPage>();
             }
 
             finally { IsOfferteLoading = false; }
@@ -284,7 +292,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             catch (Exception ex)
             {
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Select_Offerta: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - SelectOfferta: {ex.Message}");
+                await navigation.NavigateToPage<LoginPage>();
             }
         }
 
@@ -560,18 +569,17 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                     dataPool.Seller.MainMenuPage = "SellerOfferte";
                     await navigation.NavigateToPage<SellerMainMenuPage>();
-
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
-                    return objRisposta;
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
             }
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
                 await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Add_Offerta: {ex.Message}");
+                await navigation.NavigateToPage<LoginPage>();
             }
 
             return objRisposta;
@@ -687,14 +695,14 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
-                    return objRisposta;
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
             }
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
                 await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Modify_Offerta: {ex.Message}");
+                await navigation.NavigateToPage<LoginPage>();
             }
 
             return objRisposta;
@@ -727,12 +735,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     objRispostaLoadAttività = await Load_Offerte();
                     if (!objRispostaLoadAttività.Esito)
                     {
-                        await pucPopupService.ShowAlertAsync("Errore", objRispostaLoadAttività.Errore.Messaggio);
+                        throw new Exception(objRispostaLoadAttività.Errore.Messaggio);
                     }
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Attenzione", objRisposta.Errore.Messaggio);
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
 
             }
@@ -740,6 +748,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             {
                 objRisposta.Esito = false;
                 await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - Delete_Offerta: {ex.Message}");
+                await navigation.NavigateToPage<LoginPage>();
             }
 
             return objRisposta;

@@ -6,12 +6,8 @@
              Title="StudentTermsPage"
              BackgroundColor="White">
 
-    <ContentPage.BindingContext>
-        <viewmodels:TermsVM/>
-    </ContentPage.BindingContext>
-
     <Grid RowDefinitions="auto, auto, auto, auto, auto" RowSpacing="25"
-          Padding="20,40,20,20" VerticalOptions="StartAndExpand">
+          Padding="20,40,20,20" VerticalOptions="Start">
 
         <Image Source="logo.png" 
                 HeightRequest="100" 

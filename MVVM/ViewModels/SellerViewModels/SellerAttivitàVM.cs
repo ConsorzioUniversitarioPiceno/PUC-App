@@ -56,9 +56,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
-                    objRisposta.Esito = false;
-                    await navigation.NavigateToPage<LoginPage>();
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
 
                 return objRisposta;
@@ -66,7 +64,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - 2.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - LoadCategories: {ex.Message}");
+                await navigation.NavigateToPage<LoginPage>();
 
                 return objRisposta;
             }
@@ -102,7 +101,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - 1.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - SelectAttività: {ex.Message}");
             }
 
             return objRisposta;
@@ -138,7 +137,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     objRispostaLoadAttività = await dataPool.LoadAttività();
                     if (!objRispostaLoadAttività.Esito)
                     {
-                        await pucPopupService.ShowAlertAsync("Errore", objRispostaLoadAttività.Errore.Messaggio);
+                        throw new Exception(objRispostaLoadAttività.Errore.Messaggio);
                     }
                 }
                 else
@@ -150,7 +149,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - 1.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - DeleteAttività: {ex.Message}");
+                await GoBack_();
             }
 
             return objRisposta;
@@ -351,7 +351,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - 1.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - UploadFotoAddPage: {ex.Message}");
             }
 
             return objRisposta;
@@ -408,7 +408,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - 1.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - DeleteFotoAddPage: {ex.Message}");
             }
 
             return objRisposta;
@@ -467,22 +467,22 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     objRispostaLoadAttività = await dataPool.LoadAttività();
                     if (!objRispostaLoadAttività.Esito)
                     {
-                        await pucPopupService.ShowAlertAsync("Errore", objRispostaLoadAttività.Errore.Messaggio);
+                        throw new Exception(objRispostaLoadAttività.Errore.Messaggio);
                     }
 
-                    await navigation.GoBack();
+                    await GoBack_();
 
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
-                    return objRisposta;
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
             }
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - 1.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - AddAttività: {ex.Message}");
+                await GoBack_();
             }
 
             return objRisposta;
@@ -506,17 +506,15 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
-                    objRisposta.Esito = false;
-                    await navigation.NavigateToPage<LoginPage>();
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
             }
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - 1.0: {ex.Message}");
-                await navigation.GoBack();
-            }
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - GetDetailAttività: {ex.Message}");
+                await GoBack_();
+            }   
 
             return objRisposta;
         }
@@ -708,9 +706,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - 1.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - UploadFotoModifyPage: {ex.Message}");
             }
-
+                
             return objRisposta;
 
             async Task AggiungiNuovaFoto(FileResult photo)
@@ -765,7 +763,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - 1.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - DeleteFotoModifyPage: {ex.Message}");
             }
 
             return objRisposta;
@@ -830,7 +828,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     objRispostaLoadAttività = await dataPool.LoadAttività();
                     if (!objRispostaLoadAttività.Esito)
                     {
-                        await pucPopupService.ShowAlertAsync("Errore", objRispostaLoadAttività.Errore.Messaggio);
+                        throw new Exception(objRispostaLoadAttività.Errore.Messaggio);
                     }
 
                     dataPool.Seller.MainMenuPage = "SellerHome";
@@ -839,14 +837,14 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
-                    return objRisposta;
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
             }
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - 1.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - ConfermaModificheAttività: {ex.Message}");
+                await GoBack_();
             }
 
             return objRisposta;

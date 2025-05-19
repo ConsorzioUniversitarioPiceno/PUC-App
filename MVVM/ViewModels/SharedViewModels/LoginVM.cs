@@ -5,7 +5,6 @@ using PUC.CustomResult;
 using PUC.MVVM.AppShells;
 using PUC.MVVM.Models;
 using PUC.MVVM.Services;
-using PUC.MVVM.Services.ReCaptcha;
 using PUC.MVVM.Utilities;
 using PUC.MVVM.ViewModels.EnteViewModels;
 using PUC.MVVM.ViewModels.SellerViewModels;
@@ -44,6 +43,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
 
         public LoginVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
+            cDataPool.ClearData();
             dataPool = cDataPool;
             navigation = cNavigation;
             pucPopupService = cPucPopupService;
@@ -51,9 +51,10 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
             Utente = new UtenteM();
         }
 
+
         [RelayCommand]
-        public void ShowPwd() 
-        { 
+        public void ShowPwd()
+        {
             IsPwdHidden = !IsPwdHidden;
 
             if (IsPwdHidden)
@@ -111,8 +112,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                             else
                             {
                                 Utente.Password = string.Empty;
-                                await pucPopupService.ShowAlertAsync("Attenzione", objRisposta.Errore.Messaggio);
-                                return;
+                                throw new Exception(objRisposta.Errore.Messaggio);
                             }
 
                             break;
@@ -129,14 +129,13 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                 else
                 {
                     Utente.Password = string.Empty;
-                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
-                    return;
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
             }
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore LoginViewModel - 1.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore LoginViewModel - Login: {ex.Message}");
                 return;
             }
         }
@@ -151,32 +150,40 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
         private async Task Send_RecoveryEmail_()
         {
             Risposta objRisposta = new Risposta();
-
-            if (string.IsNullOrWhiteSpace(RecoveryEmail))
+            try
             {
-                await pucPopupService.ShowAlertAsync("Attenzione", "Inserire l'email per il recupero della password");
-                return;
+                if (string.IsNullOrWhiteSpace(RecoveryEmail))
+                {
+                    await pucPopupService.ShowAlertAsync("Attenzione", "Inserire l'email per il recupero della password");
+                    return;
+                }
+
+                string emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+                if (!System.Text.RegularExpressions.Regex.IsMatch(RecoveryEmail, emailPattern))
+                {
+                    await pucPopupService.ShowAlertAsync("Attenzione", "Inserire un indirizzo email valido");
+                    return;
+                }
+
+                objRisposta = await dataPool.SendRecoveryEmail(RecoveryEmail);
+
+                if (objRisposta.Esito)
+                {
+                    await pucPopupService.ShowAlertAsync("Successo", "Email inviata con successo");
+                    RecoveryEmail = string.Empty;
+
+                    await navigation.ClosePopupAsync();
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+
             }
-
-            string emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
-            if (!System.Text.RegularExpressions.Regex.IsMatch(RecoveryEmail, emailPattern))
+            catch (Exception ex)
             {
-                await pucPopupService.ShowAlertAsync("Attenzione", "Inserire un indirizzo email valido");
-                return;
-            }
-
-            objRisposta = await dataPool.SendRecoveryEmail(RecoveryEmail);
-
-            if (objRisposta.Esito)
-            {
-                await pucPopupService.ShowAlertAsync("Successo", "Email inviata con successo");
-                RecoveryEmail = string.Empty;
-
-                await navigation.ClosePopupAsync();
-            }
-            else
-            {
-                await pucPopupService.ShowAlertAsync("Attenzione", objRisposta.Errore.Messaggio);
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore LoginViewModel - Login: {ex.Message}");
                 return;
             }
         }

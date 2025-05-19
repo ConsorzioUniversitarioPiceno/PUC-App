@@ -83,9 +83,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
-                    objRisposta.Esito = false;
-                    await navigation.GoBack();
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
 
                 return objRisposta;
@@ -93,8 +91,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - 2.0: {ex.Message}");
-
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - LoadSeller: {ex.Message}");
+                await GoBack_();
                 return objRisposta;
             }
         }
@@ -147,26 +145,20 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 {
                     await pucPopupService.ShowAlertAsync("Successo", "Profilo aggiornato con successo");
 
-                    objRisposta = await dataPool.LoadAttività();
-                    if (!objRisposta.Esito)
-                    {
-                        await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
-                    }
-
                     dataPool.Seller.MainMenuPage = "SellerHome";
                     await navigation.NavigateToPage<SellerMainMenuPage>();
 
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
-                    return objRisposta;
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
             }
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - 1.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM -ModifyProfile: {ex.Message}");
+                await GoBack_();
             }
 
             return objRisposta;
@@ -193,9 +185,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
-                    objRisposta.Esito = false;
-                    await navigation.GoBack();
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
 
                 return objRisposta;
@@ -203,7 +193,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - 2.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - Logout: {ex.Message}");
+                await GoBack_();
 
                 return objRisposta;
             }
@@ -230,9 +221,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
                 else
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
-                    objRisposta.Esito = false;
-                    await navigation.GoBack();
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
 
                 return objRisposta;
@@ -240,7 +229,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - 2.0: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - DeleteAccount: {ex.Message}");
+                await navigation.GoBack();
 
                 return objRisposta;
             }

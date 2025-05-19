@@ -20,49 +20,49 @@ namespace PUC.MVVM.Utilities
                     else
                     {
                         objRisposta.Esito = false;
-                        objRisposta.Errore = new Errore("HandleResponse", "1.0", "Response body is empty");
+                        objRisposta.Errore = new Errore("HandleResponse", "1.0", "Non è stato possibile caricare i dati");
                     }
                     break;
 
                 case System.Net.HttpStatusCode.BadRequest:
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("HandleResponse", "400", "Bad request");
+                    objRisposta.Errore = new Errore("HandleResponse", "400", "Richiesta non valida");
                     break;
 
                 case System.Net.HttpStatusCode.Unauthorized:
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("HandleResponse", "401", "Unauthorized");
+                    objRisposta.Errore = new Errore("HandleResponse", "401", "Richiesta non autorizzata. Controlla i dati inseriti e riprova.");
                     break;
 
                 case System.Net.HttpStatusCode.Forbidden:
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("HandleResponse", "403", "Forbidden");
+                    objRisposta.Errore = new Errore("HandleResponse", "403", "Accesso negato.");
                     break;
 
                 case System.Net.HttpStatusCode.NotFound:
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("HandleResponse", "404", "Not found");
+                    objRisposta.Errore = new Errore("HandleResponse", "404", "La risorsa che stai cercando non è stata trovata.");
                     break;
 
                 case System.Net.HttpStatusCode.MethodNotAllowed:
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("HandleResponse", "405", "Method Not Allowed");
+                    objRisposta.Errore = new Errore("HandleResponse", "405", "Metodo non consentito");
                     break;
 
                 case System.Net.HttpStatusCode.NotAcceptable:
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("HandleResponse", "406", "Not Acceptable");
+                    objRisposta.Errore = new Errore("HandleResponse", "406", "La richiesta non può essere completata con i dati forniti.");
                     break;
 
                 case System.Net.HttpStatusCode.RequestTimeout:
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("HandleResponse", "408", "Request Timeout");
+                    objRisposta.Errore = new Errore("HandleResponse", "408", "La richiesta ha impiegato troppo tempo.");
                     break;
 
 
                 default:
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("HandleResponse", "1.5", "Unexpected status code");
+                    objRisposta.Errore = new Errore("HandleResponse", "1.5", "Codice di stato inatteso");
                     break;
             }
 

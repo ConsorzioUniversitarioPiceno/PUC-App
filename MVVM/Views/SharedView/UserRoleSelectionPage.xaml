@@ -19,7 +19,8 @@
         <Grid RowDefinitions="33*, 33*, 33*" RowSpacing="30"
               Margin="30,0,30,0">
 
-            <Grid Grid.Row="0">
+            <Grid Grid.Row="0"
+                  IsEnabled="False">
 
                 <Image  Source="sei_uno_studente.png" />
 
@@ -38,7 +39,8 @@
                 </Grid.GestureRecognizers>
             </Grid>
 
-            <Grid Grid.Row="2">
+            <Grid Grid.Row="2"
+                  IsEnabled="False">
 
                 <Image  Source="sei_un_ente.png" />
 

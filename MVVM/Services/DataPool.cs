@@ -98,6 +98,53 @@ namespace PUC.MVVM.Services
 
         #region Shared Methods
 
+        public void  ClearData()
+        {
+            Utente = new UtenteM();
+
+            Seller = new SellerM
+            {
+                Promoter = string.Empty,
+                SelectedAttività = new AttivitàM
+                {
+                    NomeInsegna = string.Empty,
+                    Categorie = new ObservableCollection<CategorieM>(),
+                    SelectedCategoria = new CategorieM()
+                    {
+                        NomeCategoria = string.Empty,
+                    },
+                    FotoList = new ObservableCollection<MediaM>(),
+                    NewOfferta = new OffertaM()
+                    {
+                        HasNoExpiration = false,
+                        CanExpire = true,
+                    },
+                    SelectedOfferta = new OffertaM(),
+                    OfferteList = new ObservableCollection<OffertaM>(),
+
+                },
+                NewAttività = new AttivitàM
+                {
+                    Categorie = new ObservableCollection<CategorieM>(),
+                    SelectedCategoria = new CategorieM()
+                    {
+                        NomeCategoria = string.Empty,
+                    },
+                    FotoList = new ObservableCollection<MediaM>(),
+                    OfferteList = new ObservableCollection<OffertaM>(),
+                },
+                Regolamento = new RegolamentoM(),
+                Informativa = new InformativaM(),
+            };
+
+            Attività = new AttivitàM();
+            Offerta = new OffertaM();
+
+            Ente = new EnteM();
+            Studente = new StudenteM();
+
+            Settings = new SettingsM();
+        }
         public async Task GetSettings()
         {
             Risposta objRisposta = new Risposta();
@@ -264,7 +311,14 @@ namespace PUC.MVVM.Services
                             {
                                 NomeCategoria = string.Empty,
                             },
-                            FotoList = new ObservableCollection<MediaM>()
+                            FotoList = new ObservableCollection<MediaM>(),
+                            NewOfferta = new OffertaM()
+                            {
+                                HasNoExpiration = false,
+                                CanExpire = true,
+                            },
+                            SelectedOfferta = new OffertaM(),
+                            OfferteList = new ObservableCollection<OffertaM>(),
 
                         },
                         NewAttività = new AttivitàM
@@ -274,7 +328,8 @@ namespace PUC.MVVM.Services
                             {
                                 NomeCategoria = string.Empty,
                             },
-                            FotoList = new ObservableCollection<MediaM>()
+                            FotoList = new ObservableCollection<MediaM>(),
+                            OfferteList = new ObservableCollection<OffertaM>(),
                         },
                         Regolamento = new RegolamentoM(),
                         Informativa = new InformativaM(),

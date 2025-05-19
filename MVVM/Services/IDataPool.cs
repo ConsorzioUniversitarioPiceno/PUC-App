@@ -20,6 +20,8 @@ namespace PUC.MVVM.Services
         StudenteM Studente { get; set; }
 
         #region Shared Methods
+
+        void ClearData();
         Task GetSettings();
         Task<Risposta> Login(UtenteM utente);
         Task<Risposta> RefreshToken(string refreshToken);

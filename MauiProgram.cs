@@ -3,7 +3,6 @@ using CommunityToolkit.Maui;
 using Microsoft.Maui;
 using System.Drawing;
 using PUC.MVVM.Services;
-using PUC.MVVM.Services.ReCaptcha;
 using PUC.MVVM.ViewModels.SharedViewModels;
 using PUC.MVVM.ViewModels.SellerViewModels;
 using PUC.MVVM.ViewModels.EnteViewModels;
@@ -128,18 +127,6 @@ namespace PUC
 
             #region DI
 
-            builder.Services.AddSingleton<IReCaptchaService>(_ =>
-            {
-#if ANDROID
-                return new Platforms.Android.Services.ReCaptcha.ReCaptchaService();
-#elif IOS
-                return new Platforms.iOS.Services.ReCaptcha.ReCaptchaService();
-#else
-                throw new PlatformNotSupportedException();
-#endif
-            });
-
-
             // Registrazione del servizio
             builder.Services.AddSingleton<IDataPool, DataPool>();
             builder.Services.AddSingleton<INavigationService, NavigationService>();
@@ -150,7 +137,6 @@ namespace PUC
             //Shared
             builder.Services.AddTransient<SplashScreenVM>();
             builder.Services.AddTransient<LoginVM>();
-            builder.Services.AddTransient<TermsVM>();
 
             //Seller
             builder.Services.AddTransient<SellerSignUpVM>();

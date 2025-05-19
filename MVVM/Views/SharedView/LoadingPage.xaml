@@ -6,10 +6,10 @@
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="White">
     <Grid>
-        <Image  Source="logo.png"
-                WidthRequest="150" 
-                Aspect="AspectFit"
-                AnchorX="0.5" AnchorY="0.5"/>
-        
+
+        <WebView Source="html\html_gif_logo.html"
+                 HeightRequest="200" WidthRequest="200"/>
+
     </Grid>
+    
 </ContentPage>
