@@ -26,8 +26,8 @@ namespace PUC.MVVM.Services
         [ObservableProperty]
         private Uri _endpoint;
 
-        [ObservableProperty]
-        private SettingsM _settings;
+        //[ObservableProperty]
+        //private SettingsM _settings;
 
         [ObservableProperty]
         private UtenteM _utente;
@@ -93,12 +93,12 @@ namespace PUC.MVVM.Services
             Ente = new EnteM();
             Studente = new StudenteM();
 
-            Settings = new SettingsM();
+            //Settings = new SettingsM();
         }
 
         #region Shared Methods
 
-        public void  ClearData()
+        public async void  ClearData()
         {
             Utente = new UtenteM();
 
@@ -143,53 +143,53 @@ namespace PUC.MVVM.Services
             Ente = new EnteM();
             Studente = new StudenteM();
 
-            Settings = new SettingsM();
+            await SettingsM.GetSettings();
         }
-        public async Task GetSettings()
-        {
-            Risposta objRisposta = new Risposta();
+        //public async Task GetSettings()
+        //{
+        //    Risposta objRisposta = new Risposta();
 
-            try
-            {
-                string url = $"{Constants.BaseUrl}/api/settings";
+        //    try
+        //    {
+        //        string url = $"{Constants.BaseUrl}/api/settings";
 
-                using (HttpClient client = new HttpClient())
-                {
-                    HttpResponseMessage response = await client.GetAsync(url);
-                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+        //        using (HttpClient client = new HttpClient())
+        //        {
+        //            HttpResponseMessage response = await client.GetAsync(url);
+        //            objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
 
-                    if (objRisposta.Esito)
-                    {
-                        // Deserializza direttamente l'array JSON
-                        var settingsArray = JsonConvert.DeserializeObject<List<Dictionary<string, object>>>(objRisposta.Text);
+        //            if (objRisposta.Esito)
+        //            {
+        //                // Deserializza direttamente l'array JSON
+        //                var settingsArray = JsonConvert.DeserializeObject<List<Dictionary<string, object>>>(objRisposta.Text);
 
-                        foreach (var item in settingsArray)
-                        {
-                            switch (item["chiave"].ToString())
-                            {
-                                case "ES_NUM_DAY_PEC_CONFIRM":
-                                    Settings.NumDayPecConfirm = int.Parse(item["valore"].ToString());
-                                    break;
-                                case "DURATA_OFFERTE":
-                                    Settings.DefaultDurationOfferte = int.Parse(item["valore"].ToString()); ;
-                                    break;
-                                case "MAX_DURATA_OFFERTA":
-                                    Settings.MaxDurationOfferte = int.Parse(item["valore"].ToString());
-                                    break;
-                                case "MAX_ANTICIPAZIONE_OFFERTA":
-                                    Settings.MaxAdvanceOfferte = int.Parse(item["valore"].ToString());
-                                    break;
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("GetSettings", "1.0", ex.Message);
-            }
-        }
+        //                foreach (var item in settingsArray)
+        //                {
+        //                    switch (item["chiave"].ToString())
+        //                    {
+        //                        case "ES_NUM_DAY_PEC_CONFIRM":
+        //                            Settings.NumDayPecConfirm = int.Parse(item["valore"].ToString());
+        //                            break;
+        //                        case "DURATA_OFFERTE":
+        //                            Settings.DefaultDurationOfferte = int.Parse(item["valore"].ToString()); ;
+        //                            break;
+        //                        case "MAX_DURATA_OFFERTA":
+        //                            Settings.MaxDurationOfferte = int.Parse(item["valore"].ToString());
+        //                            break;
+        //                        case "MAX_ANTICIPAZIONE_OFFERTA":
+        //                            Settings.MaxAdvanceOfferte = int.Parse(item["valore"].ToString());
+        //                            break;
+        //                    }
+        //                }
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        objRisposta.Esito = false;
+        //        objRisposta.Errore = new Errore("GetSettings", "1.0", ex.Message);
+        //    }
+        //}
 
         public async Task<Risposta> Login(UtenteM utente)
         {
@@ -335,7 +335,7 @@ namespace PUC.MVVM.Services
                         Informativa = new InformativaM(),
                     };
                 }
-                else if (objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                else if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
                 {
                     Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
 
@@ -346,7 +346,7 @@ namespace PUC.MVVM.Services
                     else
                     {
                         objRisposta.Esito = false;
-                        objRisposta.Errore = refreshResponse.Errore;
+                        objRisposta.Errore.Numero = "401";
                     }
                 }
 
@@ -453,7 +453,7 @@ namespace PUC.MVVM.Services
                         Informativa = new InformativaM(),
                     };
                 }
-                else if (objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                else if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
                 {
                     Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
 
@@ -464,7 +464,7 @@ namespace PUC.MVVM.Services
                     else
                     {
                         objRisposta.Esito = false;
-                        objRisposta.Errore = refreshResponse.Errore;
+                        objRisposta.Errore.Numero = "401";
                     }
                 }
 
@@ -678,13 +678,13 @@ namespace PUC.MVVM.Services
                     username = Seller.Username,
                     password = Seller.Password,
                     partitaIva = Seller.PartitaIva,
-                    ragione_sociale = Seller.RagioneSociale,
-                    indirizzo = Seller.Indirizzo,
-                    citta = Seller.Città,
-                    provincia = Seller.Provincia,
+                    ragione_sociale = Seller.RagioneSociale.ToUpper(),
+                    indirizzo = Seller.Indirizzo.ToUpper(),
+                    citta = Seller.Città.ToUpper(),
+                    provincia = Seller.Provincia.ToUpper(),
                     cap = Seller.Cap,
-                    promoter = string.IsNullOrEmpty(Seller.Promoter) ? null : Seller.Promoter,
-                    insegna = string.IsNullOrEmpty(Seller.SelectedAttività.NomeInsegna) ? null : Seller.SelectedAttività.NomeInsegna,
+                    promoter = string.IsNullOrEmpty(Seller.Promoter) ? null : Seller.Promoter.ToUpper(),
+                    insegna = string.IsNullOrEmpty(Seller.SelectedAttività.NomeInsegna) ? null : Seller.SelectedAttività.NomeInsegna.ToUpper(),
                     categoria = new { nomeCategoria = Seller.SelectedAttività.SelectedCategoria.NomeCategoria }
                 };
 
@@ -726,7 +726,7 @@ namespace PUC.MVVM.Services
             {
                 objRisposta = await ExecuteRequest();
 
-                if (objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
                 {
                     Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
 
@@ -737,8 +737,9 @@ namespace PUC.MVVM.Services
                     else
                     {
                         objRisposta.Esito = false;
-                        objRisposta.Errore = refreshResponse.Errore;
+                        objRisposta.Errore.Numero = "401";
                     }
+
                 }
 
                 return objRisposta;
@@ -801,7 +802,7 @@ namespace PUC.MVVM.Services
             {
                 objRisposta = await ExecuteRequest();
 
-                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
                 {
                     Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
 
@@ -812,7 +813,7 @@ namespace PUC.MVVM.Services
                     else
                     {
                         objRisposta.Esito = false;
-                        objRisposta.Errore = refreshResponse.Errore;
+                        objRisposta.Errore.Numero = "401";
                     }
                 }
 
@@ -835,9 +836,9 @@ namespace PUC.MVVM.Services
                     var requestBody = new
                     {
                         password = string.IsNullOrEmpty(Seller.Password) ? null : Seller.Password,
-                        citta = Seller.Città,
-                        indirizzo = Seller.Indirizzo,
-                        provincia = Seller.Provincia,
+                        citta = Seller.Città.ToUpper(),
+                        indirizzo = Seller.Indirizzo.ToUpper(),
+                        provincia = Seller.Provincia.ToUpper(),
                         cap = Seller.Cap
                     };
 
@@ -882,7 +883,7 @@ namespace PUC.MVVM.Services
                 {
                     await SelectAttività();
                 }
-                else if (objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                else if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
                 {
                     Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
 
@@ -898,7 +899,7 @@ namespace PUC.MVVM.Services
                     else
                     {
                         objRisposta.Esito = false;
-                        objRisposta.Errore = refreshResponse.Errore;
+                        objRisposta.Errore.Numero = "401";
                     }
                 }
 
@@ -995,7 +996,7 @@ namespace PUC.MVVM.Services
             {
                 objRisposta = await ExecuteRequest();
 
-                if (objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
                 {
                     Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
 
@@ -1006,7 +1007,7 @@ namespace PUC.MVVM.Services
                     else
                     {
                         objRisposta.Esito = false;
-                        objRisposta.Errore = refreshResponse.Errore;
+                        objRisposta.Errore.Numero = "401";
                     }
                 }
 
@@ -1099,7 +1100,7 @@ namespace PUC.MVVM.Services
             {
                 objRisposta = await ExecuteRequest();
 
-                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
                 {
                     Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
 
@@ -1110,7 +1111,7 @@ namespace PUC.MVVM.Services
                     else
                     {
                         objRisposta.Esito = false;
-                        objRisposta.Errore = refreshResponse.Errore;
+                        objRisposta.Errore.Numero = "401";
                     }
                 }
 
@@ -1192,7 +1193,7 @@ namespace PUC.MVVM.Services
             {
                 objRisposta = await ExecuteRequest();
 
-                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
                 {
                     Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
 
@@ -1203,7 +1204,7 @@ namespace PUC.MVVM.Services
                     else
                     {
                         objRisposta.Esito = false;
-                        objRisposta.Errore = refreshResponse.Errore;
+                        objRisposta.Errore.Numero = "401";
                     }
                 }
 
@@ -1289,7 +1290,7 @@ namespace PUC.MVVM.Services
                 {
                     Seller.AttivitàList.Remove(deletableAttività);
                 }
-                else if (objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                else if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
                 {
                     Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
 
@@ -1305,7 +1306,7 @@ namespace PUC.MVVM.Services
                     else
                     {
                         objRisposta.Esito = false;
-                        objRisposta.Errore = refreshResponse.Errore;
+                        objRisposta.Errore.Numero = "401";
                     }
                 }
 
@@ -1360,7 +1361,7 @@ namespace PUC.MVVM.Services
             {
                 objRisposta = await ExecuteRequest();
 
-                if (objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
                 {
                     Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
 
@@ -1371,7 +1372,7 @@ namespace PUC.MVVM.Services
                     else
                     {
                         objRisposta.Esito = false;
-                        objRisposta.Errore = refreshResponse.Errore;
+                        objRisposta.Errore.Numero = "401";
                     }
                 }
 
@@ -1460,7 +1461,7 @@ namespace PUC.MVVM.Services
             {
                 objRisposta = await ExecuteRequest();
 
-                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
                 {
                     Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
 
@@ -1471,7 +1472,7 @@ namespace PUC.MVVM.Services
                     else
                     {
                         objRisposta.Esito = false;
-                        objRisposta.Errore = refreshResponse.Errore;
+                        objRisposta.Errore.Numero = "401";
                     }
                 }
 
@@ -1538,7 +1539,7 @@ namespace PUC.MVVM.Services
             {
                 objRisposta = await ExecuteRequest();
 
-                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
                 {
                     Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
 
@@ -1549,7 +1550,7 @@ namespace PUC.MVVM.Services
                     else
                     {
                         objRisposta.Esito = false;
-                        objRisposta.Errore = refreshResponse.Errore;
+                        objRisposta.Errore.Numero = "401";
                     }
                 }
 
@@ -1615,27 +1616,19 @@ namespace PUC.MVVM.Services
             {
                 objRisposta = await ExecuteRequest();
 
-                if (objRisposta.Esito)
-                {
-                    Seller.SelectedAttività.OfferteList.Remove(deletableOfferta);
-                }
-                else if (objRisposta.Errore != null && objRisposta.Errore.Messaggio == "Forbidden")
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
                 {
                     Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
 
                     if (refreshResponse.Esito)
                     {
                         objRisposta = await ExecuteRequest();
-
-                        if (objRisposta.Esito)
-                        {
-                            Seller.SelectedAttività.OfferteList.Remove(deletableOfferta);
-                        }
                     }
                     else
                     {
                         objRisposta.Esito = false;
-                        objRisposta.Errore = refreshResponse.Errore;
+                        objRisposta.Errore.Numero = "401";
+
                     }
                 }
 
@@ -1656,7 +1649,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/insegne/elimina_offerta/{deletableOfferta.IdOfferta}";
+                    string url = $"{Constants.BaseUrl}/api/insegne/elimina_offerta/{deletableOfferta.IdOfferta}/{Seller.SelectedAttività.IdInsegna}";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -1665,6 +1658,10 @@ namespace PUC.MVVM.Services
                         HttpResponseMessage response = await client.DeleteAsync(url);
                         objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
 
+                        if (objRisposta.Esito)
+                        {
+                            Seller.SelectedAttività.OfferteList.Remove(deletableOfferta);
+                        }
                     }
                 }
                 catch (Exception ex)

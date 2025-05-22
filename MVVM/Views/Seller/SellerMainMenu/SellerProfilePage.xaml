@@ -99,53 +99,119 @@
                       RowDefinitions="auto, auto, auto"
                       VerticalOptions="Start">
 
-                    <Button Grid.Row="0"
-                            Text="{Binding PwdButtonTxt}" TextColor="White"
-                            FontAttributes="Bold" FontSize="Small"
-                            BackgroundColor="#001f3d"
-                            HorizontalOptions="Center"
-                            VerticalOptions="Center"
-                            CornerRadius="50"
-                            WidthRequest="200"
-                            Command="{Binding ShowPwd_Command}"/>
-
                     <Border IsVisible="{Binding IsPwdVisible}"
                             Stroke="Black"
                             VerticalOptions="Start"
                             Margin="0,10,0,10"
-                            Grid.Row="1">
+                            Grid.Row="0">
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Entry Text="{Binding Pwd1}" TextColor="#001f3d"
-                               Placeholder="Inserisci password"
-                               FontSize="Small"
-                               HorizontalOptions="Fill"
-                               VerticalOptions="Center"
-                               Margin="10,0,0,0"/>
+                        <Grid ColumnDefinitions="*, auto">
+
+                            <Entry Text="{Binding Pwd1}" TextColor="#001f3d"
+                                   IsPassword="{Binding IsPwd1Hidden}"
+                                   Placeholder="Inserisci password"
+                                   FontSize="Small"
+                                   HorizontalOptions="Fill"
+                                   VerticalOptions="Center"
+                                   Margin="10,0,0,0"
+                                   Grid.Column="0" />
+
+                            <Label Text="{ x:Static icons:IconFontRegular.EyeSlash }"
+                                   IsVisible="{Binding PwdEyeSlash1}"
+                                   FontFamily="FontAwesomeRegular"
+                                   TextColor="#001f3d"
+                                   FontSize="15"
+                                   HorizontalOptions="Start" VerticalOptions="Center"
+                                   Margin="0,0,20,0"
+                                   Grid.Column="1">
+
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowPwd1Command}"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+
+                            <Label Text="{ x:Static icons:IconFontRegular.Eye }"
+                                   IsVisible="{Binding PwdEye1}"
+                                   FontFamily="FontAwesomeRegular"
+                                   TextColor="#001f3d"
+                                   FontSize="15"
+                                   HorizontalOptions="Start" VerticalOptions="Center"
+                                   Margin="0,0,20,0"
+                                   Grid.Column="1">
+
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowPwd1Command}"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            
+                        </Grid>
 
                     </Border>
 
                     <Border IsVisible="{Binding IsPwdVisible}"
                             Stroke="#001f3d"
                             VerticalOptions="Start"
-                            Grid.Row="2">
+                            Grid.Row="1">
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Entry Text="{Binding Pwd2}" TextColor="#001f3d"
-                               Placeholder="Conferma password" 
-                               FontSize="Small"
-                               HorizontalOptions="Fill"
-                               VerticalOptions="Center"
-                               Margin="10,0,0,0"/>
+                        <Grid ColumnDefinitions="*, auto">
+
+                            <Entry Text="{Binding Pwd2}" TextColor="#001f3d"
+                                   IsPassword="{Binding IsPwd2Hidden}"
+                                   Placeholder="Conferma password" 
+                                   FontSize="Small"
+                                   HorizontalOptions="Fill"
+                                   VerticalOptions="Center"
+                                   Margin="10,0,0,0"
+                                   Grid.Column="0"/>
+
+                            <Label Text="{ x:Static icons:IconFontRegular.EyeSlash }" TextColor="#001f3d"
+                                   IsVisible="{Binding PwdEyeSlash2}"
+                                   FontFamily="FontAwesomeRegular"
+                                   FontSize="15"
+                                   HorizontalOptions="Start" VerticalOptions="Center"
+                                   Margin="0,0,20,0"
+                                   Grid.Column="1">
+
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowPwd2Command}"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+
+                            <Label Text="{ x:Static icons:IconFontRegular.Eye }" TextColor="#001f3d"
+                                   IsVisible="{Binding PwdEye2}"
+                                   FontFamily="FontAwesomeRegular"
+                                   FontSize="15"
+                                   HorizontalOptions="Start" VerticalOptions="Center"
+                                   Margin="0,0,20,0"
+                                   Grid.Column="1">
+
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowPwd2Command}"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+
+                        </Grid>
 
                     </Border>
 
+                    <Button Grid.Row="2"
+                            Text="{Binding PwdButtonTxt}" TextColor="White"
+                            FontAttributes="Bold" FontSize="Small"
+                            BackgroundColor="#001f3d"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            CornerRadius="50"
+                            WidthRequest="200" Margin="0,10,0,0"
+                            Command="{Binding ShowPwd_Command}"/>
+                    
                 </Grid>
 
                 <Grid Grid.Row="3"
@@ -184,6 +250,8 @@
                             Grid.Row="1">
 
                         <Entry Text="{Binding Seller.Indirizzo, Mode=TwoWay}" TextColor="#1A2A48"
+                                Placeholder="Indirizzo" PlaceholderColor="#AAAAAA"
+                                TextTransform="Uppercase"
                                 FontSize="Small" FontAttributes="Bold"
                                 Margin="10,0,0,0"/>
 
@@ -208,6 +276,8 @@
                             Grid.Row="1">
 
                         <Entry Text="{Binding Seller.Città, Mode=TwoWay}" TextColor="#1A2A48"
+                               Placeholder="Città" PlaceholderColor="#AAAAAA"
+                               TextTransform="Uppercase"
                                FontSize="Small" FontAttributes="Bold" Margin="10,0,0,0" />
 
                         <Border.StrokeShape>
@@ -231,6 +301,8 @@
                             Grid.Row="1">
 
                         <Entry Text="{Binding Seller.Provincia, Mode=TwoWay}" TextColor="#1A2A48"
+                               Placeholder="Provincia" PlaceholderColor="#AAAAAA"
+                               TextTransform="Uppercase"  MaxLength="2"
                                FontSize="Small" FontAttributes="Bold" Margin="10,0,0,0" />
 
                         <Border.StrokeShape>
@@ -254,6 +326,9 @@
                             Grid.Row="1">
 
                         <Entry Text="{Binding Seller.Cap, Mode=TwoWay}" TextColor="#1A2A48"
+                               Placeholder="Cap" PlaceholderColor="#AAAAAA"
+                               Keyboard="Numeric"
+                               TextTransform="Uppercase"  MaxLength="5"
                                FontSize="Small" FontAttributes="Bold" Margin="10,0,0,0" />
 
                         <Border.StrokeShape>

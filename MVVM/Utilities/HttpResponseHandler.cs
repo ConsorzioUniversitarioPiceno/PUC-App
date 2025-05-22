@@ -26,12 +26,12 @@ namespace PUC.MVVM.Utilities
 
                 case System.Net.HttpStatusCode.BadRequest:
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("HandleResponse", "400", "Richiesta non valida");
+                    objRisposta.Errore = new Errore("HandleResponse", "A", "Richiesta non valida");
                     break;
-
+                
                 case System.Net.HttpStatusCode.Unauthorized:
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("HandleResponse", "401", "Richiesta non autorizzata. Controlla i dati inseriti e riprova.");
+                    objRisposta.Errore = new Errore("HandleResponse", "401", "Richiesta non autorizzata.");
                     break;
 
                 case System.Net.HttpStatusCode.Forbidden:
@@ -62,7 +62,7 @@ namespace PUC.MVVM.Utilities
 
                 default:
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("HandleResponse", "1.5", "Codice di stato inatteso");
+                    objRisposta.Errore = new Errore("HandleResponse", "500", "Codice di stato inatteso");
                     break;
             }
 

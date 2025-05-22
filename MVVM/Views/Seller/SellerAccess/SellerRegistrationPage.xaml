@@ -37,7 +37,7 @@
                       VerticalOptions="Start">
 
                     <Label Text="Partita IVA" TextColor="#001f3d"
-                           FontSize="Small"
+                           FontSize="Medium"
                            FontAttributes="Bold"
                            HorizontalOptions="Start"
                            VerticalOptions="Center"
@@ -55,8 +55,9 @@
 
                         <Entry Text="{Binding Seller.PartitaIva}"
                                TextColor="Black"
+                               Keyboard="Telephone"
                                Placeholder="Inserisci la Partita IVA"
-                               FontSize="Small"
+                               FontSize="Medium"
                                HorizontalOptions="Fill"
                                VerticalOptions="Center"
                                Margin="20,0,20,0"/>
@@ -141,8 +142,8 @@
 
                         <Grid ColumnDefinitions="*, auto">
                             
-                            <Entry Text="{Binding Pwd1}"
-                                   IsPassword="{Binding IsPwd1Hidden}" TextColor="#001f3d"
+                            <Entry Text="{Binding Pwd1}" TextColor="#001f3d"
+                                   IsPassword="{Binding IsPwd1Hidden}" 
                                    Placeholder="Inserisci password"
                                    FontSize="Small"
                                    HorizontalOptions="Fill"
@@ -297,6 +298,8 @@
                         </Border.StrokeShape>
 
                         <Editor Text="{Binding Seller.Indirizzo}" TextColor="#001f3d"
+                                Placeholder="Indirizzo" PlaceholderColor="#AAAAAA"
+                                TextTransform="Uppercase"
                                 FontSize="Small"
                                 AutoSize="TextChanges"
                                 HorizontalOptions="Fill"
@@ -307,78 +310,6 @@
                 </Grid>
 
                 <Grid Grid.Row="4"
-                      RowDefinitions="auto, *"
-                      RowSpacing="5"
-                      Margin="0"
-                      Padding="0"
-                      VerticalOptions="Start">
-
-                    <Label Text="Provincia" TextColor="#001f3d"
-                           FontSize="Small"
-                           FontAttributes="Bold"
-                           HorizontalOptions="Start"
-                           VerticalOptions="Center"
-                           Margin="5,0,0,0"
-                           Grid.Row="0"/>
-
-                    <Border HeightRequest="60"
-                            Stroke="#001f3d"
-                            Margin="0"
-                            Padding="0"
-                            VerticalOptions="Start"
-                            Grid.Row="1">
-
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="10" />
-                        </Border.StrokeShape>
-
-                        <Entry  Text="{Binding Seller.Provincia}" TextColor="#001f3d"
-                                FontSize="Small"
-                                HorizontalOptions="Fill"
-                                VerticalOptions="Center"
-                                Margin="20,0,20,0"/>
-
-                    </Border>
-                    
-                </Grid>
-
-                <Grid Grid.Row="5"
-                      RowDefinitions="auto, *"
-                      RowSpacing="5"
-                      Margin="0"
-                      Padding="0"
-                      VerticalOptions="Start">
-
-                    <Label Text="Cap" TextColor="#001f3d"
-                           FontSize="Small"
-                           FontAttributes="Bold"
-                           HorizontalOptions="Start"
-                           VerticalOptions="Center"
-                           Margin="5,0,0,0"
-                           Grid.Row="0"/>
-
-                    <Border HeightRequest="60"
-                            Stroke="#001f3d"
-                            Margin="0"
-                            Padding="0"
-                            VerticalOptions="Start"
-                            Grid.Row="1">
-
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="10" />
-                        </Border.StrokeShape>
-
-                        <Entry  Text="{Binding Seller.Cap}" TextColor="#001f3d"
-                                FontSize="Small"
-                                HorizontalOptions="Fill"
-                                VerticalOptions="Center"
-                                Margin="20,0,20,0"/>
-
-                    </Border>
-
-                </Grid>
-
-                <Grid Grid.Row="6"
                       RowDefinitions="auto, *"
                       RowSpacing="5"
                       Margin="0"
@@ -405,6 +336,83 @@
                         </Border.StrokeShape>
 
                         <Entry  Text="{Binding Seller.Città}" TextColor="#001f3d"
+                                Placeholder="Città" PlaceholderColor="#AAAAAA"
+                                TextTransform="Uppercase"
+                                FontSize="Small"
+                                HorizontalOptions="Fill"
+                                VerticalOptions="Center"
+                                Margin="20,0,20,0"/>
+
+                    </Border>
+
+                </Grid>
+
+                <Grid Grid.Row="5"
+                      RowDefinitions="auto, *"
+                      RowSpacing="5"
+                      Margin="0"
+                      Padding="0"
+                      VerticalOptions="Start">
+
+                    <Label Text="Provincia" TextColor="#001f3d"
+                           FontSize="Small"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Start"
+                           VerticalOptions="Center"
+                           Margin="5,0,0,0"
+                           Grid.Row="0"/>
+
+                    <Border HeightRequest="60"
+                            Stroke="#001f3d"
+                            Margin="0"
+                            Padding="0"
+                            VerticalOptions="Start"
+                            Grid.Row="1">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                        <Entry  Text="{Binding Seller.Provincia}" TextColor="#001f3d"
+                                Placeholder="Provincia" PlaceholderColor="#AAAAAA"
+                                TextTransform="Uppercase" FontSize="Small" MaxLength="2"
+                                HorizontalOptions="Fill"
+                                VerticalOptions="Center"
+                                Margin="20,0,20,0"/>
+
+                    </Border>
+                    
+                </Grid>
+
+                <Grid Grid.Row="6"
+                      RowDefinitions="auto, *"
+                      RowSpacing="5"
+                      Margin="0"
+                      Padding="0"
+                      VerticalOptions="Start">
+
+                    <Label Text="Cap" TextColor="#001f3d"
+                           FontSize="Small" FontAttributes="Bold"                    
+                           HorizontalOptions="Start"
+                           VerticalOptions="Center"
+                           Margin="5,0,0,0"
+                           Grid.Row="0"/>
+
+                    <Border HeightRequest="60"
+                            Stroke="#001f3d"
+                            Margin="0"
+                            Padding="0"
+                            VerticalOptions="Start"
+                            Grid.Row="1">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                        <Entry  Text="{Binding Seller.Cap}" TextColor="#001f3d"
+                                Placeholder="Cap" PlaceholderColor="#AAAAAA"
+                                TextTransform="Uppercase" MaxLength="5"
+                                Keyboard="Numeric"
                                 FontSize="Small"
                                 HorizontalOptions="Fill"
                                 VerticalOptions="Center"

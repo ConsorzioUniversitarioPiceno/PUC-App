@@ -210,7 +210,7 @@
                         </Border.StrokeShape>
 
                         <Picker Title="Scegli una categoria" TitleColor="#001f3d"
-                                TextColor="#001f3d"
+                                TextColor="#001f3d" 
                                 FontSize="Medium" FontAttributes="Bold"
                                 HorizontalOptions="Center" HorizontalTextAlignment="Center" VerticalOptions="Center"
                                 BackgroundColor="Transparent" 
@@ -254,9 +254,17 @@
                       RowDefinitions="auto, auto" RowSpacing="5"
                       ColumnDefinitions="auto, *" ColumnSpacing="10">
 
-                    <Label  Text="Upload Foto" TextColor="#1A2A48"
-                            FontSize="Small" FontAttributes="Bold"
-                            Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
+                    <Label  Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
+
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Upload Foto " TextColor="#1A2A48" FontSize="Small" FontAttributes="Bold"/>
+                                <Span Text="(max 5)" TextColor="#1A2A48" FontSize="Small" />
+                            </FormattedString>
+                        </Label.FormattedText>
+
+                    </Label>
+
 
                     <Image  Source="add_photo_icon.png"
                             WidthRequest="100" Aspect="AspectFit"
@@ -444,6 +452,7 @@
                             Grid.Row="1">
 
                         <Entry Text="{Binding Seller.SelectedAttività.Email, Mode=TwoWay}" TextColor="#1A2A48"
+                               Keyboard="Email"
                                FontSize="Small" FontAttributes="Bold" Margin="10,0,0,0"/>
 
                         <Border.StrokeShape>
@@ -468,7 +477,7 @@
 
                 <Button Grid.Row="16"
                         Command="{Binding ConfermaModificheAttività_Command}"
-                        Text="Conferma"
+                        Text="Conferma" TextColor="White"
                         FontAttributes="Bold"
                         FontSize="Medium"
                         BackgroundColor="#001f3d"

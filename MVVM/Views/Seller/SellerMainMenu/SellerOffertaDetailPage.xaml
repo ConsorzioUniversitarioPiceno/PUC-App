@@ -367,7 +367,7 @@
 
                 <Button Grid.Row="13"
                         Command="{Binding Modify_Offerta_Command}"
-                        Text="Modifica Offerta"
+                        Text="Modifica Offerta" TextColor="White"
                         FontAttributes="Bold"
                         FontSize="Small"
                         BackgroundColor="#001f3d"

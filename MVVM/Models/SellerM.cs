@@ -65,11 +65,4 @@ namespace PUC.MVVM.Models
         private ObservableCollection<AttivitàM> _attivitàList;
 
     }
-
-    public class SellerApiResult
-    {
-        public bool Esito { get; set; }
-        public SellerM RisultatoSeller { get; set; }
-        public Errore Errore { get; set; }
-    }
 }

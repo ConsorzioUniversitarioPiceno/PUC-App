@@ -63,9 +63,16 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             catch (Exception ex)
             {
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - LoadCategories: {ex.Message}");
-                await navigation.NavigateToPage<LoginPage>();
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {                    
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - LoadCategories: {ex.Message}");
+                }
 
                 return objRisposta;
             }
@@ -79,7 +86,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         public async Task<Risposta> Select_Attività_(AttivitàM selectedAttività)
         {
             Risposta objRisposta = new Risposta();
-            Risposta objRispostaLoadAttività = new Risposta();
 
             try
             {
@@ -111,7 +117,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         public async Task<Risposta> Delete_Attività_(AttivitàM deletableAttività)
         {
             Risposta objRisposta = new Risposta();
-            Risposta objRispostaLoadAttività = new Risposta();
             try
             {
                 if (deletableAttività == Seller.SelectedAttività)
@@ -134,10 +139,10 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 {
                     Seller = dataPool.Seller;
 
-                    objRispostaLoadAttività = await dataPool.LoadAttività();
-                    if (!objRispostaLoadAttività.Esito)
+                    objRisposta = await dataPool.LoadAttività();
+                    if (!objRisposta.Esito)
                     {
-                        throw new Exception(objRispostaLoadAttività.Errore.Messaggio);
+                        throw new Exception(objRisposta.Errore.Messaggio);
                     }
                 }
                 else
@@ -148,9 +153,16 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             catch (Exception ex)
             {
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - DeleteAttività: {ex.Message}");
-                await GoBack_();
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - DeleteAttività: {ex.Message}");
+                }
             }
 
             return objRisposta;
@@ -418,9 +430,11 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         public async Task<Risposta> Add_Attività_()
         {
             Risposta objRisposta = new Risposta();
-            Risposta objRispostaLoadAttività = new Risposta();
+
             try
             {
+                await navigation.NavigateToPage(new LoadingPage());
+
                 if (string.IsNullOrWhiteSpace(Seller.NewAttività.NomeInsegna))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci il nome dell'Attività");
@@ -464,27 +478,33 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 {
                     await pucPopupService.ShowAlertAsync("Successo", "Punto Vendita aggiunto con successo");
 
-                    objRispostaLoadAttività = await dataPool.LoadAttività();
-                    if (!objRispostaLoadAttività.Esito)
+                    objRisposta = await dataPool.LoadAttività();
+                    if (!objRisposta.Esito)
                     {
-                        throw new Exception(objRispostaLoadAttività.Errore.Messaggio);
+                        throw new Exception(objRisposta.Errore.Messaggio);
                     }
-
-                    await GoBack_();
-
                 }
                 else
                 {
                     throw new Exception(objRisposta.Errore.Messaggio);
                 }
+
+                await navigation.GoBack();
+                await GoBack_();
             }
             catch (Exception ex)
             {
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - AddAttività: {ex.Message}");
-                await GoBack_();
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - AddAttività: {ex.Message}");
+                }
             }
-
             return objRisposta;
         }
 
@@ -511,11 +531,17 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             catch (Exception ex)
             {
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - GetDetailAttività: {ex.Message}");
-                await GoBack_();
-            }   
-
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - GetDetailAttività: {ex.Message}");
+                }
+            }
             return objRisposta;
         }
 
@@ -790,9 +816,10 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         public async Task<Risposta> ConfermaModificheAttività_()
         {
             Risposta objRisposta = new Risposta();
-            Risposta objRispostaLoadAttività = new Risposta();
             try
             {
+                await navigation.NavigateToPage(new LoadingPage());
+
                 if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.NomeInsegna))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci il nome dell'Attività");
@@ -823,30 +850,36 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                 if (objRisposta.Esito)
                 {
-                    await pucPopupService.ShowAlertAsync("Successo", "Punto Vendita modificato con successo");
-
-                    objRispostaLoadAttività = await dataPool.LoadAttività();
-                    if (!objRispostaLoadAttività.Esito)
+                    objRisposta = await dataPool.LoadAttività();
+                    if (!objRisposta.Esito)
                     {
-                        throw new Exception(objRispostaLoadAttività.Errore.Messaggio);
+                        throw new Exception(objRisposta.Errore.Messaggio);
                     }
-
                     dataPool.Seller.MainMenuPage = "SellerHome";
-                    await navigation.NavigateToPage<SellerMainMenuPage>();
 
                 }
                 else
                 {
                     throw new Exception(objRisposta.Errore.Messaggio);
                 }
+
+                await navigation.GoBack();
+                await pucPopupService.ShowAlertAsync("Successo", "Punto Vendita modificato con successo");
+                await navigation.NavigateToPage<SellerMainMenuPage>();
             }
             catch (Exception ex)
             {
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - ConfermaModificheAttività: {ex.Message}");
-                await GoBack_();
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - ConfermaModificheAttività: {ex.Message}");
+                }
             }
-
             return objRisposta;
         }
 

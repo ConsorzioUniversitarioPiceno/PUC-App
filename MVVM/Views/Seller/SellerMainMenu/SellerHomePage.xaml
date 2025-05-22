@@ -44,13 +44,13 @@
 
                 <Label  FontSize ="Small"
                         HorizontalOptions="Start" VerticalOptions="Start"
-                        Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3">
+                        Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Margin="0,-5,0,0">
 
                     <Label.FormattedText>
                         <FormattedString>
                             <Span Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="White" FontFamily="FontAwesomeSolid"/>
                             <Span Text="{Binding Seller.SelectedAttività.Città, StringFormat= ' {0}'}" TextColor="#E96C21" FontAttributes="Bold" />
-                            <Span Text=" - " TextColor="White" />
+                            <Span Text=" &#10;    " TextColor="White" />
                             <Span Text="{Binding Seller.SelectedAttività.NomeInsegna}" TextColor="White" />
                         </FormattedString>
                     </Label.FormattedText>

@@ -1,4 +1,6 @@
-﻿namespace PUC.CustomResult
+﻿using System.Net;
+
+namespace PUC.CustomResult
 {
     public class Errore
     {
@@ -30,5 +32,6 @@
             get; 
             set;
         }
+   
     }
 }

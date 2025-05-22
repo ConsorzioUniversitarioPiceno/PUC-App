@@ -67,7 +67,7 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         [JsonProperty("categoria")]
-        private CategorieM _selectedCategoria;
+        private CategorieM? _selectedCategoria;
 
         [ObservableProperty]
         private ObservableCollection<CategorieM>? _categorie;

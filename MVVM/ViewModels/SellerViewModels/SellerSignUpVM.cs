@@ -62,6 +62,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [ObservableProperty]
         private bool _isInformativaAccepted;
 
+        [ObservableProperty]
+        private double _termsBtnOpacity = 0.5;
+
+        [ObservableProperty]
+        private double _infBtnOpacity = 0.5;
+
 
         public SellerSignUpVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
@@ -112,8 +118,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
         }
 
-        [RelayCommand]
-        public async Task PIvaUsed_GoToLogin_() { await navigation.NavigateToPage<LoginPage>(); }
+        [RelayCommand] public async Task PIvaUsed_GoToLogin_() { await navigation.NavigateToPage<LoginPage>(); }
 
         public async Task Load_Terms()
         {
@@ -135,7 +140,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             {
                 objRisposta.Esito = false;
                 await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpVM - LoadTerms: {ex.Message}");
-                await navigation.NavigateToPage<LoginPage>();
             }
         }
 
@@ -159,7 +163,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             {
                 objRisposta.Esito = false;
                 await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpVM - LoadInformativa: {ex.Message}");
-                await navigation.NavigateToPage<LoginPage>();
             }
         }
 
@@ -178,16 +181,14 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 {
                     throw new Exception(objRisposta.Errore.Messaggio);
                 }
-
-                return objRisposta;
             }
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
                 await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpVM - LoadCategories: {ex.Message}");
-                await navigation.NavigateToPage<LoginPage>();
-                return objRisposta;
             }
+
+            return objRisposta;
         }
 
         [RelayCommand]
@@ -196,9 +197,16 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
+                string pattern = @"^\d{11}$";
+
                 if (string.IsNullOrEmpty(Seller.PartitaIva))
                 {
                     await pucPopupService.ShowAlertAsync("Attenzione", "Inserire la Partita IVA");
+                    return objRisposta;
+                }
+                else if (!Regex.IsMatch(Seller.PartitaIva, pattern))
+                {
+                    await pucPopupService.ShowAlertAsync("Attenzione", "Formato Partita IVA non valido");
                     return objRisposta;
                 }
 
@@ -292,6 +300,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     return;
                 }
 
+                if (string.IsNullOrWhiteSpace(Seller.Città))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci la Città");
+                    return;
+                }
+
                 if (string.IsNullOrWhiteSpace(Seller.Provincia))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci la Provincia");
@@ -304,7 +318,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     return;
                 }
 
-                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.SelectedCategoria.NomeCategoria))
+                if (Seller.SelectedAttività.SelectedCategoria == null || string.IsNullOrWhiteSpace(Seller.SelectedAttività.SelectedCategoria.NomeCategoria))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Seleziona una categoria.");
                     return;
@@ -331,15 +345,39 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         [RelayCommand]
+        public async Task ActivateTermsButton()
+        {
+            IsTermsAccepted = !IsTermsAccepted;
+
+            if (IsTermsAccepted)
+            {
+                TermsBtnOpacity = 1;
+            }
+            else
+            {
+                TermsBtnOpacity = 0.5;
+            }
+        }
+
+        [RelayCommand]
         public async Task GoTo_Informativa_()
         {
-            if (!IsTermsAccepted)
-            {
-                await pucPopupService.ShowAlertAsync("Errore", "Devi accettare i Termini e Condizioni per proseguire");
-                return;
-            }
-
             await navigation.NavigateToPage<SellerInformativaPage>();
+        }
+
+        [RelayCommand]
+        public async Task ActivateInformativaButton()
+        {
+            IsInformativaAccepted = !IsInformativaAccepted;
+
+            if (IsInformativaAccepted)
+            {
+                InfBtnOpacity = 1;
+            }
+            else
+            {
+                InfBtnOpacity = 0.5;
+            }
         }
 
         [RelayCommand]
@@ -348,12 +386,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
-                if (!IsInformativaAccepted)
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "Devi accettare l'Informativa sulla privacy per proseguire");
-                    return objRisposta;
-                }
-
                 dataPool.Seller.Informativa = Seller.Informativa;
 
                 objRisposta = await dataPool.RegistraEsercente();

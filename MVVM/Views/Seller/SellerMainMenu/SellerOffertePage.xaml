@@ -52,27 +52,25 @@
 
             <Grid ColumnDefinitions="*, auto, auto" ColumnSpacing="20">
 
-                <Entry Text="{Binding ChiaveOfferta, Mode=TwoWay}" TextColor="#1A2A48"
+                <Entry  Text="{Binding ChiaveOfferta, Mode=TwoWay}" TextColor="#1A2A48"
                         FontSize="Medium" FontAttributes="Bold"
                         HorizontalOptions="Fill" VerticalOptions="Center"
-                        Grid.Column="0"/>
-                
+                        Keyboard="Text"
+                        Grid.Column="0"
+                        TextChanged="Entry_TextChanged"/>
 
-                <Border Background="White"
-                        StrokeShape="Ellipse"
-                        HeightRequest="30" WidthRequest="30"
+
+                <Label  x:Name="xMark" Text="{x:Static icons:IconFontSolid.Xmark}" TextColor="#1A2A48"
+                        IsVisible="False"
+                        FontSize="Medium" FontFamily="FontAwesomeSolid" 
                         HorizontalOptions="Center" VerticalOptions="Center"
                         Grid.Column="1">
-
-                    <Label Text="{x:Static icons:IconFontSolid.Xmark}" TextColor="#1A2A48"
-                            FontSize="Medium" FontFamily="FontAwesomeSolid" 
-                            HorizontalOptions="Center" VerticalOptions="Center"/>
                     
-                    <Border.GestureRecognizers>
+                    <Label.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding Reset_ChiaveCommand}" />
-                    </Border.GestureRecognizers>
+                    </Label.GestureRecognizers>
 
-                </Border>
+                </Label>
 
                 <Label Text="{x:Static icons:IconFontSolid.MagnifyingGlass}" TextColor="#1A2A48"
                         FontFamily="FontAwesomeSolid" FontSize="Large"

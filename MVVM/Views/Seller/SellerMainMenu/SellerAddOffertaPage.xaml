@@ -92,6 +92,7 @@
                         <Grid Padding="10,0,10,5">
                             
                             <Entry Text="{Binding Seller.SelectedAttività.NewOfferta.Titolo, Mode=TwoWay}" TextColor="#1A2A48"
+                                   Keyboard="Text"
                                    Placeholder="Il tuo Titolo" PlaceholderColor="Grey"
                                    FontSize="Small" FontAttributes="Bold" MaxLength="50" 
                                    Margin="0,0,0,5"/>
@@ -129,6 +130,7 @@
                             <Editor Text="{Binding Seller.SelectedAttività.NewOfferta.Descrizione, Mode=TwoWay}" TextColor="#1A2A48"
                                     Placeholder="Inserisci la descrizione della tua offerta" PlaceholderColor="Grey"
                                     FontSize="Small" FontAttributes="Bold" MaxLength="2000"
+                                    Keyboard="Text"
                                     AutoSize="TextChanges" MinimumHeightRequest="100"
                                     Margin="0,0,0,5"/>
 
@@ -205,7 +207,8 @@
                                Grid.Column="0"/>
 
                         <DatePicker TextColor="{Binding OffertaDateColor}"
-                                    Date="{Binding Seller.SelectedAttività.NewOfferta.DataInizio, Mode=TwoWay}"
+                                    Date="{Binding Seller.SelectedAttività.NewOfferta.DataInizio}"
+                                    BackgroundColor="#F9F9F9"
                                     FontSize="Small" FontAttributes="Bold"
                                     VerticalOptions="Center"
                                     Grid.Column="1"/>
@@ -223,8 +226,8 @@
                                Grid.Column="3"/>
 
                         <DatePicker TextColor="{Binding OffertaDateColor}"
-                                    BackgroundColor="Black"
-                                    Date="{Binding Seller.SelectedAttività.NewOfferta.DataFine, Mode=TwoWay}"
+                                    Date="{Binding Seller.SelectedAttività.NewOfferta.DataFine}"
+                                    BackgroundColor="#F9F9F9"
                                     FontSize="Small" FontAttributes="Bold"
                                     VerticalOptions="Center"
                                     Grid.Column="4"/>
@@ -407,14 +410,14 @@
                               Grid.Column="1"/>
 
                     <Grid.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding SendNotifica_Flag_Command}" />
+                        <TapGestureRecognizer Command="{Binding SendNotificaFlag_Command}" />
                     </Grid.GestureRecognizers>
 
                 </Grid>
 
                 <Button Grid.Row="16"
                         Command="{Binding Add_Offerta_Command}"
-                        Text="Aggiungi Offerta"
+                        Text="Aggiungi Offerta" TextColor="White"
                         FontAttributes="Bold"
                         FontSize="Small"
                         BackgroundColor="#001f3d"

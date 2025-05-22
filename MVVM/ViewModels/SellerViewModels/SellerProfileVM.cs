@@ -33,7 +33,25 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         private string _pwd1;
 
         [ObservableProperty]
+        private bool _pwdEye1;
+
+        [ObservableProperty]
+        private bool _pwdEyeSlash1 = true;
+
+        [ObservableProperty]
+        private bool _isPwd1Hidden = true;
+
+        [ObservableProperty]
         private string _pwd2;
+
+        [ObservableProperty]
+        private bool _pwdEye2;
+
+        [ObservableProperty]
+        private bool _pwdEyeSlash2 = true;
+
+        [ObservableProperty]
+        private bool _isPwd2Hidden = true;
 
         public SellerProfileVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
@@ -45,10 +63,11 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Utente = dataPool.Utente;
         }
 
-        [RelayCommand] public async Task GoBack_() 
+        [RelayCommand]
+        public async Task GoBack_()
         {
             dataPool.Seller.MainMenuPage = "SellerHome";
-            await navigation.GoBack(); 
+            await navigation.GoBack();
         }
 
         [RelayCommand]
@@ -61,12 +80,53 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 PwdButtonTxt = "Annulla Modifica";
 
                 Pwd1 = string.Empty;
+                IsPwd1Hidden = true;
+                PwdEyeSlash1 = true;
+                PwdEye1 = false;
+
                 Pwd2 = string.Empty;
+                IsPwd2Hidden = true;
+                PwdEyeSlash2 = true;
+                PwdEye2 = false;
 
             }
             else
             {
                 PwdButtonTxt = "Modifica Password";
+            }
+        }
+
+        [RelayCommand]
+        public void ShowPwd1()
+        {
+            IsPwd1Hidden = !IsPwd1Hidden;
+
+            if (IsPwd1Hidden)
+            {
+                PwdEyeSlash1 = true;
+                PwdEye1 = false;
+            }
+            else
+            {
+                PwdEyeSlash1 = false;
+                PwdEye1 = true;
+            }
+        }
+
+        [RelayCommand]
+        public void ShowPwd2()
+        {
+            IsPwd2Hidden = !IsPwd2Hidden;
+
+            if (IsPwd2Hidden)
+            {
+                PwdEyeSlash2 = true;
+                PwdEye2 = false;
+            }
+            else
+            {
+                PwdEyeSlash2 = false;
+                PwdEye2 = true;
             }
         }
 
@@ -86,15 +146,22 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     throw new Exception(objRisposta.Errore.Messaggio);
                 }
 
-                return objRisposta;
             }
             catch (Exception ex)
             {
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - LoadSeller: {ex.Message}");
-                await GoBack_();
-                return objRisposta;
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - LoadSeller: {ex.Message}");
+                    await GoBack_();
+                }
             }
+            return objRisposta;
         }
 
         [RelayCommand]
@@ -134,6 +201,30 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                 }
 
+                if (string.IsNullOrWhiteSpace(Seller.Indirizzo))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci l'indirizzo");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.Città))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci la Città");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.Provincia))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci la Provincia");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.Cap))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci il CAP della tua città");
+                    return objRisposta;
+                }
+
                 dataPool.Seller.Città = Seller.Città;
                 dataPool.Seller.Indirizzo = Seller.Indirizzo;
                 dataPool.Seller.Provincia = Seller.Provincia;
@@ -156,9 +247,16 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             catch (Exception ex)
             {
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM -ModifyProfile: {ex.Message}");
-                await GoBack_();
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM -ModifyProfile: {ex.Message}");
+                }
             }
 
             return objRisposta;
@@ -192,10 +290,16 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             catch (Exception ex)
             {
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - Logout: {ex.Message}");
-                await GoBack_();
-
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - Logout: {ex.Message}");
+                }
                 return objRisposta;
             }
         }
@@ -206,6 +310,13 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
+                bool confirmDelete = await pucPopupService.ShowConfirmationAsync("Conferma", "Sei sicuro di voler procedere con l'eliminazione dell'account? L'operazione non è recuperabile.", "Sì", "No");
+
+                if (!confirmDelete)
+                {
+                    return objRisposta;
+                }
+
                 objRisposta = await dataPool.DeleteAccount();
 
                 if (objRisposta.Esito)
@@ -228,10 +339,16 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             catch (Exception ex)
             {
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - DeleteAccount: {ex.Message}");
-                await navigation.GoBack();
-
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - DeleteAccount: {ex.Message}");
+                }
                 return objRisposta;
             }
         }

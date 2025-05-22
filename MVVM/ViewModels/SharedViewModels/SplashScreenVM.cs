@@ -45,8 +45,6 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
             {
                 MainThread.InvokeOnMainThreadAsync(async () =>
                 {
-                    await dataPool.GetSettings();
-
                     if (string.IsNullOrEmpty(Utente.AuthToken) || string.IsNullOrEmpty(Utente.RefreshToken) || string.IsNullOrEmpty(Utente.TipoAccount) || string.IsNullOrEmpty(Utente.TokenFMC) || string.IsNullOrEmpty(Utente.Username))
                     {
                         await navigation.NavigateToPage<LoginPage>();

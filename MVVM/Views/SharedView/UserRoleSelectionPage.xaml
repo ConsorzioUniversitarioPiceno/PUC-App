@@ -22,7 +22,8 @@
             <Grid Grid.Row="0"
                   IsEnabled="False">
 
-                <Image  Source="sei_uno_studente.png" />
+                <Image  Source="sei_uno_studente.png" 
+                        Opacity="0.3"/>
 
                 <Grid.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding Sono_Uno_StudenteCommand}" />
@@ -42,7 +43,8 @@
             <Grid Grid.Row="2"
                   IsEnabled="False">
 
-                <Image  Source="sei_un_ente.png" />
+                <Image  Source="sei_un_ente.png" 
+                        Opacity="0.3"/>
 
                 <Grid.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding Sono_Un_EnteCommand}" />

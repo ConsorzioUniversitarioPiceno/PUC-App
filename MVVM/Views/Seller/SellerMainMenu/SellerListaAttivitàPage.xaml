@@ -44,7 +44,6 @@
 
         <Grid RowDefinitions="auto,auto"
               ColumnDefinitions="25*, 75*" ColumnSpacing="10"
-              Margin="0,10,0,0"
               Grid.Row="1">
 
             <Image Source="store_blue_icon.png" 
@@ -70,7 +69,7 @@
                         <VerticalStackLayout>
 
                             <Grid ColumnDefinitions="auto, *, auto" 
-                                  Margin="20,10,20,10">
+                                  Margin="20,0,20,10">
 
                                 <RadioButton IsChecked="{Binding IsSelected}"
                                              TextColor="#1A2A48" FontSize="Small" FontAttributes="Bold"
@@ -84,8 +83,10 @@
                                     <Label.FormattedText>
                                         <FormattedString>
                                             <Span Text="{Binding NomeInsegna}" TextColor="#1A2A48" FontSize ="Small" FontAttributes="Bold"/>
+                                            <Span Text="&#10;" TextColor="#1A2A48" FontSize ="Small"  />
+                                            <Span Text="{Binding Indirizzo}" TextColor="#1A2A48" FontSize ="Small" />
                                             <Span Text=" - " TextColor="#1A2A48" FontSize ="Small"  />
-                                            <Span Text="{Binding Città}" TextColor="#1A2A48" FontSize ="Small" />
+                                            <Span Text="{Binding Città }" TextColor="#1A2A48" FontSize ="Small" />
                                         </FormattedString>
                                     </Label.FormattedText>
 
@@ -123,15 +124,15 @@
 
         <Border Stroke="#1A2A48" BackgroundColor="#1A2A48"
                 HorizontalOptions="Center" VerticalOptions="Center"
-                Margin="0,20,0,40" Padding="20"
+                Margin="0,20,0,40" Padding="20,10,20,10"
                 Grid.Row="3">
 
-            <Grid ColumnDefinitions="auto, *" ColumnSpacing="20">
+            <Grid ColumnDefinitions="auto, auto" ColumnSpacing="10">
 
                 <Border Background="White"
                         StrokeShape="Ellipse"
-                        HeightRequest="50"
-                        WidthRequest="50"
+                        HeightRequest="30"
+                        WidthRequest="30"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
                         Grid.Column="0">
@@ -150,7 +151,7 @@
             </Grid>
 
             <Border.StrokeShape>
-                <RoundRectangle CornerRadius="20" />
+                <RoundRectangle CornerRadius="10" />
             </Border.StrokeShape>
 
             <Border.GestureRecognizers>

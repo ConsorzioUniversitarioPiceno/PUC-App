@@ -18,4 +18,12 @@ public partial class SellerOffertePage : ContentView
         }
     }
 
+    private void Entry_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (xMark != null)
+        {
+            bool visible = e.NewTextValue?.Length > 0;
+            xMark.IsVisible = visible;
+        }
+    }
 }

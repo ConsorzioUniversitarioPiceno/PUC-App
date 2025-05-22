@@ -214,16 +214,16 @@ namespace PUC
         {
             builder.ConfigureLifecycleEvents(events =>
             {
-#if IOS
-                events.AddiOS(iOS => iOS.WillFinishLaunching((_, __) => 
+#if ANDROID
+                events.AddAndroid(android => android.OnCreate((activity, _) =>
+                    CrossFirebase.Initialize(activity)));
+#elif IOS
+                events.AddiOS(iOS => iOS.WillFinishLaunching((_, __) =>
                 {
                     CrossFirebase.Initialize();
                     FirebaseCloudMessagingImplementation.Initialize();
                     return false;
                 }));
-#elif ANDROID
-                events.AddAndroid(android => android.OnCreate((activity, _) =>
-                    CrossFirebase.Initialize(activity)));
 #endif
             });
 

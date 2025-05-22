@@ -169,7 +169,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
 
                 if (objRisposta.Esito)
                 {
-                    await pucPopupService.ShowAlertAsync("Successo", "Email inviata con successo");
+                    await pucPopupService.ShowAlertAsync("Successo", "Ti è stata inviata un'email con le istruzioni da seguire");
                     RecoveryEmail = string.Empty;
 
                     await navigation.ClosePopupAsync();

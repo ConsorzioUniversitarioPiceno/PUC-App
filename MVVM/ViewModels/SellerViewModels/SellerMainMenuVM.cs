@@ -93,7 +93,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         [RelayCommand]
-        public async Task Navigate(string? pageName)
+        public async Task<Risposta> Navigate(string? pageName)
         {
             Risposta objRisposta = new Risposta();
 
@@ -124,8 +124,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                         Seller.SelectedAttività.NewOfferta = new OffertaM();
                         CurrentOffertePage = 0;
+                        ChiaveOfferta = string.Empty;
                         ChiaveOffertaOld = null;
-                        await Load_Offerte();
+                        objRisposta = await Load_Offerte();
 
                         OfferteIconColor = "#1A2A48";
                         CurrentPage = navigation.GetPageAsync<SellerOffertePage>();
@@ -154,11 +155,18 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             catch (Exception ex)
             {
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Navigate: {ex.Message}");
-                await navigation.NavigateToPage<LoginPage>();
-                return;
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Navigate: {ex.Message}");
+                }
             }
+                return objRisposta;
         }
 
         #region Homepage
@@ -235,15 +243,22 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     Seller.SelectedAttività.OfferteList = dataPool.Seller.SelectedAttività.OfferteList;
                 }
                 else
-                { 
+                {
                     throw new Exception(objRisposta.Errore.Messaggio);
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Load_Offerte: {ex.Message}");
-                await navigation.NavigateToPage<LoginPage>();
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Load_Offerte: {ex.Message}");
+                }
             }
 
             finally { IsOfferteLoading = false; }
@@ -276,7 +291,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 Seller.SelectedAttività.NewOfferta.CanExpire = true;
 
                 Seller.SelectedAttività.NewOfferta.DataInizio = DateTime.Today;
-                Seller.SelectedAttività.NewOfferta.DataFine = DateTime.Today.AddDays(dataPool.Settings.DefaultDurationOfferte);
+                Seller.SelectedAttività.NewOfferta.DataFine = DateTime.Today.AddDays(SettingsM.DefaultDurationOfferte);
+                //Seller.SelectedAttività.NewOfferta.DataFine = DateTime.Today.AddDays(dataPool.Settings.DefaultDurationOfferte);
+                //Seller.SelectedAttività.NewOfferta.DataFine = DateTime.Today.AddDays(30);
             }
         }
 
@@ -293,7 +310,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - SelectOfferta: {ex.Message}");
-                await navigation.NavigateToPage<LoginPage>();
             }
         }
 
@@ -443,7 +459,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         [RelayCommand]
-        public void SendNotifica_Flag_()
+        public void SendNotificaFlag_()
         {
             Seller.SelectedAttività.NewOfferta.SendNotifica = !Seller.SelectedAttività.NewOfferta.SendNotifica;
         }
@@ -454,7 +470,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
-                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.NewOfferta.Titolo ))
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.NewOfferta.Titolo))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci un nome per l'offerta");
                     return objRisposta;
@@ -478,7 +494,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         await pucPopupService.ShowAlertAsync("Errore", "La data di inizio non può essere precedente a oggi.");
                         return objRisposta;
                     }
-                    else if (Seller.SelectedAttività.NewOfferta.DataInizio > DateTime.Today.AddDays(dataPool.Settings.MaxAdvanceOfferte))
+                    else if (Seller.SelectedAttività.NewOfferta.DataInizio > DateTime.Today.AddDays(SettingsM.MaxAdvanceOfferte))
+                    //else if (Seller.SelectedAttività.NewOfferta.DataInizio > DateTime.Today.AddDays(dataPool.Settings.MaxAdvanceOfferte))
+                    //else if (Seller.SelectedAttività.NewOfferta.DataInizio > DateTime.Today.AddDays(15))
                     {
                         await pucPopupService.ShowAlertAsync("Errore", "La data di inizio è troppo lontana");
                         return objRisposta;
@@ -494,7 +512,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         await pucPopupService.ShowAlertAsync("Errore", "La data di scadenza non può essere precedente a quella di inizio.");
                         return objRisposta;
                     }
-                    else if (Seller.SelectedAttività.NewOfferta.DataFine > DateTime.Today.AddDays(dataPool.Settings.MaxDurationOfferte))
+                    else if (Seller.SelectedAttività.NewOfferta.DataFine > DateTime.Today.AddDays(SettingsM.MaxDurationOfferte))
+                    //else if (Seller.SelectedAttività.NewOfferta.DataFine > DateTime.Today.AddDays(dataPool.Settings.MaxDurationOfferte))
+                    //else if (Seller.SelectedAttività.NewOfferta.DataFine > DateTime.Today.AddDays(365))
                     {
                         await pucPopupService.ShowAlertAsync("Errore", "La data di scadenza è troppo lontana");
                         return objRisposta;
@@ -577,11 +597,17 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             catch (Exception ex)
             {
-                objRisposta.Esito = false;
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
                 await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Add_Offerta: {ex.Message}");
-                await navigation.NavigateToPage<LoginPage>();
+                }
             }
-
             return objRisposta;
         }
 
@@ -615,7 +641,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         await pucPopupService.ShowAlertAsync("Errore", "La data di inizio non può essere precedente a oggi.");
                         return objRisposta;
                     }
-                    else if (Seller.SelectedAttività.SelectedOfferta.DataInizio > DateTime.Today.AddDays(dataPool.Settings.MaxAdvanceOfferte))
+                    else if (Seller.SelectedAttività.SelectedOfferta.DataInizio > DateTime.Today.AddDays(SettingsM.MaxAdvanceOfferte))
+                    //else if (Seller.SelectedAttività.SelectedOfferta.DataInizio > DateTime.Today.AddDays(dataPool.Settings.MaxAdvanceOfferte))
+                    //else if (Seller.SelectedAttività.SelectedOfferta.DataInizio > DateTime.Today.AddDays(15))
                     {
                         await pucPopupService.ShowAlertAsync("Errore", "La data di inizio è troppo lontana");
                         return objRisposta;
@@ -631,13 +659,15 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         await pucPopupService.ShowAlertAsync("Errore", "La data di scadenza non può essere precedente a quella di inizio.");
                         return objRisposta;
                     }
-                    else if (Seller.SelectedAttività.SelectedOfferta.DataFine > DateTime.Today.AddDays(dataPool.Settings.MaxDurationOfferte))
+                    else if (Seller.SelectedAttività.SelectedOfferta.DataFine > DateTime.Today.AddDays(SettingsM.MaxDurationOfferte))
+                    //else if (Seller.SelectedAttività.SelectedOfferta.DataFine > DateTime.Today.AddDays(dataPool.Settings.MaxDurationOfferte))
+                    //else if (Seller.SelectedAttività.SelectedOfferta.DataFine > DateTime.Today.AddDays(365))
                     {
                         await pucPopupService.ShowAlertAsync("Errore", "La data di scadenza è troppo lontana");
                         return objRisposta;
                     }
                 }
-                
+
                 if (!Seller.SelectedAttività.SelectedOfferta.IsPercentage && !Seller.SelectedAttività.SelectedOfferta.IsEuro && !Seller.SelectedAttività.SelectedOfferta.IsOmaggio)
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Seleziona un tipo di offerta");
@@ -700,11 +730,17 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             catch (Exception ex)
             {
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Modify_Offerta: {ex.Message}");
-                await navigation.NavigateToPage<LoginPage>();
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Modify_Offerta: {ex.Message}");
+                }
             }
-
             return objRisposta;
         }
 
@@ -712,7 +748,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         public async Task<Risposta> Delete_Offerta_(OffertaM deletableOfferta)
         {
             Risposta objRisposta = new Risposta();
-            Risposta objRispostaLoadAttività = new Risposta();
             try
             {
                 // Mostra un alert per chiedere conferma
@@ -729,13 +764,14 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 {
                     CurrentOffertePage = 0;
                     HasMoreItems = true;
-                    ChiaveOffertaOld = ChiaveOfferta;
+                    ChiaveOfferta = string.Empty;
+                    ChiaveOffertaOld = null;
                     Seller.SelectedAttività.OfferteList.Clear();
 
-                    objRispostaLoadAttività = await Load_Offerte();
-                    if (!objRispostaLoadAttività.Esito)
+                    objRisposta = await Load_Offerte();
+                    if (!objRisposta.Esito)
                     {
-                        throw new Exception(objRispostaLoadAttività.Errore.Messaggio);
+                        throw new Exception(objRisposta.Errore.Messaggio);
                     }
                 }
                 else
@@ -746,11 +782,22 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             catch (Exception ex)
             {
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - Delete_Offerta: {ex.Message}");
-                await navigation.NavigateToPage<LoginPage>();
+                if (objRisposta.Errore.Numero == "500")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Questa offerta non può essere eliminata");
+                    return objRisposta;
+                }
+                else if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - Delete_Offerta: {ex.Message}");
+                }
             }
-
             return objRisposta;
         }
 
