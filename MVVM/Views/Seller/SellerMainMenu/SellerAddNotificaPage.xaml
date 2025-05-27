@@ -194,7 +194,7 @@
                         BackgroundColor="#001f3d"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
-                        CornerRadius="50"
+                        CornerRadius="20"
                         WidthRequest="300"
                         HeightRequest="60"
                         Margin="0,30,0,0"

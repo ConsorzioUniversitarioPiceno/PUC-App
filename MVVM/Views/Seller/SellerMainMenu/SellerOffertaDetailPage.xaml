@@ -308,7 +308,7 @@
 
                             <Entry  Text="{Binding Seller.SelectedAttività.SelectedOfferta.ScontoEuro}" TextColor="#1A2A48"
                                     Placeholder="5,00" PlaceholderColor="#999999"
-                                    Keyboard="Telephone"  MaxLength="7"
+                                    Keyboard="Numeric"  MaxLength="7"
                                     FontSize ="Small" FontAttributes="Bold"
                                     HorizontalOptions="Center" VerticalOptions="Center"
                                     Grid.Column="0"/>
@@ -373,7 +373,7 @@
                         BackgroundColor="#001f3d"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
-                        CornerRadius="50"
+                        CornerRadius="20"
                         WidthRequest="250"
                         Margin="0,30,0,0"/>
 

@@ -118,19 +118,9 @@ namespace PUC.MVVM.Services
             }
         }
 
-        public async Task NavigateToModalPage(Page destinationPage, object viewModel)
+        public async Task NavigateToModalPage(Page destinationPage)
         {
-            var loadingView = new LoadingPage();
-
-            await Application.Current.MainPage.Navigation.PushAsync(loadingView);
-
-            destinationPage.BindingContext = viewModel;
             await Application.Current.MainPage.Navigation.PushModalAsync(destinationPage);
-
-            if (Application.Current.MainPage.Navigation.NavigationStack.Contains(loadingView))
-            {
-                Application.Current.MainPage.Navigation.RemovePage(loadingView);
-            }
         }
 
         public async Task GoBack()
@@ -150,10 +140,6 @@ namespace PUC.MVVM.Services
             if (Application.Current.MainPage.Navigation.ModalStack.Count > 0)
             {
                 await Application.Current.MainPage.Navigation.PopModalAsync();
-            }
-            else
-            {
-                await pucPopupService.ShowAlertAsync("Attenzione", $"Non è possibile tornare indietro da questo punto, se necessario riavviare l'app");
             }
         }
     }

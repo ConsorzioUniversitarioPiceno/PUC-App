@@ -8,8 +8,8 @@
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto, auto, *, auto, auto" RowSpacing="20"
-          Padding="20" VerticalOptions="Start">
+    <Grid RowDefinitions="auto, auto, 80*, 10*, 10*" RowSpacing="20"
+          Padding="20,0,20,10">
 
         <Image Source="logo.png" 
                 HeightRequest="80" 
@@ -23,26 +23,27 @@
                 TextColor="Black" 
                 Grid.Row="1"/>
 
-        <Grid RowDefinitions="*"
-              Grid.Row="2">
+        <Border Stroke="Transparent" MinimumHeightRequest="1000" MinimumWidthRequest="200" 
+                VerticalOptions="Fill" HorizontalOptions="Fill" 
+                Grid.Row="2">
 
             <WebView  Source="{Binding Seller.Regolamento.Valore}"/>
                 
-        </Grid>
+        </Border>
 
-        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="10"
+        <Grid RowDefinitions="auto" 
+              ColumnDefinitions="Auto, *" ColumnSpacing="10" 
               Grid.Row="3">
 
             <CheckBox IsChecked="{Binding IsTermsAccepted}" 
                       InputTransparent="True"
-                      Color="#001f3d" Scale="1.5" Margin="0,0,0,10"
-                      VerticalOptions="Start" Grid.Column="0"/>
+                      Color="#001f3d" Scale="1.5" 
+                      Grid.Row="0" Grid.Column="0"/>
 
-            <Label  Text="Accetto i Termini e Condizioni del regolamento"
-                    FontSize="14"
-                    TextColor="Black"
-                    HorizontalOptions="Start" VerticalOptions="End" 
-                    Grid.Column="1"/>
+            <Label  Text="Accetto i Termini e Condizioni del regolamento" TextColor="Black"
+                    FontSize="Small"
+                    VerticalOptions="End" Margin="0,0,0,5"
+                    Grid.Row="0" Grid.Column="1"/>
 
             <Grid.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding ActivateTermsButtonCommand}" />
@@ -58,7 +59,7 @@
                 FontAttributes="Bold"
                 BackgroundColor="#001f3d"
                 TextColor="White"
-                CornerRadius="25"
+                CornerRadius="20"
                 HorizontalOptions="Center"
                 WidthRequest="150" 
                 Grid.Row="4"/>

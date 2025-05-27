@@ -98,7 +98,7 @@ namespace PUC.MVVM.Services
 
         #region Shared Methods
 
-        public async void  ClearData()
+        public void  ClearData()
         {
             Utente = new UtenteM();
 
@@ -142,8 +142,6 @@ namespace PUC.MVVM.Services
 
             Ente = new EnteM();
             Studente = new StudenteM();
-
-            await SettingsM.GetSettings();
         }
         //public async Task GetSettings()
         //{
@@ -274,6 +272,8 @@ namespace PUC.MVVM.Services
 
                         await SecureStorage.SetAsync("pucAuthToken", Utente.AuthToken);
                         await SecureStorage.SetAsync("pucRefreshToken", Utente.RefreshToken);
+
+                        await SettingsM.GetSettings();
                     }
 
                 }
@@ -714,6 +714,75 @@ namespace PUC.MVVM.Services
             }
         }
 
+        public async Task<Risposta> CheckAttivazioneEsercente()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("CheckAttivazioneEsercente", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/esercenti/check-attivazione";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            var tempSeller = JsonConvert.DeserializeObject<SellerM>(objRisposta.Text);
+
+                            Seller.NotificaScadenza = tempSeller.NotificaScadenza;
+                            Seller.GiorniScadenza = tempSeller.GiorniScadenza;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("CheckAttivazioneEsercente", "1.0", ex.Message);
+
+                }
+
+                return objRisposta;
+            }
+        }
+
         #endregion
 
         #region SellerProfile
@@ -748,7 +817,7 @@ namespace PUC.MVVM.Services
             {
                 // Gestione delle eccezioni
                 objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("LoadAttività", "1.1", ex.Message);
+                objRisposta.Errore = new Errore("LoadSeller", "1.1", ex.Message);
                 return objRisposta;
             }
 
@@ -785,7 +854,7 @@ namespace PUC.MVVM.Services
                 catch (Exception ex)
                 {
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("LoadCategories", "1.0", ex.Message);
+                    objRisposta.Errore = new Errore("LoadSeller", "1.0", ex.Message);
 
                 }
 
@@ -1071,7 +1140,9 @@ namespace PUC.MVVM.Services
                                     }
                                 }
 
+                                var categoria = tempSeller.SelectedCategoria;
                                 Seller.SelectedAttività = tempSeller;
+                                Seller.SelectedAttività.SelectedCategoria = categoria;
                             }
                             else
                             {

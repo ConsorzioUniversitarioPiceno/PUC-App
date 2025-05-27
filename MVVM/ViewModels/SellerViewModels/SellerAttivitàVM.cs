@@ -1,5 +1,4 @@
-﻿using CommunityToolkit.Maui.Converters;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PUC.CustomResult;
 using PUC.MVVM.Models;
@@ -8,6 +7,8 @@ using PUC.MVVM.Utilities;
 using PUC.MVVM.Views.Seller.SellerMainMenu;
 using PUC.MVVM.Views.SharedView;
 using System.Collections.ObjectModel;
+
+
 
 namespace PUC.MVVM.ViewModels.SellerViewModels
 {
@@ -21,10 +22,16 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         private SellerM _seller;
 
         [ObservableProperty]
+        private bool _isSpinnerActive;
+
+        [ObservableProperty]
         private bool _isCategorieVisible;
 
         [ObservableProperty]
         private string _categorieButtonTxt = "Modifica Categoria";
+
+        [ObservableProperty]
+        private string _categoriaSelezionata;
 
         public SellerAttivitàVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
@@ -35,11 +42,11 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Seller = dataPool.Seller;
         }
 
-        [RelayCommand] 
-        public async Task GoBack_() 
-        { 
-            dataPool.Seller.MainMenuPage = "SellerHome"; 
-            await navigation.GoBack(); 
+        [RelayCommand]
+        public async Task GoBack_()
+        {
+            dataPool.Seller.MainMenuPage = "SellerHome";
+            await navigation.GoBack();
         }
 
         public async Task<Risposta> Load_Categories()
@@ -69,7 +76,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     await navigation.NavigateToPage<LoginPage>();
                 }
                 else
-                {                    
+                {
                     objRisposta.Esito = false;
                     await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - LoadCategories: {ex.Message}");
                 }
@@ -190,6 +197,25 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             dataPool.Seller.NewAttività.FotoList = null;
 
             Seller.NewAttività = dataPool.Seller.NewAttività;
+
+            CategoriaSelezionata = "Scegli una categoria";
+        }
+        public void UpdateCategoriaSelezionata(bool IsAdd)
+        {
+            if (IsAdd)
+            {
+                if (Seller.NewAttività.SelectedCategoria != null)
+                {
+                    CategoriaSelezionata = Seller.NewAttività.SelectedCategoria.NomeCategoria;
+                }
+            }
+            else
+            {
+                if (Seller.SelectedAttività.SelectedCategoria != null)
+                {
+                    CategoriaSelezionata = Seller.SelectedAttività.SelectedCategoria.NomeCategoria;
+                }
+            }
         }
 
         [RelayCommand]
@@ -433,8 +459,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
             try
             {
-                await navigation.NavigateToPage(new LoadingPage());
-
                 if (string.IsNullOrWhiteSpace(Seller.NewAttività.NomeInsegna))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci il nome dell'Attività");
@@ -470,13 +494,14 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     return objRisposta;
                 }
 
+                await navigation.NavigateToModalPage(new SellerSpinnerPage());
+
                 dataPool.Seller.NewAttività = Seller.NewAttività;
 
                 objRisposta = await dataPool.AddAttività();
 
                 if (objRisposta.Esito)
                 {
-                    await pucPopupService.ShowAlertAsync("Successo", "Punto Vendita aggiunto con successo");
 
                     objRisposta = await dataPool.LoadAttività();
                     if (!objRisposta.Esito)
@@ -489,8 +514,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     throw new Exception(objRisposta.Errore.Messaggio);
                 }
 
-                await navigation.GoBack();
+                await navigation.GoBackFromModal();
                 await GoBack_();
+                await pucPopupService.ShowAlertAsync("Successo", "Punto Vendita aggiunto con successo");
             }
             catch (Exception ex)
             {
@@ -518,11 +544,17 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
+                IsSpinnerActive = true;
+                await navigation.NavigateToModalPage(new SellerSpinnerPage());
+
                 objRisposta = await dataPool.GetDetailAttività();
 
                 if (objRisposta.Esito)
                 {
                     Seller.SelectedAttività = dataPool.Seller.SelectedAttività;
+
+                    CategoriaSelezionata = string.Empty;
+                    if (Seller.SelectedAttività.SelectedCategoria != null) { CategoriaSelezionata = Seller.SelectedAttività.SelectedCategoria.NomeCategoria; }
                 }
                 else
                 {
@@ -531,6 +563,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             catch (Exception ex)
             {
+                await navigation.GoBackFromModal();
+
                 if (objRisposta.Errore.Numero == "401")
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
@@ -542,6 +576,10 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - GetDetailAttività: {ex.Message}");
                 }
             }
+
+            await navigation.GoBackFromModal();
+            IsSpinnerActive = false;
+
             return objRisposta;
         }
 
@@ -734,7 +772,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 objRisposta.Esito = false;
                 await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - UploadFotoModifyPage: {ex.Message}");
             }
-                
+
             return objRisposta;
 
             async Task AggiungiNuovaFoto(FileResult photo)
@@ -818,8 +856,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
-                await navigation.NavigateToPage(new LoadingPage());
-
                 if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.NomeInsegna))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci il nome dell'Attività");
@@ -844,6 +880,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     return objRisposta;
                 }
 
+                await navigation.NavigateToModalPage(new SellerSpinnerPage());
+
                 dataPool.Seller.SelectedAttività = Seller.SelectedAttività;
 
                 objRisposta = await dataPool.ModifyAttività();
@@ -863,9 +901,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     throw new Exception(objRisposta.Errore.Messaggio);
                 }
 
-                await navigation.GoBack();
+                await GoBack_();
+                await navigation.GoBackFromModal();
                 await pucPopupService.ShowAlertAsync("Successo", "Punto Vendita modificato con successo");
-                await navigation.NavigateToPage<SellerMainMenuPage>();
             }
             catch (Exception ex)
             {

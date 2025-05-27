@@ -12,6 +12,8 @@ namespace PUC.MVVM.Utilities
     {
         public static async Task<string> GenerateToken()
         {
+#if ANDROID || IOS
+
             Risposta objRisposta = new Risposta();
 
             try
@@ -19,6 +21,8 @@ namespace PUC.MVVM.Utilities
                 await CrossFirebaseCloudMessaging.Current.CheckIfValidAsync();
                 objRisposta.Text = await CrossFirebaseCloudMessaging.Current.GetTokenAsync();
                 objRisposta.Esito = true;
+
+                Console.WriteLine($"Token: {objRisposta.Text}");
 
                 return objRisposta.Text;
             }
@@ -29,6 +33,7 @@ namespace PUC.MVVM.Utilities
 
                 return objRisposta.Text;
             }
+#endif
         }
     }
 }

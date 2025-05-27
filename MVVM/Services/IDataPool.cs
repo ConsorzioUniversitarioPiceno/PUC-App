@@ -39,6 +39,7 @@ namespace PUC.MVVM.Services
         Task<Risposta> GetUrlRegolamento(string tipoAccount);
         Task<Risposta> GetUrlInformativa(string tipoAccount);
         Task<Risposta> RegistraEsercente();
+        Task<Risposta> CheckAttivazioneEsercente();
         #endregion
 
         #region SellerProfile

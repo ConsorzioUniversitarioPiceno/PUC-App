@@ -140,6 +140,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             {
                 objRisposta.Esito = false;
                 await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpVM - LoadTerms: {ex.Message}");
+                await navigation.NavigateToPage<LoginPage>();
             }
         }
 

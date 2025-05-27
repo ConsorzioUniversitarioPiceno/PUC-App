@@ -24,6 +24,11 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         private UtenteM _utente;
 
         [ObservableProperty]
+        private bool _isSpinnerActive;
+
+        #region PWD
+
+        [ObservableProperty]
         private bool _isPwdVisible;
 
         [ObservableProperty]
@@ -52,6 +57,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         [ObservableProperty]
         private bool _isPwd2Hidden = true;
+
+        #endregion
 
         public SellerProfileVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
@@ -135,6 +142,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
+                IsSpinnerActive = true;
+                await navigation.NavigateToModalPage(new SellerSpinnerPage());
+
                 objRisposta = await dataPool.LoadSeller();
 
                 if (objRisposta.Esito)
@@ -145,10 +155,11 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 {
                     throw new Exception(objRisposta.Errore.Messaggio);
                 }
-
             }
             catch (Exception ex)
             {
+                await navigation.GoBackFromModal();
+
                 if (objRisposta.Errore.Numero == "401")
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
@@ -161,6 +172,10 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     await GoBack_();
                 }
             }
+
+            await navigation.GoBackFromModal();
+            IsSpinnerActive = false;
+
             return objRisposta;
         }
 
@@ -170,6 +185,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
+                IsSpinnerActive = true;
+
                 if (IsPwdVisible)
                 {
                     if (string.IsNullOrWhiteSpace(Pwd1))
@@ -225,6 +242,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     return objRisposta;
                 }
 
+                await navigation.NavigateToModalPage(new SellerSpinnerPage());
+
                 dataPool.Seller.Città = Seller.Città;
                 dataPool.Seller.Indirizzo = Seller.Indirizzo;
                 dataPool.Seller.Provincia = Seller.Provincia;
@@ -237,8 +256,10 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     await pucPopupService.ShowAlertAsync("Successo", "Profilo aggiornato con successo");
 
                     dataPool.Seller.MainMenuPage = "SellerHome";
-                    await navigation.NavigateToPage<SellerMainMenuPage>();
 
+                    await navigation.GoBackFromModal();
+
+                    await navigation.NavigateToPage<SellerMainMenuPage>();
                 }
                 else
                 {
@@ -247,6 +268,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             catch (Exception ex)
             {
+                await navigation.GoBackFromModal();
+
                 if (objRisposta.Errore.Numero == "401")
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
@@ -259,6 +282,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
             }
 
+            IsSpinnerActive = false;
             return objRisposta;
         }
 

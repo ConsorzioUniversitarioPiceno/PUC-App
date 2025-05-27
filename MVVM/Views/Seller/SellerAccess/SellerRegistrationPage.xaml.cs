@@ -19,4 +19,5 @@ public partial class SellerRegistrationPage : ContentPage
             await viewModel.Load_Categories();
         }
     }
+
 }

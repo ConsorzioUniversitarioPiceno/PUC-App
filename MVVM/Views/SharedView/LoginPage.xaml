@@ -121,7 +121,7 @@
                             Background="#E65C00" 
                             HorizontalOptions="Center"
                             VerticalOptions="Start"
-                            CornerRadius="50"
+                            CornerRadius="20"
                             WidthRequest="250"
                             Margin="0,20,0,20"
                             Grid.Row="5"/>

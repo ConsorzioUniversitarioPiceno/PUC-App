@@ -16,7 +16,7 @@ namespace PUC.MVVM.Services
         void GoToPage(Page destinationPage);
         Task NavigateToPage(Page destinationPage);
         Task NavigateToPage(Page destinationPage, object viewModel);
-        Task NavigateToModalPage(Page destinationPage, object viewModel);
+        Task NavigateToModalPage(Page destinationPage);
         Task GoBack();
         Task GoBackFromModal();
     }

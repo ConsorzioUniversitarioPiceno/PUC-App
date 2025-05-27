@@ -6,6 +6,7 @@ using PUC.MVVM.Services;
 using PUC.MVVM.Views.Seller.SellerMainMenu;
 using PUC.MVVM.Views.SharedView;
 using System.Collections.ObjectModel;
+using System.Linq.Expressions;
 
 namespace PUC.MVVM.ViewModels.SellerViewModels
 {
@@ -85,9 +86,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         [RelayCommand] public async Task GoBack_() { await navigation.GoBack(); }
 
-        [RelayCommand] 
-        public async Task GoBack_ToMainMenu_(string pageName) 
-        { 
+        [RelayCommand]
+        public async Task GoBack_ToMainMenu_(string pageName)
+        {
             dataPool.Seller.MainMenuPage = pageName;
             await navigation.GoBack();
         }
@@ -100,6 +101,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             try
             {
                 IsLoading = true;
+
                 if (string.IsNullOrWhiteSpace(pageName))
                 {
                     pageName = dataPool.Seller.MainMenuPage;
@@ -118,6 +120,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                         HomeIconColor = "#1A2A48";
                         CurrentPage = navigation.GetPageAsync<SellerHomePage>();
+                        await Check_Attivazione_Esercente();
+
                         break;
 
                     case "SellerOfferte":
@@ -166,7 +170,33 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Navigate: {ex.Message}");
                 }
             }
-                return objRisposta;
+            return objRisposta;
+        }
+
+        public async Task<Risposta> Check_Attivazione_Esercente()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await dataPool.CheckAttivazioneEsercente();
+
+                if (objRisposta.Esito)
+                {
+                    Seller = dataPool.Seller;
+
+                    if (Seller.NotificaScadenza)
+                    {
+                        await pucPopupService.ShowAlertAsync("Attenzione", $"Il tuo account è attivo ma non hai ancora confermato la registrazione sulla PEC. Hai ancora {Seller.GiorniScadenza} giorni per completare la procedura, altrimenti l'account sarà disattivato.");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Check_Attivazione_Esercente: {ex.Message}");
+            }
+
+            return objRisposta;
         }
 
         #region Homepage
@@ -193,7 +223,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 CurrentOffertePage = 0;
                 HasMoreItems = true;
                 ChiaveOffertaOld = ChiaveOfferta;
-                if(Seller.SelectedAttività.OfferteList != null && Seller.SelectedAttività.OfferteList.Any())
+                if (Seller.SelectedAttività.OfferteList != null && Seller.SelectedAttività.OfferteList.Any())
                 {
                     Seller.SelectedAttività.OfferteList.Clear();
                 }
@@ -266,12 +296,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             return objRisposta;
         }
 
-        [RelayCommand] 
-        public async Task GoTo_AddOfferta_() 
-        {
-            await navigation.NavigateToPage<SellerAddOffertaPage>();
-        }
-        
+        [RelayCommand]
+        public async Task GoTo_AddOfferta_() { await navigation.NavigateToPage<SellerAddOffertaPage>(); }
+
         public void InitilizeAddOfferta()
         {
             if (Seller.SelectedAttività.OfferteList == null || !Seller.SelectedAttività.OfferteList.Any())
@@ -574,21 +601,33 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     Seller.SelectedAttività.NewOfferta.DataFine = null;
                 }
 
+                await navigation.NavigateToModalPage(new SellerSpinnerPage());
+
                 dataPool.Seller.SelectedAttività.NewOfferta = Seller.SelectedAttività.NewOfferta;
 
                 objRisposta = await dataPool.AddOfferta();
 
                 if (objRisposta.Esito)
                 {
-                    await pucPopupService.ShowAlertAsync("Successo", "Offerta aggiunta con successo");
 
                     CurrentOffertePage = 0;
                     HasMoreItems = true;
                     ChiaveOffertaOld = ChiaveOfferta;
-                    Seller.SelectedAttività.OfferteList.Clear();
+                    if (Seller.SelectedAttività.OfferteList != null)
+                    {
+                        Seller.SelectedAttività.OfferteList.Clear();
+                    }
+                    else
+                    {
+                        Seller.SelectedAttività.OfferteList = new ObservableCollection<OffertaM>();
+                    }
+
+                    await navigation.GoBackFromModal();
 
                     dataPool.Seller.MainMenuPage = "SellerOfferte";
                     await navigation.NavigateToPage<SellerMainMenuPage>();
+
+                    await pucPopupService.ShowAlertAsync("Successo", "Offerta aggiunta con successo");
                 }
                 else
                 {
@@ -597,15 +636,17 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             catch (Exception ex)
             {
+                await navigation.GoBackFromModal();
+
                 if (objRisposta.Errore.Numero == "401")
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
                     await navigation.NavigateToPage<LoginPage>();
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
                 }
                 else
                 {
                     objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Add_Offerta: {ex.Message}");
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Add_Offerta: {ex.Message}");
                 }
             }
             return objRisposta;
@@ -711,16 +752,20 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     Seller.SelectedAttività.SelectedOfferta.DataFine = null;
                 }
 
+                await navigation.NavigateToModalPage(new SellerSpinnerPage());
+
                 dataPool.Seller.SelectedAttività.SelectedOfferta = Seller.SelectedAttività.SelectedOfferta;
 
                 objRisposta = await dataPool.ModifyOfferta();
 
                 if (objRisposta.Esito)
                 {
-                    await pucPopupService.ShowAlertAsync("Successo", "Offerta modificata con successo");
+                    await navigation.GoBackFromModal();
 
                     dataPool.Seller.MainMenuPage = "SellerOfferte";
                     await navigation.NavigateToPage<SellerMainMenuPage>();
+
+                    await pucPopupService.ShowAlertAsync("Successo", "Offerta modificata con successo");
 
                 }
                 else
@@ -730,10 +775,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             catch (Exception ex)
             {
+                await navigation.GoBackFromModal();
+
                 if (objRisposta.Errore.Numero == "401")
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
                     await navigation.NavigateToPage<LoginPage>();
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
                 }
                 else
                 {

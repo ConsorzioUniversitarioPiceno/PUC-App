@@ -26,7 +26,7 @@ namespace PUC.MVVM.Utilities
 
                 case System.Net.HttpStatusCode.BadRequest:
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("HandleResponse", "A", "Richiesta non valida");
+                    objRisposta.Errore = new Errore("HandleResponse", "400", "Richiesta non valida");
                     break;
                 
                 case System.Net.HttpStatusCode.Unauthorized:

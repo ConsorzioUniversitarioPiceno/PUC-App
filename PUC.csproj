@@ -1,9 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net9.0-android;</TargetFrameworks>
-		<!--<TargetFrameworks>net9.0-android;net9.0-ios;</TargetFrameworks>-->
-		<!--<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net9.0-windows10.0.19041.0</TargetFrameworks>-->
+		<!--<TargetFrameworks>net9.0-android;</TargetFrameworks>-->
+		<TargetFrameworks>net9.0-android;net9.0-ios;</TargetFrameworks>
 		<OutputType>Exe</OutputType>
 		<RootNamespace>PUC</RootNamespace>
 		<UseMaui>true</UseMaui>
@@ -21,10 +20,11 @@
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
 		<ApplicationVersion>1</ApplicationVersion>
 
-		<!--<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>-->
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">26.0</SupportedOSPlatformVersion>
 		<Configurations>Debug;Release;Staging</Configurations>
 		<AndroidSigningKeyStore>AuthKeys\Android\myapp.keystore</AndroidSigningKeyStore>
+		<Platforms>AnyCPU</Platforms>
 		<!--<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>-->
 		
@@ -38,6 +38,8 @@
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net9.0-ios|AnyCPU'">
 	  <MtouchLink>SdkOnly</MtouchLink>
+	  <BuildIpa>True</BuildIpa>
+	  <IpaPackageName>PUC_IPA</IpaPackageName>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Staging|net9.0-android|AnyCPU'">
@@ -53,6 +55,7 @@
 	  <RunAOTCompilation>True</RunAOTCompilation>
 	  <AndroidEnableProfiledAot>True</AndroidEnableProfiledAot>
 	  <PublishTrimmed>True</PublishTrimmed>
+	  <IpaPackageName>PUC_IPA</IpaPackageName>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net9.0-android|AnyCPU'">
@@ -60,6 +63,7 @@
 	  <AndroidSigningStorePass>PicenoUniversityCard_PWD</AndroidSigningStorePass>
 	  <AndroidSigningKeyAlias>myalias</AndroidSigningKeyAlias>
 	  <AndroidSigningKeyPass>PicenoUniversityCard_PWD</AndroidSigningKeyPass>
+	  <IpaPackageName>PUC_IPA</IpaPackageName>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net9.0-android|AnyCPU'">
@@ -67,10 +71,18 @@
 	  <AndroidSigningStorePass>PicenoUniversityCard_PWD</AndroidSigningStorePass>
 	  <AndroidSigningKeyAlias>myalias</AndroidSigningKeyAlias>
 	  <AndroidSigningKeyPass>PicenoUniversityCard_PWD</AndroidSigningKeyPass>
+	  <IpaPackageName>PUC_IPA</IpaPackageName>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Staging|net9.0-ios|AnyCPU'">
 	  <Optimize>True</Optimize>
+	  <BuildIpa>True</BuildIpa>
+	  <IpaPackageName>PUC_IPA</IpaPackageName>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net9.0-ios|AnyCPU'">
+	  <BuildIpa>True</BuildIpa>
+	  <IpaPackageName>PUC_IPA</IpaPackageName>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -95,6 +107,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <None Remove="Platforms\iOS\GoogleService-Info.plist" />
+	</ItemGroup>
+
+	<ItemGroup>
 	  <AndroidResource Include="Platforms\Android\Resources\xml\network_security_config.xml" />
 	</ItemGroup>
 
@@ -102,13 +118,14 @@
 
 		<PackageReference Include="CommunityToolkit.Maui" Version="11.2.0" />
 		<PackageReference Include="CommunityToolkit.Maui.Core" Version="11.2.0" />
+		<PackageReference Include="CommunityToolkit.Maui.MediaElement" Version="6.0.2" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
 
-		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="9.0.3" />
-		<PackageReference Include="Microsoft.Maui.Controls" Version="9.0.50" />
-		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="9.0.50" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.3" />
-		<PackageReference Include="Microsoft.Maui.Essentials" Version="9.0.50" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="9.0.5" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="9.0.70" />
+		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="9.0.70" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.5" />
+		<PackageReference Include="Microsoft.Maui.Essentials" Version="9.0.70" />
 
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
 
@@ -134,7 +151,7 @@
 	</ItemGroup>
 
 	<ItemGroup Condition="'$(TargetFramework)' == 'net9.0-ios'">
-		<AppleAppService Include="GoogleService-Info.plist" />
+		<BundleResource Include="GoogleService-Info.plist" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -259,6 +276,9 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\SharedView\RecuperoPasswordPopup.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerSpinnerPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\SharedView\SplashScreen.xaml">

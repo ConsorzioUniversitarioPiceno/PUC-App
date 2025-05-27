@@ -64,5 +64,13 @@ namespace PUC.MVVM.Models
         [ObservableProperty]
         private ObservableCollection<AttivitàM> _attivitàList;
 
+        [ObservableProperty]
+        [JsonProperty("notifica")]
+        private bool _notificaScadenza;
+
+        [ObservableProperty]
+        [JsonProperty("giorniScadenza")]
+        private string _giorniScadenza;
+
     }
 }

@@ -105,7 +105,7 @@
                                VerticalOptions="Center"/>
 
                         <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="30" />
+                            <RoundRectangle CornerRadius="50" />
                         </Border.StrokeShape>
 
                     </Border>

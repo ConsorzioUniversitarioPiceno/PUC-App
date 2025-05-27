@@ -20,4 +20,12 @@ public partial class SellerAddAttivitàPage : ContentPage
             await viewModel.Load_Categories();
         }
     }
+
+    private void Picker_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (BindingContext is SellerAttivitàVM viewModel)
+        {
+            viewModel.UpdateCategoriaSelezionata(true);
+        }
+    }
 }

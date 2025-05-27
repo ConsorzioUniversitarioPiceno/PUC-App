@@ -16,8 +16,16 @@ public partial class SellerAttivitàPage : ContentPage
 
         if (BindingContext is SellerAttivitàVM viewModel)
         {
-            await viewModel.Get_Detail_Attività();
+            if (!viewModel.IsSpinnerActive) {  await viewModel.Get_Detail_Attività(); }
+           
             await viewModel.Load_Categories();
+        }
+    }
+    private void Picker_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (BindingContext is SellerAttivitàVM viewModel)
+        {
+            viewModel.UpdateCategoriaSelezionata(false);
         }
     }
 
@@ -30,4 +38,5 @@ public partial class SellerAttivitàPage : ContentPage
 
         return true;
     }
+
 }

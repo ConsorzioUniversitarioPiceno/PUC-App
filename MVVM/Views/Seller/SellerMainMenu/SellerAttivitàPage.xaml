@@ -82,7 +82,8 @@
                             Margin="0,5,0,0"
                             Grid.Row="1">
 
-                        <Entry Text="{Binding Seller.SelectedAttività.NomeInsegna, Mode=TwoWay}" TextColor="#1A2A48"
+                        <Entry Text="{Binding Seller.SelectedAttività.NomeInsegna, Mode=TwoWay}" TextColor="#1A2A48" Keyboard="Text"
+                               Placeholder="Il nome della tua attività" PlaceholderColor="#AAAAAA"
                                FontSize="Small" FontAttributes="Bold" Margin="10,0,0,0"/>
 
                         <Border.StrokeShape>
@@ -106,6 +107,7 @@
                             Grid.Row="1">
 
                         <Entry Text="{Binding Seller.SelectedAttività.Indirizzo, Mode=TwoWay}" TextColor="#1A2A48"
+                               Placeholder="Indirizzo del punto vendita" PlaceholderColor="#AAAAAA" Keyboard="Text"
                                FontSize="Small" FontAttributes="Bold" Margin="10,0,0,0"/>
 
                         <Border.StrokeShape>
@@ -129,6 +131,7 @@
                             Grid.Row="1">
 
                         <Entry Text="{Binding Seller.SelectedAttività.Città, Mode=TwoWay}" TextColor="#1A2A48"
+                               Placeholder="Città del punto vendita" PlaceholderColor="#AAAAAA" Keyboard="Text"
                                FontSize="Small" FontAttributes="Bold" Margin="10,0,0,0"/>
 
                         <Border.StrokeShape>
@@ -175,7 +178,8 @@
                             Grid.Row="1">
 
                         <Editor Text="{Binding Seller.SelectedAttività.Descrizione, Mode=TwoWay}" TextColor="#1A2A48"
-                                FontSize="Small" FontAttributes="Bold"
+                                Placeholder="Inserisci una descrizione della tua attività" PlaceholderColor="#AAAAAA"
+                                FontSize="Small" Keyboard="Text"
                                 AutoSize="TextChanges" MinimumHeightRequest="100"
                                 Margin="10,0,0,0"/>
 
@@ -187,53 +191,38 @@
 
                 </Grid>
 
-                <Grid Grid.Row="6"
-                      RowDefinitions="auto, auto" RowSpacing="15" 
-                      Margin="0,10,0,0">
+                <Border Stroke="#001f3d" 
+                        Margin="0,10,0,0"
+                        Grid.Row="6">
 
-                    <Button Grid.Row="0"
-                            Text="{Binding CategorieButtonTxt}" TextColor="White"
-                            FontAttributes="Bold" FontSize="Small"
-                            BackgroundColor="#001f3d"
-                            HorizontalOptions="Center"
-                            VerticalOptions="Center"
-                            CornerRadius="50"
-                            WidthRequest="200"
-                            Command="{Binding ShowCategorie_Command}"/>
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
 
-                    <Border IsVisible="{Binding IsCategorieVisible}"
-                            Stroke="#001f3d"
-                            Grid.Row="1">
+                    <Picker Title="{Binding CategoriaSelezionata}" TitleColor="#001f3d"
+                            TextColor="#001f3d" 
+                            FontSize="Medium" FontAttributes="Bold"
+                            HorizontalOptions="Fill" HorizontalTextAlignment="Center" VerticalOptions="Center"
+                            BackgroundColor="Transparent" 
+                            SelectedItem="{Binding Seller.SelectedAttività.SelectedCategoria}"
+                            ItemsSource="{Binding Seller.SelectedAttività.Categorie}"
+                            ItemDisplayBinding="{Binding NomeCategoria}"
+                            SelectedIndexChanged="Picker_SelectedIndexChanged" 
+                            Margin="10,0,0,0"/>
 
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="10" />
-                        </Border.StrokeShape>
-
-                        <Picker Title="Scegli una categoria" TitleColor="#001f3d"
-                                TextColor="#001f3d" 
-                                FontSize="Medium" FontAttributes="Bold"
-                                HorizontalOptions="Center" HorizontalTextAlignment="Center" VerticalOptions="Center"
-                                BackgroundColor="Transparent" 
-                                SelectedItem="{Binding Seller.SelectedAttività.SelectedCategoria}"
-                                ItemsSource="{Binding Seller.SelectedAttività.Categorie}"
-                                ItemDisplayBinding="{Binding NomeCategoria}">
-
-                        </Picker>
-
-                    </Border>
-
-                </Grid>
+                </Border>
 
                 <Grid Grid.Row="7"
                       RowDefinitions="auto, auto" RowSpacing="5"
-                      ColumnDefinitions="auto, *" ColumnSpacing="10">
+                      ColumnDefinitions="auto, *" ColumnSpacing="10"
+                      MaximumHeightRequest="120">
 
                     <Label  Text="Upload Logo" TextColor="#1A2A48"
                             FontSize="Small" FontAttributes="Bold"
                             Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
 
                     <Image  Source="add_photo_icon.png"
-                            WidthRequest="100" Aspect="AspectFit"
+                            HeightRequest="100" Aspect="AspectFit"
                             HorizontalOptions="Start" VerticalOptions="Center"
                             Grid.Row="1" Grid.Column="0">
 
@@ -244,17 +233,18 @@
                     </Image>
 
                     <Image  Source="{Binding Seller.SelectedAttività.Logo.ImageFile}"
-                            WidthRequest="100" Aspect="AspectFit"
+                            HeightRequest="100" Aspect="AspectFit"
                             HorizontalOptions="Start"
                             Grid.Row="1" Grid.Column="1"/>
 
                 </Grid>
 
                 <Grid Grid.Row="8"
-                      RowDefinitions="auto, auto" RowSpacing="5"
-                      ColumnDefinitions="auto, *" ColumnSpacing="10">
+                      RowDefinitions="auto, *" RowSpacing="5"
+                      ColumnDefinitions="auto, *" ColumnSpacing="10"
+                      MaximumHeightRequest="120">
 
-                    <Label  Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
+                    <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
 
                         <Label.FormattedText>
                             <FormattedString>
@@ -267,7 +257,7 @@
 
 
                     <Image  Source="add_photo_icon.png"
-                            WidthRequest="100" Aspect="AspectFit"
+                            HeightRequest="100" Aspect="AspectFit"
                             HorizontalOptions="Start" VerticalOptions="Center"
                             Grid.Row="1" Grid.Column="0">
 
@@ -293,7 +283,7 @@
                                 <Grid WidthRequest="100" HeightRequest="100">
 
                                     <Image Source="{Binding ImageFile}"
-                                           Aspect="AspectFit"/>
+                                           HeightRequest="100"  Aspect="AspectFit"/>
 
                                     <Border Background="White"
                                             StrokeShape="Ellipse"
@@ -335,6 +325,7 @@
                             Grid.Row="1">
 
                         <Entry Text="{Binding Seller.SelectedAttività.Facebook, Mode=TwoWay}" TextColor="#1A2A48"
+                                Placeholder="URL Pagina Facebook" PlaceholderColor="#AAAAAA"
                                FontSize="Small" FontAttributes="Bold" Margin="10,0,0,0"/>
 
                         <Border.StrokeShape>
@@ -358,6 +349,7 @@
                             Grid.Row="1">
 
                         <Entry Text="{Binding Seller.SelectedAttività.Instagram, Mode=TwoWay}" TextColor="#1A2A48"
+                               Placeholder="URL Profilo Instagram" PlaceholderColor="#AAAAAA"
                                FontSize="Small" FontAttributes="Bold" Margin="10,0,0,0"/>
 
                         <Border.StrokeShape>
@@ -381,6 +373,7 @@
                             Grid.Row="1">
 
                         <Entry Text="{Binding Seller.SelectedAttività.SitoWeb, Mode=TwoWay}" TextColor="#1A2A48"
+                                Placeholder="URL Sito Web" PlaceholderColor="#AAAAAA"
                                FontSize="Small" FontAttributes="Bold" Margin="10,0,0,0"/>
 
                         <Border.StrokeShape>
@@ -452,8 +445,8 @@
                             Grid.Row="1">
 
                         <Entry Text="{Binding Seller.SelectedAttività.Email, Mode=TwoWay}" TextColor="#1A2A48"
-                               Keyboard="Email"
-                               FontSize="Small" FontAttributes="Bold" Margin="10,0,0,0"/>
+                               Placeholder="Email della tua attività" PlaceholderColor="#AAAAAA"
+                               Keyboard="Email"  FontSize="Small" FontAttributes="Bold" Margin="10,0,0,0"/>
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
@@ -483,7 +476,7 @@
                         BackgroundColor="#001f3d"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
-                        CornerRadius="50"
+                        CornerRadius="20"
                         WidthRequest="200"
                         Margin="0,0,0,20"/>
 

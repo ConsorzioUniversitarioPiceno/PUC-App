@@ -62,7 +62,7 @@
                     FontSize="Medium" FontAttributes="Bold"
                     BackgroundColor="#C9BC9C" 
                     HorizontalOptions="Fill" VerticalOptions="Center"
-                    CornerRadius="50"
+                    CornerRadius="20"
                     Margin="30,20,30,0" Padding="15"
                     Grid.Row="2"/>
 
@@ -124,7 +124,7 @@
                     FontSize="Medium" FontAttributes="Bold"
                     BackgroundColor="#C9BC9C" 
                     HorizontalOptions="Fill" VerticalOptions="Center"
-                    CornerRadius="50"
+                    CornerRadius="20"
                     Margin="30,30,30,0" Padding="15"
                     Grid.Row="7"/>
 
