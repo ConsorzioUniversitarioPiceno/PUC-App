@@ -1,0 +1,853 @@
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using PUC.CustomResult;
+using PUC.MVVM.Models;
+using PUC.MVVM.Services;
+using PUC.MVVM.Views.Seller.SellerMainMenu;
+using PUC.MVVM.Views.SharedView;
+using System.Collections.ObjectModel;
+using System.Linq.Expressions;
+
+namespace PUC.MVVM.ViewModels.SellerViewModels
+{
+    public partial class SellerMainMenuVM : ObservableObject
+    {
+        private readonly IDataPool dataPool;
+        private readonly INavigationService navigation;
+        private readonly IPucPopupService pucPopupService;
+
+        [ObservableProperty]
+        private ContentView _currentPage;
+
+        [ObservableProperty]
+        private SellerM _seller;
+
+        [ObservableProperty]
+        private AttivitàM _attività;
+
+        [ObservableProperty]
+        private OffertaM _offerta;
+
+        [ObservableProperty]
+        private bool _isLoading;
+
+        #region IconColor
+
+        [ObservableProperty]
+        private string _homeIconColor;
+
+        [ObservableProperty]
+        private string _offerteIconColor;
+
+        [ObservableProperty]
+        private string _notificheIconColor;
+
+        [ObservableProperty]
+        private string _statisticheIconColor;
+
+        [ObservableProperty]
+        private string _offertaDateColor = "#1A2A48";
+
+        [ObservableProperty]
+        private string _percentageBgColor = "#D3D3D3";
+
+        [ObservableProperty]
+        private string _euroBgColor = "#D3D3D3";
+
+        #endregion
+
+        #region Property e variabili specifiche offerte
+
+        [ObservableProperty]
+        private string? _chiaveOfferta = string.Empty;
+        [ObservableProperty]
+        private string? _chiaveOffertaOld;
+        [ObservableProperty]
+        private bool _isFirstOfferta;
+        [ObservableProperty]
+        private int _currentOffertePage = 0;
+        [ObservableProperty]
+        private int _pageSize = 20;
+        [ObservableProperty]
+        private bool _isOfferteLoading;
+        [ObservableProperty]
+        private bool _hasMoreItems = true;
+
+        #endregion
+
+        public SellerMainMenuVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
+        {
+            dataPool = cDataPool;
+            navigation = cNavigation;
+            pucPopupService = cPucPopupService;
+
+            Seller = dataPool.Seller;
+        }
+
+        [RelayCommand] public async Task GoBack_() { await navigation.GoBack(); }
+
+        [RelayCommand]
+        public async Task GoBack_ToMainMenu_(string pageName)
+        {
+            dataPool.Seller.MainMenuPage = pageName;
+            await navigation.GoBack();
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> Navigate(string? pageName)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                IsLoading = true;
+
+                if (string.IsNullOrWhiteSpace(pageName))
+                {
+                    pageName = dataPool.Seller.MainMenuPage;
+
+                    if (string.IsNullOrWhiteSpace(pageName))
+                    {
+                        pageName = "SellerHome";
+                    }
+                }
+
+                HomeIconColor = OfferteIconColor = NotificheIconColor = StatisticheIconColor = "#999999";
+
+                switch (pageName)
+                {
+                    case "SellerHome":
+
+                        HomeIconColor = "#1A2A48";
+                        CurrentPage = navigation.GetPageAsync<SellerHomePage>();
+                        await Check_Attivazione_Esercente();
+
+                        break;
+
+                    case "SellerOfferte":
+
+                        Seller.SelectedAttività.NewOfferta = new OffertaM();
+                        CurrentOffertePage = 0;
+                        ChiaveOfferta = string.Empty;
+                        ChiaveOffertaOld = null;
+                        objRisposta = await Load_Offerte();
+
+                        OfferteIconColor = "#1A2A48";
+                        CurrentPage = navigation.GetPageAsync<SellerOffertePage>();
+                        break;
+
+                    case "SellerQRCode":
+
+                        CurrentPage = navigation.GetPageAsync<SellerQRCodePage>();
+                        break;
+
+                    case "SellerNotifiche":
+
+                        NotificheIconColor = "#1A2A48";
+                        CurrentPage = navigation.GetPageAsync<SellerNotifichePage>();
+                        break;
+
+                    case "SellerStatistiche":
+
+                        StatisticheIconColor = "#1A2A48";
+                        CurrentPage = navigation.GetPageAsync<SellerStatistichePage>();
+                        break;
+                }
+
+                IsLoading = false;
+
+            }
+            catch (Exception ex)
+            {
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Navigate: {ex.Message}");
+                }
+            }
+            return objRisposta;
+        }
+
+        public async Task<Risposta> Check_Attivazione_Esercente()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await dataPool.CheckAttivazioneEsercente();
+
+                if (objRisposta.Esito)
+                {
+                    Seller = dataPool.Seller;
+
+                    if (Seller.NotificaScadenza)
+                    {
+                        await pucPopupService.ShowAlertAsync("Attenzione", $"Il tuo account è attivo ma non hai ancora confermato la registrazione sulla PEC. Hai ancora {Seller.GiorniScadenza} giorni per completare la procedura, altrimenti l'account sarà disattivato.");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Check_Attivazione_Esercente: {ex.Message}");
+            }
+
+            return objRisposta;
+        }
+
+        #region Homepage
+
+        [RelayCommand] public async Task GoTo_Profile_() { await navigation.NavigateToPage<SellerProfilePage>(); }
+        [RelayCommand] public async Task GoTo_ListaAttività_() { await navigation.NavigateToPage<SellerListaAttivitàPage>(); }
+        [RelayCommand] public async Task GoTo_GestioneAttività_() { await navigation.NavigateToPage<SellerAttivitàPage>(); }
+
+        #endregion
+
+        #region OffertePages
+
+        [RelayCommand]
+        public void Reset_Chiave()
+        {
+            ChiaveOfferta = string.Empty;
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> Load_Offerte()
+        {
+            if (ChiaveOffertaOld == null || ChiaveOfferta.Trim() != ChiaveOffertaOld.Trim())
+            {
+                CurrentOffertePage = 0;
+                HasMoreItems = true;
+                ChiaveOffertaOld = ChiaveOfferta;
+                if (Seller.SelectedAttività.OfferteList != null && Seller.SelectedAttività.OfferteList.Any())
+                {
+                    Seller.SelectedAttività.OfferteList.Clear();
+                }
+                else
+                {
+                    Seller.SelectedAttività.OfferteList = new ObservableCollection<OffertaM>();
+                }
+            }
+
+            if (IsOfferteLoading || !HasMoreItems) return new Risposta();
+
+            IsOfferteLoading = true;
+
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                if (string.IsNullOrEmpty(ChiaveOfferta))
+                {
+                    objRisposta = await dataPool.LoadOfferte(CurrentOffertePage, PageSize, false, "", "dataScadenza");
+                }
+                else
+                {
+                    ChiaveOfferta = ChiaveOfferta.Trim();
+
+                    if (ChiaveOfferta.Length < 4)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "La chiave di ricerca deve contenere almeno 4 caratteri.");
+                        return objRisposta;
+                    }
+
+                    objRisposta = await dataPool.LoadOfferte(CurrentOffertePage, PageSize, true, ChiaveOfferta, "dataCreazione,desc");
+                }
+
+                if (objRisposta.Esito)
+                {
+                    var loadedItems = objRisposta.Risultato as ObservableCollection<OffertaM>;
+
+                    if (loadedItems == null || loadedItems.Count < PageSize)
+                    {
+                        HasMoreItems = false;
+                    }
+                    else
+                    {
+                        CurrentOffertePage++;
+                    }
+
+                    Seller.SelectedAttività.OfferteList = dataPool.Seller.SelectedAttività.OfferteList;
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+            }
+            catch (Exception ex)
+            {
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Load_Offerte: {ex.Message}");
+                }
+            }
+
+            finally { IsOfferteLoading = false; }
+
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public async Task GoTo_AddOfferta_() { await navigation.NavigateToPage<SellerAddOffertaPage>(); }
+
+        public void InitilizeAddOfferta()
+        {
+            if (Seller.SelectedAttività.OfferteList == null || !Seller.SelectedAttività.OfferteList.Any())
+            {
+                IsFirstOfferta = true;
+                OffertaDateColor = "#D3D3D3";
+
+                Seller.SelectedAttività.NewOfferta.HasNoExpiration = true;
+                Seller.SelectedAttività.NewOfferta.CanExpire = false;
+            }
+            else
+            {
+                IsFirstOfferta = false;
+                OffertaDateColor = "#1A2A48";
+
+                Seller.SelectedAttività.NewOfferta.HasNoExpiration = false;
+                Seller.SelectedAttività.NewOfferta.CanExpire = true;
+
+                Seller.SelectedAttività.NewOfferta.DataInizio = DateTime.Today;
+                Seller.SelectedAttività.NewOfferta.DataFine = DateTime.Today.AddDays(SettingsM.DefaultDurationOfferte);
+                //Seller.SelectedAttività.NewOfferta.DataFine = DateTime.Today.AddDays(dataPool.Settings.DefaultDurationOfferte);
+                //Seller.SelectedAttività.NewOfferta.DataFine = DateTime.Today.AddDays(30);
+            }
+        }
+
+        [RelayCommand]
+        public async Task SelectOfferta_(OffertaM selectedOfferta)
+        {
+            try
+            {
+                Seller.SelectedAttività.SelectedOfferta = selectedOfferta;
+                dataPool.Seller.SelectedAttività.SelectedOfferta = selectedOfferta;
+
+                await navigation.NavigateToPage<SellerOffertaDetailPage>();
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - SelectOfferta: {ex.Message}");
+            }
+        }
+
+        public void InitilizeModOfferta()
+        {
+            if (Seller.SelectedAttività.SelectedOfferta != null)
+            {
+                if (Seller.SelectedAttività.SelectedOfferta.DataInizio != null && Seller.SelectedAttività.SelectedOfferta.DataFine != null)
+                {
+                    OffertaDateColor = "#1A2A48";
+                    Seller.SelectedAttività.SelectedOfferta.HasNoExpiration = false;
+                    Seller.SelectedAttività.SelectedOfferta.CanExpire = true;
+
+                }
+                else
+                {
+                    OffertaDateColor = "#D3D3D3";
+                    Seller.SelectedAttività.SelectedOfferta.HasNoExpiration = true;
+                    Seller.SelectedAttività.SelectedOfferta.CanExpire = false;
+                }
+
+                if (!string.IsNullOrEmpty(Seller.SelectedAttività.SelectedOfferta.ScontoPercentuale))
+                {
+                    Seller.SelectedAttività.SelectedOfferta.IsPercentage = true;
+
+                    PercentageBgColor = "#F9F9F9";
+                    EuroBgColor = "#D3D3D3";
+                }
+                else if (!string.IsNullOrEmpty(Seller.SelectedAttività.SelectedOfferta.ScontoEuro))
+                {
+                    Seller.SelectedAttività.SelectedOfferta.IsEuro = true;
+
+                    EuroBgColor = "#F9F9F9";
+                    PercentageBgColor = "#D3D3D3";
+                }
+                else
+                {
+                    Seller.SelectedAttività.SelectedOfferta.IsOmaggio = true;
+
+                    EuroBgColor = "#D3D3D3";
+                    PercentageBgColor = "#D3D3D3";
+                }
+            }
+        }
+
+        [RelayCommand]
+        public void HasExpiratonDate_()
+        {
+            if (!IsFirstOfferta)
+            {
+                Seller.SelectedAttività.NewOfferta.HasNoExpiration = !Seller.SelectedAttività.NewOfferta.HasNoExpiration;
+
+                if (Seller.SelectedAttività.NewOfferta.HasNoExpiration)
+                {
+                    Seller.SelectedAttività.NewOfferta.CanExpire = false;
+                    OffertaDateColor = "#D3D3D3";
+                }
+                else
+                {
+                    Seller.SelectedAttività.NewOfferta.CanExpire = true;
+                    OffertaDateColor = "#1A2A48";
+                }
+            }
+        }
+
+        [RelayCommand]
+        public void ChangeTipoOfferta_(string tipoOfferta)
+        {
+            switch (tipoOfferta)
+            {
+                case "PercentualeAdd":
+
+                    Seller.SelectedAttività.NewOfferta.IsPercentage = true;
+                    Seller.SelectedAttività.NewOfferta.IsEuro = false;
+                    Seller.SelectedAttività.NewOfferta.IsOmaggio = false;
+
+                    Seller.SelectedAttività.NewOfferta.ScontoEuro = null;
+
+                    PercentageBgColor = "#F9F9F9";
+                    EuroBgColor = "#D3D3D3";
+
+                    break;
+
+                case "EuroAdd":
+
+                    Seller.SelectedAttività.NewOfferta.IsPercentage = false;
+                    Seller.SelectedAttività.NewOfferta.IsEuro = true;
+                    Seller.SelectedAttività.NewOfferta.IsOmaggio = false;
+
+                    Seller.SelectedAttività.NewOfferta.ScontoPercentuale = null;
+
+                    EuroBgColor = "#F9F9F9";
+                    PercentageBgColor = "#D3D3D3";
+                    break;
+
+                case "OmaggioAdd":
+
+                    Seller.SelectedAttività.NewOfferta.IsPercentage = false;
+                    Seller.SelectedAttività.NewOfferta.IsEuro = false;
+                    Seller.SelectedAttività.NewOfferta.IsOmaggio = true;
+
+                    Seller.SelectedAttività.NewOfferta.ScontoEuro = null;
+                    Seller.SelectedAttività.NewOfferta.ScontoPercentuale = null;
+
+                    EuroBgColor = "#D3D3D3";
+                    PercentageBgColor = "#D3D3D3";
+                    break;
+
+                case "PercentualeMod":
+
+                    Seller.SelectedAttività.SelectedOfferta.IsPercentage = true;
+                    Seller.SelectedAttività.SelectedOfferta.IsEuro = false;
+                    Seller.SelectedAttività.SelectedOfferta.IsOmaggio = false;
+
+                    Seller.SelectedAttività.SelectedOfferta.ScontoEuro = null;
+
+                    PercentageBgColor = "#F9F9F9";
+                    EuroBgColor = "#D3D3D3";
+
+                    break;
+
+                case "EuroMod":
+
+                    Seller.SelectedAttività.SelectedOfferta.IsPercentage = false;
+                    Seller.SelectedAttività.SelectedOfferta.IsEuro = true;
+                    Seller.SelectedAttività.SelectedOfferta.IsOmaggio = false;
+
+                    Seller.SelectedAttività.SelectedOfferta.ScontoPercentuale = null;
+
+                    EuroBgColor = "#F9F9F9";
+                    PercentageBgColor = "#D3D3D3";
+                    break;
+
+                case "OmaggioMod":
+
+                    Seller.SelectedAttività.SelectedOfferta.IsPercentage = false;
+                    Seller.SelectedAttività.SelectedOfferta.IsEuro = false;
+                    Seller.SelectedAttività.SelectedOfferta.IsOmaggio = true;
+
+                    Seller.SelectedAttività.SelectedOfferta.ScontoEuro = null;
+                    Seller.SelectedAttività.SelectedOfferta.ScontoPercentuale = null;
+
+                    EuroBgColor = "#D3D3D3";
+                    PercentageBgColor = "#D3D3D3";
+                    break;
+            }
+        }
+
+        [RelayCommand]
+        public void SendNotificaFlag_()
+        {
+            Seller.SelectedAttività.NewOfferta.SendNotifica = !Seller.SelectedAttività.NewOfferta.SendNotifica;
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> Add_Offerta_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.NewOfferta.Titolo))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci un nome per l'offerta");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.NewOfferta.Descrizione))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci una descrizione per l'offerta");
+                    return objRisposta;
+                }
+
+                if (!Seller.SelectedAttività.NewOfferta.HasNoExpiration)
+                {
+                    if (Seller.SelectedAttività.NewOfferta.DataInizio == null)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Inserisci una data di inizio per l'offerta o contrassegnala come 'Nessuna scadenza'");
+                        return objRisposta;
+                    }
+                    else if (Seller.SelectedAttività.NewOfferta.DataInizio < DateTime.Today)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "La data di inizio non può essere precedente a oggi.");
+                        return objRisposta;
+                    }
+                    else if (Seller.SelectedAttività.NewOfferta.DataInizio > DateTime.Today.AddDays(SettingsM.MaxAdvanceOfferte))
+                    //else if (Seller.SelectedAttività.NewOfferta.DataInizio > DateTime.Today.AddDays(dataPool.Settings.MaxAdvanceOfferte))
+                    //else if (Seller.SelectedAttività.NewOfferta.DataInizio > DateTime.Today.AddDays(15))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "La data di inizio è troppo lontana");
+                        return objRisposta;
+                    }
+
+                    if (Seller.SelectedAttività.NewOfferta.DataFine == null)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Inserisci una data di scadenza per l'offerta o contrassegnala come 'Nessuna scadenza'");
+                        return objRisposta;
+                    }
+                    else if (Seller.SelectedAttività.NewOfferta.DataFine < Seller.SelectedAttività.NewOfferta.DataInizio)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "La data di scadenza non può essere precedente a quella di inizio.");
+                        return objRisposta;
+                    }
+                    else if (Seller.SelectedAttività.NewOfferta.DataFine > DateTime.Today.AddDays(SettingsM.MaxDurationOfferte))
+                    //else if (Seller.SelectedAttività.NewOfferta.DataFine > DateTime.Today.AddDays(dataPool.Settings.MaxDurationOfferte))
+                    //else if (Seller.SelectedAttività.NewOfferta.DataFine > DateTime.Today.AddDays(365))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "La data di scadenza è troppo lontana");
+                        return objRisposta;
+                    }
+                }
+
+                if (!Seller.SelectedAttività.NewOfferta.IsPercentage && !Seller.SelectedAttività.NewOfferta.IsEuro && !Seller.SelectedAttività.NewOfferta.IsOmaggio)
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Seleziona un tipo di offerta");
+                    return objRisposta;
+                }
+                else if (Seller.SelectedAttività.NewOfferta.IsPercentage)
+                {
+                    if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.NewOfferta.ScontoPercentuale))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Inserisci un valore % o modifica il tipo di offerta");
+                        return objRisposta;
+                    }
+                    else if (!System.Text.RegularExpressions.Regex.IsMatch(Seller.SelectedAttività.NewOfferta.ScontoPercentuale, @"^\d{1,2}$"))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Formato valore percentuale non valido.");
+                        return objRisposta;
+                    }
+                    else if (int.Parse(Seller.SelectedAttività.NewOfferta.ScontoPercentuale) < 5)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Lo sconto percentuale non può essere inferiore a 5%");
+                        return objRisposta;
+                    }
+                }
+                else if (Seller.SelectedAttività.NewOfferta.IsEuro)
+                {
+                    if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.NewOfferta.ScontoEuro))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Inserisci un valore in Euro o modifica il tipo di offerta");
+                        return objRisposta;
+                    }
+                    else
+                    {
+                        Seller.SelectedAttività.NewOfferta.ScontoEuro = Seller.SelectedAttività.NewOfferta.ScontoEuro.Replace(',', '.');
+
+                        if (!System.Text.RegularExpressions.Regex.IsMatch(Seller.SelectedAttività.NewOfferta.ScontoEuro, @"^\d{1,3}([.]\d{1,2})?$"))
+                        {
+                            await pucPopupService.ShowAlertAsync("Errore", "Formato valore in euro non valido");
+                            return objRisposta;
+                        }
+                        else if (double.Parse(Seller.SelectedAttività.NewOfferta.ScontoEuro) < 0.50)
+                        {
+                            await pucPopupService.ShowAlertAsync("Errore", "Lo sconto non può essere inferiore a 0.50 euro");
+                            return objRisposta;
+                        }
+                    }
+                }
+
+                if (Seller.SelectedAttività.NewOfferta.HasNoExpiration)
+                {
+                    Seller.SelectedAttività.NewOfferta.DataInizio = null;
+                    Seller.SelectedAttività.NewOfferta.DataFine = null;
+                }
+
+                await navigation.NavigateToModalPage(new SellerSpinnerPage());
+
+                dataPool.Seller.SelectedAttività.NewOfferta = Seller.SelectedAttività.NewOfferta;
+
+                objRisposta = await dataPool.AddOfferta();
+
+                if (objRisposta.Esito)
+                {
+
+                    CurrentOffertePage = 0;
+                    HasMoreItems = true;
+                    ChiaveOffertaOld = ChiaveOfferta;
+                    if (Seller.SelectedAttività.OfferteList != null)
+                    {
+                        Seller.SelectedAttività.OfferteList.Clear();
+                    }
+                    else
+                    {
+                        Seller.SelectedAttività.OfferteList = new ObservableCollection<OffertaM>();
+                    }
+
+                    await navigation.GoBackFromModal();
+
+                    dataPool.Seller.MainMenuPage = "SellerOfferte";
+                    await navigation.NavigateToPage<SellerMainMenuPage>();
+
+                    await pucPopupService.ShowAlertAsync("Successo", "Offerta aggiunta con successo");
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+            }
+            catch (Exception ex)
+            {
+                await navigation.GoBackFromModal();
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await navigation.NavigateToPage<LoginPage>();
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Add_Offerta: {ex.Message}");
+                }
+            }
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> Modify_Offerta_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.SelectedOfferta.Titolo))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci un nome per l'offerta");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.SelectedOfferta.Descrizione))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci una descrizione per l'offerta");
+                    return objRisposta;
+                }
+
+                if (!Seller.SelectedAttività.SelectedOfferta.HasNoExpiration)
+                {
+                    if (Seller.SelectedAttività.SelectedOfferta.DataInizio == null)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Inserisci una data di inizio per l'offerta o contrassegnala come 'Nessuna scadenza'");
+                        return objRisposta;
+                    }
+                    else if (Seller.SelectedAttività.SelectedOfferta.DataInizio < DateTime.Today)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "La data di inizio non può essere precedente a oggi.");
+                        return objRisposta;
+                    }
+                    else if (Seller.SelectedAttività.SelectedOfferta.DataInizio > DateTime.Today.AddDays(SettingsM.MaxAdvanceOfferte))
+                    //else if (Seller.SelectedAttività.SelectedOfferta.DataInizio > DateTime.Today.AddDays(dataPool.Settings.MaxAdvanceOfferte))
+                    //else if (Seller.SelectedAttività.SelectedOfferta.DataInizio > DateTime.Today.AddDays(15))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "La data di inizio è troppo lontana");
+                        return objRisposta;
+                    }
+
+                    if (Seller.SelectedAttività.SelectedOfferta.DataFine == null)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Inserisci una data di scadenza per l'offerta o contrassegnala come 'Nessuna scadenza'");
+                        return objRisposta;
+                    }
+                    else if (Seller.SelectedAttività.SelectedOfferta.DataFine < Seller.SelectedAttività.SelectedOfferta.DataInizio)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "La data di scadenza non può essere precedente a quella di inizio.");
+                        return objRisposta;
+                    }
+                    else if (Seller.SelectedAttività.SelectedOfferta.DataFine > DateTime.Today.AddDays(SettingsM.MaxDurationOfferte))
+                    //else if (Seller.SelectedAttività.SelectedOfferta.DataFine > DateTime.Today.AddDays(dataPool.Settings.MaxDurationOfferte))
+                    //else if (Seller.SelectedAttività.SelectedOfferta.DataFine > DateTime.Today.AddDays(365))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "La data di scadenza è troppo lontana");
+                        return objRisposta;
+                    }
+                }
+
+                if (!Seller.SelectedAttività.SelectedOfferta.IsPercentage && !Seller.SelectedAttività.SelectedOfferta.IsEuro && !Seller.SelectedAttività.SelectedOfferta.IsOmaggio)
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Seleziona un tipo di offerta");
+                    return objRisposta;
+                }
+                else if (Seller.SelectedAttività.SelectedOfferta.IsPercentage)
+                {
+                    if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.SelectedOfferta.ScontoPercentuale))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Inserisci un valore % o modifica il tipo di offerta");
+                        return objRisposta;
+                    }
+                    else if (!System.Text.RegularExpressions.Regex.IsMatch(Seller.SelectedAttività.SelectedOfferta.ScontoPercentuale, @"^\d{1,2}$"))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Formato valore percentuale non valido.");
+                        return objRisposta;
+                    }
+                }
+                else if (Seller.SelectedAttività.SelectedOfferta.IsEuro)
+                {
+                    if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.SelectedOfferta.ScontoEuro))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Inserisci un valore in Euro o modifica il tipo di offerta");
+                        return objRisposta;
+                    }
+                    else
+                    {
+                        Seller.SelectedAttività.SelectedOfferta.ScontoEuro = Seller.SelectedAttività.SelectedOfferta.ScontoEuro.Replace(',', '.');
+
+                        if (!System.Text.RegularExpressions.Regex.IsMatch(Seller.SelectedAttività.SelectedOfferta.ScontoEuro, @"^\d{1,3}([.]\d{1,2})?$"))
+                        {
+                            await pucPopupService.ShowAlertAsync("Errore", "Formato valore in euro non valido");
+                            return objRisposta;
+                        }
+                    }
+                }
+
+                if (Seller.SelectedAttività.SelectedOfferta.HasNoExpiration)
+                {
+                    Seller.SelectedAttività.SelectedOfferta.DataInizio = null;
+                    Seller.SelectedAttività.SelectedOfferta.DataFine = null;
+                }
+
+                await navigation.NavigateToModalPage(new SellerSpinnerPage());
+
+                dataPool.Seller.SelectedAttività.SelectedOfferta = Seller.SelectedAttività.SelectedOfferta;
+
+                objRisposta = await dataPool.ModifyOfferta();
+
+                if (objRisposta.Esito)
+                {
+                    await navigation.GoBackFromModal();
+
+                    dataPool.Seller.MainMenuPage = "SellerOfferte";
+                    await navigation.NavigateToPage<SellerMainMenuPage>();
+
+                    await pucPopupService.ShowAlertAsync("Successo", "Offerta modificata con successo");
+
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+            }
+            catch (Exception ex)
+            {
+                await navigation.GoBackFromModal();
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await navigation.NavigateToPage<LoginPage>();
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Modify_Offerta: {ex.Message}");
+                }
+            }
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> Delete_Offerta_(OffertaM deletableOfferta)
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                // Mostra un alert per chiedere conferma
+                bool confirmDelete = await pucPopupService.ShowConfirmationAsync("Conferma", "Sei sicuro di voler procedere con l'eliminazione? L'operazione non è recuperabile.", "Sì", "No");
+
+                if (!confirmDelete)
+                {
+                    return objRisposta;
+                }
+
+                objRisposta = await dataPool.DeleteOfferta(deletableOfferta);
+
+                if (objRisposta.Esito)
+                {
+                    CurrentOffertePage = 0;
+                    HasMoreItems = true;
+                    ChiaveOfferta = string.Empty;
+                    ChiaveOffertaOld = null;
+                    Seller.SelectedAttività.OfferteList.Clear();
+
+                    objRisposta = await Load_Offerte();
+                    if (!objRisposta.Esito)
+                    {
+                        throw new Exception(objRisposta.Errore.Messaggio);
+                    }
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                if (objRisposta.Errore.Numero == "500")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Questa offerta non può essere eliminata");
+                    return objRisposta;
+                }
+                else if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - Delete_Offerta: {ex.Message}");
+                }
+            }
+            return objRisposta;
+        }
+
+        #endregion
+    }
+}

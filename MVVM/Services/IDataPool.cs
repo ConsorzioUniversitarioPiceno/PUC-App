@@ -1,0 +1,78 @@
+﻿using PUC.CustomResult;
+using PUC.MVVM.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace PUC.MVVM.Services
+{
+    public interface IDataPool
+    {
+        Uri Endpoint { get; set; }
+        //SettingsM Settings { get; set; }
+        UtenteM Utente { get; set; }
+        SellerM Seller { get; set; }
+        AttivitàM Attività { get; set; }
+        OffertaM Offerta { get; set; }
+        EnteM Ente { get; set; }
+        StudenteM Studente { get; set; }
+
+        #region Shared Methods
+
+        void ClearData();
+        //Task GetSettings();
+        Task<Risposta> Login(UtenteM utente);
+        Task<Risposta> RefreshToken(string refreshToken);
+        Task<Risposta> Logout();
+        Task<Risposta> SendRecoveryEmail(string email);
+        Task<Risposta> DeleteAccount();
+
+        #endregion
+
+        #region Seller Methods
+
+        #region SellerAccesso
+        Task<Risposta> LoadCategories(bool isSignUp);
+        Task<Risposta> CercaEsercente(string partitaIva);
+        Task<Risposta> GetUrlRegolamento(string tipoAccount);
+        Task<Risposta> GetUrlInformativa(string tipoAccount);
+        Task<Risposta> RegistraEsercente();
+        Task<Risposta> CheckAttivazioneEsercente();
+        #endregion
+
+        #region SellerProfile
+        Task<Risposta> LoadSeller();
+        Task<Risposta> ModifySeller();
+        #endregion
+
+        #region SellerAttività
+        Task<Risposta> LoadAttività();
+        Task<Risposta> GetDetailAttività();
+        Task<Risposta> AddAttività();
+        Task<Risposta> ModifyAttività();
+        Task<Risposta> DeleteAttività(AttivitàM deletableAttività);
+        #endregion
+
+        #region SellerOfferte
+        Task<Risposta> LoadOfferte(int page, int size, bool scadute, string chiave, string sort);
+        Task<Risposta> AddOfferta();
+        Task<Risposta> ModifyOfferta();
+        Task<Risposta> DeleteOfferta(OffertaM deletableOfferta);
+        #endregion
+
+        #region SellerNotifiche
+        #endregion
+
+        #endregion
+
+        #region Ente Methods
+
+        #endregion
+
+        #region Student Methods
+
+        #endregion
+    }
+}

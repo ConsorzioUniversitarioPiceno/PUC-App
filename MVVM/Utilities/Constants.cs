@@ -1,0 +1,25 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace PUC.MVVM.Utilities
+{
+    public static class Constants
+    {
+#if DEBUG
+
+        public static readonly string BaseUrl = "https://ws-puc.dynapp.it/ws-puk-3.4.4";
+
+#elif STAGING
+
+        public static readonly string BaseUrl = "https://ws-puc.dynapp.it/ws-puk-3.4.4";
+
+#else
+
+        public static readonly string BaseUrl = "https://picenouniversitycard.it/";
+
+#endif
+    }
+}

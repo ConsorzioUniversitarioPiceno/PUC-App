@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult" 
+             x:Class="PUC.MVVM.Views.Ente.EnteMainMenu.EnteHomePage"
+             Title="EnteHomePage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
+
+    <Grid RowDefinitions="auto, auto, 80*, 20*"
+          RowSpacing="20">
+
+        <Border BackgroundColor="#BBAA80" 
+             VerticalOptions="Start"
+             Grid.Row="0">
+
+            <Grid ColumnDefinitions=" auto, *, auto"
+               ColumnSpacing="10"
+               Margin="20,10,20,10">
+
+                <Label Text="{ x:Static icons:IconFontSolid.CircleUser }"
+                    FontFamily="FontAwesomeSolid"
+                    TextColor="White"
+                    FontSize="30"
+                    VerticalOptions="Center" 
+                    Grid.Column="0">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToProfileCommand}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+                <Label   FontSize ="Title"
+                         HorizontalOptions="Start"
+                         VerticalOptions="Center"
+                         Margin="10" 
+                         Grid.Column="1">
+
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Ciao " TextColor="White"/>
+                            <Span Text="Ente" TextColor="White" FontAttributes="Bold" />
+                        </FormattedString>
+                    </Label.FormattedText>
+
+                </Label>
+
+                <Label Text="{ x:Static icons:IconFontRegular.Bell }"
+                    FontFamily="FontAwesomeRegular"
+                    TextColor="White"
+                    FontSize="25"
+                    VerticalOptions="Center" 
+                    Grid.Column="2">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToNotificheCommand}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+            </Grid>
+
+        </Border>
+
+        <Grid   RowDefinitions="auto, auto, auto" RowSpacing="15"
+                Margin="30,0,30,0"
+                Grid.Row="1">
+
+            <Image Source="logo.png" 
+                   WidthRequest="100" Aspect="AspectFit"
+                   Grid.Row="0"/>
+
+            <Label Text="Lorem Ipsum dolor sit" TextColor="Black"
+                   FontSize="Large" FontAttributes="Bold"
+                   HorizontalOptions="Center" VerticalOptions="Center"
+                   Grid.Row="1"/>
+
+            <Label Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." TextColor="Black"
+                   FontSize="Small"
+                   HorizontalOptions="Center" VerticalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Grid.Row="2"/>
+
+        </Grid>
+
+        <Grid RowDefinitions="*,*" RowSpacing="20"
+              ColumnDefinitions="*,*" ColumnSpacing="20"
+              Margin="30,0,30,20"
+              Grid.Row="2">
+
+            <ImageButton Source="gestione_eventi_ente.png"
+                         WidthRequest="150" Aspect="AspectFit"
+                         Command="{Binding GoToGestioneOfferteCommand}"
+                         Grid.Row="0" Grid.Column="0"/>
+
+            <ImageButton Source="invia_notifica_ente.png"
+                         WidthRequest="150" Aspect="AspectFit"
+                         Command="{Binding GoToInviaNotificheCommand}"
+                         Grid.Row="0" Grid.Column="1"/>
+
+            <ImageButton Source="gestione_profilo_ente.png"
+                         WidthRequest="150" Aspect="AspectFit"
+                         Command="{Binding GoToGestioneProfioCommand}"
+                         Grid.Row="1" Grid.Column="0"/>
+
+            <ImageButton Source="visualizza_statistiche_ente.png"
+                         WidthRequest="150" Aspect="AspectFit"
+                         Command="{Binding GoToVisualizzaStatistiche}"
+                         Grid.Row="1" Grid.Column="1"/>
+
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

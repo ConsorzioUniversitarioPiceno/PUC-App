@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult" 
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
+             x:DataType="viewmodels:SellerStatisticheVM"
+             x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerStatistichePage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
+
+    <Grid RowDefinitions="auto, auto, auto, auto, auto, auto, auto"
+          RowSpacing="20">
+
+        <Border  BackgroundColor="#1A2A48" 
+                 VerticalOptions="Start"
+                 Grid.Row="0">
+
+            <Grid  ColumnDefinitions="*, auto"
+                   ColumnSpacing="10"
+                   Margin="20,10,20,10">
+
+                <Label   Text="STATISTICHE" TextColor="White" 
+                         FontSize ="Small" FontAttributes="Bold"
+                         HorizontalOptions="Center" VerticalOptions="Center"
+                         Margin="10" 
+                         Grid.Column="0"/>
+
+                <Label  Text="{ x:Static icons:IconFontRegular.Bell }"
+                        FontFamily="FontAwesomeRegular"
+                        TextColor="White"
+                        FontSize="25"
+                        VerticalOptions="Center" 
+                        Grid.Column="1">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToNotificheCommand}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+            </Grid>
+
+        </Border>
+
+        <Grid   RowDefinitions="*,*"
+                ColumnDefinitions="auto, *" ColumnSpacing="20"
+                Margin="20,0,20,0"
+                Grid.Row="1">
+
+            <Image  Source="statistiche_icona.png" 
+                    WidthRequest="80" Aspect="AspectFit"
+                    Grid.Row="0" Grid.RowSpan="2"
+                    Grid.Column="0"/>
+
+            <Label  Text="Visualizza Statistiche" TextColor="#1A2A48"
+                    FontSize="Large" FontAttributes="Bold"
+                    HorizontalOptions="Start" VerticalOptions="Center"
+                    Grid.Row="0" Grid.Column="1"/>
+
+            <Label  Text="Aggiungi qui la tua offertablablablablalblablablablsablablablablalaeaiurh, apeurif,egr5wefwe" TextColor="#1A2A48"
+                    FontSize="Small" FontAttributes="Bold"
+                    HorizontalOptions="Start" VerticalOptions="Start"
+                    Grid.Row="1" Grid.Column="1"/>
+
+        </Grid>
+
+        <Grid   RowDefinitions="auto,auto"
+                Margin="20,0,20,0"
+                Grid.Row="2">
+
+            <Label  Text="Scegli un periodo per le tue statistiche" TextColor="#1A2A48"
+                    FontSize="Medium" FontAttributes="Bold"
+                    HorizontalOptions="Center" VerticalOptions="Center"
+                    Grid.Row="0"/>
+
+            <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center"
+                                   Grid.Row="1">
+
+                <Label  Text="Dal  " TextColor="#1A2A48"
+                        FontSize="Medium"
+                        VerticalOptions="Center"/>
+
+                <DatePicker TextColor="#1A2A48" 
+                            Date="{Binding StartDate, Mode=TwoWay}"
+                            FontSize="Large" FontAttributes="Bold"
+                            VerticalOptions="Center"/>
+
+                <Label  Text="  al  " TextColor="#1A2A48"
+                        FontSize="Medium"
+                        VerticalOptions="Center"/>
+
+                <DatePicker TextColor="#1A2A48" 
+                            Date="{Binding EndDate, Mode=TwoWay}"
+                            FontSize="Large" FontAttributes="Bold"
+                            VerticalOptions="Center"/>
+
+            </HorizontalStackLayout>
+
+        </Grid>
+
+        <BoxView HeightRequest="0.5"
+                 BackgroundColor="#1A2A48"
+                 Opacity="0.3"
+                 HorizontalOptions="FillAndExpand" VerticalOptions="Center"
+                 Grid.Row="3"/>
+
+        <BoxView  HeightRequest="0.5"
+                  BackgroundColor="#1A2A48"
+                  Opacity="0.3"
+                  HorizontalOptions="FillAndExpand" VerticalOptions="Center"
+                  Grid.Row="5"/>
+
+        <HorizontalStackLayout Grid.Row="6">
+
+            <Label  Text="Stars Feedback" TextColor="#1A2A48"
+                    FontSize ="Large" FontAttributes="Bold"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"
+                    Margin="20,0,20,0"/>
+
+            <Grid  ColumnDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="5"
+                   HorizontalOptions="End" VerticalOptions="Center" >
+
+                <Label  Grid.Column="0"
+                        Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star1Color}"
+                        FontFamily="FontAwesomeSolid" FontSize="25"/>
+
+                <Label  Grid.Column="1"
+                        Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star2Color}"
+                        FontFamily="FontAwesomeSolid" FontSize="25"/>
+
+                <Label  Grid.Column="2"
+                        Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star3Color}"
+                        FontFamily="FontAwesomeSolid" FontSize="25"/>
+
+                <Label  Grid.Column="3"
+                        Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star4Color}"
+                        FontFamily="FontAwesomeSolid" FontSize="25"/>
+
+                <Label  Grid.Column="4"
+                        Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star5Color}"
+                        FontFamily="FontAwesomeSolid" FontSize="25"/>
+
+            </Grid>
+
+        </HorizontalStackLayout>
+
+    </Grid>
+    
+</ContentView>

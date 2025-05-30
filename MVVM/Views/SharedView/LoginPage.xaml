@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SharedViewModels"
+             x:DataType="viewmodels:LoginVM"
+             x:Class="PUC.MVVM.Views.SharedView.LoginPage"
+             Title="LoginPage"
+             BackgroundColor="#F9F9F9"
+             NavigationPage.HasNavigationBar="False">
+
+
+    <ScrollView>
+        
+        <Grid  RowDefinitions=" auto, *, auto"
+                RowSpacing="10"
+                Margin="20,20,20,20">
+
+
+            <Image  Source="logo.png"
+                    WidthRequest="120" Aspect="AspectFit"
+                    HorizontalOptions="Center" VerticalOptions="Start"
+                    Grid.Row="0"/>
+
+            <Grid   Grid.Row="1"
+                    RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto"
+                    RowSpacing="10"
+                    VerticalOptions="Start">
+
+                <Label  Text="Email" TextColor="Black"
+                        FontSize="Small" FontAttributes="Bold"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center"
+                        Margin="5,0,0,0"
+                        Grid.Row="0"/>
+
+                <Border Stroke="Black"
+                        VerticalOptions="Start"
+                        Grid.Row="1">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+
+                    <Entry  Text="{Binding Utente.Username}"
+                            TextColor="Black"
+                            Keyboard="Email"
+                            Placeholder="nomecognome@gmail.com"
+                            FontSize="Small"
+                            HorizontalOptions="Fill" VerticalOptions="Center"
+                            Margin="20,0,20,0"/>
+
+                </Border>
+
+                <Label  Text="Password" TextColor="Black"
+                        FontSize="Small" FontAttributes="Bold"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center"
+                        Margin="5, 10, 0, 0"
+                        Grid.Row="2"/>
+
+                <Border     HeightRequest="50"
+                            Stroke="Black"
+                            VerticalOptions="Start"
+                            Grid.Row="3">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+
+                    <Grid ColumnDefinitions="*, auto">
+
+                        <Entry   Text="{Binding Utente.Password}"
+                                    TextColor="Black"
+                                    Placeholder="**********"
+                                    IsPassword="{Binding IsPwdHidden}"
+                                    BackgroundColor="Transparent"
+                                    FontSize="Small"
+                                    HorizontalOptions="Fill" VerticalOptions="Center"
+                                    Margin="20,0,20,0"
+                                    Grid.Column="0"/>
+
+                        <Label  Text="{ x:Static icons:IconFontRegular.EyeSlash }"
+                                IsVisible="{Binding PwdEyeSlash}"
+                                FontFamily="FontAwesomeRegular"
+                                TextColor="Black"
+                                FontSize="15"
+                                HorizontalOptions="Start" VerticalOptions="Center"
+                                Margin="0,0,20,0"
+                                Grid.Column="1">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ShowPwdCommand}"/>
+                            </Label.GestureRecognizers>
+                        
+                        </Label>
+
+                        <Label  Text="{ x:Static icons:IconFontRegular.Eye }"
+                                IsVisible="{Binding PwdEye}"
+                                FontFamily="FontAwesomeRegular"
+                                TextColor="Black"
+                                FontSize="15"
+                                HorizontalOptions="Start" VerticalOptions="Center"
+                                Margin="0,0,20,0"
+                                Grid.Column="1">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ShowPwdCommand}"/>
+                            </Label.GestureRecognizers>
+
+                        </Label>
+                    
+                    
+
+                    </Grid>
+                </Border>
+
+                <Button  Command="{Binding Login_Command}"
+                            Text="Accedi" TextColor="White"
+                            FontSize="Medium" FontAttributes="Bold"
+                            Background="#E65C00" 
+                            HorizontalOptions="Center"
+                            VerticalOptions="Start"
+                            CornerRadius="20"
+                            WidthRequest="250"
+                            Margin="0,20,0,20"
+                            Grid.Row="5"/>
+
+                <BoxView    HeightRequest="0.5"
+                            BackgroundColor="Black"
+                            Opacity="0.5"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Center"
+                            Grid.Row="6"/>
+
+                <Label Text="Registrati" TextColor="Black" TextDecorations="Underline"
+                        FontSize="Small"  FontAttributes="Bold"
+                        HorizontalOptions="Center" VerticalOptions="Center"
+                        Grid.Row="7">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding Crea_Account_Command}" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <Label   Text="Password dimenticata?" TextColor="Black" TextDecorations="Underline" 
+                            FontAttributes="Bold" FontSize="Small"
+                            HorizontalOptions="Center" VerticalOptions="Center"
+                            HorizontalTextAlignment="Center"
+                            Grid.Row="8">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding Show_RecuperaPWD_Command}" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+            </Grid>
+
+            <Image  Source="logo_carisap.png" 
+                    MaximumWidthRequest="250" Aspect="AspectFit"
+                    HorizontalOptions="Center" VerticalOptions="Start"
+                    Margin="20,20,20,0"
+                    Grid.Row="2"/>
+                
+
+        </Grid>
+
+    </ScrollView>
+        
+</ContentPage>

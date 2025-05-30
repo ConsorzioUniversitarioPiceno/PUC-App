@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
+             x:DataType="viewmodels:SellerSignUpVM"
+             x:Class="PUC.MVVM.Views.Seller.SellerAccess.SellerTermsPage"
+             Title="SellerTermsPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
+
+    <Grid RowDefinitions="auto, auto, 80*, 10*, 10*" RowSpacing="20"
+          Padding="20,0,20,10">
+
+        <Image Source="logo.png" 
+                HeightRequest="80" 
+                HorizontalOptions="Center" 
+                Grid.Row="0"/>
+
+        <Label  Text="Termini e Condizioni"
+                FontSize="Large"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center"
+                TextColor="Black" 
+                Grid.Row="1"/>
+
+        <Border Stroke="Transparent" MinimumHeightRequest="1000" MinimumWidthRequest="200" 
+                VerticalOptions="Fill" HorizontalOptions="Fill" 
+                Grid.Row="2">
+
+            <WebView  Source="{Binding Seller.Regolamento.Valore}"/>
+                
+        </Border>
+
+        <Grid RowDefinitions="auto" 
+              ColumnDefinitions="Auto, *" ColumnSpacing="10" 
+              Grid.Row="3">
+
+            <CheckBox IsChecked="{Binding IsTermsAccepted}" 
+                      InputTransparent="True"
+                      Color="#001f3d" Scale="1.5" 
+                      Grid.Row="0" Grid.Column="0"/>
+
+            <Label  Text="Accetto i Termini e Condizioni del regolamento" TextColor="Black"
+                    FontSize="Small"
+                    VerticalOptions="End" Margin="0,0,0,5"
+                    Grid.Row="0" Grid.Column="1"/>
+
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding ActivateTermsButtonCommand}" />
+            </Grid.GestureRecognizers>
+            
+        </Grid>
+
+        <Button Text="Continua"
+                Command="{Binding GoTo_Informativa_Command}"
+                IsEnabled="{Binding IsTermsAccepted}"
+                Opacity="{Binding TermsBtnOpacity}"
+                FontSize="Small"
+                FontAttributes="Bold"
+                BackgroundColor="#001f3d"
+                TextColor="White"
+                CornerRadius="20"
+                HorizontalOptions="Center"
+                WidthRequest="150" 
+                Grid.Row="4"/>
+
+    </Grid>
+
+</ContentPage> 

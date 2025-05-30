@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SharedViewModels"
+             x:DataType="viewmodels:LoginVM"
+             x:Class="PUC.MVVM.Views.SharedView.UserRoleSelectionPage"
+             BackgroundImageSource="background.png" 
+             BackgroundColor="White"
+             NavigationPage.HasNavigationBar="False">
+
+    <VerticalStackLayout>
+
+        <Label  Text="REGISTRAZIONE" TextColor="Black"
+                FontSize="Large" FontAttributes="Bold"
+                HorizontalOptions="Center" VerticalOptions="Center"
+                Margin="40"
+                Grid.Row="0"/>
+
+        <Grid RowDefinitions="33*, 33*, 33*" RowSpacing="30"
+              Margin="30,0,30,0">
+
+            <Grid Grid.Row="0"
+                  IsEnabled="False">
+
+                <Image  Source="sei_uno_studente.png" 
+                        Opacity="0.3"/>
+
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding Sono_Uno_StudenteCommand}" />
+                </Grid.GestureRecognizers>
+
+            </Grid>
+
+            <Grid Grid.Row="1">
+
+                <Image  Source="sei_un_esercente.png" />
+
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding Sono_Un_EsercenteCommand}" />
+                </Grid.GestureRecognizers>
+            </Grid>
+
+            <Grid Grid.Row="2"
+                  IsEnabled="False">
+
+                <Image  Source="sei_un_ente.png" 
+                        Opacity="0.3"/>
+
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding Sono_Un_EnteCommand}" />
+                </Grid.GestureRecognizers>
+            </Grid>
+
+        </Grid>
+
+    </VerticalStackLayout>
+
+</ContentPage>

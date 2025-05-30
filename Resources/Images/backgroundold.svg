@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 527.67 934.86">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#radial-gradient-6);
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7 {
+        mix-blend-mode: screen;
+      }
+
+      .cls-2 {
+        fill: url(#radial-gradient-5);
+      }
+
+      .cls-8 {
+        fill: none;
+      }
+
+      .cls-3 {
+        fill: url(#radial-gradient);
+      }
+
+      .cls-9 {
+        fill: url(#Degradado_sin_nombre_2);
+      }
+
+      .cls-10 {
+        isolation: isolate;
+      }
+
+      .cls-4 {
+        fill: url(#radial-gradient-3);
+      }
+
+      .cls-5 {
+        fill: url(#radial-gradient-4);
+      }
+
+      .cls-6 {
+        fill: url(#radial-gradient-7);
+      }
+
+      .cls-7 {
+        fill: url(#radial-gradient-2);
+      }
+
+      .cls-11 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="cls-8" x="-203.6" y="203.6" width="934.86" height="527.67" transform="translate(731.27 203.6) rotate(90)"/>
+    </clipPath>
+    <linearGradient id="Degradado_sin_nombre_2" data-name="Degradado sin nombre 2" x1="618.63" y1="-12739.58" x2="1712.22" y2="-13637.12" gradientTransform="translate(-152.62 13253.53)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dce1e3"/>
+      <stop offset="1" stop-color="#ebf0f2"/>
+    </linearGradient>
+    <radialGradient id="radial-gradient" cx="-4467.74" cy="-8373.22" fx="-4467.74" fy="-8373.22" r="243.79" gradientTransform="translate(-20686.13 12947.95) rotate(90) scale(2.93 2.48)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".15" stop-color="#d3d3d3"/>
+      <stop offset=".46" stop-color="#797979"/>
+      <stop offset=".72" stop-color="#383838"/>
+      <stop offset=".9" stop-color="#0f0f0f"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-2" cx="9311.71" cy="3738.46" fx="9311.71" fy="3738.46" r="201.85" gradientTransform="translate(-22470.6 11731.22) rotate(-49.75) scale(2.72 2.68) skewX(-9.37)" xlink:href="#radial-gradient"/>
+    <radialGradient id="radial-gradient-3" cx="-3299.87" cy="-9578.77" fx="-3299.87" fy="-9578.77" r="209.81" gradientTransform="translate(-24277.23 9049.18) rotate(96) scale(2.93 2.49) skewX(2.28)" xlink:href="#radial-gradient"/>
+    <radialGradient id="radial-gradient-4" cx="4898.01" cy="9908.33" fx="4898.01" fy="9908.33" r="177.14" gradientTransform="translate(-25022.93 14749.05) rotate(-88.43) scale(2.93 2.48) skewX(-.52)" xlink:href="#radial-gradient"/>
+    <radialGradient id="radial-gradient-5" cx="-6815.67" cy="-6625.95" fx="-6815.67" fy="-6625.95" r="248.79" gradientTransform="translate(-20504.1 13304.43) rotate(106.18) scale(2.89 2.52) skewX(-5.11)" xlink:href="#radial-gradient"/>
+    <radialGradient id="radial-gradient-6" cx="-3949.89" cy="-8523" fx="-3949.89" fy="-8523" r="234.87" gradientTransform="translate(-20663.69 12867.23) rotate(88.03) scale(2.93 2.49) skewX(.66)" xlink:href="#radial-gradient"/>
+    <radialGradient id="radial-gradient-7" cx="5161.8" cy="9016.9" fx="5161.8" fy="9016.9" r="201.85" gradientTransform="translate(-22007.57 16694.89) rotate(-90) scale(2.93 2.48)" xlink:href="#radial-gradient"/>
+  </defs>
+  <g class="cls-10">
+    <g id="Livello_2">
+      <g id="Livello_1-2" data-name="Livello_1">
+        <g class="cls-11">
+          <g>
+            <rect class="cls-9" x="-556.96" y="231.87" width="1619.55" height="914.13" transform="translate(941.75 436.13) rotate(90)"/>
+            <g>
+              <path class="cls-3" d="M795.49-445.86C763.36-392.63,550.38-51.87,168.4-10.32-149.59,24.26-463.18-161.73-646.39-490.2V602.56H795.49V-445.86Z"/>
+              <path class="cls-7" d="M-80.83-136.5c45.2-8.95,338.81-61.17,583.04,178.65,203.32,199.65,294.72,525.39,239.16,844.39L1283.05,246.76,438.87-750.32-80.83-136.5Z"/>
+              <path class="cls-4" d="M944.76,591.1c-106,90.32-312.81,242.33-597.88,303.57-391.57,84.12-690.29-54.71-802.71-115.52l-39.16,372.62,1372.45,79.63,67.3-640.3Z"/>
+              <path class="cls-5" d="M-397.53,2251.81c234.84-84.02,413.36-305.21,463.99-578.59,46.6-251.62-93.15-562.71-123.46-635.58-54.9-132-125.75-248.53-148.64-450.74-10.19-90.04-7.33-165.79-3.23-216.18l-137.05-5.23-51.61,1886.33Z"/>
+              <path class="cls-2" d="M533.03-299.3c-67.42,58.6-160.81,159.45-194.14,309.48-79.31,357.03,265.67,613.89,231.62,1013.64-11.08,130.06-65.82,316.87-280.67,527.83l390.79,143.57L970.61-122.22l-437.58-177.08Z"/>
+              <path class="cls-1" d="M-142.1-360.53C32.43-122.68,84.38,85.19,99.64,230.85c40.78,389.42-146.64,659.74-37.66,1086.72,25.17,98.63,58.2,174.43,80.78,220.89l-321.51,15.42L-244.39-355.62l102.3-4.91Z"/>
+              <path class="cls-6" d="M-165.86,1781.59c26.61-44.07,202.95-326.22,519.23-360.62,263.29-28.64,522.93,125.37,674.63,397.33v-904.79H-165.86v868.08Z"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

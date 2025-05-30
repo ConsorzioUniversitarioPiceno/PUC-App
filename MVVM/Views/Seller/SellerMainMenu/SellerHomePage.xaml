@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult" 
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
+             xmlns:page="clr-namespace:PUC.MVVM.Views.Seller.SellerMainMenu"
+             x:DataType="viewmodels:SellerMainMenuVM"
+             x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerHomePage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
+
+    <Grid RowDefinitions="auto, auto, 80*, 20*" RowSpacing="10">
+
+        <Border  BackgroundColor="#1A2A48" Stroke="#1A2A48"
+                 Margin="-1"
+                 Grid.Row="0">
+
+            <Grid  ColumnDefinitions=" auto, *, auto, auto" ColumnSpacing="10"
+                   RowDefinitions="auto,auto"
+                   Margin="10,15,10,15">
+
+                <Image Source="user_icon.png"
+                       WidthRequest="60" Aspect="AspectFit"
+                       VerticalOptions="Center"
+                       Grid.Row="0" Grid.RowSpan="2" Grid.Column="0">
+                    
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoTo_Profile_Command}"/>
+                    </Image.GestureRecognizers>
+                </Image>
+
+                <Label  FontSize ="Medium"
+                        HorizontalOptions="Start" VerticalOptions="Center"
+                        Grid.Row="0" Grid.Column="1">
+
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Ciao " TextColor="White"/>
+                            <Span Text="Esercente" TextColor="White" FontAttributes="Bold" />
+                        </FormattedString>
+                    </Label.FormattedText>
+
+                </Label>
+
+                <Label  FontSize ="Small"
+                        HorizontalOptions="Start" VerticalOptions="Start"
+                        Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Margin="0,-5,0,0">
+
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="White" FontFamily="FontAwesomeSolid"/>
+                            <Span Text="{Binding Seller.SelectedAttività.Città, StringFormat= ' {0}'}" TextColor="#E96C21" FontAttributes="Bold" />
+                            <Span Text=" &#10;    " TextColor="White" />
+                            <Span Text="{Binding Seller.SelectedAttività.NomeInsegna}" TextColor="White" />
+                        </FormattedString>
+                    </Label.FormattedText>
+
+                </Label>
+
+                <Image Source="store_icon.png"
+                       WidthRequest="40" 
+                       Aspect="AspectFit"
+                       Grid.Row="0" Grid.Column="2">
+
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoTo_ListaAttività_Command}"/>
+                    </Image.GestureRecognizers>
+                </Image>
+
+                <Label Text="{ x:Static icons:IconFontRegular.Bell }"
+                        FontFamily="FontAwesomeRegular"
+                        TextColor="White"
+                        FontSize="25"
+                        VerticalOptions="Center" 
+                        Margin="10"
+                        Grid.Row="0" Grid.Column="3">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoTo_Notifiche_Command}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+            </Grid>
+
+        </Border>
+
+        <Grid   RowDefinitions="auto, auto, auto" RowSpacing="20"
+                Margin="30,0,30,0"
+                Grid.Row="1">
+
+            <Image Source="logo.png" 
+                   WidthRequest="100" Aspect="AspectFit"
+                   Grid.Row="0"/>
+
+            <Label Text="I tuoi strumenti" TextColor="#1A2A48"
+                   FontSize="Large" FontAttributes="Bold"
+                   HorizontalOptions="Center" VerticalOptions="Center"
+                   Grid.Row="1"/>
+            
+        </Grid>
+
+        <Grid RowDefinitions="*,*" RowSpacing="20"
+              ColumnDefinitions="*,*" ColumnSpacing="20"
+              Margin="20,0,20,0"
+              Grid.Row="2">
+
+            <Image Source="gestione_offerte_esercente.png"
+                   Grid.Row="0" Grid.Column="0">
+
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:SellerMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="SellerOfferte" />
+                </Image.GestureRecognizers>
+
+            </Image>
+
+            <Image Source="invia_notifica_esercente_grigia.png"
+                   IsEnabled="False"
+                   Grid.Row="0" Grid.Column="1">
+
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:SellerMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="SellerNotifiche" />
+                </Image.GestureRecognizers>
+
+            </Image>
+
+            <Image Source="gestione_attivita_esercente.png"
+                   Grid.Row="1" Grid.Column="0">
+
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GoTo_GestioneAttività_Command}" />
+                </Image.GestureRecognizers>
+
+            </Image>
+
+            <Image Source="visualizza_statistiche_esercente_grigia.png"
+                   IsEnabled="False"
+                   Grid.Row="1" Grid.Column="1">
+
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:SellerMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="SellerStatistiche" />
+                </Image.GestureRecognizers>
+
+            </Image>
+
+
+        </Grid>
+
+    </Grid>
+
+</ContentView>

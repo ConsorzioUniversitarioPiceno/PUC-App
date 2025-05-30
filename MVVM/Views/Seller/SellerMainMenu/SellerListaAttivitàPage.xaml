@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
+             xmlns:models="clr-namespace:PUC.MVVM.Models"
+             x:DataType="viewmodels:SellerAttivitàVM"
+             x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerListaAttivitàPage"
+             Title="SellerListaAttivitàPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
+
+    <Grid RowDefinitions="auto, auto, *, auto" RowSpacing="20">
+
+        <Border  BackgroundColor="#1A2A48" Stroke="#1A2A48"
+                 Margin="-1"
+                 Grid.Row="0">
+
+            <Grid  ColumnDefinitions=" auto, *"
+                   Margin="20,15,20,15">
+
+                <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
+                        FontFamily="FontAwesomeSolid"
+                        TextColor="White"
+                        FontSize="30"
+                        VerticalOptions="Center" 
+                        Grid.Column="0">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBack_Command}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+                <Label   Text="GESTIONE PUNTI VENDITA " TextColor="White"
+                         FontSize ="Small" FontAttributes="Bold"
+                         HorizontalOptions="Center" VerticalOptions="Center"
+                         Margin="5" 
+                         Grid.Column="1"/>
+
+            </Grid>
+
+        </Border>
+
+        <Grid RowDefinitions="auto,auto"
+              ColumnDefinitions="25*, 75*" ColumnSpacing="10"
+              Grid.Row="1">
+
+            <Image Source="store_blue_icon.png" 
+                   Grid.Row="0" Grid.RowSpan="2" Grid.Column="0"/>
+
+
+            <Label Text="Gestisci i Punti Vendita" TextColor="#1A2A48"
+                   FontSize="Medium" FontAttributes="Bold"
+                   Grid.Row="0" Grid.Column="1"/>
+
+            <Label Text="Scegli il punto vendita da gestire nell'app" TextColor="#1A2A48"
+                   FontSize="Small"
+                   Margin="0,0,20,0"
+                   Grid.Row="1" Grid.Column="1"/>
+
+        </Grid>
+
+        <ScrollView Grid.Row="2">
+
+            <CollectionView ItemsSource="{Binding Seller.AttivitàList}" >
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:AttivitàM">
+                        <VerticalStackLayout>
+
+                            <Grid ColumnDefinitions="auto, *, auto" 
+                                  Margin="20,0,20,10">
+
+                                <RadioButton IsChecked="{Binding IsSelected}"
+                                             TextColor="#1A2A48" FontSize="Small" FontAttributes="Bold"
+                                             InputTransparent="True" 
+                                             Grid.Column="0"/>
+
+                                <Label  HorizontalOptions="Start"
+		                                VerticalOptions="Center"
+		                                Grid.Column="1">
+
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding NomeInsegna}" TextColor="#1A2A48" FontSize ="Small" FontAttributes="Bold"/>
+                                            <Span Text="&#10;" TextColor="#1A2A48" FontSize ="Small"  />
+                                            <Span Text="{Binding Indirizzo}" TextColor="#1A2A48" FontSize ="Small" />
+                                            <Span Text=" - " TextColor="#1A2A48" FontSize ="Small"  />
+                                            <Span Text="{Binding Città }" TextColor="#1A2A48" FontSize ="Small" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+
+                                </Label>
+
+                                <Label Text="{x:Static icons:IconFontRegular.TrashCan}" TextColor="#1A2A48"
+                                       FontSize="Medium" FontFamily="FontAwesomeRegular" 
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       Grid.Column="2">
+
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SellerAttivitàVM}}, Path=Delete_Attività_Command}" CommandParameter="{Binding .}"/>
+                                    </Label.GestureRecognizers>
+                                    
+                                </Label>
+
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SellerAttivitàVM}}, Path=Select_Attività_Command}" CommandParameter="{Binding .}"/>
+                                </Grid.GestureRecognizers>
+                                
+                            </Grid>
+
+                            <BoxView HeightRequest="0.5"
+                                     BackgroundColor="#1A2A48"
+                                     Opacity="0.3"
+                                     HorizontalOptions="Fill"
+                                     VerticalOptions="Center"/>
+
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </ScrollView>
+
+        <Border Stroke="#1A2A48" BackgroundColor="#1A2A48"
+                HorizontalOptions="Center" VerticalOptions="Center"
+                Margin="0,20,0,40" Padding="20,10,20,10"
+                Grid.Row="3">
+
+            <Grid ColumnDefinitions="auto, auto" ColumnSpacing="10">
+
+                <Border Background="White"
+                        StrokeShape="Ellipse"
+                        HeightRequest="30"
+                        WidthRequest="30"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Grid.Column="0">
+
+                    <Label Text="{x:Static icons:IconFontRegular.Plus}" TextColor="#1A2A48"
+                                   FontSize="Large" FontFamily="FontAwesomeRegular" 
+                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                </Border>
+
+                <Label Text="Nuovo Punto Vendita" TextColor="White"
+                       FontSize="Small" FontAttributes="Bold"
+                       VerticalOptions="Center"
+                       Grid.Column="1"/>
+
+            </Grid>
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10" />
+            </Border.StrokeShape>
+
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding GoTo_AddAttività_Command}" />
+            </Border.GestureRecognizers>
+
+        </Border>
+
+    </Grid>
+    
+</ContentPage>

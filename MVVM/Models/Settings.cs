@@ -1,0 +1,106 @@
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Net.Http;
+using PUC.CustomResult;
+using Constants = PUC.MVVM.Utilities.Constants;
+using PUC.MVVM.Utilities;
+
+namespace PUC.MVVM.Models
+{
+    public static class SettingsM 
+    {
+        public static double NumDayPecConfirm { get; set; } = 0;
+        public static double DefaultDurationOfferte { get; set; } = 0;
+        public static double MaxDurationOfferte { get; set; } = 0;
+        public static double MaxAdvanceOfferte { get; set; } = 0;
+
+        public static async Task GetSettings()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                string url = $"{Constants.BaseUrl}/api/settings";
+
+                using (HttpClient client = new HttpClient())
+                {
+                    HttpResponseMessage response = await client.GetAsync(url);
+                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                    if (objRisposta.Esito)
+                    {
+                        // Deserializza direttamente l'array JSON
+                        var settingsArray = JsonConvert.DeserializeObject<List<Dictionary<string, object>>>(objRisposta.Text);
+                        
+                        string? s = string.Empty;
+
+                        foreach (var item in settingsArray)
+                        {
+                            s = item["valore"].ToString();
+                            switch (item["chiave"].ToString())
+                            {
+                                case "ES_NUM_DAY_PEC_CONFIRM":
+                                    NumDayPecConfirm = string.IsNullOrEmpty(s) ? 0 : double.Parse(s);
+                                    break;
+                                case "DURATA_OFFERTE":
+                                    DefaultDurationOfferte = string.IsNullOrEmpty(s) ? 0 : double.Parse(s);
+                                    break;
+                                case "MAX_DURATA_OFFERTA":
+                                    MaxDurationOfferte = string.IsNullOrEmpty(s) ? 0 : double.Parse(s);
+                                    break;
+                                case "MAX_ANTICIPAZIONE_OFFERTA":
+                                    MaxAdvanceOfferte = string.IsNullOrEmpty(s) ? 0 : double.Parse(s);
+                                    break;
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("GetSettings", "1.0", ex.Message);
+            }
+        }
+
+        //[ObservableProperty]
+        //[JsonProperty("ES_NUM_DAY_PEC_CONFIRM")]
+        //private int _numDayPecConfirm;
+
+        //[ObservableProperty]
+        //[JsonProperty("DURATA_OFFERTE")]
+        //private int _defaultDurationOfferte;
+
+        //[ObservableProperty]
+        //[JsonProperty("MAX_DURATA_OFFERTA")]
+        //private int _maxDurationOfferte;
+
+        //[ObservableProperty]
+        //[JsonProperty("MAX_ANTICIPAZIONE_OFFERTA")]
+        //private int _maxAdvanceOfferte;
+    }
+
+    //public static class SettingsM 
+    //{
+    //    [ObservableProperty]
+    //    [JsonProperty("ES_NUM_DAY_PEC_CONFIRM")]
+    //    private int _numDayPecConfirm;
+
+    //    [ObservableProperty]
+    //    [JsonProperty("DURATA_OFFERTE")]
+    //    private int _defaultDurationOfferte;
+
+    //    [ObservableProperty]
+    //    [JsonProperty("MAX_DURATA_OFFERTA")]
+    //    private int _maxDurationOfferte;
+
+    //    [ObservableProperty]
+    //    [JsonProperty("MAX_ANTICIPAZIONE_OFFERTA")]
+    //    private int _maxAdvanceOfferte;
+    //}
+}

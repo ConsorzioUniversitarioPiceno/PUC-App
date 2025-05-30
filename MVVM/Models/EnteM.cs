@@ -1,0 +1,82 @@
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using PUC.CustomResult;
+using System.Collections.ObjectModel;
+
+namespace PUC.MVVM.Models
+{
+    public partial class EnteM : ObservableObject
+    {
+
+        [ObservableProperty]
+        private Guid _idEnte;
+
+        [ObservableProperty]
+        private string? _codiceFiscale;
+
+        [ObservableProperty]
+        private string? _nomeEnte;
+
+        [ObservableProperty]
+        private string? _telefono;
+
+        [ObservableProperty]
+        private string? _email;
+
+        [ObservableProperty]
+        private string? _indirizzo;
+
+        [ObservableProperty]
+        private string? _provincia;
+
+        [ObservableProperty]
+        private string? _città;
+
+        [ObservableProperty]
+        private string? _descrizione;
+
+        [ObservableProperty]
+        private string? _statoCandidatura;
+
+        [ObservableProperty]
+        private string? _sitoWeb;
+
+        [ObservableProperty]
+        private string? _whatsApp;
+
+        [ObservableProperty]
+        private string? _facebook;
+
+        [ObservableProperty]
+        private string? _instagram;
+
+        [ObservableProperty]
+        private string? _tikTok;
+
+        [ObservableProperty]
+        private string? _pathLogo;
+
+        [ObservableProperty]
+        private int? _rating;
+
+        [ObservableProperty]
+        private ObservableCollection<string>? _pathFoto;
+
+        [ObservableProperty]
+        private ObservableCollection<EventoM>? _eventiList;
+
+        [ObservableProperty]
+        private ObservableCollection<NotificaM>? _notificheList;
+
+        [ObservableProperty]
+        private ObservableCollection<StatisticaM>? _statisticheList;
+
+    }
+
+    public class AddettoApiResult
+    {
+        public bool Esito { get; set; }
+        public EnteM RisultatoEnte { get; set; }
+        public Errore Errore { get; set; }
+    }
+
+}

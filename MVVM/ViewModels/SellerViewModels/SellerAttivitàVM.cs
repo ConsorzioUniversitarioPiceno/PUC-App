@@ -1,0 +1,928 @@
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using PUC.CustomResult;
+using PUC.MVVM.Models;
+using PUC.MVVM.Services;
+using PUC.MVVM.Utilities;
+using PUC.MVVM.Views.Seller.SellerMainMenu;
+using PUC.MVVM.Views.SharedView;
+using System.Collections.ObjectModel;
+
+
+
+namespace PUC.MVVM.ViewModels.SellerViewModels
+{
+    public partial class SellerAttivitàVM : ObservableObject
+    {
+        private readonly IDataPool dataPool;
+        private readonly INavigationService navigation;
+        private readonly IPucPopupService pucPopupService;
+
+        [ObservableProperty]
+        private SellerM _seller;
+
+        [ObservableProperty]
+        private bool _isSpinnerActive;
+
+        [ObservableProperty]
+        private bool _isCategorieVisible;
+
+        [ObservableProperty]
+        private string _categorieButtonTxt = "Modifica Categoria";
+
+        [ObservableProperty]
+        private string _categoriaSelezionata;
+
+        public SellerAttivitàVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
+        {
+            navigation = cNavigation;
+            dataPool = cDataPool;
+            pucPopupService = cPucPopupService;
+
+            Seller = dataPool.Seller;
+        }
+
+        [RelayCommand]
+        public async Task GoBack_()
+        {
+            dataPool.Seller.MainMenuPage = "SellerHome";
+            await navigation.GoBack();
+        }
+
+        public async Task<Risposta> Load_Categories()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                objRisposta = await dataPool.LoadCategories(false);
+
+                if (objRisposta.Esito)
+                {
+                    Seller.NewAttività.Categorie = dataPool.Seller.NewAttività.Categorie;
+                    Seller.SelectedAttività.Categorie = dataPool.Seller.SelectedAttività.Categorie;
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - LoadCategories: {ex.Message}");
+                }
+
+                return objRisposta;
+            }
+        }
+
+        #region ListaAttività
+
+        [RelayCommand] public async Task GoTo_AddAttività_() { await navigation.NavigateToPage<SellerAddAttivitàPage>(); }
+
+        [RelayCommand]
+        public async Task<Risposta> Select_Attività_(AttivitàM selectedAttività)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                foreach (var attività in Seller.AttivitàList)
+                {
+                    attività.IsSelected = false;
+                }
+
+                selectedAttività.IsSelected = true;
+
+                Seller.SelectedAttività = selectedAttività;
+                dataPool.Seller.SelectedAttività = selectedAttività;
+
+                await SecureStorage.SetAsync("pucIdSelectedAttivita", Seller.SelectedAttività.IdInsegna);
+
+                objRisposta.Esito = true;
+
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - SelectAttività: {ex.Message}");
+            }
+
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> Delete_Attività_(AttivitàM deletableAttività)
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                if (deletableAttività == Seller.SelectedAttività)
+                {
+                    await pucPopupService.ShowAlertAsync("Attenzione", "Non puoi eliminare il punto vendita attivo.");
+                    return objRisposta;
+                }
+
+                // Mostra un alert per chiedere conferma
+                bool confirmDelete = await pucPopupService.ShowConfirmationAsync("Conferma", "Sei sicuro di voler procedere con l'eliminazione? L'operazione non è recuperabile.", "Sì", "No");
+
+                if (!confirmDelete)
+                {
+                    return objRisposta;
+                }
+
+                objRisposta = await dataPool.DeleteAttività(deletableAttività);
+
+                if (objRisposta.Esito)
+                {
+                    Seller = dataPool.Seller;
+
+                    objRisposta = await dataPool.LoadAttività();
+                    if (!objRisposta.Esito)
+                    {
+                        throw new Exception(objRisposta.Errore.Messaggio);
+                    }
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Attenzione", objRisposta.Errore.Messaggio);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - DeleteAttività: {ex.Message}");
+                }
+            }
+
+            return objRisposta;
+        }
+
+        #endregion
+
+
+        #region AddAttività
+
+        public void Reset_NewAttività()
+        {
+            dataPool.Seller.NewAttività.NomeInsegna = string.Empty;
+            dataPool.Seller.NewAttività.Indirizzo = string.Empty;
+            dataPool.Seller.NewAttività.Città = string.Empty;
+            dataPool.Seller.NewAttività.Descrizione = string.Empty;
+            dataPool.Seller.NewAttività.SelectedCategoria = null;
+            dataPool.Seller.NewAttività.Telefono = string.Empty;
+            dataPool.Seller.NewAttività.Email = string.Empty;
+            dataPool.Seller.NewAttività.SitoWeb = string.Empty;
+            dataPool.Seller.NewAttività.WhatsApp = string.Empty;
+            dataPool.Seller.NewAttività.Facebook = string.Empty;
+            dataPool.Seller.NewAttività.Instagram = string.Empty;
+            dataPool.Seller.NewAttività.Logo = null;
+            dataPool.Seller.NewAttività.FotoList = null;
+
+            Seller.NewAttività = dataPool.Seller.NewAttività;
+
+            CategoriaSelezionata = "Scegli una categoria";
+        }
+        public void UpdateCategoriaSelezionata(bool IsAdd)
+        {
+            if (IsAdd)
+            {
+                if (Seller.NewAttività.SelectedCategoria != null)
+                {
+                    CategoriaSelezionata = Seller.NewAttività.SelectedCategoria.NomeCategoria;
+                }
+            }
+            else
+            {
+                if (Seller.SelectedAttività.SelectedCategoria != null)
+                {
+                    CategoriaSelezionata = Seller.SelectedAttività.SelectedCategoria.NomeCategoria;
+                }
+            }
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> UploadFoto_AddPage_(string? isLogoParam)
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                bool isLogo = !string.IsNullOrEmpty(isLogoParam);
+
+                // Gestione separata per logo e foto
+                if (isLogo)
+                {
+                    if (Seller.NewAttività.Logo != null)
+                    {
+                        // Mostra un messaggio di avviso
+                        bool replaceLogo = await pucPopupService.ShowConfirmationAsync("Sostituire Logo", "Se selezioni un nuovo logo, il vecchio logo verrà sostituito. Vuoi continuare?");
+                        if (!replaceLogo)
+                        {
+                            objRisposta.Esito = false;
+                            return objRisposta;
+                        }
+                    }
+
+                    var status = await Permissions.RequestAsync<Permissions.Photos>();
+                    if (status != PermissionStatus.Granted)
+                    {
+                        await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi per accedere alle foto.");
+                        objRisposta.Esito = false;
+                        return objRisposta;
+                    }
+
+                    var photo = await MediaPicker.Default.PickPhotoAsync();
+                    if (photo != null)
+                    {
+                        string base64String = await Base64Converter.ConvertToBase64(photo);
+
+                        // Crea un nuovo oggetto MediaM per il logo
+                        var media = new MediaM
+                        {
+                            ImageFile = ImageSource.FromFile(photo.FullPath),
+
+                            Base64String = base64String,
+                            FileName = Path.GetFileName(photo.FullPath),
+                            IsLogo = true
+                        };
+
+                        Seller.NewAttività.Logo = media;
+                        objRisposta.Esito = true;
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto selezionata");
+                    }
+                }
+                else
+                {
+                    int fotoRimaste = 5;
+                    if (Seller.NewAttività.FotoList != null)
+                    {
+                        fotoRimaste -= Seller.NewAttività.FotoList.Count;
+                        if (fotoRimaste <= 0)
+                        {
+                            await pucPopupService.ShowAlertAsync("Limite raggiunto", "Puoi caricare massimo 5 foto.");
+                            objRisposta.Esito = false;
+                            return objRisposta;
+                        }
+                    }
+
+                    // Mostra un popup per scegliere la fonte della foto
+                    string action = await Application.Current.Windows[0].Page.DisplayActionSheet(
+                        "Seleziona metodo", "Annulla", null, "Fotocamera", "Galleria");
+
+                    if (action == "Fotocamera")
+                    {
+                        if (!MediaPicker.Default.IsCaptureSupported)
+                        {
+                            await pucPopupService.ShowAlertAsync("Errore", "La fotocamera non è supportata su questo dispositivo.");
+                            objRisposta.Esito = false;
+                            return objRisposta;
+                        }
+
+                        // Richiedi i permessi necessari per la fotocamera
+                        var status = await Permissions.RequestAsync<Permissions.Camera>();
+                        if (status != PermissionStatus.Granted)
+                        {
+                            await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi della fotocamera per scattare foto.");
+                            objRisposta.Esito = false;
+                            return objRisposta;
+                        }
+
+                        // Scatta una foto con la fotocamera
+                        var photo = await MediaPicker.Default.CapturePhotoAsync();
+
+                        if (photo != null)
+                        {
+                            await AggiungiNuovaFoto(photo);
+                            objRisposta.Esito = true;
+                        }
+                        else
+                        {
+                            objRisposta.Esito = false;
+                            await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto selezionata");
+                        }
+                    }
+                    else if (action == "Galleria")
+                    {
+                        // Richiedi i permessi necessari per l'accesso alle foto
+                        var status = await Permissions.RequestAsync<Permissions.Photos>();
+                        if (status != PermissionStatus.Granted)
+                        {
+                            await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi per accedere alle foto.");
+                            objRisposta.Esito = false;
+                            return objRisposta;
+                        }
+
+                        // Usa FilePicker per selezionare più immagini
+                        var filePickerOptions = new PickOptions
+                        {
+                            PickerTitle = "Seleziona foto",
+                            FileTypes = FilePickerFileType.Images
+                        };
+
+                        var results = await FilePicker.Default.PickMultipleAsync(filePickerOptions);
+
+                        // Converti i risultati in una lista per accedere facilmente al conteggio e iterare
+                        var filesList = results?.ToList();
+
+                        if (filesList != null && filesList.Any())
+                        {
+                            int fotoAggiunte = 0;
+                            int totalFiles = filesList.Count;
+
+                            // Aggiungi solo le foto che rientrano nel limite
+                            foreach (var result in filesList)
+                            {
+                                if (fotoAggiunte >= fotoRimaste)
+                                {
+                                    break;
+                                }
+
+                                // Usa il metodo AggiungiNuovaFoto esistente
+                                await AggiungiNuovaFoto(result);
+                                fotoAggiunte++;
+                            }
+
+                            objRisposta.Esito = true;
+
+                            // Messaggio diverso se alcune foto sono state scartate
+                            if (totalFiles > fotoRimaste)
+                            {
+                                await pucPopupService.ShowAlertAsync("Attenzione",
+                                    $"Sono state caricate {fotoAggiunte} foto su {totalFiles} selezionate. " +
+                                    "È stato raggiunto il limite massimo di 5 foto.");
+                            }
+                        }
+                        else
+                        {
+                            objRisposta.Esito = false;
+                            await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto selezionata");
+                        }
+                    }
+                    else
+                    {
+                        // L'utente ha annullato la selezione
+                        objRisposta.Esito = false;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - UploadFotoAddPage: {ex.Message}");
+            }
+
+            return objRisposta;
+
+            async Task AggiungiNuovaFoto(FileResult photo)
+            {
+                string base64String = await Base64Converter.ConvertToBase64(photo);
+
+                // Crea un nuovo oggetto MediaM
+                var media = new MediaM
+                {
+                    ImageFile = ImageSource.FromFile(photo.FullPath),
+
+                    Base64String = base64String,
+                    FileName = Path.GetFileName(photo.FullPath),
+                    IsLogo = false
+                };
+
+                // Inizializza la lista se necessario
+                if (Seller.NewAttività.FotoList == null)
+                    Seller.NewAttività.FotoList = new ObservableCollection<MediaM>();
+
+                // Aggiungi la foto alla collezione
+                Seller.NewAttività.FotoList.Add(media);
+            }
+
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> DeleteFoto_AddPage_(MediaM foto)
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                // Mostra un alert per chiedere conferma
+                bool confirmDelete = await pucPopupService.ShowConfirmationAsync("Conferma", "Vuoi eliminare l'immagine?", "Sì", "No");
+
+                if (!confirmDelete)
+                {
+                    return objRisposta;
+                }
+
+                if (Seller.NewAttività.FotoList != null && Seller.NewAttività.FotoList.Contains(foto))
+                {
+                    Seller.NewAttività.FotoList.Remove(foto);
+                    objRisposta.Esito = true;
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Errore", "Foto non trovata nella lista");
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - DeleteFotoAddPage: {ex.Message}");
+            }
+
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> Add_Attività_()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                if (string.IsNullOrWhiteSpace(Seller.NewAttività.NomeInsegna))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci il nome dell'Attività");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.NewAttività.Indirizzo))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci l'indirizzo l'Attività");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.NewAttività.Città))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci la città in cui è situata l'Attività");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.NewAttività.Descrizione))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci una descrizione per l'Attività");
+                    return objRisposta;
+                }
+
+                if (Seller.NewAttività.SelectedCategoria == null)
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Scegli una categoria per l'Attività");
+                    return objRisposta;
+                }
+                else if (string.IsNullOrWhiteSpace(Seller.NewAttività.SelectedCategoria.NomeCategoria))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Scegli una categoria per l'Attività");
+                    return objRisposta;
+                }
+
+                await navigation.NavigateToModalPage(new SellerSpinnerPage());
+
+                dataPool.Seller.NewAttività = Seller.NewAttività;
+
+                objRisposta = await dataPool.AddAttività();
+
+                if (objRisposta.Esito)
+                {
+
+                    objRisposta = await dataPool.LoadAttività();
+                    if (!objRisposta.Esito)
+                    {
+                        throw new Exception(objRisposta.Errore.Messaggio);
+                    }
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+
+                await navigation.GoBackFromModal();
+                await GoBack_();
+                await pucPopupService.ShowAlertAsync("Successo", "Punto Vendita aggiunto con successo");
+            }
+            catch (Exception ex)
+            {
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - AddAttività: {ex.Message}");
+                }
+            }
+            return objRisposta;
+        }
+
+        #endregion
+
+
+        #region ModifyAttività
+
+        public async Task<Risposta> Get_Detail_Attività()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                IsSpinnerActive = true;
+                await navigation.NavigateToModalPage(new SellerSpinnerPage());
+
+                objRisposta = await dataPool.GetDetailAttività();
+
+                if (objRisposta.Esito)
+                {
+                    Seller.SelectedAttività = dataPool.Seller.SelectedAttività;
+
+                    CategoriaSelezionata = string.Empty;
+                    if (Seller.SelectedAttività.SelectedCategoria != null) { CategoriaSelezionata = Seller.SelectedAttività.SelectedCategoria.NomeCategoria; }
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+            }
+            catch (Exception ex)
+            {
+                await navigation.GoBackFromModal();
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - GetDetailAttività: {ex.Message}");
+                }
+            }
+
+            await navigation.GoBackFromModal();
+            IsSpinnerActive = false;
+
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public void ShowCategorie_()
+        {
+            IsCategorieVisible = !IsCategorieVisible;
+
+            if (IsCategorieVisible)
+            {
+                CategorieButtonTxt = "Annulla Modifica";
+            }
+            else
+            {
+                CategorieButtonTxt = "Modifica Categoria";
+                Seller.SelectedAttività.SelectedCategoria = null;
+            }
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> UploadFoto_ModifyPage_(string? isLogoParam)
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                bool isLogo = !string.IsNullOrEmpty(isLogoParam);
+
+                // Gestione separata per logo e foto
+                if (isLogo)
+                {
+                    if (Seller.SelectedAttività.Logo != null)
+                    {
+                        // Mostra un messaggio di avviso
+                        bool replaceLogo = await pucPopupService.ShowConfirmationAsync("Sostituire Logo", "Se selezioni un nuovo logo, il vecchio logo verrà sostituito. Vuoi continuare?");
+                        if (!replaceLogo)
+                        {
+                            objRisposta.Esito = false;
+                            return objRisposta;
+                        }
+                    }
+
+                    var status = await Permissions.RequestAsync<Permissions.Photos>();
+                    if (status != PermissionStatus.Granted)
+                    {
+                        await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi per accedere alle foto.");
+                        objRisposta.Esito = false;
+                        return objRisposta;
+                    }
+
+                    var photo = await MediaPicker.Default.PickPhotoAsync();
+                    if (photo != null)
+                    {
+                        string base64String = await Base64Converter.ConvertToBase64(photo);
+
+                        // Crea un nuovo oggetto MediaM per il logo
+                        var media = new MediaM
+                        {
+                            ImageFile = ImageSource.FromFile(photo.FullPath),
+
+                            Base64String = base64String,
+                            FileName = Path.GetFileName(photo.FullPath),
+                            IsLogo = true
+                        };
+
+                        Seller.SelectedAttività.Logo = media;
+                        objRisposta.Esito = true;
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto selezionata");
+                    }
+                }
+                else
+                {
+                    int fotoRimaste = 5;
+                    if (Seller.SelectedAttività.FotoList != null)
+                    {
+                        fotoRimaste -= Seller.SelectedAttività.FotoList.Count;
+                        if (fotoRimaste <= 0)
+                        {
+                            await pucPopupService.ShowAlertAsync("Limite raggiunto", "Puoi caricare massimo 5 foto.");
+                            objRisposta.Esito = false;
+                            return objRisposta;
+                        }
+                    }
+
+                    // Mostra un popup per scegliere la fonte della foto
+                    string action = await Application.Current.Windows[0].Page.DisplayActionSheet(
+                        "Seleziona metodo", "Annulla", null, "Fotocamera", "Galleria");
+
+                    if (action == "Fotocamera")
+                    {
+                        if (!MediaPicker.Default.IsCaptureSupported)
+                        {
+                            await pucPopupService.ShowAlertAsync("Errore", "La fotocamera non è supportata su questo dispositivo.");
+                            objRisposta.Esito = false;
+                            return objRisposta;
+                        }
+
+                        // Richiedi i permessi necessari per la fotocamera
+                        var status = await Permissions.RequestAsync<Permissions.Camera>();
+                        if (status != PermissionStatus.Granted)
+                        {
+                            await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi della fotocamera per scattare foto.");
+                            objRisposta.Esito = false;
+                            return objRisposta;
+                        }
+
+                        // Scatta una foto con la fotocamera
+                        var photo = await MediaPicker.Default.CapturePhotoAsync();
+
+                        if (photo != null)
+                        {
+                            await AggiungiNuovaFoto(photo);
+                            objRisposta.Esito = true;
+                        }
+                        else
+                        {
+                            objRisposta.Esito = false;
+                            await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto selezionata");
+                        }
+                    }
+                    else if (action == "Galleria")
+                    {
+                        // Richiedi i permessi necessari per l'accesso alle foto
+                        var status = await Permissions.RequestAsync<Permissions.Photos>();
+                        if (status != PermissionStatus.Granted)
+                        {
+                            await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi per accedere alle foto.");
+                            objRisposta.Esito = false;
+                            return objRisposta;
+                        }
+
+                        // Usa FilePicker per selezionare più immagini
+                        var filePickerOptions = new PickOptions
+                        {
+                            PickerTitle = "Seleziona foto",
+                            FileTypes = FilePickerFileType.Images
+                        };
+
+                        var results = await FilePicker.Default.PickMultipleAsync(filePickerOptions);
+
+                        // Converti i risultati in una lista per accedere facilmente al conteggio e iterare
+                        var filesList = results?.ToList();
+
+                        if (filesList != null && filesList.Any())
+                        {
+                            int fotoAggiunte = 0;
+                            int totalFiles = filesList.Count;
+
+                            // Aggiungi solo le foto che rientrano nel limite
+                            foreach (var result in filesList)
+                            {
+                                if (fotoAggiunte >= fotoRimaste)
+                                {
+                                    break;
+                                }
+
+                                // Usa il metodo AggiungiNuovaFoto esistente
+                                await AggiungiNuovaFoto(result);
+                                fotoAggiunte++;
+                            }
+
+                            objRisposta.Esito = true;
+
+                            // Messaggio diverso se alcune foto sono state scartate
+                            if (totalFiles > fotoRimaste)
+                            {
+                                await pucPopupService.ShowAlertAsync("Attenzione",
+                                    $"Sono state caricate {fotoAggiunte} foto su {totalFiles} selezionate. " +
+                                    "È stato raggiunto il limite massimo di 5 foto.");
+                            }
+                        }
+                        else
+                        {
+                            objRisposta.Esito = false;
+                            await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto selezionata");
+                        }
+                    }
+                    else
+                    {
+                        // L'utente ha annullato la selezione
+                        objRisposta.Esito = false;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - UploadFotoModifyPage: {ex.Message}");
+            }
+
+            return objRisposta;
+
+            async Task AggiungiNuovaFoto(FileResult photo)
+            {
+                string base64String = await Base64Converter.ConvertToBase64(photo);
+
+                // Crea un nuovo oggetto MediaM
+                var media = new MediaM
+                {
+                    ImageFile = ImageSource.FromFile(photo.FullPath),
+
+                    Base64String = base64String,
+                    FileName = Path.GetFileName(photo.FullPath),
+                    IsLogo = false
+                };
+
+                // Inizializza la lista se necessario
+                if (Seller.SelectedAttività.FotoList == null)
+                    Seller.SelectedAttività.FotoList = new ObservableCollection<MediaM>();
+
+                // Aggiungi la foto alla collezione
+                Seller.SelectedAttività.FotoList.Add(media);
+            }
+
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> DeleteFoto_ModifyPage_(MediaM foto)
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                // Mostra un alert per chiedere conferma
+                bool confirmDelete = await pucPopupService.ShowConfirmationAsync("Conferma", "Vuoi eliminare l'immagine?", "Sì", "No");
+
+                if (!confirmDelete)
+                {
+                    return objRisposta;
+                }
+
+                if (Seller.SelectedAttività.FotoList != null && Seller.SelectedAttività.FotoList.Contains(foto))
+                {
+                    Seller.SelectedAttività.FotoList.Remove(foto);
+                    objRisposta.Esito = true;
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Errore", "Foto non trovata nella lista");
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - DeleteFotoModifyPage: {ex.Message}");
+            }
+
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> VisualizzaPreview_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - 1.0: {ex.Message}");
+            }
+
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> ConfermaModificheAttività_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.NomeInsegna))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci il nome dell'Attività");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.Indirizzo))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci l'indirizzo l'Attività");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.Città))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci la città in cui è situata l'Attività");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.Descrizione))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci una descrizione per l'Attività");
+                    return objRisposta;
+                }
+
+                await navigation.NavigateToModalPage(new SellerSpinnerPage());
+
+                dataPool.Seller.SelectedAttività = Seller.SelectedAttività;
+
+                objRisposta = await dataPool.ModifyAttività();
+
+                if (objRisposta.Esito)
+                {
+                    objRisposta = await dataPool.LoadAttività();
+                    if (!objRisposta.Esito)
+                    {
+                        throw new Exception(objRisposta.Errore.Messaggio);
+                    }
+                    dataPool.Seller.MainMenuPage = "SellerHome";
+
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+
+                await GoBack_();
+                await navigation.GoBackFromModal();
+                await pucPopupService.ShowAlertAsync("Successo", "Punto Vendita modificato con successo");
+            }
+            catch (Exception ex)
+            {
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - ConfermaModificheAttività: {ex.Message}");
+                }
+            }
+            return objRisposta;
+        }
+
+        #endregion
+
+    }
+}
+

@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.StudentViewModels"
+             xmlns:icons="clr-namespace:PUC.CustomResult" 
+             x:Class="PUC.MVVM.Views.Student.StudentMainMenu.StudentBusinessDetailPage"
+             Title="StudentBusinessDetailPage"
+             BackgroundColor="White">
+
+    <ContentPage.BindingContext>
+        <viewmodels:StudentBusinessDetailVM/>
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="auto,*">
+        
+        <Border BackgroundColor="#E65C00" 
+                VerticalOptions="Start"
+                Grid.Row="0">
+
+            <Grid ColumnDefinitions=" auto, *, auto"
+                  ColumnSpacing="10"
+                  Margin="20,10,20,10">
+
+                <Label Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
+                       FontFamily="FontAwesomeSolid"
+                       TextColor="White"
+                       FontSize="30"
+                       VerticalOptions="Center" Grid.Column="0">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBackCommand}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+                <Label FontSize ="Title"
+                       HorizontalOptions="Start"
+                       VerticalOptions="Center"
+                       Margin="10" Grid.Column="1">
+
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Ciao " TextColor="White"/>
+                            <Span Text="{Binding Student.Nome}" TextColor="White" FontAttributes="Bold" />
+                        </FormattedString>
+                    </Label.FormattedText>
+
+                </Label>
+
+                <Label Text="{ x:Static icons:IconFontRegular.Bell }"
+                       FontFamily="FontAwesomeRegular"
+                       TextColor="White"
+                       FontSize="25"
+                       VerticalOptions="Center" 
+                       Grid.Column="2">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToNotificheCommand}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+            </Grid>
+
+        </Border>
+
+        <ScrollView Margin="20" Grid.Row="1">
+
+            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto"
+                  RowSpacing="20">
+
+                <CollectionView ItemsSource="{Binding BusinessImageList}" 
+                                ItemsLayout="HorizontalList"
+                                Grid.Row="0">
+                    
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            
+                            <Image Source="{Binding Business.Image}" 
+                                   Aspect="AspectFit" 
+                                   WidthRequest="350"/>
+                            
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    
+                </CollectionView>
+
+                <Grid ColumnDefinitions="*, auto"
+                      Grid.Row="1">
+
+                    <Image Source="{Binding Business.Logo}" 
+                           Aspect="AspectFill"
+                           Grid.Column="0" Grid.ColumnSpan="2"/>
+
+
+                    <Grid Grid.Column="1"
+                          RowDefinitions="*, auto" RowSpacing="10">
+
+                        <Label  Text="{x:Static icons:IconFontRegular.Map}" TextColor="#E65C00" 
+                                FontFamily="FontAwesomeRegular" FontSize="30"
+                                HorizontalOptions="Center" 
+                                Grid.Row="0"/>
+
+                        <Label  Text=" Apri in Maps " TextColor="Gray" FontSize="Small"
+                                HorizontalOptions="Center" HorizontalTextAlignment="Center"
+                                Grid.Row="1"/>
+
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{ Binding OpenInMapsCommand}" />
+                        </Grid.GestureRecognizers>
+                        
+                    </Grid>
+
+                </Grid>
+
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="FillAndExpand"
+                         VerticalOptions="Center"
+                         Margin="0,10,0,10"
+                         Grid.Row="2"/>
+
+                <Grid RowDefinitions="40*, 30*, 30*" RowSpacing="10"
+                      ColumnDefinitions="*, auto"
+                      Grid.Row="3">
+
+                    <Label Text="{Binding Business.Nome}" TextColor="Black" FontSize="Large" 
+                           HorizontalOptions="Start"  Grid.Row="0" Grid.Column="0"/>
+ 
+                    <Label  FontSize ="Medium"
+                            HorizontalOptions="Start"
+                            Margin="10" 
+                            Grid.Row="1" Grid.Column="0">
+
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="#E65C00" FontFamily="FontAwesomeSolid" />
+                                <Span Text="   " TextColor="Gray" />
+                                <Span Text="{Binding Business.Città}" TextColor="Gray" />
+                                <Span Text=" - " TextColor="Gray" />
+                                <Span Text="{Binding Business.Indirizzo}" TextColor="Gray" />
+                            </FormattedString>
+                        </Label.FormattedText>
+
+                    </Label>
+
+                    <HorizontalStackLayout Grid.Row="2" Grid.Column="0">
+                        
+                        <Label  FontSize ="Medium"
+                                HorizontalOptions="Start"
+                                VerticalOptions="Center"
+                                Margin="10,0,20,0">
+
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{ Binding Business.Rating}" TextColor="Black"  />
+                                    <Span Text=" out of 5  " TextColor="Black" />
+                                </FormattedString>
+                            </Label.FormattedText>
+
+                        </Label>
+
+                        <Grid  ColumnDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="10"
+                               HorizontalOptions="Start" VerticalOptions="Center" >
+
+                            <Label  Grid.Column="0"
+                                    Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star1Color}"
+                                    FontFamily="FontAwesomeSolid" FontSize="20"/>
+
+                            <Label  Grid.Column="1"
+                                    Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star2Color}"
+                                    FontFamily="FontAwesomeSolid" FontSize="20"/>
+
+                            <Label  Grid.Column="2"
+                                    Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star3Color}"
+                                    FontFamily="FontAwesomeSolid" FontSize="20"/>
+
+                            <Label  Grid.Column="3"
+                                    Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star4Color}"
+                                    FontFamily="FontAwesomeSolid" FontSize="20"/>
+
+                            <Label  Grid.Column="4"
+                                    Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star5Color}"
+                                    FontFamily="FontAwesomeSolid" FontSize="20"/>
+
+                        </Grid>
+
+                    </HorizontalStackLayout>
+                    
+
+                    <Label Text="{x:Static icons:IconFontSolid.Heart}" TextColor="{Binding IsBusinessHearted}"
+                           FontFamily="FontAwesomeSolid" FontSize="Large"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           Grid.Row="0" Grid.RowSpan="2" Grid.Column="1"/>
+                    
+                </Grid>
+
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="FillAndExpand"
+                         VerticalOptions="Center"
+                         Margin="0,10,0,10"
+                         Grid.Row="4"/>
+
+                <Border BackgroundColor="ForestGreen" 
+                        HorizontalOptions="FillAndExpand"
+                        Grid.Row="5">
+
+                    <Grid RowDefinitions="auto, *"
+                          ColumnDefinitions="auto, *" ColumnSpacing="20"
+                          Padding="20,20,0,20">
+                        
+                        <Image Source="sconto_bianco.png" 
+                               Aspect="AspectFit" WidthRequest="70"
+                               Grid.Row="0" Grid.RowSpan="2"
+                               Grid.Column="0"/>
+
+                        <Label Text="Offerta Temporanea" TextColor="White" 
+                               HorizontalOptions="Start"
+                               FontSize="Medium" FontAttributes="Bold"
+                               Grid.Row="0" Grid.Column="1"/>
+                        
+                        <!--Text="{Binding Business.Sconto, StringFormat='Sconto del {0}% su colazioni, pranzi e aperitivi' }"-->
+                        <Label Text="Sconto del 10% su colazioni, pranzi e aperitivi" TextColor="White" 
+                               HorizontalOptions="Start"
+                               VerticalOptions="Start"
+                               FontSize="Small"
+                               Grid.Row="1" Grid.Column="1"/>
+
+                    </Grid>
+                    
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+
+                </Border>
+
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="FillAndExpand"
+                         VerticalOptions="Center"
+                         Margin="0,10,0,10"
+                         Grid.Row="6"/>
+
+                <Label  Text="Descrizione" TextColor="Black"
+                        FontSize="Large" FontAttributes="Bold"
+                        Grid.Row="7"/>
+
+                <Label  Text="{Binding Business.Descrizione}"
+                        TextColor="Black" FontSize="Medium"
+                        Grid.Row="8"/>
+
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="FillAndExpand"
+                         VerticalOptions="Center"
+                         Margin="0,10,0,10"
+                         Grid.Row="9"/>
+
+                <Grid ColumnDefinitions="auto,auto,auto,auto,auto,auto" ColumnSpacing="10"
+                      Grid.Row="10">
+
+                    <Label Text="{x:Static icons:IconFontSolid.Globe}" TextColor="#E65C00"
+                           FontFamily="FontAwesomeSolid" FontSize="25"
+                           Grid.Column="0">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ToggleUrlVisibilityCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+
+                    <Label Text="www.nomesitoweb@gmail.it" TextColor="Black"
+                           FontSize="Small" FontAttributes="Bold" 
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           IsVisible="{Binding IsUrlVisible}"
+                           Grid.Column="1"/>
+                    
+                    <Label Text="{x:Static icons:IconFontSolid.Phone}" TextColor="#E65C00" 
+                           FontFamily="FontAwesomeSolid" FontSize="25" 
+                           Grid.Column="2">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding TogglePhoneVisibilityCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+
+                    <Label Text="329.2598630"  TextColor="Black"
+                           FontSize="Small" FontAttributes="Bold" 
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           IsVisible="{Binding IsPhoneVisible}"
+                           Grid.Column="3" Margin="0,0,10,0"/>
+
+                    <Label Text="{x:Static icons:IconFontBrands.SquareInstagram}" TextColor="#E65C00"
+                           FontFamily="FontAwesomeBrands" FontSize="25" 
+                           Grid.Column="4" Margin="0,0,10,0" />
+
+                    <Label Text="{x:Static icons:IconFontBrands.SquareFacebook}" TextColor="#E65C00"
+                           FontFamily="FontAwesomeBrands" FontSize="25" 
+                           Grid.Column="5"/>
+
+                </Grid>
+                
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="FillAndExpand"
+                         VerticalOptions="Center"
+                         Margin="0,10,0,10"
+                         Grid.Row="11"/>
+
+                <Border BackgroundColor="#E65C00" 
+                        HorizontalOptions="FillAndExpand"
+                        Grid.Row="12">
+
+                    <Grid RowDefinitions="auto, *"
+                          ColumnDefinitions="auto, *" ColumnSpacing="20"
+                          Padding="20,20,0,20">
+
+                        <Image Source="sconto_bianco.png" 
+                               Aspect="AspectFit" WidthRequest="70"
+                               Grid.Row="0" Grid.RowSpan="2"
+                               Grid.Column="0"/>
+
+                        <Label Text="Offerta" TextColor="White" 
+                               HorizontalOptions="Start"
+                               FontSize="Medium" FontAttributes="Bold"
+                               Grid.Row="0" Grid.Column="1"/>
+
+                        <!--Text="{Binding Business.Sconto, StringFormat='Sconto del {0}% su colazioni, pranzi e aperitivi' }"-->
+                        <Label Text="Sconto del 10% su colazioni, pranzi e aperitivi" TextColor="White" 
+                               HorizontalOptions="Start"
+                               VerticalOptions="Start"
+                               FontSize="Small"
+                               Grid.Row="1" Grid.Column="1"/>
+
+                    </Grid>
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+
+                </Border>
+
+            </Grid>
+            
+        </ScrollView>
+        
+    </Grid>
+    
+</ContentPage>

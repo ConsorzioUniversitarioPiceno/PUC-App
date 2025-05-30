@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult" 
+             x:Class="PUC.MVVM.Views.Student.StudentMainMenu.StudentProfilePage"
+             Title="StudentProfilePage">
+
+    <Grid RowDefinitions="auto,*">
+
+        <Border BackgroundColor="#E65C00" 
+            VerticalOptions="Start"
+            Grid.Row="0">
+
+            <Grid ColumnDefinitions=" auto, *, auto"
+              ColumnSpacing="10"
+              Margin="20,10,20,10">
+
+                <Label Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
+                       FontFamily="FontAwesomeSolid"
+                       TextColor="White"
+                       FontSize="30"
+                       VerticalOptions="Center" Grid.Column="0">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBackCommand}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+                <Label Text="Eventi" TextColor="white"
+                       FontSize="Title" FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Margin="10" Grid.Column="1"/>
+
+                <Label Text="{ x:Static icons:IconFontRegular.Bell }"
+                       FontFamily="FontAwesomeRegular"
+                       TextColor="White"
+                       FontSize="25"
+                       VerticalOptions="Center" 
+                       Grid.Column="2">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToNotificheCommand}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+            </Grid>
+
+        </Border>
+
+        <ScrollView Margin="10,0,10,0" Grid.Row="1">
+
+            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto" RowSpacing="10" 
+                  Margin="20">
+
+                <Border Background="#E65C00"
+                        StrokeShape="Ellipse"
+                        HeightRequest="100"
+                        WidthRequest="100"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Margin="0,20,0,20"
+                        Grid.Row="0">
+
+                    <Label Text="{x:Static icons:IconFontRegular.User}" TextColor="White"
+                           FontSize="60" FontFamily="FontAwesomeRegular" 
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                </Border>
+
+                <Label  FontSize ="Title"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Margin="0,0,0,10" 
+                        Grid.Row="1">
+
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Ciao " TextColor="Black"/>
+                            <Span Text="{Binding Student.Nome}" TextColor="Black" FontAttributes="Bold" />
+                        </FormattedString>
+                    </Label.FormattedText>
+
+                </Label>
+
+                <Grid ColumnDefinitions="40*, 60*, auto" ColumnSpacing="10"
+                      Grid.Row="2">
+
+                    <Label Text="Età" TextColor="Black"
+                           FontSize="Medium" FontFamily="Bold"
+                           HorizontalOptions="Start" VerticalOptions="Center"
+                           Grid.Column="0"/>
+
+                    <Editor Text="{Binding Studente.Età}" TextColor="Grey"
+                           FontSize="Medium"
+                           HorizontalOptions="Start" VerticalOptions="Center"
+                           Grid.Column="1"/>
+
+                    <Border Background="#E65C00"
+                            StrokeShape="Ellipse"
+                            HeightRequest="40"
+                            WidthRequest="40"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            Grid.Column="2">
+
+                        <Label Text="{x:Static icons:IconFontSolid.Pencil}" TextColor="White"
+                               FontSize="Medium" FontFamily="FontAwesomeSolid" 
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                    </Border>
+
+                </Grid>
+
+                <BoxView HeightRequest="0.3"
+                         BackgroundColor="Black"
+                         Opacity="0.5"
+                         HorizontalOptions="FillAndExpand"
+                         VerticalOptions="Center"
+                         Grid.Row="3"/>
+
+                <Grid ColumnDefinitions="40*, 60*, auto" ColumnSpacing="0"
+                      Grid.Row="4">
+
+                    <Label Text="Indirizzo" TextColor="Black"
+                           FontSize="Medium" FontFamily="Bold"
+                           HorizontalOptions="Start" VerticalOptions="Center"
+                           Grid.Column="0"/>
+
+                    <Editor Text="{Binding Studente.Indirizzo}" TextColor="Grey"
+                           FontSize="Medium"
+                           HorizontalOptions="Start" VerticalOptions="Center"
+                           Grid.Column="1"/>
+
+                    <Border Background="#E65C00"
+                            StrokeShape="Ellipse"
+                            HeightRequest="40"
+                            WidthRequest="40"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            Grid.Column="2">
+
+                        <Label Text="{x:Static icons:IconFontSolid.Pencil}" TextColor="White"
+                               FontSize="Medium" FontFamily="FontAwesomeSolid" 
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                    </Border>
+
+                </Grid>
+
+                <BoxView HeightRequest="0.3"
+                         BackgroundColor="Black"
+                         Opacity="0.5"
+                         HorizontalOptions="FillAndExpand"
+                         VerticalOptions="Center"
+                         Grid.Row="5"/>
+
+                <Grid ColumnDefinitions="40*, 60*, auto" ColumnSpacing="0"
+                      Grid.Row="6">
+
+                    <Label Text="Mail" TextColor="Black"
+                           FontSize="Medium" FontFamily="Bold"
+                           HorizontalOptions="Start" VerticalOptions="Center"
+                           Grid.Column="0"/>
+
+                    <Editor Text="{Binding Studente.Mail}" TextColor="Grey"
+                           FontSize="Medium"
+                           HorizontalOptions="Start" VerticalOptions="Center"
+                           Grid.Column="1"/>
+
+                </Grid>
+
+                <BoxView HeightRequest="0.3"
+                         BackgroundColor="Black"
+                         Opacity="0.5"
+                         HorizontalOptions="FillAndExpand"
+                         VerticalOptions="Center"
+                         Grid.Row="7"/>
+
+                <Grid ColumnDefinitions="40*, 60*, auto" ColumnSpacing="0"
+                      Grid.Row="8">
+
+                    <Label Text="Telefono" TextColor="Black"
+                           FontSize="Medium" FontFamily="Bold"
+                           HorizontalOptions="Start" VerticalOptions="Center"
+                           Grid.Column="0"/>
+
+                    <Editor Text="{Binding Studente.Telefono}" TextColor="Grey"
+                           FontSize="Medium"
+                           HorizontalOptions="Start" VerticalOptions="Center"
+                           Grid.Column="1"/>
+
+                    <Border Background="#E65C00"
+                            StrokeShape="Ellipse"
+                            HeightRequest="40"
+                            WidthRequest="40"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            Grid.Column="2">
+
+                        <Label Text="{x:Static icons:IconFontSolid.Pencil}" TextColor="White"
+                               FontSize="Medium" FontFamily="FontAwesomeSolid" 
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                    </Border>
+
+                </Grid>
+
+                <BoxView HeightRequest="0.3"
+                         BackgroundColor="Black"
+                         Opacity="0.5"
+                         HorizontalOptions="FillAndExpand"
+                         VerticalOptions="Center"
+                         Grid.Row="9"/>
+
+                <Grid ColumnDefinitions="40*, 60*, auto" ColumnSpacing="0"
+                      Grid.Row="10">
+
+                    <Label Text="Università" TextColor="Black"
+                           FontSize="Medium" FontFamily="Bold"
+                           HorizontalOptions="Start" VerticalOptions="Center"
+                           Grid.Column="0"/>
+
+                    <Editor Text="{Binding Studente.Università}" TextColor="Grey"
+                           FontSize="Medium"
+                           HorizontalOptions="Start" VerticalOptions="Center"
+                           Grid.Column="1"/>
+
+                </Grid>
+
+                <BoxView HeightRequest="0.3"
+                         BackgroundColor="Black"
+                         Opacity="0.5"
+                         HorizontalOptions="FillAndExpand"
+                         VerticalOptions="Center"
+                         Grid.Row="11"/>
+
+                <Grid ColumnDefinitions="40*, 60*, auto" ColumnSpacing="0"
+                      Grid.Row="12">
+
+                    <Label Text="Corso di Laurea" TextColor="Black"
+                           FontSize="Medium" FontFamily="Bold"
+                           HorizontalOptions="Start" VerticalOptions="Center"
+                           Grid.Column="0"/>
+
+                    <Editor Text="{Binding Studente.CorsodiLaurea}" TextColor="Grey"
+                            FontSize="Medium"
+                            HorizontalOptions="Start" VerticalOptions="Center"
+                            Grid.Column="1"/>
+
+                </Grid>
+
+                <BoxView HeightRequest="0.3"
+                         BackgroundColor="Black"
+                         Opacity="0.5"
+                         HorizontalOptions="FillAndExpand"
+                         VerticalOptions="Center"
+                         Grid.Row="13"/>
+
+                <Grid RowDefinitions="auto, auto, auto, auto, auto, auto" RowSpacing="5"
+                      ColumnDefinitions="40*, 20*, 40*" 
+                      HorizontalOptions="Fill"
+                      Margin="0,40,0,10"
+                      Grid.Row="14">
+
+                    <Label Text="Seleziona la categoria di interesse per ricevere le notifiche." TextColor="Black"
+                           FontSize="Subtitle" FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"   
+                           Margin="0,0,0,10"
+                           Grid.Row="0"
+                           Grid.Column="0" Grid.ColumnSpan="3"/>
+
+                    <Label Text="Lorem ipsum dolor sit amet, consectetuer adipiscing elit, Lorem ipsum dolor sit amet, consectetu." TextColor="Grey"
+                           FontSize="Small"                        
+                           Grid.Row="1"
+                           Grid.Column="0" Grid.ColumnSpan="3"/>
+
+                    <Grid ColumnDefinitions="15*,85*" ColumnSpacing="10" 
+                          Grid.Row="2" 
+                          Grid.Column="0">
+                        
+                        <CheckBox IsChecked="{Binding ArgumentChecked}"
+                                  HorizontalOptions="Start"
+                                  Color="#E65C00"
+                                  VerticalOptions="Center"
+                                  Grid.Column="0"/>
+
+                        <Label Text="Argument" TextColor="Black"
+                               FontSize="Medium"
+                               VerticalOptions="Center"
+                               Grid.Column="1" />
+
+                    </Grid>
+
+                    <Grid ColumnDefinitions="15*,85*" ColumnSpacing="10" 
+                          Grid.Row="2" 
+                          Grid.Column="2">
+
+                        <CheckBox IsChecked="{Binding ArgumentChecked}"
+                                  HorizontalOptions="Start"
+                                  Color="#E65C00"
+                                  VerticalOptions="Center"
+                                  Grid.Column="0"/>
+
+                        <Label Text="Argument" TextColor="Black"
+                               FontSize="Medium"
+                               VerticalOptions="Center"
+                               Grid.Column="1" />
+
+                    </Grid>
+
+                    <Grid ColumnDefinitions="15*,85*" ColumnSpacing="10" 
+                          Grid.Row="3" 
+                          Grid.Column="0">
+
+                        <CheckBox IsChecked="{Binding ArgumentChecked}"
+                                  HorizontalOptions="Start"
+                                  Color="#E65C00"
+                                  VerticalOptions="Center"
+                                  Grid.Column="0"/>
+
+                        <Label Text="Argument" TextColor="Black"
+                               FontSize="Medium"
+                               VerticalOptions="Center"
+                               Grid.Column="1" />
+
+                    </Grid>
+
+                    <Grid ColumnDefinitions="15*,85*" ColumnSpacing="10" 
+                          Grid.Row="3" 
+                          Grid.Column="2">
+
+                        <CheckBox IsChecked="{Binding ArgumentChecked}"
+                                  HorizontalOptions="Start"
+                                  Color="#E65C00"
+                                  VerticalOptions="Center"
+                                  Grid.Column="0"/>
+
+                        <Label Text="Argument" TextColor="Black"
+                               FontSize="Medium"
+                               VerticalOptions="Center"
+                               Grid.Column="1" />
+
+                    </Grid>
+
+                    <Grid ColumnDefinitions="15*,85*" ColumnSpacing="10" 
+                          Grid.Row="4" 
+                          Grid.Column="0">
+
+                        <CheckBox IsChecked="{Binding ArgumentChecked}"
+                                  HorizontalOptions="Start"
+                                  Color="#E65C00"
+                                  VerticalOptions="Center"
+                                  Grid.Column="0"/>
+
+                        <Label Text="Argument" TextColor="Black"
+                               FontSize="Medium"
+                               VerticalOptions="Center"
+                               Grid.Column="1" />
+
+                    </Grid>
+
+                    <Grid ColumnDefinitions="15*,85*" ColumnSpacing="10" 
+                          Grid.Row="4" 
+                          Grid.Column="2">
+
+                        <CheckBox IsChecked="{Binding ArgumentChecked}"
+                                  HorizontalOptions="Start"
+                                  Color="#E65C00"
+                                  VerticalOptions="Center"
+                                  Grid.Column="0"/>
+
+                        <Label Text="Argument" TextColor="Black"
+                               FontSize="Medium"
+                               VerticalOptions="Center"
+                               Grid.Column="1" />
+
+                    </Grid>
+
+                    <Grid ColumnDefinitions="15*,85*" ColumnSpacing="10" 
+                          Grid.Row="5" 
+                          Grid.Column="0">
+
+                        <CheckBox IsChecked="{Binding ArgumentChecked}"
+                                  HorizontalOptions="Start"
+                                  Color="#E65C00"
+                                  VerticalOptions="Center"
+                                  Grid.Column="0"/>
+
+                        <Label Text="Argument" TextColor="Black"
+                               FontSize="Medium"
+                               VerticalOptions="Center"
+                               Grid.Column="1" />
+
+                    </Grid>
+
+                    <Grid ColumnDefinitions="15*,85*" ColumnSpacing="10" 
+                          Grid.Row="5" 
+                          Grid.Column="2">
+
+                        <CheckBox IsChecked="{Binding ArgumentChecked}"
+                                  HorizontalOptions="Start"
+                                  Color="#E65C00"
+                                  VerticalOptions="Center"
+                                  Grid.Column="0"/>
+
+                        <Label Text="Argument" TextColor="Black"
+                               FontSize="Medium"
+                               VerticalOptions="Center"
+                               Grid.Column="1" />
+
+                    </Grid>
+                    
+                </Grid>
+
+                <Button Command="{Binding }"
+                            IsVisible="{Binding }"
+                            Text="SALVA"
+                            FontSize="Medium"
+                            FontAttributes="Bold"
+                            BackgroundColor="#E65C00" 
+                            HorizontalOptions="Center"
+                            VerticalOptions="End"
+                            CornerRadius="50"
+                            WidthRequest="200"
+                            Margin="20"
+                            Grid.Row="15"/>
+
+            </Grid>
+
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

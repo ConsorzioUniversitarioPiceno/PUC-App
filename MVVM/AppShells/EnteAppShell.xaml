@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="PUC.MVVM.AppShells.EnteAppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:PUC.MVVM.Views.Ente.EnteMainMenu" 
+    xmlns:icons="clr-namespace:PUC.CustomResult" 
+    xmlns:local="clr-namespace:PUC.MVVM.AppShells"
+    Title="EnteAppShell"
+    Shell.NavBarIsVisible="False"
+    TabBarForegroundColor="#bbaa80"
+    TabBarUnselectedColor="DarkGray"
+    TabBarTitleColor="Black">
+
+    <TabBar>
+
+        <!-- Primo Tab: Home -->
+        <Tab Title="Home">
+            <Tab.Icon>
+                <FontImageSource Glyph="{ x:Static icons:IconFontSolid.House }" 
+                         FontFamily="FontAwesomeSolid" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate views:EnteHomePage }"/>
+        </Tab>
+
+        <!-- Secondo Tab: Eventi -->
+        <Tab Title="Eventi">
+            <Tab.Icon>
+                <FontImageSource Glyph="{ x:Static icons:IconFontSolid.CalendarDay }" FontFamily="FontAwesomeSolid" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate views:EnteEventiPage}" />
+        </Tab>
+
+        <!-- Terzo Tab: QR Code -->
+        <Tab Title="Qr Code">
+            <Tab.Icon>
+                <FontImageSource Glyph="{ x:Static icons:IconFontSolid.Qrcode }" FontFamily="FontAwesomeSolid"/>
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate views:EnteQRCodePage}" />
+        </Tab>
+
+        <!-- Quarto Tab: Maps -->
+        <Tab Title="Notifiche">
+            <Tab.Icon>
+                <FontImageSource Glyph="{ x:Static icons:IconFontSolid.Map }" FontFamily="FontAwesomeSolid" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate views:EnteNotifichePage}" />
+        </Tab>
+
+        <!-- Quinto Tab: Profilo -->
+        <Tab Title="Statistiche">
+            <Tab.Icon>
+                <FontImageSource Glyph="{ x:Static icons:IconFontSolid.User }" FontFamily="FontAwesomeSolid" />
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate views:EnteStatistichePage}" />
+        </Tab>
+
+    </TabBar>
+
+</Shell>
