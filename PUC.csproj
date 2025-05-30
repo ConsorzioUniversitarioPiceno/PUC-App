@@ -25,37 +25,7 @@
 		<Configurations>Debug;Release;Staging</Configurations>
 		<AndroidSigningKeyStore>AuthKeys\Android\myapp.keystore</AndroidSigningKeyStore>
 		<Platforms>AnyCPU</Platforms>
-		<!--<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
-		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>-->
 		
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(TargetFramework)'=='net9.0-ios'">
-	  <ProvisioningType>automatic</ProvisioningType>
-	  <CodesignKey>Apple Development: Created via API (W3768CFR4G)</CodesignKey>
-	  <CodesignProvision>VS: it.picenouniversitycard.puc Development</CodesignProvision>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net9.0-ios|AnyCPU'">
-	  <MtouchLink>SdkOnly</MtouchLink>
-	  <BuildIpa>True</BuildIpa>
-	  <IpaPackageName>PUC_IPA</IpaPackageName>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Staging|net9.0-android|AnyCPU'">
-	  <AndroidUseAapt2>True</AndroidUseAapt2>
-	  <AndroidCreatePackagePerAbi>False</AndroidCreatePackagePerAbi>
-	  <!--<AndroidPackageFormat>aab</AndroidPackageFormat>-->
-		<AndroidPackageFormat>apk</AndroidPackageFormat>
-	  <AndroidKeyStore>True</AndroidKeyStore>
-	  <AndroidSigningStorePass>PicenoUniversityCard_PWD</AndroidSigningStorePass>
-	  <AndroidSigningKeyAlias>myalias</AndroidSigningKeyAlias>
-	  <AndroidSigningKeyPass>PicenoUniversityCard_PWD</AndroidSigningKeyPass>
-	  <Optimize>True</Optimize>
-	  <RunAOTCompilation>True</RunAOTCompilation>
-	  <AndroidEnableProfiledAot>True</AndroidEnableProfiledAot>
-	  <PublishTrimmed>True</PublishTrimmed>
-	  <IpaPackageName>PUC_IPA</IpaPackageName>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net9.0-android|AnyCPU'">
@@ -66,23 +36,58 @@
 	  <IpaPackageName>PUC_IPA</IpaPackageName>
 	</PropertyGroup>
 
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Staging|net9.0-android|AnyCPU'">
+	  <AndroidUseAapt2>True</AndroidUseAapt2>
+	  <AndroidCreatePackagePerAbi>False</AndroidCreatePackagePerAbi>
+	  <AndroidPackageFormat>aab</AndroidPackageFormat>
+	  <!--<AndroidPackageFormat>apk</AndroidPackageFormat>-->
+	  <AndroidKeyStore>True</AndroidKeyStore>
+	  <AndroidSigningStorePass>PicenoUniversityCard_PWD</AndroidSigningStorePass>
+	  <AndroidSigningKeyAlias>myalias</AndroidSigningKeyAlias>
+	  <AndroidSigningKeyPass>PicenoUniversityCard_PWD</AndroidSigningKeyPass>
+	  <Optimize>True</Optimize>
+	  <RunAOTCompilation>True</RunAOTCompilation>
+	  <AndroidEnableProfiledAot>True</AndroidEnableProfiledAot>
+	  <PublishTrimmed>True</PublishTrimmed>
+	  <MonoSymbolArchive>true</MonoSymbolArchive>
+	</PropertyGroup>
+
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net9.0-android|AnyCPU'">
 	  <AndroidKeyStore>True</AndroidKeyStore>
 	  <AndroidSigningStorePass>PicenoUniversityCard_PWD</AndroidSigningStorePass>
 	  <AndroidSigningKeyAlias>myalias</AndroidSigningKeyAlias>
 	  <AndroidSigningKeyPass>PicenoUniversityCard_PWD</AndroidSigningKeyPass>
-	  <IpaPackageName>PUC_IPA</IpaPackageName>
+	  <MonoSymbolArchive>true</MonoSymbolArchive>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(TargetFramework)'=='net9.0-ios'">
+		<ProvisioningType>manual</ProvisioningType>
+		<CodesignKey>Apple Distribution: Consorzio Universitario Piceno (4SX7A48VTL)</CodesignKey>
+		<CodesignProvision>PUC_ProvProf_02</CodesignProvision>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net9.0-ios|AnyCPU'">
+		<MtouchLink>SdkOnly</MtouchLink>
+		<BuildIpa>True</BuildIpa>
+		<IpaPackageName>PUC_IPA</IpaPackageName>
+		<EnableSGenConc>True</EnableSGenConc>
+		<CodesignEntitlements>Platforms\iOS\Entitlements.plist</CodesignEntitlements>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Staging|net9.0-ios|AnyCPU'">
 	  <Optimize>True</Optimize>
 	  <BuildIpa>True</BuildIpa>
 	  <IpaPackageName>PUC_IPA</IpaPackageName>
+	  <MtouchUseLlvm>True</MtouchUseLlvm>
+	  <EnableSGenConc>True</EnableSGenConc>
+	  <CodesignEntitlements>Platforms\iOS\Entitlements.plist</CodesignEntitlements>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net9.0-ios|AnyCPU'">
 	  <BuildIpa>True</BuildIpa>
 	  <IpaPackageName>PUC_IPA</IpaPackageName>
+	  <EnableSGenConc>True</EnableSGenConc>
+	  <CodesignEntitlements>Platforms\iOS\Entitlements.plist</CodesignEntitlements>
 	</PropertyGroup>
 
 	<ItemGroup>
