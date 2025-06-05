@@ -50,7 +50,7 @@
                         <FormattedString>
                             <Span Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="White" FontFamily="FontAwesomeSolid"/>
                             <Span Text="{Binding Seller.SelectedAttività.Città, StringFormat= ' {0}'}" TextColor="#E96C21" FontAttributes="Bold" />
-                            <Span Text=" &#10;    " TextColor="White" />
+                            <Span Text=" &#10;   " TextColor="White" />
                             <Span Text="{Binding Seller.SelectedAttività.NomeInsegna}" TextColor="White" />
                         </FormattedString>
                     </Label.FormattedText>
@@ -114,9 +114,9 @@
 
             </Image>
 
-            <Image Source="invia_notifica_esercente_grigia.png"
-                   IsEnabled="False"
-                   Grid.Row="0" Grid.Column="1">
+            <Image Source="invia_notifica_esercente.png"
+                   IsVisible="False"
+                   Grid.Row="1" Grid.Column="0">
 
                 <Image.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:SellerMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="SellerNotifiche" />
@@ -125,7 +125,7 @@
             </Image>
 
             <Image Source="gestione_attivita_esercente.png"
-                   Grid.Row="1" Grid.Column="0">
+                   Grid.Row="0" Grid.Column="1">
 
                 <Image.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding GoTo_GestioneAttività_Command}" />
@@ -133,8 +133,8 @@
 
             </Image>
 
-            <Image Source="visualizza_statistiche_esercente_grigia.png"
-                   IsEnabled="False"
+            <Image Source="visualizza_statistiche_esercente.png"
+                   IsVisible="False"
                    Grid.Row="1" Grid.Column="1">
 
                 <Image.GestureRecognizers>
