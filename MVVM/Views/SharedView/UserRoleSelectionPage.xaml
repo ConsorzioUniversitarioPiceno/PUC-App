@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SharedViewModels"
              x:DataType="viewmodels:LoginVM"
              x:Class="PUC.MVVM.Views.SharedView.UserRoleSelectionPage"
@@ -10,18 +11,38 @@
 
     <VerticalStackLayout>
 
-        <Label  Text="REGISTRAZIONE" TextColor="Black"
-                FontSize="Large" FontAttributes="Bold"
-                HorizontalOptions="Center" VerticalOptions="Center"
-                Margin="40"
-                Grid.Row="0"/>
+        <Grid Grid.Row="0"
+              ColumnDefinitions="15*, 70*, 15*">
+
+            <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
+                        FontFamily="FontAwesomeSolid"
+                        TextColor="Black"
+                        FontSize="30"
+                        VerticalOptions="Center" 
+                        Grid.Column="0">
+
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GoBack_Command}"/>
+                </Label.GestureRecognizers>
+
+            </Label>
+
+            <Label  Text="REGISTRAZIONE" TextColor="Black"
+                    FontSize="Large" FontAttributes="Bold"
+                    HorizontalOptions="Center" VerticalOptions="Center"
+                    Margin="40"
+                    Grid.Row="1"/>
+            
+        </Grid>
+        
 
         <Grid RowDefinitions="33*, 33*, 33*" RowSpacing="30"
               Margin="30,0,30,0">
 
             <Grid Grid.Row="0">
 
-                <Image  Source="sei_uno_studente.png"/>
+                <Image  Source="sei_uno_studente.png" 
+                        IsVisible="False"/>
 
                 <Grid.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding Sono_Uno_StudenteCommand}" />
@@ -42,7 +63,7 @@
                   IsEnabled="False">
 
                 <Image  Source="sei_un_ente.png" 
-                        Opacity="0.3"/>
+                        IsVisible="False"/>
 
                 <Grid.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding Sono_Un_EnteCommand}" />

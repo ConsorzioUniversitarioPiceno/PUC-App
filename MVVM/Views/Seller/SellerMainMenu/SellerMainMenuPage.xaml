@@ -87,7 +87,8 @@
                     Padding="0"
                     HorizontalOptions="Center"
                     VerticalOptions="Center"
-                    Margin="0,-40,0,0">
+                    Margin="0,-40,0,0"
+                    IsVisible="False">
 
                 <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
 
@@ -129,7 +130,8 @@
                     Stroke="Transparent"
                     Padding="0"
                     HorizontalOptions="Center"
-                    VerticalOptions="Center">
+                    VerticalOptions="Center"
+                    IsVisible="False">
 
                 <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
 
@@ -157,9 +159,9 @@
                     IsEnabled="False"
                     BackgroundColor="Transparent"
                     Stroke="Transparent"
-                    Padding="0"
                     HorizontalOptions="Center"
-                    VerticalOptions="Center">
+                    VerticalOptions="Center"
+                    IsVisible="False">
 
                 <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
 
