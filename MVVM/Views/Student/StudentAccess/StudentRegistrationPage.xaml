@@ -1,54 +1,46 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.StudentViewModels"
+             x:DataType="viewmodels:StudentSignUpVM"
              x:Class="PUC.MVVM.Views.Student.StudentAccess.StudentRegistrationPage"
              Title="StudentRegistrationPage"
-             BackgroundColor="#F9F9F9">
+             BackgroundColor="#F9F9F9"
+             NavigationPage.HasNavigationBar="False">
 
     <ScrollView>
 
-        <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto" RowSpacing="20"
-              Margin="40,40,40,300">
+        <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto" RowSpacing="15"
+              Margin="20">
 
             <Grid Grid.Row="0"
-                  RowDefinitions="auto, auto, auto, auto" RowSpacing="20">
-
-                <Label Text="REGISTRAZIONE STUDENTE" TextColor="Black"
-                       FontSize="Medium" FontAttributes="Bold"
-                       HorizontalOptions="Center" VerticalOptions="Center"
-                       Margin="0,0,0,10"
-                       Grid.Row="0"/>
+                  RowDefinitions="auto, auto" RowSpacing="20">
 
                 <Image Source="logo_studente.png"  
-                       Aspect="AspectFit" WidthRequest="80"
-                       Grid.Row="1"/>
-
+                       Aspect="AspectFit" WidthRequest="100"
+                       Grid.Row="0"/>
 
                 <Label Text="Crea Account Studente" TextColor="Black"
                        FontSize="Title" FontAttributes="Bold"
                        HorizontalOptions="Center" VerticalOptions="Center"
-                       Grid.Row="2"/>
-
-                <Label Text="Inserisci qui i tuoi dati per creare un account. prova prova prova prova prova" TextColor="Black"
-                       FontSize="Small"
-                       HorizontalOptions="Center" HorizontalTextAlignment="Center"
-                       VerticalOptions="Center"
-                       Grid.Row="3"/>
-                
+                       Grid.Row="1"/>
             </Grid>
 
-            <Grid RowDefinitions="auto, *" RowSpacing="10"
+            <Grid RowDefinitions="auto, *" RowSpacing="5"
                   Grid.Row="1">
 
                 <Label Text="Nome" TextColor="Black"
-                       FontSize="Medium" FontAttributes="Bold"
+                       FontSize="Small" FontAttributes="Bold"
+                       HorizontalOptions="Start" VerticalOptions="Center"
+                       Margin="5,0,0,0"
                        Grid.Row="0"/>
 
                 <Border Stroke="Black"
                         Grid.Row="1">
 
                     <Entry Text="{Binding Studente.Nome}" 
-                           FontSize="Medium" FontAttributes="Bold" 
+                           FontSize="Small" FontAttributes="Bold" 
                            Margin="20,0,20,0"/>
 
                     <Border.StrokeShape>
@@ -58,17 +50,21 @@
 
             </Grid>
 
-            <Grid RowDefinitions="auto, *" RowSpacing="10"
+            <Grid RowDefinitions="auto, *" RowSpacing="5"
                   Grid.Row="2">
 
                 <Label Text="Cognome" TextColor="Black" 
-                       FontSize="Medium" FontAttributes="Bold"
+                       FontSize="Small" FontAttributes="Bold"
+                       HorizontalOptions="Start" VerticalOptions="Center"
+                       Margin="5,0,0,0"
                        Grid.Row="0"/>
 
                 <Border Stroke="Black"
                         Grid.Row="1">
 
-                    <Entry Text="{Binding Studente.Cognome}" FontSize="Medium" FontAttributes="Bold" Margin="20,0,20,0"/>
+                    <Entry Text="{Binding Studente.Cognome}" TextColor="Black"
+                           FontSize="Medium" FontAttributes="Bold" 
+                           Margin="20,0,20,0"/>
 
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="10" />
@@ -81,24 +77,20 @@
                   Grid.Row="3">
 
                 <Label Text="Università" TextColor="Black" 
-                       FontSize="Medium" FontAttributes="Bold"
+                       FontSize="Small" FontAttributes="Bold"
                        Grid.Row="0"/>
 
                 <Border Stroke="Black"
                         Grid.Row="1">
 
-                    <Picker FontSize="Medium" FontAttributes="Bold" Margin="20,0,20,0"
-                            SelectedItem="{Binding SelectedUni}"
-                            ItemDisplayBinding="{Binding Università.Nome}"
-                            ItemsSource="{Binding UniList}">
-                        <Picker.Items>
-                            <x:String>UNIVPM</x:String>
-                            <x:String>UNICAM</x:String>
-                        </Picker.Items>
-                    </Picker>
+                    <Picker Title="Seleziona un'Ateneo" TitleColor="Black" TextColor="Black"
+                            FontSize="Small" FontAttributes="Bold" 
+                            HorizontalOptions="Fill" HorizontalTextAlignment="Center" VerticalOptions="Center"
+                            SelectedItem="{Binding Studente.Università}"
+                            ItemsSource="{Binding Studente.UniList}"
+                            SelectedIndexChanged="Picker_SelectedIndexChanged"/>
 
-
-                        <Border.StrokeShape>
+                    <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
                 </Border>
@@ -109,13 +101,17 @@
                   Grid.Row="4">
 
                 <Label Text="Email Università" TextColor="Black" 
-                       FontSize="Medium" FontAttributes="Bold"
+                       FontSize="Small" FontAttributes="Bold"
                        Grid.Row="0"/>
 
                 <Border Stroke="Black"
                         Grid.Row="1">
 
-                    <Entry Text="{Binding Studente.EmailUniversità}" FontSize="Medium" FontAttributes="Bold" Margin="20,0,20,0"/>
+                    <Entry Text="{Binding Studente.Email}" TextColor="Black"
+                           FontSize="Small" FontAttributes="Bold" 
+                           Placeholder="{Binding UniDomini}" PlaceholderColor="#AAAAAA"
+                           IsEnabled="{Binding IsUniChoosed}"
+                           Margin="20,0,20,0"/>
 
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="10" />
@@ -124,52 +120,129 @@
 
             </Grid>
 
-            <Grid RowDefinitions="auto, *" RowSpacing="10"
-                  Grid.Row="5">
+            <Grid Grid.Row="5"
+                  RowDefinitions="auto, auto, auto"
+                  RowSpacing="5"
+                  VerticalOptions="Start">
 
-                <Label Text="Password" TextColor="Black" 
-                       FontSize="Medium" FontAttributes="Bold"
-                       Grid.Row="0"/>
+                <Label  Text="Password" TextColor="Black"
+                        FontSize="Small" FontAttributes="Bold"
+                        HorizontalOptions="Start" VerticalOptions="Center"
+                        Margin="5,0,0,0"
+                        Grid.Row="0"/>
 
                 <Border Stroke="Black"
+                        VerticalOptions="Start"
+                        Margin="0,0,0,10"
                         Grid.Row="1">
-
-                    <Entry Text="{Binding Studente.Password}" FontSize="Medium" FontAttributes="Bold" Margin="20,0,20,0"/>
 
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="10" />
                     </Border.StrokeShape>
+
+                    <Grid ColumnDefinitions="*, auto">
+
+                        <Entry  Text="{Binding Pwd1}" TextColor="Black"
+                                IsPassword="{Binding IsPwd1Hidden}" 
+                                Placeholder="Inserisci password"
+                                FontSize="Small"
+                                HorizontalOptions="Fill"
+                                VerticalOptions="Center"
+                                Margin="20,0,20,0"
+                                Grid.Column="0"/>
+
+                        <Label  Text="{ x:Static icons:IconFontRegular.EyeSlash }"
+                                IsVisible="{Binding PwdEyeSlash1}"
+                                FontFamily="FontAwesomeRegular"
+                                TextColor="Black"
+                                FontSize="15"
+                                HorizontalOptions="Start" VerticalOptions="Center"
+                                Margin="0,0,20,0"
+                                Grid.Column="1">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ShowPwd1Command}"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                        <Label  Text="{ x:Static icons:IconFontRegular.Eye }"
+                                IsVisible="{Binding PwdEye1}"
+                                FontFamily="FontAwesomeRegular"
+                                TextColor="Black"
+                                FontSize="15"
+                                HorizontalOptions="Start" VerticalOptions="Center"
+                                Margin="0,0,20,0"
+                                Grid.Column="1">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ShowPwd1Command}"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                    </Grid>
+
                 </Border>
 
-            </Grid>
-
-            <Grid RowDefinitions="auto, *" RowSpacing="10"
-                  Grid.Row="6">
-
-                <Label Text="Ripeti Password" TextColor="Black" 
-                       FontSize="Medium" FontAttributes="Bold"
-                       Grid.Row="0"/>
-
                 <Border Stroke="Black"
-                        Grid.Row="1">
-
-                    <Entry Text="{Binding Studente.RPassword}" FontSize="Medium" FontAttributes="Bold" Margin="20,0,20,0"/>
+                        VerticalOptions="Start"
+                        Grid.Row="2">
 
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="10" />
                     </Border.StrokeShape>
+
+                    <Grid ColumnDefinitions="*, auto">
+
+                        <Entry  Text="{Binding Pwd2}" TextColor="Black"
+                                IsPassword="{Binding IsPwd2Hidden}"
+                                Placeholder="Conferma password"
+                                FontSize="Small"
+                                HorizontalOptions="Fill"
+                                VerticalOptions="Center"
+                                Margin="20,0,20,0"
+                                Grid.Column="0"/>
+
+                        <Label Text="{ x:Static icons:IconFontRegular.EyeSlash }" TextColor="Black"
+                                   IsVisible="{Binding PwdEyeSlash2}"
+                                   FontFamily="FontAwesomeRegular"
+                                   FontSize="15"
+                                   HorizontalOptions="Start" VerticalOptions="Center"
+                                   Margin="0,0,20,0"
+                                   Grid.Column="1">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ShowPwd2Command}"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                        <Label  Text="{ x:Static icons:IconFontRegular.Eye }" TextColor="Black"
+                                IsVisible="{Binding PwdEye2}"
+                                FontFamily="FontAwesomeRegular"
+                                FontSize="15"
+                                HorizontalOptions="Start" VerticalOptions="Center"
+                                Margin="0,0,20,0"
+                                Grid.Column="1">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ShowPwd2Command}"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                    </Grid>
+
+
                 </Border>
 
             </Grid>
 
 
-            <Button Command="{Binding StudentLoginCommand}"
-                    Text="CREA NUOVO ACCOUNT" TextColor="White"
-                    FontSize="Medium" FontAttributes="Bold"
+            <Button Command="{Binding GoToRegolamento_Command}"
+                    Text="Conferma Dati" TextColor="White"
+                    FontSize="Small" FontAttributes="Bold"
                     Background="#E65C00" 
-                    HorizontalOptions="Fill" VerticalOptions="Center"
-                    CornerRadius="50"
-                    Margin="20,40,20,0" Padding="15"
+                    HorizontalOptions="Center" VerticalOptions="Center"
+                    CornerRadius="20" WidthRequest="250" 
+                    Margin="20" 
                     Grid.Row="7"/>
 
         </Grid>

@@ -11,23 +11,19 @@
 
     <ScrollView>
 
-        <Grid RowDefinitions="auto, *"
-          RowSpacing="15"
-          Margin="20,20,20,20">
+        <Grid RowDefinitions="auto, *" RowSpacing="15"
+              Margin="20">
 
             <Grid Grid.Row="0"
                   RowDefinitions=" auto, auto, auto, auto" RowSpacing="20">
 
                 <Image Source="logo_esercente.png"
                        Aspect="AspectFit" WidthRequest="100"
-                       HorizontalOptions="Center" VerticalOptions="Start"
                        Grid.Row="0"/>
 
                 <Label Text="Crea Account Esercente" TextColor="#001f3d"
-                       FontSize="Medium"
-                       FontAttributes="Bold"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Start"
+                       FontSize="Medium" FontAttributes="Bold"
+                       HorizontalOptions="Center" VerticalOptions="Center"
                        Grid.Row="1"/>
 
                 <Grid IsVisible="{Binding IsSearchPIVAVisible}" 
@@ -87,15 +83,12 @@
                   Grid.Row="1">
 
                 <Grid Grid.Row="0"
-                      RowDefinitions="auto, *"
-                      RowSpacing="5"
+                      RowDefinitions="auto, *" RowSpacing="5"
                       VerticalOptions="Start">
 
                     <Label Text="Username (Email PEC)" TextColor="#001f3d"
-                           FontSize="Small"
-                           FontAttributes="Bold"
-                           HorizontalOptions="Start"
-                           VerticalOptions="Center"
+                           FontSize="Small" FontAttributes="Bold"
+                           HorizontalOptions="Start" VerticalOptions="Center"
                            Margin="5,0,0,0"
                            Grid.Row="0"/>
 
@@ -123,15 +116,12 @@
                       VerticalOptions="Start">
 
                     <Label Text="Password" TextColor="#001f3d"
-                           FontSize="Small"
-                           FontAttributes="Bold"
-                           HorizontalOptions="Start"
-                           VerticalOptions="Center"
+                           FontSize="Small" FontAttributes="Bold"
+                           HorizontalOptions="Start" VerticalOptions="Center"
                            Margin="5,0,0,0"
                            Grid.Row="0"/>
 
-                    <Border HeightRequest="60"
-                            Stroke="Black"
+                    <Border Stroke="Black"
                             VerticalOptions="Start"
                             Margin="0,0,0,10"
                             Grid.Row="1">
@@ -183,8 +173,7 @@
 
                     </Border>
 
-                    <Border HeightRequest="60"
-                            Stroke="#001f3d"
+                    <Border Stroke="#001f3d"
                             VerticalOptions="Start"
                             Grid.Row="2">
 
@@ -490,8 +479,7 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Picker Title="Scegli una categoria" TitleColor="#001f3d"
-                                TextColor="#001f3d"
+                        <Picker Title="Scegli una categoria" TitleColor="#001f3d" TextColor="#001f3d"
                                 FontSize="Small" FontAttributes="Bold"
                                 HorizontalOptions="Fill" HorizontalTextAlignment="Center" VerticalOptions="Center"
                                 BackgroundColor="Transparent" 
@@ -547,11 +535,8 @@
                         FontAttributes="Bold"
                         FontSize="Small"
                         BackgroundColor="#001f3d"
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center"
-                        CornerRadius="20"
-                        WidthRequest="300"
-                        HeightRequest="60"
+                        HorizontalOptions="Center" VerticalOptions="Center"
+                        CornerRadius="20" WidthRequest="250"
                         Margin="20"/>
 
             </Grid>

@@ -465,15 +465,27 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     return objRisposta;
                 }
 
-                if (string.IsNullOrWhiteSpace(Seller.NewAttività.Indirizzo))
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci l'indirizzo l'Attività");
-                    return objRisposta;
-                }
-
                 if (string.IsNullOrWhiteSpace(Seller.NewAttività.Città))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci la città in cui è situata l'Attività");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.NewAttività.Cap))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci il Cap della città in cui è situata l'Attività");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.NewAttività.Provincia))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci il Cap della città in cui è situata l'Attività");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.NewAttività.Indirizzo))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci l'indirizzo l'Attività");
                     return objRisposta;
                 }
 

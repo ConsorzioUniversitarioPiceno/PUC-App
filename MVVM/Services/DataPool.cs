@@ -26,9 +26,6 @@ namespace PUC.MVVM.Services
         [ObservableProperty]
         private Uri _endpoint;
 
-        //[ObservableProperty]
-        //private SettingsM _settings;
-
         [ObservableProperty]
         private UtenteM _utente;
 
@@ -143,51 +140,66 @@ namespace PUC.MVVM.Services
             Ente = new EnteM();
             Studente = new StudenteM();
         }
-        //public async Task GetSettings()
-        //{
-        //    Risposta objRisposta = new Risposta();
 
-        //    try
-        //    {
-        //        string url = $"{Constants.BaseUrl}/api/settings";
+        public async Task<Risposta> GetUrlRegolamento(string tipoAccount)
+        {
+            Risposta objRisposta = new Risposta();
 
-        //        using (HttpClient client = new HttpClient())
-        //        {
-        //            HttpResponseMessage response = await client.GetAsync(url);
-        //            objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+            try
+            {
+                string url = $"{Constants.BaseUrl}/api/esercenti/regolamento/esercente?{tipoAccount}";
 
-        //            if (objRisposta.Esito)
-        //            {
-        //                // Deserializza direttamente l'array JSON
-        //                var settingsArray = JsonConvert.DeserializeObject<List<Dictionary<string, object>>>(objRisposta.Text);
+                using (HttpClient client = new HttpClient())
+                {
+                    HttpResponseMessage response = await client.GetAsync(url);
+                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
 
-        //                foreach (var item in settingsArray)
-        //                {
-        //                    switch (item["chiave"].ToString())
-        //                    {
-        //                        case "ES_NUM_DAY_PEC_CONFIRM":
-        //                            Settings.NumDayPecConfirm = int.Parse(item["valore"].ToString());
-        //                            break;
-        //                        case "DURATA_OFFERTE":
-        //                            Settings.DefaultDurationOfferte = int.Parse(item["valore"].ToString()); ;
-        //                            break;
-        //                        case "MAX_DURATA_OFFERTA":
-        //                            Settings.MaxDurationOfferte = int.Parse(item["valore"].ToString());
-        //                            break;
-        //                        case "MAX_ANTICIPAZIONE_OFFERTA":
-        //                            Settings.MaxAdvanceOfferte = int.Parse(item["valore"].ToString());
-        //                            break;
-        //                    }
-        //                }
-        //            }
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        objRisposta.Esito = false;
-        //        objRisposta.Errore = new Errore("GetSettings", "1.0", ex.Message);
-        //    }
-        //}
+                    if (objRisposta.Esito)
+                    {
+                        Seller.Regolamento = JsonConvert.DeserializeObject<RegolamentoM>(objRisposta.Text);
+                    }
+
+                    return objRisposta;
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("GetRegolamento", "1.0", ex.Message);
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> GetUrlInformativa(string tipoAccount)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                string url = $"{Constants.BaseUrl}/api/esercenti/informativa/esercente?{tipoAccount}";
+
+                using (HttpClient client = new HttpClient())
+                {
+                    HttpResponseMessage response = await client.GetAsync(url);
+                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                    if (objRisposta.Esito)
+                    {
+                        Seller.Informativa = JsonConvert.DeserializeObject<InformativaM>(objRisposta.Text);
+                    }
+
+                    return objRisposta;
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("GetRegolamento", "1.0", ex.Message);
+
+                return objRisposta;
+            }
+        }
 
         public async Task<Risposta> Login(UtenteM utente)
         {
@@ -604,66 +616,6 @@ namespace PUC.MVVM.Services
             }
 
             return objRisposta;
-        }
-
-        public async Task<Risposta> GetUrlRegolamento(string tipoAccount)
-        {
-            Risposta objRisposta = new Risposta();
-
-            try
-            {
-                string url = $"{Constants.BaseUrl}/api/esercenti/regolamento/esercente?{tipoAccount}";
-
-                using (HttpClient client = new HttpClient())
-                {
-                    HttpResponseMessage response = await client.GetAsync(url);
-                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
-
-                    if (objRisposta.Esito)
-                    {
-                        Seller.Regolamento = JsonConvert.DeserializeObject<RegolamentoM>(objRisposta.Text);
-                    }
-
-                    return objRisposta;
-                }
-            }
-            catch (Exception ex)
-            {
-                objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("GetRegolamento", "1.0", ex.Message);
-
-                return objRisposta;
-            }
-        }
-
-        public async Task<Risposta> GetUrlInformativa(string tipoAccount)
-        {
-            Risposta objRisposta = new Risposta();
-
-            try
-            {
-                string url = $"{Constants.BaseUrl}/api/esercenti/informativa/esercente?{tipoAccount}";
-
-                using (HttpClient client = new HttpClient())
-                {
-                    HttpResponseMessage response = await client.GetAsync(url);
-                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
-
-                    if (objRisposta.Esito)
-                    {
-                        Seller.Informativa = JsonConvert.DeserializeObject<InformativaM>(objRisposta.Text);
-                    }
-
-                    return objRisposta;
-                }
-            }
-            catch (Exception ex)
-            {
-                objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("GetRegolamento", "1.0", ex.Message);
-
-                return objRisposta;
-            }
         }
 
         public async Task<Risposta> RegistraEsercente()
@@ -1214,6 +1166,7 @@ namespace PUC.MVVM.Services
                         email = string.IsNullOrEmpty(Seller.NewAttività.Email) ? string.Empty : Seller.NewAttività.Email,
                         instagram = string.IsNullOrEmpty(Seller.NewAttività.Instagram) ? string.Empty : Seller.NewAttività.Instagram,
                         citta = Seller.NewAttività.Città,
+                        cap = Seller.NewAttività.Cap,
                         indirizzo = Seller.NewAttività.Indirizzo,
                         logo = Seller.NewAttività.Logo != null ? new
                         {

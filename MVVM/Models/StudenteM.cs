@@ -2,6 +2,7 @@
 using PUC.CustomResult;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,7 +13,7 @@ namespace PUC.MVVM.Models
     {
 
         [ObservableProperty]
-        private Guid _idStudente;
+        private string _idStudente;
 
         [ObservableProperty]
         private string? _nome;
@@ -39,30 +40,26 @@ namespace PUC.MVVM.Models
         private string? _telefono;
 
         [ObservableProperty]
-        private string? _corsoDiLaurea;
-
-        [ObservableProperty]
         private string? _pathQRCode;
 
         [ObservableProperty]
-        private List<string>? _categorieDiInteresse;
+        private ObservableCollection<string>? _uniList;
 
         [ObservableProperty]
-        private List<NotificaM>? _notificheList;
+        private ObservableCollection<string>? _uniDominiList;
 
         [ObservableProperty]
-        private List<SellerM>? _likedSeller;
+        private ObservableCollection<string>? _categorieDiInteresse;
 
         [ObservableProperty]
-        private List<EventoM>? _bookedEvents;
+        private ObservableCollection<NotificaM>? _notificheList;
 
-    }
+        [ObservableProperty]
+        private ObservableCollection<SellerM>? _likedSeller;
 
-    public class StudenteApiResult
-    {
-        public bool Esito { get; set; }
-        public StudenteM RisultatoStudente { get; set; }
-        public Errore Errore { get; set; }
+        [ObservableProperty]
+        private ObservableCollection<EventoM>? _bookedEvents;
+
     }
 
 }

@@ -49,7 +49,7 @@
         <ScrollView Grid.Row="1"
                     Margin="20,0,20,0">
 
-            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto" RowSpacing="15">
+            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto" RowSpacing="15">
 
                 <Grid   Grid.Row="0"
                         RowDefinitions="*,*"
@@ -100,30 +100,6 @@
                 <Grid Grid.Row="2"
                       RowDefinitions="auto,auto">
 
-                    <Label Text="Indirizzo" TextColor="#1A2A48" 
-                           FontSize="Small"  FontAttributes="Bold"
-                           Grid.Row="0"/>
-
-                    <Border BackgroundColor="White"
-            		        Stroke="Black"
-                            Margin="0,5,0,0"
-                            Grid.Row="1">
-
-                        <Entry Text="{Binding Seller.NewAttività.Indirizzo, Mode=TwoWay}" TextColor="#1A2A48"
-                               Placeholder="Indirizzo del punto vendita" PlaceholderColor="#AAAAAA" Keyboard="Text"
-                               FontSize="Small" Margin="10,0,0,0" />
-
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="10" />
-                        </Border.StrokeShape>
-
-                    </Border>
-
-                </Grid>
-
-                <Grid Grid.Row="3"
-                      RowDefinitions="auto,auto">
-
                     <Label Text="Città" TextColor="#1A2A48" 
                            FontSize="Small" FontAttributes="Bold"
                            Grid.Row="0"/>
@@ -136,6 +112,30 @@
                         <Entry Text="{Binding Seller.NewAttività.Città, Mode=TwoWay}" TextColor="#1A2A48"
                                Placeholder="Città del punto vendita" PlaceholderColor="#AAAAAA" Keyboard="Text"
                                FontSize="Small" Margin="10,0,0,0"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </Grid>
+
+                <Grid Grid.Row="3"
+                      RowDefinitions="auto,auto">
+
+                    <Label Text="Cap" TextColor="#1A2A48" 
+                           FontSize="Small"  FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border BackgroundColor="White"
+            		        Stroke="Black"
+                            Margin="0,5,0,0"
+                            Grid.Row="1">
+
+                        <Entry Text="{Binding Seller.NewAttività.Cap, Mode=TwoWay}" TextColor="#1A2A48"
+                               Placeholder="Cap della città del punto vendita" PlaceholderColor="#AAAAAA" Keyboard="Text"
+                               FontSize="Small" Margin="10,0,0,0" />
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
@@ -171,6 +171,30 @@
                 <Grid Grid.Row="5"
                       RowDefinitions="auto,auto">
 
+                    <Label Text="Indirizzo" TextColor="#1A2A48" 
+                           FontSize="Small"  FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border BackgroundColor="White"
+            		        Stroke="Black"
+                            Margin="0,5,0,0"
+                            Grid.Row="1">
+
+                        <Entry Text="{Binding Seller.NewAttività.Indirizzo, Mode=TwoWay}" TextColor="#1A2A48"
+                               Placeholder="Indirizzo del punto vendita" PlaceholderColor="#AAAAAA" Keyboard="Text"
+                               FontSize="Small" Margin="10,0,0,0" />
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </Grid>
+
+                <Grid Grid.Row="6"
+                      RowDefinitions="auto,auto">
+
                     <Label Text="Descrizione" TextColor="#1A2A48" 
                            FontSize="Small" FontAttributes="Bold"
                            Grid.Row="0"/>
@@ -194,7 +218,7 @@
 
                 </Grid>
 
-                <Grid Grid.Row="6"
+                <Grid Grid.Row="7"
                       RowDefinitions="auto, auto">
 
                     <Label Text="Categoria" TextColor="#1A2A48" 
@@ -224,7 +248,7 @@
 
                 </Grid>
 
-                <Grid Grid.Row="7"
+                <Grid Grid.Row="8"
                       RowDefinitions="auto, auto" RowSpacing="5"
                       ColumnDefinitions="auto, *" ColumnSpacing="10"
                       MaximumHeightRequest="120">
@@ -251,7 +275,7 @@
 
                 </Grid>
 
-                <Grid Grid.Row="8"
+                <Grid Grid.Row="9"
                       RowDefinitions="auto, *" RowSpacing="5"
                       ColumnDefinitions="auto, *" ColumnSpacing="10"
                       MaximumHeightRequest="120">
@@ -323,7 +347,7 @@
 
                 </Grid>
 
-                <Grid Grid.Row="9"
+                <Grid Grid.Row="10"
                       RowDefinitions="auto,auto">
 
                     <Label Text="Facebook" TextColor="#1A2A48" 
@@ -347,7 +371,7 @@
 
                 </Grid>
 
-                <Grid Grid.Row="10"
+                <Grid Grid.Row="11"
                       RowDefinitions="auto,auto">
 
                     <Label Text="Instagram" TextColor="#1A2A48" 
@@ -371,7 +395,7 @@
 
                 </Grid>
 
-                <Grid Grid.Row="11"
+                <Grid Grid.Row="12"
                       RowDefinitions="auto,auto">
 
                     <Label Text="Sito Web" TextColor="#1A2A48" 
@@ -395,7 +419,7 @@
 
                 </Grid>
 
-                <Grid Grid.Row="12"
+                <Grid Grid.Row="13"
                       RowDefinitions="auto,auto">
 
                     <Label Text="WhatsApp" TextColor="#1A2A48" 
@@ -418,7 +442,7 @@
 
                 </Grid>
 
-                <Grid Grid.Row="13"
+                <Grid Grid.Row="14"
                       RowDefinitions="auto,auto">
 
                     <Label Text="Telefono" TextColor="#1A2A48" 
@@ -441,7 +465,7 @@
 
                 </Grid>
 
-                <Grid Grid.Row="14"
+                <Grid Grid.Row="15"
                       RowDefinitions="auto,auto">
 
                     <Label Text="Email" TextColor="#1A2A48" 
@@ -465,7 +489,7 @@
 
                 </Grid>
 
-                <Button Grid.Row="15"
+                <Button Grid.Row="16"
                         Command="{Binding Add_Attività_Command}"
                         Text="Aggiungi" TextColor="White"
                         FontAttributes="Bold"

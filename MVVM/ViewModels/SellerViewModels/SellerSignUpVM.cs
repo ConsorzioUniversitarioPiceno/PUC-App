@@ -17,6 +17,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         private readonly INavigationService navigation;
         private readonly IPucPopupService pucPopupService;
 
+        #region SellerProp
+
         [ObservableProperty]
         private SellerM _seller;
 
@@ -68,6 +70,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [ObservableProperty]
         private double _infBtnOpacity = 0.5;
 
+        #endregion
 
         public SellerSignUpVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
