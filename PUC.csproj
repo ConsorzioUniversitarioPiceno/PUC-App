@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<!--<TargetFrameworks>net9.0-android;</TargetFrameworks>-->
-		<TargetFrameworks>net9.0-android;net9.0-ios;</TargetFrameworks>
+		<TargetFrameworks>net9.0-android;</TargetFrameworks>
+		<!--<TargetFrameworks>net9.0-android;net9.0-ios;</TargetFrameworks>-->
 		<OutputType>Exe</OutputType>
 		<RootNamespace>PUC</RootNamespace>
 		<UseMaui>true</UseMaui>
@@ -62,8 +62,8 @@
 
 	<PropertyGroup Condition="'$(TargetFramework)'=='net9.0-ios'">
 		<ProvisioningType>manual</ProvisioningType>
-		<CodesignKey>Apple Distribution: Consorzio Universitario Piceno (4SX7A48VTL)</CodesignKey>
-		<CodesignProvision>Iphone&amp;IpadProvProfDistribution</CodesignProvision>
+		<CodesignKey>Apple Development: Created via API (W3768CFR4G)</CodesignKey>
+		<CodesignProvision>VS: it.picenouniversitycard.puc Development</CodesignProvision>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net9.0-ios|AnyCPU'">
@@ -140,8 +140,6 @@
 		<PackageReference Include="Microsoft.Maui.Essentials" Version="9.0.70" />
 
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-
-		<PackageReference Include="Plugin.Maui.Audio" Version="3.1.0" />
 		<PackageReference Include="Xabe.FFmpeg" Version="6.0.1" />
 		<PackageReference Include="ZXing.Net.Maui" Version="0.4.0" />
 		<PackageReference Include="ZXing.Net.Maui.Controls" Version="0.4.0" />

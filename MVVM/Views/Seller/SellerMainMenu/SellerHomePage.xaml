@@ -97,8 +97,7 @@
                    FontSize="Large" FontAttributes="Bold"
                    HorizontalOptions="Center" VerticalOptions="Center"
                    Grid.Row="1"/>
-            
-        </Grid>
+                    </Grid>
 
         <Grid RowDefinitions="*,*" RowSpacing="20"
               ColumnDefinitions="*,*" ColumnSpacing="20"

@@ -531,6 +531,7 @@ namespace PUC.MVVM.Services
 
             try
             {
+                //string url = $"{Constants.BaseUrl}/api/esercenti/ListaCategoriaEsCom";
                 string url = $"{Constants.BaseUrl}/api/esercenti/ListaCategoriaEsCom";
 
                 using (HttpClient client = new HttpClient())

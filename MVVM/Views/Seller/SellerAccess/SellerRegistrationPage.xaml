@@ -12,15 +12,15 @@
     <ScrollView>
 
         <Grid RowDefinitions="auto, *" RowSpacing="15"
-              Margin="20">
+              Padding="20">
 
             <Grid Grid.Row="0"
                   RowDefinitions=" auto, auto, auto, auto" RowSpacing="20">
 
                 <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
                         FontFamily="FontAwesomeSolid"
-                        TextColor="Black"
-                        FontSize="30"
+                        TextColor="#001f3d"
+                        FontSize="25"
                         HorizontalOptions="Start" VerticalOptions="Start" 
                         Grid.Row="0">
 
@@ -54,9 +54,7 @@
                            Margin="5,0,0,0"
                            Grid.Row="0"/>
 
-                    <Border HeightRequest="60"
-                            Stroke="Black"
-                            VerticalOptions="Start"
+                    <Border Stroke="#001f3d"
                             Grid.Row="1">
 
                         <Border.StrokeShape>
@@ -81,12 +79,11 @@
                         Grid.Row="3"
                         Text="Cerca" TextColor="White"
                         FontAttributes="Bold" 
-                        FontSize="Small"
+                        FontSize="Medium"
                         BackgroundColor="#001f3d"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
-                        WidthRequest="300"
-                        HeightRequest="60"
+                        WidthRequest="250"
                         CornerRadius="20"
                         Margin="0,10"/>
 
@@ -493,14 +490,13 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Picker Title="Scegli una categoria" TitleColor="#001f3d" TextColor="#001f3d"
+                        <Picker Title="Scegli una categoria" TitleColor="Black" TextColor="#001f3d"
                                 FontSize="Small" FontAttributes="Bold"
                                 HorizontalOptions="Fill" HorizontalTextAlignment="Center" VerticalOptions="Center"
                                 BackgroundColor="Transparent" 
                                 SelectedItem="{Binding Seller.SelectedAttività.SelectedCategoria}"
                                 ItemsSource="{Binding Seller.SelectedAttività.Categorie}"
-                                ItemDisplayBinding="{Binding NomeCategoria}"
-                                Margin="10,0,0,0"/>
+                                ItemDisplayBinding="{Binding NomeCategoria}"/>
 
                     </Border>
     

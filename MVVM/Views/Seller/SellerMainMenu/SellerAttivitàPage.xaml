@@ -12,6 +12,10 @@
 
     <Grid  RowDefinitions="auto,*">
 
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer Command="{Binding HideSuggestionsCommand}" />
+        </Grid.GestureRecognizers>
+
         <Border  BackgroundColor="#1A2A48" Stroke="#1A2A48"
                  Margin="-1" 
                  Grid.Row="0">
@@ -173,13 +177,57 @@
                            Grid.Row="0"/>
 
                     <Border BackgroundColor="White"
-            		        Stroke="Black"
+            		        Stroke="#1A2A48"
                             Margin="0,5,0,0"
                             Grid.Row="1">
 
-                        <Entry Text="{Binding Seller.SelectedAttività.Indirizzo, Mode=TwoWay}" TextColor="#1A2A48"
-                               Placeholder="Indirizzo del punto vendita" PlaceholderColor="#AAAAAA" Keyboard="Text"
-                               FontSize="Small" FontAttributes="Bold" Margin="10,0,0,0"/>
+                        <Grid RowDefinitions="auto, auto" RowSpacing="5" >
+
+                            <Entry Text="{Binding AddressSearchText, Mode=TwoWay}" TextColor="#1A2A48"
+                                   Placeholder="Cerca e seleziona l'indirizzo..." PlaceholderColor="#AAAAAA" Keyboard="Text"
+                                   FontSize="Small" FontAttributes="Bold" Margin="10,0,0,0"
+                                   Grid.Row="0" />
+
+                            <CollectionView ItemsSource="{Binding AddressSuggestions}"
+                                            IsVisible="{Binding IsAddressSuggestionsVisible}"
+                                            BackgroundColor="White"
+                                            MaximumHeightRequest="200"
+                                            Grid.Row="1"
+                                            Margin="10,0,10,0">
+
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="models:PlacePrediction">
+                                        
+                                        <Grid Padding="10" BackgroundColor="White">
+                                            
+                                            <Grid.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SellerAttivitàVM}}, Path=SelectAddressCommand}" 
+                                                                      CommandParameter="{Binding .}" />
+                                            </Grid.GestureRecognizers>
+
+                                            <Grid RowDefinitions="auto, auto" RowSpacing="5">
+                                                
+                                                <Label Text="{Binding StructuredFormatting.MainText}" TextColor="#1A2A48"
+                                                       FontSize="Small" FontAttributes="Bold"/>
+
+                                                <Label Text="{Binding StructuredFormatting.SecondaryText}" TextColor="#666666"
+                                                       FontSize="Small"/>
+                                            </Grid>
+
+                                            <BoxView HeightRequest="0.5"
+                                                     BackgroundColor="#1A2A48"
+                                                     Opacity="0.3"
+                                                     HorizontalOptions="Fill"  VerticalOptions="End" 
+                                                     Margin="0,5,0,0"/>
+
+                                        </Grid>
+                                        
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+
+                            </CollectionView>
+
+                        </Grid>
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />

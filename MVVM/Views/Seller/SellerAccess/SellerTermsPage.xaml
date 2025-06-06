@@ -10,12 +10,12 @@
              BackgroundColor="#F9F9F9">
 
     <Grid RowDefinitions="auto, auto, 80*, 10*, 10*" RowSpacing="20"
-          Padding="20,0,20,10">
+          Padding="20">
 
         <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
                         FontFamily="FontAwesomeSolid"
-                        TextColor="Black"
-                        FontSize="30"
+                        TextColor="#001f3d"
+                        FontSize="25"
                         HorizontalOptions="Start" VerticalOptions="Start" 
                         Grid.Row="0">
 

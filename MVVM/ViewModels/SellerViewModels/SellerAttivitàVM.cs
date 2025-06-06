@@ -12,17 +12,21 @@ using System.Collections.ObjectModel;
 
 namespace PUC.MVVM.ViewModels.SellerViewModels
 {
+
     public partial class SellerAttivitàVM : ObservableObject
     {
         private readonly IDataPool dataPool;
         private readonly INavigationService navigation;
         private readonly IPucPopupService pucPopupService;
+        private readonly IPlacesService placesService;
 
         [ObservableProperty]
         private SellerM _seller;
 
         [ObservableProperty]
         private bool _isSpinnerActive;
+
+        #region Categories Properties
 
         [ObservableProperty]
         private bool _isCategorieVisible;
@@ -33,11 +37,27 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [ObservableProperty]
         private string _categoriaSelezionata;
 
-        public SellerAttivitàVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
+        #endregion
+
+        #region Place Autocomplete Properties
+
+        [ObservableProperty]
+        private string _addressSearchText = "";
+
+        [ObservableProperty]
+        private List<PlacePrediction> _addressSuggestions = new();
+
+        [ObservableProperty]
+        private bool _isAddressSuggestionsVisible = false;
+
+        #endregion
+
+        public SellerAttivitàVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService, IPlacesService cPlacesService)
         {
             navigation = cNavigation;
             dataPool = cDataPool;
             pucPopupService = cPucPopupService;
+            placesService = cPlacesService;
 
             Seller = dataPool.Seller;
         }
@@ -84,6 +104,92 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 return objRisposta;
             }
         }
+
+        #region Place Autocomplete
+
+        [RelayCommand]
+        private async Task SearchAddressesAsync()
+        {
+            if (string.IsNullOrWhiteSpace(AddressSearchText) || AddressSearchText.Length < 3)
+            {
+                AddressSuggestions.Clear();
+                IsAddressSuggestionsVisible = false;
+                return;
+            }
+
+            try
+            {
+                var suggestions = await placesService.GetPlacePredictionsAsync(AddressSearchText);
+                AddressSuggestions = suggestions;
+                IsAddressSuggestionsVisible = suggestions.Any();
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Errore ricerca indirizzi:", ex.Message);
+
+            }
+        }
+
+        [RelayCommand]
+        private async Task SelectAddressAsync(PlacePrediction selectedPrediction)
+        {
+            if (selectedPrediction == null) return;
+
+            try
+            {
+                // Ottieni dettagli completi dell'indirizzo
+                var placeDetails = await placesService.GetPlaceDetailsAsync(selectedPrediction.PlaceId);
+
+                if (placeDetails != null)
+                {
+                    // Aggiorna l'indirizzo nell'oggetto
+                    Seller.SelectedAttività.Indirizzo = placeDetails.FormattedAddress;
+
+                    // Salva anche le coordinate se necessario
+                    //if (placeDetails.Geometry?.Location != null)
+                    //{
+                    //    Seller.SelectedAttività.Latitudine = placeDetails.Geometry.Location.Lat;
+                    //    Seller.SelectedAttività.Longitudine = placeDetails.Geometry.Location.Lng;
+                    //}
+
+                    // Aggiorna il testo di ricerca
+                    AddressSearchText = placeDetails.FormattedAddress;
+                }
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Errore selezione indirizzo:", ex.Message);
+            }
+            finally
+            {
+                // Nascondi i suggerimenti
+                IsAddressSuggestionsVisible = false;
+                AddressSuggestions.Clear();
+            }
+        }
+
+        partial void OnAddressSearchTextChanged(string value)
+        {
+            // Trigger della ricerca con debounce
+            Task.Run(async () =>
+            {
+                await Task.Delay(300); // Attendi 300ms prima di cercare
+                if (AddressSearchText == value) // Controlla se il testo è ancora lo stesso
+                {
+                    await SearchAddressesAsync();
+                }
+            });
+        }
+
+        [RelayCommand]
+        private void HideSuggestions()
+        {
+            IsAddressSuggestionsVisible = false;
+            AddressSuggestions.Clear();
+        }
+
+        #endregion
+
 
         #region ListaAttività
 
@@ -185,6 +291,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             dataPool.Seller.NewAttività.NomeInsegna = string.Empty;
             dataPool.Seller.NewAttività.Indirizzo = string.Empty;
             dataPool.Seller.NewAttività.Città = string.Empty;
+            dataPool.Seller.NewAttività.Cap = string.Empty;
             dataPool.Seller.NewAttività.Descrizione = string.Empty;
             dataPool.Seller.NewAttività.SelectedCategoria = null;
             dataPool.Seller.NewAttività.Telefono = string.Empty;

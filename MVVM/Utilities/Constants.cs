@@ -8,9 +8,11 @@ namespace PUC.MVVM.Utilities
 {
     public static class Constants
     {
+        public static readonly string KeyApiPlace = "AIzaSyCrULENBekp9r3DEjF1Os3KCF-4gYcpCoY";
+
 #if DEBUG
 
-        public static readonly string BaseUrl = "http://192.168.1.119:8086/ws-puk-3.4.4​";
+        public static readonly string BaseUrl = "http://192.168.1.119:8086/ws-puk-3.4.4";
 
 #elif STAGING
 

@@ -168,7 +168,7 @@
                             <BoxView HeightRequest="0.5"
                                      BackgroundColor="#BBAA80"
                                      Opacity="0.3"
-                                     HorizontalOptions="FillAndExpand"
+                                     HorizontalOptions="Fill"
                                      VerticalOptions="Center"/>
 
                             <Grid RowDefinitions="*,*" 

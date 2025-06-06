@@ -132,6 +132,8 @@ namespace PUC
             builder.Services.AddSingleton<IDataPool, DataPool>();
             builder.Services.AddSingleton<INavigationService, NavigationService>();
             builder.Services.AddSingleton<IPucPopupService, PucPopupService>();
+            builder.Services.AddSingleton<IPlacesService, PlacesService>();
+            //builder.Services.AddHttpClient<IPlacesService, PlacesService>();
 
             // Register ViewModels
 
