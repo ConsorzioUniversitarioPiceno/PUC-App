@@ -26,9 +26,6 @@ namespace PUC.MVVM.Services
         [ObservableProperty]
         private Uri _endpoint;
 
-        //[ObservableProperty]
-        //private SettingsM _settings;
-
         [ObservableProperty]
         private UtenteM _utente;
 
