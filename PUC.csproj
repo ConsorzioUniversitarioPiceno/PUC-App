@@ -130,7 +130,7 @@
 
 		<PackageReference Include="CommunityToolkit.Maui" Version="11.2.0" />
 		<PackageReference Include="CommunityToolkit.Maui.Core" Version="11.2.0" />
-		<PackageReference Include="CommunityToolkit.Maui.MediaElement" Version="6.0.2" />
+		<!--<PackageReference Include="CommunityToolkit.Maui.MediaElement" Version="6.0.2" />-->
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
 
 		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="9.0.5" />

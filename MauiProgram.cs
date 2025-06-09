@@ -109,7 +109,7 @@ namespace PUC
             builder
                 .UseMauiApp<App>()
                 .UseMauiCommunityToolkit()
-                .UseMauiCommunityToolkitMediaElement()
+                //.UseMauiCommunityToolkitMediaElement()
                 .UseBarcodeReader()
                 .RegisterFirebaseServices()
                 .ConfigureFonts(fonts =>
