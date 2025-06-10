@@ -84,6 +84,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             };
         }
 
+        [RelayCommand] public async Task GoBack_() { await navigation.GoBack(); }
+
         [RelayCommand]
         public void ShowPwd1() 
         { 

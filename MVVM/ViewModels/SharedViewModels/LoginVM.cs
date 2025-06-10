@@ -51,6 +51,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
             Utente = new UtenteM();
         }
 
+        [RelayCommand] public async Task GoBack_() { await navigation.GoBack(); }
 
         [RelayCommand]
         public void ShowPwd()

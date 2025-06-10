@@ -18,6 +18,20 @@
             <Grid Grid.Row="0"
                   RowDefinitions=" auto, auto, auto, auto" RowSpacing="20">
 
+                <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
+                        FontFamily="FontAwesomeSolid"
+                        TextColor="Black"
+                        FontSize="30"
+                        HorizontalOptions="Start" VerticalOptions="Start" 
+                        Grid.Row="0">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBack_Command}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+
                 <Image Source="logo_esercente.png"
                        Aspect="AspectFit" WidthRequest="100"
                        HorizontalOptions="Center" VerticalOptions="Start"
