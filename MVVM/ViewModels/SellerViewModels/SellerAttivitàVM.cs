@@ -7,7 +7,7 @@ using PUC.MVVM.Utilities;
 using PUC.MVVM.Views.Seller.SellerMainMenu;
 using PUC.MVVM.Views.SharedView;
 using System.Collections.ObjectModel;
-
+using System.Diagnostics;
 
 
 namespace PUC.MVVM.ViewModels.SellerViewModels
@@ -25,6 +25,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         private bool _isSpinnerActive;
 
         [ObservableProperty]
+        private bool _canGetDetails;
+
+        [ObservableProperty]
         private bool _isCategorieVisible;
 
         [ObservableProperty]
@@ -40,6 +43,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             pucPopupService = cPucPopupService;
 
             Seller = dataPool.Seller;
+
+            CanGetDetails = true;
         }
 
         [RelayCommand]
@@ -311,16 +316,30 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         // Scatta una foto con la fotocamera
                         var photo = await MediaPicker.Default.CapturePhotoAsync();
 
-                        if (photo != null)
-                        {
-                            await AggiungiNuovaFoto(photo);
-                            objRisposta.Esito = true;
-                        }
-                        else
+                        if (photo == null)
                         {
                             objRisposta.Esito = false;
-                            await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto selezionata");
+                            await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto scattata");
+                            return objRisposta;
                         }
+
+                        var cacheDir = FileSystem.CacheDirectory;
+                        var tempPath = Path.Combine(cacheDir, $"{DateTime.Now:yyyyMMdd_HHmmss}_orig.jpg");
+                        using (var src = await photo.OpenReadAsync())
+                        using (var dst = File.OpenWrite(tempPath))
+                        {
+                            await src.CopyToAsync(dst);
+                            await dst.FlushAsync();
+                        }
+
+                        var initialResult = new FileResult(tempPath)
+                        {
+                            FileName = Path.GetFileName(tempPath)
+                        };
+
+                        await AggiungiNuovaFoto(initialResult);
+
+                        objRisposta.Esito = true;
                     }
                     else if (action == "Galleria")
                     {
@@ -396,15 +415,34 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
             async Task AggiungiNuovaFoto(FileResult photo)
             {
+                string path = photo.FullPath;
+
+                FileInfo infoMedia = new FileInfo(path);
+                if (infoMedia.Length > 5 * 1024 * 1024)
+                {
+                    // Ridimensiona e comprimi
+                    string optimizedPath = await ImageOptimizer.OptimizeAsync(
+                        path,
+                        maxDimension: 1200,
+                        quality: 80
+                    );
+
+                    path = optimizedPath;
+                    photo = new FileResult(optimizedPath)
+                    {
+                        FileName = Path.GetFileName(optimizedPath)
+                    };
+                }
+
                 string base64String = await Base64Converter.ConvertToBase64(photo);
 
                 // Crea un nuovo oggetto MediaM
                 var media = new MediaM
                 {
-                    ImageFile = ImageSource.FromFile(photo.FullPath),
+                    ImageFile = ImageSource.FromFile(path),
 
                     Base64String = base64String,
-                    FileName = Path.GetFileName(photo.FullPath),
+                    FileName = Path.GetFileName(path),
                     IsLogo = false
                 };
 
@@ -415,7 +453,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 // Aggiungi la foto alla collezione
                 Seller.NewAttività.FotoList.Add(media);
             }
-
         }
 
         [RelayCommand]
@@ -603,6 +640,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         public async Task<Risposta> UploadFoto_ModifyPage_(string? isLogoParam)
         {
             Risposta objRisposta = new Risposta();
+            CanGetDetails = false;
+
             try
             {
                 bool isLogo = !string.IsNullOrEmpty(isLogoParam);
@@ -691,17 +730,30 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                         // Scatta una foto con la fotocamera
                         var photo = await MediaPicker.Default.CapturePhotoAsync();
-
-                        if (photo != null)
-                        {
-                            await AggiungiNuovaFoto(photo);
-                            objRisposta.Esito = true;
-                        }
-                        else
+                        if (photo == null)
                         {
                             objRisposta.Esito = false;
-                            await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto selezionata");
+                            await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto scattata");
+                            return objRisposta;
                         }
+
+                        var cacheDir = FileSystem.CacheDirectory;
+                        var tempPath = Path.Combine(cacheDir, $"{DateTime.Now:yyyyMMdd_HHmmss}_orig.jpg");
+                        using (var src = await photo.OpenReadAsync())
+                        using (var dst = File.OpenWrite(tempPath))
+                        {
+                            await src.CopyToAsync(dst);
+                            await dst.FlushAsync();
+                        }
+
+                        var initialResult = new FileResult(tempPath)
+                        {
+                            FileName = Path.GetFileName(tempPath)
+                        };
+
+                        await AggiungiNuovaFoto(initialResult);
+
+                        objRisposta.Esito = true;
                     }
                     else if (action == "Galleria")
                     {
@@ -777,15 +829,34 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
             async Task AggiungiNuovaFoto(FileResult photo)
             {
+                string path = photo.FullPath;
+
+                FileInfo infoMedia = new FileInfo(path);
+                if (infoMedia.Length > 5 * 1024 * 1024)  
+                {
+                    // Ridimensiona e comprimi
+                    string optimizedPath = await ImageOptimizer.OptimizeAsync(
+                        path,
+                        maxDimension: 1200,
+                        quality: 80
+                    );
+
+                    path = optimizedPath;
+                    photo = new FileResult(optimizedPath)
+                    {
+                        FileName = Path.GetFileName(optimizedPath)
+                    };
+                }
+
+
                 string base64String = await Base64Converter.ConvertToBase64(photo);
 
                 // Crea un nuovo oggetto MediaM
                 var media = new MediaM
                 {
-                    ImageFile = ImageSource.FromFile(photo.FullPath),
-
+                    ImageFile = ImageSource.FromFile(path),
                     Base64String = base64String,
-                    FileName = Path.GetFileName(photo.FullPath),
+                    FileName = Path.GetFileName(path),
                     IsLogo = false
                 };
 
@@ -796,7 +867,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 // Aggiungi la foto alla collezione
                 Seller.SelectedAttività.FotoList.Add(media);
             }
-
         }
 
         [RelayCommand]

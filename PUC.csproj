@@ -111,9 +111,6 @@
 	  <AndroidResource Remove="Platforms\Android\Resources\values\styles.xml" />
 	</ItemGroup>
 
-	<!--<ItemGroup>
-	  <None Remove="Platforms\iOS\GoogleService-Info.plist" />
-	</ItemGroup>-->
 	<ItemGroup Condition="'$(TargetFramework)' == 'net9.0-ios'">
 		<BundleResource Include="GoogleService-Info.plist" />
 	</ItemGroup>
@@ -140,6 +137,10 @@
 		<PackageReference Include="Microsoft.Maui.Essentials" Version="9.0.70" />
 
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+
+		<PackageReference Include="SkiaSharp" Version="3.119.0" />
+
+		<PackageReference Include="SkiaSharp.Views.Maui.Controls" Version="3.119.0" />
 
 		<PackageReference Include="Xabe.FFmpeg" Version="6.0.1" />
 		<PackageReference Include="ZXing.Net.Maui" Version="0.4.0" />

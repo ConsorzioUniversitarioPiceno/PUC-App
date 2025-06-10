@@ -31,7 +31,7 @@
 
 		<key>NSCameraUsageDescription</key>
 		<string>Consenti l'accesso alla fotocamera per scattare foto della tua attività commerciale da utilizzare nella pagina profilo.</string>
-		
+
 		<key>NSPhotoLibraryUsageDescription</key>
 		<string>Consenti l'accesso alla libreria foto per selezionare immagini della tua attività commerciale da utilizzare nella pagina profilo.</string>
 
@@ -45,7 +45,7 @@
 		<string>PUC</string>
 
 		<key>CFBundleVersion</key>
-		<string>8</string>
+		<string>9</string>
 
 		<key>CFBundleShortVersionString</key>
 		<string>1.0.1</string>
