@@ -73,6 +73,9 @@ namespace PUC.MVVM.Services
 
         #region Student Methods
 
+        Task<Risposta> LoadUni();
+        Task<Risposta> RichiediOTP(string email);
+
         #endregion
     }
 }

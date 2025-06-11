@@ -145,12 +145,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     // Aggiorna l'indirizzo nell'oggetto
                     Seller.SelectedAttività.Indirizzo = placeDetails.FormattedAddress;
 
-                    // Salva anche le coordinate se necessario
-                    //if (placeDetails.Geometry?.Location != null)
-                    //{
-                    //    Seller.SelectedAttività.Latitudine = placeDetails.Geometry.Location.Lat;
-                    //    Seller.SelectedAttività.Longitudine = placeDetails.Geometry.Location.Lng;
-                    //}
+
 
                     // Aggiorna il testo di ricerca
                     AddressSearchText = placeDetails.FormattedAddress;

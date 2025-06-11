@@ -1715,6 +1715,62 @@ namespace PUC.MVVM.Services
 
         #region Student Methods
 
+        public async Task<Risposta> LoadUni()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                string url = $"{Constants.BaseUrl}/api/studenti/seleziona-universita";
+
+                using (HttpClient client = new HttpClient())
+                {
+                    HttpResponseMessage response = await client.GetAsync(url);
+                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                    if (objRisposta.Esito)
+                    {
+                        Studente.UniList = JsonConvert.DeserializeObject<ObservableCollection<UniversitàM>>(objRisposta.Text);
+                    }
+
+                    return objRisposta;
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("GetRegolamento", "1.0", ex.Message);
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> RichiediOTP(string email)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                string url = $"{Constants.BaseUrl}/api/studenti/richiesta-otp/{email}";
+
+                using (HttpClient client = new HttpClient())
+                {
+                    // Invio della richiesta POST
+                    HttpResponseMessage response = await client.PostAsync(url, null);
+                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("Login", "1.1", ex.Message);
+                return objRisposta;
+            }
+        }
+
         #endregion
 
 

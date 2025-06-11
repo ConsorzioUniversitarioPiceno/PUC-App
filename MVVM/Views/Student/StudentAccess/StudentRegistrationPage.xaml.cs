@@ -26,4 +26,12 @@ public partial class StudentRegistrationPage : ContentPage
             viewModel.EnableUniEmail();
         }
     }
+
+    private void Entry_Unfocused(object sender, FocusEventArgs e)
+    {
+        if (BindingContext is StudentSignUpVM viewModel)
+        {
+            viewModel.CheckEmail();
+        }
+    }
 }

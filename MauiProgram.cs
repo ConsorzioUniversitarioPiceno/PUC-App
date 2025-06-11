@@ -18,6 +18,8 @@ using PUC.MVVM.Views.Student.StudentMainMenu;
 using Plugin.Firebase.CloudMessaging;
 using Microsoft.Maui.LifecycleEvents;
 using ZXing.Net.Maui.Controls;
+using Microsoft.Extensions.DependencyInjection;
+
 
 
 
@@ -27,7 +29,7 @@ using ZXing.Net.Maui.Controls;
     using Foundation;
     using Plugin.Firebase.Core.Platforms.iOS;
 #elif ANDROID
-    using Microsoft.Maui.Controls.Compatibility.Platform.Android;
+using Microsoft.Maui.Controls.Compatibility.Platform.Android;
     using Plugin.Firebase.Core.Platforms.Android;
 #endif
 
@@ -132,8 +134,7 @@ namespace PUC
             builder.Services.AddSingleton<IDataPool, DataPool>();
             builder.Services.AddSingleton<INavigationService, NavigationService>();
             builder.Services.AddSingleton<IPucPopupService, PucPopupService>();
-            builder.Services.AddSingleton<IPlacesService, PlacesService>();
-            //builder.Services.AddHttpClient<IPlacesService, PlacesService>();
+            builder.Services.AddHttpClient<IPlacesService, PlacesService>();
 
             // Register ViewModels
 

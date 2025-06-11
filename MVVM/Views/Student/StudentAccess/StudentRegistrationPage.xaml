@@ -63,7 +63,7 @@
                         Grid.Row="1">
 
                     <Entry Text="{Binding Studente.Cognome}" TextColor="Black"
-                           FontSize="Medium" FontAttributes="Bold" 
+                           FontSize="Small" FontAttributes="Bold" 
                            Margin="20,0,20,0"/>
 
                     <Border.StrokeShape>
@@ -86,8 +86,9 @@
                     <Picker Title="Seleziona un'Ateneo" TitleColor="Black" TextColor="Black"
                             FontSize="Small" FontAttributes="Bold" 
                             HorizontalOptions="Fill" HorizontalTextAlignment="Center" VerticalOptions="Center"
-                            SelectedItem="{Binding Studente.Università}"
+                            SelectedItem="{Binding Studente.SelectedUni}"
                             ItemsSource="{Binding Studente.UniList}"
+                            ItemDisplayBinding="{Binding NomeAteneo}"
                             SelectedIndexChanged="Picker_SelectedIndexChanged"/>
 
                     <Border.StrokeShape>
@@ -109,8 +110,9 @@
 
                     <Entry Text="{Binding Studente.Email}" TextColor="Black"
                            FontSize="Small" FontAttributes="Bold" 
-                           Placeholder="{Binding UniDomini}" PlaceholderColor="#AAAAAA"
+                           Placeholder="{Binding Studente.SelectedUni.DominioUniversità}" PlaceholderColor="#AAAAAA"
                            IsEnabled="{Binding IsUniChoosed}"
+                           Unfocused="Entry_Unfocused"
                            Margin="20,0,20,0"/>
 
                     <Border.StrokeShape>
@@ -236,7 +238,7 @@
             </Grid>
 
 
-            <Button Command="{Binding GoToRegolamento_Command}"
+            <Button Command="{Binding InviaOTP_Command}"
                     Text="Conferma Dati" TextColor="White"
                     FontSize="Small" FontAttributes="Bold"
                     Background="#E65C00" 

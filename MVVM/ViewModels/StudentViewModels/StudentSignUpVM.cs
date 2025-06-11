@@ -73,8 +73,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
             Studente = new StudenteM
             {
-                UniDominiList = new ObservableCollection<string>(),
-                UniList = new ObservableCollection<string>()
+                UniList = new ObservableCollection<UniversitàM>()
             };
 
             IsUniChoosed = false;
@@ -86,11 +85,11 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
             try
             {
-                //objRisposta = await dataPool.;
+                objRisposta = await dataPool.LoadUni();
 
                 if (objRisposta.Esito)
                 {
-
+                    Studente.UniList = dataPool.Studente.UniList;    
                 }
                 else
                 {
@@ -109,9 +108,44 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [RelayCommand]
         public void EnableUniEmail()
         {
-            if (!string.IsNullOrEmpty(Studente.Università))
+            if (Studente.SelectedUni != null)
             {
                 IsUniChoosed = true;
+            }
+        }
+        public async void CheckEmail()
+        {
+            if ((!string.IsNullOrEmpty(Studente.Email)) && Studente.SelectedUni != null)
+            {
+                // Estrai il dominio dall'email dello studente
+                string email = Studente.Email;
+                int index = email.IndexOf('@');
+                if (index == -1)
+                {
+                    await pucPopupService.ShowAlertAsync("Attenzione", "L'email non contiene un dominio valido");
+                    return;
+                }
+                string domain = email.Substring(index);
+
+                // Dividi la stringa DominioUniversità in base al carattere '/'
+                string[] validDomains = Studente.SelectedUni.DominioUniversità.Split('/');
+
+                // Controlla se il dominio dell'email dello studente è presente nell'array di domini validi
+                bool isValid = false;
+                foreach (string validDomain in validDomains)
+                {
+                    if (domain.Equals(validDomain, StringComparison.OrdinalIgnoreCase))
+                    {
+                        isValid = true;
+                        break;
+                    }
+                }
+
+                if (!isValid)
+                {
+                    await pucPopupService.ShowAlertAsync("Attenzione", "Il dominio dell'email non corrisponde a quello della tua università.");
+                    Studente.Email = string.Empty;
+                }
             }
         }
 
@@ -150,38 +184,40 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         }
 
         [RelayCommand]
-        public async Task GoToRegolamento_()
+        public async Task<Risposta> InviaOTP_()
         {
+            Risposta objRisposta = new Risposta();
+
             try
             {
                 if (string.IsNullOrWhiteSpace(Studente.Nome))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci il tuo Nome");
-                    return;
+                    return objRisposta;
                 }
 
                 if (string.IsNullOrWhiteSpace(Studente.Cognome))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci il tuo Cognome");
-                    return;
+                    return objRisposta;
                 }
 
-                if (string.IsNullOrWhiteSpace(Studente.Università))
+                if (Studente.SelectedUni == null)
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Scegli la tua Università");
-                    return;
+                    return objRisposta;
                 }
 
                 if (string.IsNullOrWhiteSpace(Studente.Email))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci la tua Mail Universitaria");
-                    return;
+                    return objRisposta;
                 }
 
                 if (string.IsNullOrWhiteSpace(Pwd1))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci la Password");
-                    return;
+                    return objRisposta;
                 }
 
                 string password = Pwd1.Trim();
@@ -193,17 +229,32 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 if (!Regex.IsMatch(password, pattern))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "La password deve contenere almeno 8 caratteri, inclusi una lettera maiuscola, una minuscola, un numero e un carattere speciale.");
-                    return;
+                    return objRisposta;
                 }
 
                 // Verifica se le password corrispondono
                 if (password != confirmPassword)
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Le password non corrispondono.");
-                    return;
+                    return objRisposta;
                 }
 
                 Studente.Password = password;
+
+                objRisposta = await dataPool.RichiediOTP(Studente.Email);
+
+                if (objRisposta.Esito)
+                {
+
+                  dataPool.Studente = Studente;
+
+                   //await navigation.NavigateToPage(StudentOtpPage) ;
+                }
+                else
+                {
+                    await navigation.GoBack();
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
 
             }
             catch (Exception ex)
@@ -211,7 +262,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentSignUpVM - GoToRegolamento_: {ex.Message}");
             }
 
-            return;
+            return objRisposta;
         }
     }
 }

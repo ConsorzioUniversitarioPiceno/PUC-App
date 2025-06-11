@@ -12,10 +12,6 @@
 
     <Grid  RowDefinitions="auto,*">
 
-        <Grid.GestureRecognizers>
-            <TapGestureRecognizer Command="{Binding HideSuggestionsCommand}" />
-        </Grid.GestureRecognizers>
-
         <Border  BackgroundColor="#1A2A48" Stroke="#1A2A48"
                  Margin="-1" 
                  Grid.Row="0">
@@ -208,10 +204,12 @@
                                             <Grid RowDefinitions="auto, auto" RowSpacing="5">
                                                 
                                                 <Label Text="{Binding StructuredFormatting.MainText}" TextColor="#1A2A48"
-                                                       FontSize="Small" FontAttributes="Bold"/>
+                                                       FontSize="Small" FontAttributes="Bold"
+                                                       Grid.Row="0"/>
 
                                                 <Label Text="{Binding StructuredFormatting.SecondaryText}" TextColor="#666666"
-                                                       FontSize="Small"/>
+                                                       FontSize="Small"
+                                                       Grid.Row="1"/>
                                             </Grid>
 
                                             <BoxView HeightRequest="0.5"

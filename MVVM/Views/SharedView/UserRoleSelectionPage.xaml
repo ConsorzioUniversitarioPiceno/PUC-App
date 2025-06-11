@@ -42,8 +42,7 @@
 
             <Grid Grid.Row="0">
 
-                <Image  Source="sei_uno_studente.png" 
-                        IsVisible="False"/>
+                <Image  Source="sei_uno_studente.png" />
 
                 <Grid.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding Sono_Uno_StudenteCommand}" />

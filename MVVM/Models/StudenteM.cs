@@ -22,9 +22,6 @@ namespace PUC.MVVM.Models
         private string? _cognome;
 
         [ObservableProperty]
-        private string? _università;
-
-        [ObservableProperty]
         private string? _email;
 
         [ObservableProperty]
@@ -43,10 +40,10 @@ namespace PUC.MVVM.Models
         private string? _pathQRCode;
 
         [ObservableProperty]
-        private ObservableCollection<string>? _uniList;
+        private ObservableCollection<UniversitàM>? _uniList;
 
         [ObservableProperty]
-        private ObservableCollection<string>? _uniDominiList;
+        private UniversitàM? _selectedUni;
 
         [ObservableProperty]
         private ObservableCollection<string>? _categorieDiInteresse;
@@ -61,5 +58,4 @@ namespace PUC.MVVM.Models
         private ObservableCollection<EventoM>? _bookedEvents;
 
     }
-
 }
