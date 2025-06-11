@@ -12,14 +12,15 @@
     <VerticalStackLayout>
 
         <Grid Grid.Row="0"
-              ColumnDefinitions="15*, 70*, 15*">
+              ColumnDefinitions="15*, 70*, 15*"
+              Margin="30,0,30,0">
 
             <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
-                        FontFamily="FontAwesomeSolid"
-                        TextColor="Black"
-                        FontSize="30"
-                        VerticalOptions="Center" 
-                        Grid.Column="0">
+                    FontFamily="FontAwesomeSolid"
+                    TextColor="Black"
+                    FontSize="30"
+                    VerticalOptions="Center" 
+                    Grid.Column="0">
 
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding GoBack_Command}"/>
@@ -28,10 +29,9 @@
             </Label>
 
             <Label  Text="REGISTRAZIONE" TextColor="Black"
-                    FontSize="Large" FontAttributes="Bold"
+                    FontSize="Medium" FontAttributes="Bold"
                     HorizontalOptions="Center" VerticalOptions="Center"
-                    Margin="40"
-                    Grid.Row="1"/>
+                    Grid.Column="1"/>
 
         </Grid>
 

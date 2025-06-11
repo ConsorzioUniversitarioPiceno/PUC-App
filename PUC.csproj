@@ -120,21 +120,25 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <None Remove="Platforms\iOS\PrivacyManifests\PrivacyInfo.xcprivacy" />
+	</ItemGroup>
+
+	<ItemGroup>
 	  <GoogleServicesJson Include="Platforms\Android\Resources\xml\network_security_config.xml" />
 	</ItemGroup>
 
 	<ItemGroup>
 
-		<PackageReference Include="CommunityToolkit.Maui" Version="11.2.0" />
-		<PackageReference Include="CommunityToolkit.Maui.Core" Version="11.2.0" />
+		<PackageReference Include="CommunityToolkit.Maui" Version="12.0.0" />
+		<PackageReference Include="CommunityToolkit.Maui.Core" Version="12.0.0" />
 		<!--<PackageReference Include="CommunityToolkit.Maui.MediaElement" Version="6.0.2" />-->
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
 
-		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="9.0.5" />
-		<PackageReference Include="Microsoft.Maui.Controls" Version="9.0.70" />
-		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="9.0.70" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.5" />
-		<PackageReference Include="Microsoft.Maui.Essentials" Version="9.0.70" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="9.0.6" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="9.0.71" />
+		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="9.0.71" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.6" />
+		<PackageReference Include="Microsoft.Maui.Essentials" Version="9.0.71" />
 
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
 
@@ -336,5 +340,12 @@
 	<ItemGroup>
 	  <MauiImage Include="Resources\Raw\gif_logo.gif" />
 	</ItemGroup>
+
+	<ItemGroup>
+		<BundleResource Include="Platforms\iOS\PrivacyManifests\PrivacyInfo.xcprivacy">
+			<LogicalName>Frameworks/GoogleDataTransport.framework/PrivacyInfo.xcprivacy</LogicalName>
+		</BundleResource>
+	</ItemGroup>
+
 
 </Project>

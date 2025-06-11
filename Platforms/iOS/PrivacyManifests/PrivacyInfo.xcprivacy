@@ -47,5 +47,32 @@ More information: https://aka.ms/maui-privacy-manifest
             </array>
         </dict> -->
     </array>
+	<key>NSPrivacyTracking</key>
+	<false/>
+
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeOtherDiagnosticData</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
+	</array>
+
+	<!--
+      GoogleDataTransport non accede ad altre API che richiedano
+      ulteriori voci in NSPrivacyAccessedAPITypes, perciò
+      l’array è già descritto sopra dai metadati MAUI.
+    -->	
 </dict>
 </plist>

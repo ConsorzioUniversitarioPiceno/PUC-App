@@ -1,4 +1,5 @@
-﻿using CommunityToolkit.Maui.Views;
+﻿using CommunityToolkit.Maui.Extensions;
+using CommunityToolkit.Maui.Views;
 using PUC.CustomResult;
 using PUC.MVVM.Views;
 using PUC.MVVM.Views.SharedView;
