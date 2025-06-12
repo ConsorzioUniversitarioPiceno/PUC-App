@@ -1,3 +1,4 @@
+using PUC.MVVM.ViewModels.SellerViewModels;
 using PUC.MVVM.ViewModels.SharedViewModels;
 
 namespace PUC.MVVM.Views.SharedView;
@@ -8,5 +9,10 @@ public partial class LoginPage : ContentPage
     {
         InitializeComponent();
         BindingContext = viewModel;
+    }
+
+    protected override bool OnBackButtonPressed()
+    {
+        return true;
     }
 }

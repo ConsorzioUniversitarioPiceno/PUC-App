@@ -1,3 +1,4 @@
+using PUC.MVVM.ViewModels.SellerViewModels;
 using PUC.MVVM.ViewModels.StudentViewModels;
 
 namespace PUC.MVVM.Views.Student.StudentAccess;
@@ -33,5 +34,15 @@ public partial class StudentRegistrationPage : ContentPage
         {
             viewModel.CheckEmail();
         }
+    }
+
+    protected override bool OnBackButtonPressed()
+    {
+        if (BindingContext is StudentSignUpVM viewModel)
+        {
+            viewModel.GoToLogin();
+        }
+
+        return true;
     }
 }

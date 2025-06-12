@@ -1,12 +1,16 @@
-﻿using PUC.MVVM.Models;
-using PUC.MVVM.Services;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PUC.CustomResult;
-using System.Collections.ObjectModel;
-using PUC.MVVM.Views.SharedView;
+using PUC.MVVM.Models;
+using PUC.MVVM.Services;
+using PUC.MVVM.Views;
 using PUC.MVVM.Views.Seller.SellerAccess;
+using PUC.MVVM.Views.Seller.SellerMainMenu;
+using PUC.MVVM.Views.SharedView;
+using PUC.MVVM.Views.Student.StudentAccess;
+using System.Collections.ObjectModel;
 using System.Text.RegularExpressions;
+using System.Windows.Input;
 
 namespace PUC.MVVM.ViewModels.StudentViewModels
 {
@@ -65,19 +69,49 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
         #endregion
 
+        #region OTP Prop
+
+        [ObservableProperty]
+        private string? _fullOTP = string.Empty;
+
+        public string? OTP1 => FullOTP.Length > 0 ? FullOTP[0].ToString() : "";
+        public string? OTP2 => FullOTP.Length > 1 ? FullOTP[1].ToString() : "";
+        public string? OTP3 => FullOTP.Length > 2 ? FullOTP[2].ToString() : "";
+        public string? OTP4 => FullOTP.Length > 3 ? FullOTP[3].ToString() : "";
+        public string? OTP5 => FullOTP.Length > 4 ? FullOTP[4].ToString() : "";
+        public string? OTP6 => FullOTP.Length > 5 ? FullOTP[5].ToString() : "";
+
+
+        private Timer? otpTimer;
+
+        private const int OtpTimeoutSeconds = 180;
+
+        [ObservableProperty]
+        private int _otpSecondsLeft;
+
+        [ObservableProperty]
+        private bool _isResendEnabled;
+
+        private int otpRequestCount = 0;
+        private const int MaxOtpRequests = 3;
+
+        #endregion
+
         public StudentSignUpVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
             navigation = cNavigation;
             dataPool = cDataPool;
             pucPopupService = cPucPopupService;
 
-            Studente = new StudenteM
-            {
-                UniList = new ObservableCollection<UniversitàM>()
-            };
+            Studente = dataPool.Studente;
 
             IsUniChoosed = false;
         }
+
+        [RelayCommand]
+        public async Task GoToLogin() { await navigation.NavigateToPage<LoginPage>(); }
+
+        #region RegistrationPage
 
         public async Task<Risposta> InitializeStudentSignUp()
         {
@@ -89,7 +123,9 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                 if (objRisposta.Esito)
                 {
-                    Studente.UniList = dataPool.Studente.UniList;    
+                    Studente.UniList = dataPool.Studente.UniList;
+
+                    FullOTP = string.Empty;
                 }
                 else
                 {
@@ -99,7 +135,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentSignUpVM - InitializeStudentSignUp: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentSignUpVM - InitializeStudentSignUp: {objRisposta.Errore.Messaggio}");
             }
 
             return objRisposta;
@@ -115,38 +151,39 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         }
         public async void CheckEmail()
         {
-            if ((!string.IsNullOrEmpty(Studente.Email)) && Studente.SelectedUni != null)
-            {
-                // Estrai il dominio dall'email dello studente
-                string email = Studente.Email;
-                int index = email.IndexOf('@');
-                if (index == -1)
-                {
-                    await pucPopupService.ShowAlertAsync("Attenzione", "L'email non contiene un dominio valido");
-                    return;
-                }
-                string domain = email.Substring(index);
+            //if ((!string.IsNullOrEmpty(Studente.Email)) && Studente.SelectedUni != null)
+            //{
+            //    // Estrai il dominio dall'email dello studente
+            //    string email = Studente.Email;
+            //    int index = email.IndexOf('@');
+            //    if (index == -1)
+            //    {
+            //        await pucPopupService.ShowAlertAsync("Attenzione", "L'email non contiene un dominio valido");
+            //        Studente.Email = string.Empty;
+            //        return;
+            //    }
+            //    string domain = email.Substring(index);
 
-                // Dividi la stringa DominioUniversità in base al carattere '/'
-                string[] validDomains = Studente.SelectedUni.DominioUniversità.Split('/');
+            //    // Dividi la stringa DominioUniversità in base al carattere '/'
+            //    string[] validDomains = Studente.SelectedUni.DominioUniversità.Split('/');
 
-                // Controlla se il dominio dell'email dello studente è presente nell'array di domini validi
-                bool isValid = false;
-                foreach (string validDomain in validDomains)
-                {
-                    if (domain.Equals(validDomain, StringComparison.OrdinalIgnoreCase))
-                    {
-                        isValid = true;
-                        break;
-                    }
-                }
+            //    // Controlla se il dominio dell'email dello studente è presente nell'array di domini validi
+            //    bool isValid = false;
+            //    foreach (string validDomain in validDomains)
+            //    {
+            //        if (domain.Equals(validDomain, StringComparison.OrdinalIgnoreCase))
+            //        {
+            //            isValid = true;
+            //            break;
+            //        }
+            //    }
 
-                if (!isValid)
-                {
-                    await pucPopupService.ShowAlertAsync("Attenzione", "Il dominio dell'email non corrisponde a quello della tua università.");
-                    Studente.Email = string.Empty;
-                }
-            }
+            //    if (!isValid)
+            //    {
+            //        await pucPopupService.ShowAlertAsync("Attenzione", "Il dominio dell'email non corrisponde a quello della tua università.");
+            //        Studente.Email = string.Empty;
+            //    }
+            //}
         }
 
         [RelayCommand]
@@ -184,7 +221,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         }
 
         [RelayCommand]
-        public async Task<Risposta> InviaOTP_()
+        public async Task<Risposta> RichiediOTP_()
         {
             Risposta objRisposta = new Risposta();
 
@@ -241,28 +278,137 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                 Studente.Password = password;
 
+                await navigation.NavigateToModalPage(new SellerSpinnerPage());
+
                 objRisposta = await dataPool.RichiediOTP(Studente.Email);
 
                 if (objRisposta.Esito)
                 {
 
-                  dataPool.Studente = Studente;
+                    dataPool.Studente = Studente;
 
-                   //await navigation.NavigateToPage(StudentOtpPage) ;
+                    await navigation.GoBackFromModal();
+                    await navigation.NavigateToPage<StudentOtpPage>();
                 }
                 else
                 {
-                    await navigation.GoBack();
                     throw new Exception(objRisposta.Errore.Messaggio);
+                }
+            }
+            catch (Exception ex)
+            {
+                await navigation.GoBackFromModal();
+                await navigation.NavigateToPage<LoginPage>();
+
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentSignUpVM - RichiediOTP: {objRisposta.Errore.Messaggio}");
+            }
+
+            return objRisposta;
+        }
+
+        #endregion
+
+        #region OTPPage
+        partial void OnFullOTPChanged(string value)
+        {
+            OnPropertyChanged(nameof(OTP1));
+            OnPropertyChanged(nameof(OTP2));
+            OnPropertyChanged(nameof(OTP3));
+            OnPropertyChanged(nameof(OTP4));
+            OnPropertyChanged(nameof(OTP5));
+            OnPropertyChanged(nameof(OTP6));
+        }
+
+        public void StartOtpTimer()
+        {
+            OtpSecondsLeft = OtpTimeoutSeconds;
+            IsResendEnabled = false;
+
+            otpTimer?.Dispose();
+
+            otpTimer = new Timer(_ =>
+            {
+                if (OtpSecondsLeft > 0)
+                {
+                    OtpSecondsLeft--;
+                }
+
+                if (OtpSecondsLeft == 0)
+                {
+                    IsResendEnabled = true;
+                    otpTimer?.Dispose();
+                }
+
+            }, null, 0, 1000);
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> ResendOtp_()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                if (otpRequestCount >= MaxOtpRequests)
+                {
+                    IsResendEnabled = false;
+                    await pucPopupService.ShowAlertAsync("Errore", "Hai raggiunto il limite massimo di richieste OTP.");
+                    return objRisposta;
+                }
+
+                if (!string.IsNullOrWhiteSpace(Studente.Email))
+                {
+                    objRisposta = await dataPool.RichiediOTP(Studente.Email);
+                }
+
+                if (!objRisposta.Esito)
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Invio OTP fallito.");
+                    return objRisposta;
+                }
+
+                otpRequestCount++;
+
+                StartOtpTimer();
+
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentSignUpVM - ResendOtp: {objRisposta.Errore.Messaggio}");
+            }
+
+            return objRisposta;
+        }
+
+        [RelayCommand]  
+        public async Task<Risposta> VerifyOtp_()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await dataPool.ValidaOTP(FullOTP, Studente.Email);
+
+                if (!objRisposta.Esito)
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+                else
+                {
+                    await navigation.NavigateToPage<StudentTermsPage>();
                 }
 
             }
             catch (Exception ex)
             {
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentSignUpVM - GoToRegolamento_: {ex.Message}");
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentSignUpVM - VerifyOtp: {objRisposta.Errore.Messaggio}");
             }
 
             return objRisposta;
         }
+
+        #endregion
     }
 }

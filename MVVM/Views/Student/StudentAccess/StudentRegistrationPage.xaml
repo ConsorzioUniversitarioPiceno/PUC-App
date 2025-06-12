@@ -19,12 +19,27 @@
 
                 <Image Source="logo_studente.png"  
                        Aspect="AspectFit" WidthRequest="100"
+                       HorizontalOptions="Center" VerticalOptions="Center"
                        Grid.Row="0"/>
 
-                <Label Text="Crea Account Studente" TextColor="Black"
-                       FontSize="Title" FontAttributes="Bold"
+                <Label Text="Crea Account" TextColor="Black"
+                       FontSize="Medium" FontAttributes="Bold"
                        HorizontalOptions="Center" VerticalOptions="Center"
                        Grid.Row="1"/>
+
+                <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
+                        FontFamily="FontAwesomeSolid"
+                        TextColor="Black"
+                        FontSize="25"
+                        HorizontalOptions="Start" VerticalOptions="Start" 
+                        Grid.Row="0">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToLoginCommand}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
             </Grid>
 
             <Grid RowDefinitions="auto, *" RowSpacing="5"
@@ -109,7 +124,7 @@
                         Grid.Row="1">
 
                     <Entry Text="{Binding Studente.Email}" TextColor="Black"
-                           FontSize="Small" FontAttributes="Bold" 
+                           FontSize="Small" FontAttributes="Bold" Keyboard="Email"
                            Placeholder="{Binding Studente.SelectedUni.DominioUniversità}" PlaceholderColor="#AAAAAA"
                            IsEnabled="{Binding IsUniChoosed}"
                            Unfocused="Entry_Unfocused"
@@ -238,7 +253,7 @@
             </Grid>
 
 
-            <Button Command="{Binding InviaOTP_Command}"
+            <Button Command="{Binding RichiediOTP_Command}"
                     Text="Conferma Dati" TextColor="White"
                     FontSize="Small" FontAttributes="Bold"
                     Background="#E65C00" 

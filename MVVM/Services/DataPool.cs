@@ -95,7 +95,7 @@ namespace PUC.MVVM.Services
 
         #region Shared Methods
 
-        public void  ClearData()
+        public void ClearData()
         {
             Utente = new UtenteM();
 
@@ -1428,7 +1428,7 @@ namespace PUC.MVVM.Services
                         objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
 
                         if (objRisposta.Esito)
-                        { 
+                        {
                             var jsonResponse = JObject.Parse(objRisposta.Text);
                             var contentArray = jsonResponse["content"]?.ToString();
 
@@ -1524,8 +1524,8 @@ namespace PUC.MVVM.Services
                         dataScadenza = Seller.SelectedAttività.NewOfferta.DataFine?.ToString("yyyy-MM-dd"),
                         notifica = Seller.SelectedAttività.NewOfferta.SendNotifica,
                         omaggio = Seller.SelectedAttività.NewOfferta.IsOmaggio,
-                        scontoValore = string.IsNullOrEmpty(Seller.SelectedAttività.NewOfferta.ScontoEuro)? null : Seller.SelectedAttività.NewOfferta.ScontoEuro,
-                        scontoX100 = string.IsNullOrEmpty(Seller.SelectedAttività.NewOfferta.ScontoPercentuale)? null : Seller.SelectedAttività.NewOfferta.ScontoPercentuale,
+                        scontoValore = string.IsNullOrEmpty(Seller.SelectedAttività.NewOfferta.ScontoEuro) ? null : Seller.SelectedAttività.NewOfferta.ScontoEuro,
+                        scontoX100 = string.IsNullOrEmpty(Seller.SelectedAttività.NewOfferta.ScontoPercentuale) ? null : Seller.SelectedAttività.NewOfferta.ScontoPercentuale,
                         titolo = Seller.SelectedAttività.NewOfferta.Titolo,
                         descrizione = Seller.SelectedAttività.NewOfferta.Descrizione
                     };
@@ -1752,6 +1752,32 @@ namespace PUC.MVVM.Services
             try
             {
                 string url = $"{Constants.BaseUrl}/api/studenti/richiesta-otp/{email}";
+
+                using (HttpClient client = new HttpClient())
+                {
+                    // Invio della richiesta POST
+                    HttpResponseMessage response = await client.PostAsync(url, null);
+                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("Login", "1.1", ex.Message);
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> ValidaOTP( string otp, string email)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                string url = $"{Constants.BaseUrl}/api/studenti/validazione-otp?{otp}&{email}";
 
                 using (HttpClient client = new HttpClient())
                 {

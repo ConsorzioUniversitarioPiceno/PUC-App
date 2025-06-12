@@ -147,6 +147,7 @@ namespace PUC
             builder.Services.AddTransient<SellerMainMenuVM>();
             builder.Services.AddTransient<SellerProfileVM>();
             builder.Services.AddTransient<SellerAttivitàVM>();
+
             //Ente
             builder.Services.AddTransient<EnteSignUpVM>();
 
@@ -155,7 +156,6 @@ namespace PUC
             builder.Services.AddTransient<StudentFeedbackVM>();
             builder.Services.AddTransient<StudentBusinessDetailVM>();
 
-            // Register Pages
 
             //Shared Views
             builder.Services.AddTransient<SplashScreen>();
@@ -197,7 +197,9 @@ namespace PUC
 
             //Studente Views
             builder.Services.AddTransient<StudentRegistrationPage>();
+            builder.Services.AddTransient<StudentOtpPage>();
             builder.Services.AddTransient<StudentTermsPage>();
+            builder.Services.AddTransient<StudentInformativaPage>();
             builder.Services.AddTransient<StudentHomePage>();
             builder.Services.AddTransient<StudentBusinessDetailPage>();
             builder.Services.AddTransient<StudentBusinessMapPage>();

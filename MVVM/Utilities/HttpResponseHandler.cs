@@ -59,6 +59,10 @@ namespace PUC.MVVM.Utilities
                     objRisposta.Errore = new Errore("HandleResponse", "408", "La richiesta ha impiegato troppo tempo.");
                     break;
 
+                case System.Net.HttpStatusCode.Conflict:
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("HandleResponse", "409", "Non è possibile completare la registrazione. Email già registrata.");
+                    break;
 
                 default:
                     objRisposta.Esito = false;
