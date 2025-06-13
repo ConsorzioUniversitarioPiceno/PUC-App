@@ -54,7 +54,7 @@
                 <Border Stroke="Black"
                         Grid.Row="1">
 
-                    <Entry Text="{Binding Studente.Nome}" 
+                    <Entry Text="{Binding Studente.Nome}" TextColor="Black"
                            FontSize="Small" FontAttributes="Bold" 
                            Margin="20,0,20,0"/>
 
@@ -98,7 +98,7 @@
                 <Border Stroke="Black"
                         Grid.Row="1">
 
-                    <Picker Title="Seleziona un'Ateneo" TitleColor="Black" TextColor="Black"
+                    <Picker Title="Seleziona un Ateneo" TitleColor="Black" TextColor="Black"
                             FontSize="Small" FontAttributes="Bold" 
                             HorizontalOptions="Fill" HorizontalTextAlignment="Center" VerticalOptions="Center"
                             SelectedItem="{Binding Studente.SelectedUni}"

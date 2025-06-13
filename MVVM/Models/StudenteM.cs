@@ -11,6 +11,8 @@ namespace PUC.MVVM.Models
 {
     public partial class StudenteM : ObservableObject
     {
+        [ObservableProperty]
+        private string _mainMenuPage;
 
         [ObservableProperty]
         private string _idStudente;
@@ -52,7 +54,10 @@ namespace PUC.MVVM.Models
         private UniversitàM? _selectedUni;
 
         [ObservableProperty]
-        private ObservableCollection<string>? _categorieDiInteresse;
+        private ObservableCollection<CategorieM>? _categorieList;
+
+        [ObservableProperty]
+        private ObservableCollection<CategorieM>? _likedCategorieList;
 
         [ObservableProperty]
         private ObservableCollection<NotificaM>? _notificheList;

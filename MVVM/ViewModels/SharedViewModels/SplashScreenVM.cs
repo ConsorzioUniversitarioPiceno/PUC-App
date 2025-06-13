@@ -79,16 +79,33 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
 
                                         await navigation.NavigateToPage<LoginPage>();
                                     }
-                                        break;
-                                     
+                                    break;
+
                                 case "ENTE":
                                     //objRisposta = await dataPool.InitMenuEnte(Utente);
                                     await navigation.NavigateToPage<EnteHomePage>();
                                     break;
 
                                 case "STUDENTE":
-                                    //objRisposta = await dataPool.InitMenuStudente(Utente);
-                                    await navigation.NavigateToPage<StudentHomePage>();
+                                    //objRisposta = await dataPool.LoadStudente();
+
+                                    if (objRisposta.Esito)
+                                    {
+                                        dataPool.Studente.MainMenuPage = "StudentHome";
+                                        await navigation.NavigateToPage<StudentMainMenuPage>();
+                                    }
+                                    else
+                                    {
+                                        await pucPopupService.ShowAlertAsync("Attenzione", "Sessione scaduta");
+
+                                        await SecureStorage.SetAsync("pucTipoAccount", string.Empty);
+                                        await SecureStorage.SetAsync("pucAuthToken", string.Empty);
+                                        await SecureStorage.SetAsync("pucRefreshToken", string.Empty);
+                                        await SecureStorage.SetAsync("pucFCMToken", string.Empty);
+                                        await SecureStorage.SetAsync("pucUsername", string.Empty);
+
+                                        await navigation.NavigateToPage<LoginPage>();
+                                    }
                                     break;
                             }
                         }

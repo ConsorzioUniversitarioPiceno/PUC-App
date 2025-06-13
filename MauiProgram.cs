@@ -153,6 +153,7 @@ namespace PUC
 
             //Studente
             builder.Services.AddTransient<StudentSignUpVM>();
+            builder.Services.AddTransient<StudentMainMenuVM>();
             builder.Services.AddTransient<StudentFeedbackVM>();
             builder.Services.AddTransient<StudentBusinessDetailVM>();
 
@@ -161,10 +162,11 @@ namespace PUC
             builder.Services.AddTransient<SplashScreen>();
             builder.Services.AddTransient<UserRoleSelectionPage>();
             builder.Services.AddTransient<LoginPage>();
-            builder.Services.AddTransient<RecuperoPasswordPopup>(); 
+            builder.Services.AddTransient<RecuperoPasswordPopup>();
 
             //MainMenu Views 
             builder.Services.AddTransient<SellerMainMenuPage>();
+            builder.Services.AddTransient<StudentMainMenuPage>();
 
             //Seller Views
             builder.Services.AddTransient<SellerRegistrationPage>();

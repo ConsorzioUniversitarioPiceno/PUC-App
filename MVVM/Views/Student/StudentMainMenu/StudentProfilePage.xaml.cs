@@ -1,6 +1,6 @@
 namespace PUC.MVVM.Views.Student.StudentMainMenu;
 
-public partial class StudentProfilePage : ContentPage
+public partial class StudentProfilePage : ContentView
 {
 	public StudentProfilePage()
 	{

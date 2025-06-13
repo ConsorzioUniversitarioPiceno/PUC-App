@@ -13,7 +13,7 @@
 
         <Grid Grid.Row="0"
               ColumnDefinitions="15*, 70*, 15*"
-              Margin="30,0,30,0">
+              Margin="20,0,20,0">
 
             <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
                         FontFamily="FontAwesomeSolid"
@@ -31,7 +31,7 @@
             <Label  Text="REGISTRAZIONE" TextColor="Black"
                     FontSize="Medium" FontAttributes="Bold"
                     HorizontalOptions="Center" VerticalOptions="Center"
-                    Margin="40"
+                    Margin="20"
                     Grid.Column="1"/>
             
         </Grid>

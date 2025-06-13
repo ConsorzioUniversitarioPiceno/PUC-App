@@ -123,7 +123,20 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                             break;
 
                         case "STUDENTE":
-                            await navigation.NavigateToPage<StudentAppShell>();
+
+                            //objRisposta = await dataPool.LoadStudente();
+
+                            //if (objRisposta.Esito)
+                            //{
+                                dataPool.Studente.MainMenuPage = "StudentHome";
+                                await navigation.NavigateToPage<StudentMainMenuPage>();
+                            //}
+                            //else
+                            //{
+                            //    Utente.Password = string.Empty;
+                            //    throw new Exception(objRisposta.Errore.Messaggio);
+                            //}
+
                             break;
                     }
                 }

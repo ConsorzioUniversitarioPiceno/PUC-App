@@ -48,9 +48,10 @@
                    Grid.Row="3">
 
                 <Border Grid.Column="0" Stroke="Black"
-                         WidthRequest="50" HeightRequest="50" BackgroundColor="#F8F9FA">
+                         WidthRequest="40" HeightRequest="40" BackgroundColor="#F8F9FA">
 
-                    <Label Text="{Binding OTP1}" FontSize="Large" FontAttributes="Bold"
+                    <Label Text="{Binding OTP1}" TextColor="Black" 
+                           FontSize="Large" FontAttributes="Bold"
                            HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
 
                     <Border.StrokeShape>
@@ -60,10 +61,11 @@
                 </Border>
 
                 <Border Grid.Column="1" Stroke="Black"
-                        WidthRequest="50" HeightRequest="50" BackgroundColor="#F8F9FA">
+                        WidthRequest="40" HeightRequest="40" BackgroundColor="#F8F9FA">
 
-                    <Label Text="{Binding OTP2}" FontSize="Large" FontAttributes="Bold"
-                            HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    <Label Text="{Binding OTP2}" TextColor="Black" 
+                           FontSize="Large" FontAttributes="Bold"
+                           HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
 
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="50"/>
@@ -72,9 +74,10 @@
                 </Border>
 
                 <Border  Grid.Column="2" Stroke="Black"
-                         WidthRequest="50" HeightRequest="50" BackgroundColor="#F8F9FA">
+                         WidthRequest="40" HeightRequest="40" BackgroundColor="#F8F9FA">
 
-                    <Label Text="{Binding OTP3}" FontSize="Large" FontAttributes="Bold"
+                    <Label Text="{Binding OTP3}" TextColor="Black" 
+                           FontSize="Large" FontAttributes="Bold"
                            HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
 
                     <Border.StrokeShape>
@@ -84,9 +87,10 @@
                 </Border>
 
                 <Border Grid.Column="3" Stroke="Black"
-                        WidthRequest="50" HeightRequest="50" BackgroundColor="#F8F9FA">
+                        WidthRequest="40" HeightRequest="40" BackgroundColor="#F8F9FA">
 
-                    <Label Text="{Binding OTP4}" FontSize="Large" FontAttributes="Bold"
+                    <Label Text="{Binding OTP4}" TextColor="Black" 
+                           FontSize="Large" FontAttributes="Bold"
                            HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
 
                     <Border.StrokeShape>
@@ -96,9 +100,10 @@
                 </Border>
 
                 <Border Grid.Column="4" Stroke="Black"
-                        WidthRequest="50" HeightRequest="50" BackgroundColor="#F8F9FA">
+                        WidthRequest="40" HeightRequest="40" BackgroundColor="#F8F9FA">
 
-                    <Label Text="{Binding OTP5}" FontSize="Large" FontAttributes="Bold"
+                    <Label Text="{Binding OTP5}" TextColor="Black" 
+                           FontSize="Large" FontAttributes="Bold"
                            HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
 
                     <Border.StrokeShape>
@@ -108,9 +113,10 @@
                 </Border>
 
                 <Border Grid.Column="5" Stroke="Black"
-                        WidthRequest="50" HeightRequest="50" BackgroundColor="#F8F9FA">
+                        WidthRequest="40" HeightRequest="40" BackgroundColor="#F8F9FA">
 
-                    <Label Text="{Binding OTP6}" FontSize="Large" FontAttributes="Bold"
+                    <Label Text="{Binding OTP6}" TextColor="Black" 
+                           FontSize="Large" FontAttributes="Bold"
                            HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
 
                     <Border.StrokeShape>
@@ -136,6 +142,7 @@
                     FontSize="Medium" TextDecorations="Underline"
                     HorizontalOptions="Center" 
                     IsEnabled="{Binding IsResendEnabled}"
+                    IsVisible="{Binding IsResendEnabled}"
                     Grid.Row="5">
 
                 <Label.GestureRecognizers>

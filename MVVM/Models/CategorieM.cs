@@ -19,7 +19,7 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         [JsonProperty("visibile")]
-        private bool? _visible;
+        private bool? _isVisible;
     }
 
 }

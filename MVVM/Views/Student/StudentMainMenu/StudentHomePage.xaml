@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult" 
+             xmlns:page="clr-namespace:PUC.MVVM.Views.Student.StudentMainMenu"
+             xmlns:models="clr-namespace:PUC.MVVM.Models"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.StudentViewModels"
+             x:DataType="viewmodels:StudentMainMenuVM"
              x:Class="PUC.MVVM.Views.Student.StudentMainMenu.StudentHomePage"
-             Title="StudentHomePage"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
@@ -26,12 +29,12 @@
                        Grid.Column="0">
 
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToProfileCommand}"/>
+                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:StudentMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="StudentProfile" />
                     </Label.GestureRecognizers>
                     
                 </Label>
 
-                <Label  FontSize ="Title"
+                <Label  FontSize ="Medium"
                         HorizontalOptions="Start"
                         VerticalOptions="Center"
                         Margin="10" 
@@ -40,7 +43,7 @@
                     <Label.FormattedText>
                         <FormattedString>
                             <Span Text="Ciao " TextColor="White"/>
-                            <Span Text="{Binding Student.Nome}" TextColor="White" FontAttributes="Bold" />
+                            <Span Text="{Binding Studente.Nome}" TextColor="White" FontAttributes="Bold" />
                         </FormattedString>
                     </Label.FormattedText>
 
@@ -63,14 +66,13 @@
 
         </Border>
 
-        <Border  BackgroundColor="LightGrey"
-                 Margin="10"
-                 Padding="20"
+        <Border  BackgroundColor="#F0F0F0" Stroke="#F0F0F0"
+                 Margin="10" Padding="20"
                  Grid.Row="1">
 
             <VerticalStackLayout>
-            
-                <Border BackgroundColor="White"
+
+                <Border BackgroundColor="#F5F5F5" Stroke="#F5F5F5"
                         VerticalOptions="Center"
                         Grid.Column="1">
 
@@ -87,9 +89,8 @@
 
                         </Label>
 
-                        <Entry Placeholder="Ascoli Piceno"
-                               PlaceholderColor="LightGray"
-                               FontSize="Medium"
+                        <Entry Placeholder="Ascoli Piceno" PlaceholderColor="LightGray"
+                               FontSize="Small"
                                Grid.Column="1"/>
 
                         <Label Text="{ x:Static icons:IconFontSolid.MagnifyingGlass }" TextColor="LightGray" FontFamily="FontAwesomeSolid" FontSize="25" VerticalOptions="Center" Grid.Column="2">
@@ -109,95 +110,53 @@
                 </Border>
 
                 <Button Command="{Binding StudentLoginTapped}"
-                    Text="CERCA" TextColor="White"
+                    Text="Cerca" TextColor="White"
                     FontSize="Medium" FontAttributes="Bold"
                     BackgroundColor="#E65C00" 
                     HorizontalOptions="Fill" VerticalOptions="Center"
-                    CornerRadius="50"
+                    CornerRadius="20"
                     Margin="30,20,30,0" />
 
             </VerticalStackLayout>
 
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="10" />
-                </Border.StrokeShape>
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="20" />
+            </Border.StrokeShape>
 
         </Border>
 
-        <Grid ColumnDefinitions= "auto, auto, auto, auto"
-              RowDefinitions="*, auto, auto"
-              RowSpacing="10"
-              Margin="10,10,10,0"
-              Grid.Row="2">
+        <CollectionView>
 
-            <Label Text="Food &amp; Co." TextColor="Gray" FontSize="Medium" FontAttributes="Bold"
-                   Margin="10,0,10,0" Grid.Column="0" Grid.Row="0">
-                <Label.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding FoodECoFilterCommand}"/>
-                </Label.GestureRecognizers>
-            </Label>
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10"/>
+            </CollectionView.ItemsLayout>
 
-            <Label Text="Beauty" TextColor="Gray" FontSize="Medium" FontAttributes="Bold" 
-                   Margin="10,0,10,0" Grid.Column="1" Grid.Row="0">
-                <Label.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding BeautyFilterCommand}"/>
-                </Label.GestureRecognizers>
-            </Label>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:CategorieM">
 
-            <Label Text="Servizi" TextColor="Gray" FontSize="Medium" FontAttributes="Bold"
-                   Margin="10,0,10,0" Grid.Column="2" Grid.Row="0">
-                <Label.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding ServiziFilterCommand}"/>
-                </Label.GestureRecognizers>
-            </Label>
+                    <Grid RowDefinitions="auto,auto" RowSpacing="5">
 
-            <Label Text="Shopping" TextColor="Gray" FontSize="Medium" FontAttributes="Bold" 
-                   Margin="10,0,10,0" Grid.Column="3" Grid.Row="0">
-                <Label.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding ShoppingFilterCommand}"/>
-                </Label.GestureRecognizers>
-            </Label>
+                        <Label Text="{Binding NomeCategoria}" TextColor="LightGrey"
+                               FontSize="Small" FontAttributes="Bold"
+                               Grid.Row="0"/>
 
-            <BoxView HeightRequest="3"
-                     BackgroundColor="#E65C00"
-                     HorizontalOptions="FillAndExpand"
-                     VerticalOptions="Center"
-                     Grid.Column="0"
-                     Grid.Row="1"
-                     IsVisible="{Binding IsFoodECoVisible}"/>
+                        <BoxView HeightRequest="3"
+                                 BackgroundColor="#E65C00"
+                                 HorizontalOptions="Fill"
+                                 Grid.Row="1"
+                                 IsVisible="{Binding IsVisible}"/>
 
-            <BoxView HeightRequest="3"
-                     BackgroundColor="#E65C00"
-                     HorizontalOptions="FillAndExpand"
-                     VerticalOptions="Center"
-                     Grid.Column="1"
-                     Grid.Row="1"
-                     IsVisible="{Binding IsBeautyVisible}"/>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}}, Path= SelectCategory_Command }" 
+                                                  CommandParameter="{Binding .}"/> 
+                        </Grid.GestureRecognizers>
+                        
+                    </Grid>
 
-            <BoxView HeightRequest="3"
-                     BackgroundColor="#E65C00"
-                     HorizontalOptions="FillAndExpand"
-                     VerticalOptions="Center"
-                     Grid.Column="2"
-                     Grid.Row="1"
-                     IsVisible="{Binding IsServiziVisible}"/>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
 
-            <BoxView HeightRequest="3"
-                     BackgroundColor="#E65C00"
-                     HorizontalOptions="FillAndExpand"
-                     VerticalOptions="Center"
-                     Grid.Column="3"
-                     Grid.Row="1"
-                     IsVisible="{Binding IsShoppingVisible}"/>
-
-            <Label Text="Scopri tutti" TextColor="Gray" FontSize="Small" FontAttributes="Bold" 
-                   Margin="20,0,0,10" Grid.Column="3" Grid.Row="2">
-                <Label.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding ScopriTuttiCommand}"/>
-                </Label.GestureRecognizers>
-            </Label>
-
-        </Grid>
+        </CollectionView>
 
         <ScrollView Grid.Row="3">
 
@@ -412,4 +371,4 @@
 
     </Grid>
 
-</ContentPage>
+</ContentView>
