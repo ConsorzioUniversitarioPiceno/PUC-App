@@ -351,7 +351,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         [RelayCommand]
-        public async Task ActivateTermsButton()
+        public void ActivateTermsButton()
         {
             IsTermsAccepted = !IsTermsAccepted;
 
@@ -372,7 +372,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         [RelayCommand]
-        public async Task ActivateInformativaButton()
+        public void ActivateInformativaButton()
         {
             IsInformativaAccepted = !IsInformativaAccepted;
 

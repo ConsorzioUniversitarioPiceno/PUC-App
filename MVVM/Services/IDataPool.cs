@@ -76,6 +76,7 @@ namespace PUC.MVVM.Services
         Task<Risposta> LoadUni();
         Task<Risposta> RichiediOTP(string email);
         Task<Risposta> ValidaOTP(string otp, string email);
+        Task<Risposta> RegistraStudente(bool informativa);
 
         #endregion
     }

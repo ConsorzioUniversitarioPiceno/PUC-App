@@ -40,6 +40,12 @@ namespace PUC.MVVM.Models
         private string? _pathQRCode;
 
         [ObservableProperty]
+        private RegolamentoM _regolamento;
+
+        [ObservableProperty]
+        private InformativaM _informativa;
+
+        [ObservableProperty]
         private ObservableCollection<UniversitàM>? _uniList;
 
         [ObservableProperty]

@@ -156,6 +156,22 @@ namespace PUC.MVVM.Services
 
                     if (objRisposta.Esito)
                     {
+                        switch (tipoAccount)
+                        {
+                            case "ESERCENTE":
+                                Seller.Regolamento = JsonConvert.DeserializeObject<RegolamentoM>(objRisposta.Text);
+                                break;
+
+                            case "ENTE":
+                                //Ente.Regolamento = JsonConvert.DeserializeObject<RegolamentoM>(objRisposta.Text);
+                                break;
+
+                            case "STUDENTE":
+                                Studente.Regolamento = JsonConvert.DeserializeObject<RegolamentoM>(objRisposta.Text);
+                                break;
+
+                        }
+
                         Seller.Regolamento = JsonConvert.DeserializeObject<RegolamentoM>(objRisposta.Text);
                     }
 
@@ -186,7 +202,21 @@ namespace PUC.MVVM.Services
 
                     if (objRisposta.Esito)
                     {
-                        Seller.Informativa = JsonConvert.DeserializeObject<InformativaM>(objRisposta.Text);
+                        switch (tipoAccount)
+                        {
+                            case "ESERCENTE":
+                                Seller.Informativa = JsonConvert.DeserializeObject<InformativaM>(objRisposta.Text);
+                                break;
+
+                            case "ENTE":
+                                //Ente.Informativa = JsonConvert.DeserializeObject<InformativaM>(objRisposta.Text);
+                                break;
+
+                            case "STUDENTE":
+                                Studente.Informativa = JsonConvert.DeserializeObject<InformativaM>(objRisposta.Text);
+                                break;
+
+                        }
                     }
 
                     return objRisposta;
@@ -1739,7 +1769,7 @@ namespace PUC.MVVM.Services
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("GetRegolamento", "1.0", ex.Message);
+                objRisposta.Errore = new Errore("LoadUni", "", ex.Message);
 
                 return objRisposta;
             }
@@ -1766,7 +1796,7 @@ namespace PUC.MVVM.Services
             {
                 // Gestione delle eccezioni
                 objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("Login", "1.1", ex.Message);
+                objRisposta.Errore = new Errore("RichiediOTP", "", ex.Message);
                 return objRisposta;
             }
         }
@@ -1777,7 +1807,7 @@ namespace PUC.MVVM.Services
 
             try
             {
-                string url = $"{Constants.BaseUrl}/api/studenti/validazione-otp?{otp}&{email}";
+                string url = $"{Constants.BaseUrl}/api/studenti/validazione-otp?otp={otp}&email={email}";
 
                 using (HttpClient client = new HttpClient())
                 {
@@ -1792,17 +1822,55 @@ namespace PUC.MVVM.Services
             {
                 // Gestione delle eccezioni
                 objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("Login", "1.1", ex.Message);
+                objRisposta.Errore = new Errore("ValidaOTP", "", ex.Message);
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> RegistraStudente(bool informativa)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                var requestBody = new
+                {
+                    email = Studente.Email,
+                    nome = Studente.Nome,
+                    cognome = Studente.Cognome,
+                    password = Studente.Password,
+                    idUniversita = Studente.SelectedUni?.IdUniversità,
+                    privacy = informativa
+                };
+
+
+                // URL dell'endpoint
+                string url = $"{Constants.BaseUrl}/api/studenti/registra-studente";
+
+                using (HttpClient client = new HttpClient())
+                {
+                    // Serializzazione del body della richiesta in formato JSON
+                    string jsonBody = JsonConvert.SerializeObject(requestBody);
+                    HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+                    // Invio della richiesta POST
+                    HttpResponseMessage response = await client.PostAsync(url, content);
+
+                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("RegistraStudente", "", ex.Message);
                 return objRisposta;
             }
         }
 
         #endregion
-
-
-
-
-
 
     }
 }

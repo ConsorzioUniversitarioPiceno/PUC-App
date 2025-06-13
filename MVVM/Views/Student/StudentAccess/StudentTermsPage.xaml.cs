@@ -1,6 +1,6 @@
 using PUC.MVVM.ViewModels.StudentViewModels;
 
-namespace PUC.MVVM.Views;
+namespace PUC.MVVM.Views.Student.StudentAccess;
 
 public partial class StudentTermsPage : ContentPage
 {

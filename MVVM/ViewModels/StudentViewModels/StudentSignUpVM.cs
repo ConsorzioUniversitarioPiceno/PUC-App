@@ -129,12 +129,35 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 }
                 else
                 {
-                    throw new Exception(objRisposta.Errore.Messaggio);
+                    throw new Exception(".1" + objRisposta.Errore.Messaggio);
+                }
+
+                objRisposta = await dataPool.GetUrlRegolamento("STUDENTE");
+
+                if (objRisposta.Esito)
+                {
+                    Studente.Regolamento = dataPool.Studente.Regolamento;
+                }
+                else
+                {
+                    throw new Exception(".2" + objRisposta.Errore.Messaggio);
+                }
+
+                objRisposta = await dataPool.GetUrlInformativa("STUDENTE");
+
+                if (objRisposta.Esito)
+                {
+                    Studente.Informativa = dataPool.Studente.Informativa;
+                }
+                else
+                {
+                    throw new Exception(".3" + objRisposta.Errore.Messaggio);
                 }
             }
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
+                await navigation.NavigateToPage<LoginPage>();
                 await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentSignUpVM - InitializeStudentSignUp: {objRisposta.Errore.Messaggio}");
             }
 
@@ -388,6 +411,12 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
             try
             {
+                if (string.IsNullOrEmpty(FullOTP))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci il codice OTP"); 
+                    return objRisposta;
+                }
+
                 objRisposta = await dataPool.ValidaOTP(FullOTP, Studente.Email);
 
                 if (!objRisposta.Esito)
@@ -410,5 +439,74 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         }
 
         #endregion
+
+        #region T&C/ Informativa Page
+
+        [RelayCommand]
+        public void ActivateTermsButton()
+        {
+            IsTermsAccepted = !IsTermsAccepted;
+
+            if (IsTermsAccepted)
+            {
+                TermsBtnOpacity = 1;
+            }
+            else
+            {
+                TermsBtnOpacity = 0.5;
+            }
+        }
+
+        [RelayCommand]
+        public async Task GoTo_Informativa_()
+        {
+            await navigation.NavigateToPage<StudentInformativaPage>();
+        }
+
+        [RelayCommand]
+        public void ActivateInformativaButton()
+        {
+            IsInformativaAccepted = !IsInformativaAccepted;
+
+            //if (IsInformativaAccepted)
+            //{
+            //    InfBtnOpacity = 1;
+            //}
+            //else
+            //{
+            //    InfBtnOpacity = 0.5;
+            //}
+        }
+
+        #endregion
+
+        [RelayCommand]
+        public async Task<Risposta> Registrati_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                objRisposta = await dataPool.RegistraStudente(IsInformativaAccepted);
+
+                if (objRisposta.Esito)
+                {
+                    await pucPopupService.ShowAlertAsync("Successo", "Registrazione completata con successo.");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpVM - Registrati: {ex.Message}");
+                return objRisposta;
+            }
+        }
+
     }
 }
