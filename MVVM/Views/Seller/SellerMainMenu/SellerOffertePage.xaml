@@ -67,7 +67,7 @@
                         Grid.Column="1">
                     
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding Reset_ChiaveCommand}" />
+                        <TapGestureRecognizer Command="{Binding ResetChiave_Command}" />
                     </Label.GestureRecognizers>
 
                 </Label>
@@ -78,7 +78,7 @@
                         Grid.Column="2">
 
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding Load_OfferteCommand}" />
+                        <TapGestureRecognizer Command="{Binding LoadOfferte_Command}" />
                     </Label.GestureRecognizers>
                     
                 </Label>

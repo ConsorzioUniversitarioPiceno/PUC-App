@@ -49,7 +49,7 @@
               ColumnDefinitions="Auto, *" ColumnSpacing="10" 
               Grid.Row="3">
 
-            <CheckBox IsChecked="{Binding IsInformativaAccepted}" 
+            <CheckBox IsChecked="{Binding Studente.Privacy}" 
                       InputTransparent="True"
                       Color="#E65C00" Scale="1.5"
                       HorizontalOptions="Center" VerticalOptions="Center"

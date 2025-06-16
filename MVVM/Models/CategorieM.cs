@@ -18,8 +18,10 @@ namespace PUC.MVVM.Models
         private int? _position;
 
         [ObservableProperty]
-        [JsonProperty("visibile")]
+        [JsonProperty("preferito")]
+        private bool? _isLiked;
+
+        [ObservableProperty]
         private bool? _isVisible;
     }
-
 }

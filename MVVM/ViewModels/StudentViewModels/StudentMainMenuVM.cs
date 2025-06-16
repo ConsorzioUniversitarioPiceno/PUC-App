@@ -8,6 +8,7 @@ using PUC.MVVM.Views.SharedView;
 using PUC.MVVM.Views.Student.StudentMainMenu;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -42,6 +43,23 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
         [ObservableProperty]
         private string _profileIconColor;
+
+        #endregion
+
+        #region AttivitàList
+
+        [ObservableProperty]
+        private string? _chiaveAttività = string.Empty;
+        [ObservableProperty]
+        private string? _chiaveAttivitàOld;
+        [ObservableProperty]
+        private int _currentAttivitàPage = 0;
+        [ObservableProperty]
+        private int _pageSize = 20;
+        [ObservableProperty]
+        private bool _isAttivitàLoading;
+        [ObservableProperty]
+        private bool _hasMoreItems = true;
 
         #endregion
 
@@ -88,6 +106,21 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 {
                     case "StudentHome":
 
+                        CurrentAttivitàPage = 0;
+                        ChiaveAttività = string.Empty;
+                        ChiaveAttivitàOld = null;
+
+                        objRisposta = await dataPool.LoadCategorieStudente();
+
+                        if (objRisposta.Esito)
+                        {
+                            Studente.CategorieList = dataPool.Studente.CategorieList;
+                        }
+                        else
+                        {
+                            throw new Exception(objRisposta.Errore.Messaggio);
+                        }
+
                         HomeIconColor = "#E65C00";
                         CurrentPage = navigation.GetPageAsync<StudentHomePage>();
 
@@ -128,5 +161,111 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
             return objRisposta;
         }
+
+        #region Home
+
+        [RelayCommand]
+        public void ResetChiave_()
+        {
+            ChiaveAttività = string.Empty;
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> LoadAttivitàStud_(CategorieM? categoria)
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                if (ChiaveAttivitàOld == null || ChiaveAttività.Trim() != ChiaveAttivitàOld.Trim())
+                {
+                    CurrentAttivitàPage = 0;
+                    HasMoreItems = true;
+                    ChiaveAttivitàOld = ChiaveAttività;
+                    if (Studente.AttivitàList != null && Studente.AttivitàList.Any())
+                    {
+                        Studente.AttivitàList.Clear();
+                    }
+                    else
+                    {
+                        Studente.AttivitàList = new ObservableCollection<AttivitàM>();
+                    }
+                }
+
+                if (IsAttivitàLoading || !HasMoreItems) return new Risposta();
+
+                IsAttivitàLoading = true;
+
+                if(categoria != null) dataPool.Studente.SelectedCategoria = categoria;
+
+                if (string.IsNullOrEmpty(ChiaveAttività))
+                {
+                    objRisposta = await dataPool.LoadAttivitàStud(CurrentAttivitàPage, PageSize, "");
+                }
+                else
+                {
+                    ChiaveAttività = ChiaveAttività.Trim();
+
+                    if (ChiaveAttività.Length < 4)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "La chiave di ricerca deve contenere almeno 4 caratteri.");
+                        return objRisposta;
+                    }
+
+                    objRisposta = await dataPool.LoadAttivitàStud(CurrentAttivitàPage, PageSize, ChiaveAttività);
+                }
+
+                if (objRisposta.Esito)
+                {
+                    var loadedItems = objRisposta.Risultato as ObservableCollection<AttivitàM>;
+
+                    if (loadedItems == null || loadedItems.Count < PageSize)
+                    {
+                        HasMoreItems = false;
+                    }
+                    else
+                    {
+                        CurrentAttivitàPage++;
+                    }
+
+                    Studente.AttivitàList = dataPool.Studente.AttivitàList;
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - LoadAttivitàStud: {ex.Message}");
+            }
+
+            finally { IsAttivitàLoading = false; }
+
+            return objRisposta;
+        }
+
+        #endregion 
+
+        #region Eventi
+
+        #endregion
+
+        #region QrCode
+
+        #endregion
+
+        #region Maps
+
+        #endregion
+
+        #region Profile
+
+        #endregion
+
+
+
+
+
     }
 }

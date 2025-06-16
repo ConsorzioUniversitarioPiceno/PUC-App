@@ -11,7 +11,6 @@ namespace PUC.MVVM.Services
     public interface IDataPool
     {
         Uri Endpoint { get; set; }
-        //SettingsM Settings { get; set; }
         UtenteM Utente { get; set; }
         SellerM Seller { get; set; }
         AttivitàM Attività { get; set; }
@@ -22,7 +21,6 @@ namespace PUC.MVVM.Services
         #region Shared Methods
 
         void ClearData();
-        //Task GetSettings();
         Task<Risposta> Login(UtenteM utente);
         Task<Risposta> RefreshToken(string refreshToken);
         Task<Risposta> Logout();
@@ -76,7 +74,11 @@ namespace PUC.MVVM.Services
         Task<Risposta> LoadUni();
         Task<Risposta> RichiediOTP(string email);
         Task<Risposta> ValidaOTP(string otp, string email);
-        Task<Risposta> RegistraStudente(bool informativa);
+        Task<Risposta> RegistraStudente();
+        Task<Risposta> LoadStudente();
+        Task<Risposta> LoadCategorieStudente();
+        Task<Risposta> LoadAttivitàStud(int page, int size, string chiave);
+        Task<Risposta> GetDetailAttivitàStud(AttivitàM attività);
 
         #endregion
     }

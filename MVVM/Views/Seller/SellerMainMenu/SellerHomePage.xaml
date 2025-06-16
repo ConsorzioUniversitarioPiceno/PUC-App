@@ -12,7 +12,7 @@
     <Grid RowDefinitions="auto, auto, 80*, 20*" RowSpacing="10">
 
         <Border  BackgroundColor="#1A2A48" Stroke="#1A2A48"
-                 Margin="-1"
+                 Margin="-2"
                  Grid.Row="0">
 
             <Grid  ColumnDefinitions=" auto, *, auto, auto" ColumnSpacing="10"
@@ -50,7 +50,7 @@
                         <FormattedString>
                             <Span Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="White" FontFamily="FontAwesomeSolid"/>
                             <Span Text="{Binding Seller.SelectedAttività.Città, StringFormat= ' {0}'}" TextColor="#E96C21" FontAttributes="Bold" />
-                            <Span Text=" &#10;   " TextColor="White" />
+                            <Span Text=" &#10;    " TextColor="White" />
                             <Span Text="{Binding Seller.SelectedAttività.NomeInsegna}" TextColor="White" />
                         </FormattedString>
                     </Label.FormattedText>

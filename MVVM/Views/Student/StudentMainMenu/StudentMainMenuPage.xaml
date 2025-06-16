@@ -154,12 +154,10 @@
             </Border>
 
             <Border Grid.Column="4"
-                    IsEnabled="False"
                     BackgroundColor="Transparent"
                     Stroke="Transparent"
                     HorizontalOptions="Center"
-                    VerticalOptions="Center"
-                    IsVisible="False">
+                    VerticalOptions="Center">
 
                 <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
 

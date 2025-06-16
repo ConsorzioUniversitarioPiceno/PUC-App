@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Newtonsoft.Json;
 using PUC.CustomResult;
 using System;
 using System.Collections.Generic;
@@ -15,12 +16,15 @@ namespace PUC.MVVM.Models
         private string _mainMenuPage;
 
         [ObservableProperty]
+        [JsonProperty("id")]
         private string _idStudente;
 
         [ObservableProperty]
+        [JsonProperty("nome")]
         private string? _nome;
 
         [ObservableProperty]
+        [JsonProperty("cognome")]
         private string? _cognome;
 
         [ObservableProperty]
@@ -33,9 +37,23 @@ namespace PUC.MVVM.Models
         private int? _eta;
 
         [ObservableProperty]
+        [JsonProperty("dataDiNascita")]
+        private DateOnly? _dataDiNascita;
+
+        [ObservableProperty]
+        [JsonProperty("indirizzo")]
         private string? _indirizzo;
 
         [ObservableProperty]
+        [JsonProperty("citta")]
+        private string? _citta;
+
+        [ObservableProperty]
+        [JsonProperty("nazione")]
+        private string? _nazione;
+
+        [ObservableProperty]
+        [JsonProperty("telefono")]
         private string? _telefono;
 
         [ObservableProperty]
@@ -48,6 +66,10 @@ namespace PUC.MVVM.Models
         private InformativaM _informativa;
 
         [ObservableProperty]
+        [JsonProperty("privacy")]
+        private bool _privacy;
+
+        [ObservableProperty]
         private ObservableCollection<UniversitàM>? _uniList;
 
         [ObservableProperty]
@@ -57,7 +79,14 @@ namespace PUC.MVVM.Models
         private ObservableCollection<CategorieM>? _categorieList;
 
         [ObservableProperty]
+        private CategorieM? _selectedCategoria;
+
+        [ObservableProperty]
+        [JsonProperty("studentiPreferenze")]
         private ObservableCollection<CategorieM>? _likedCategorieList;
+
+        [ObservableProperty]
+        private ObservableCollection<AttivitàM>? _attivitàList;
 
         [ObservableProperty]
         private ObservableCollection<NotificaM>? _notificheList;

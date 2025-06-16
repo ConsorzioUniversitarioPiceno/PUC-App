@@ -467,16 +467,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [RelayCommand]
         public void ActivateInformativaButton()
         {
-            IsInformativaAccepted = !IsInformativaAccepted;
-
-            //if (IsInformativaAccepted)
-            //{
-            //    InfBtnOpacity = 1;
-            //}
-            //else
-            //{
-            //    InfBtnOpacity = 0.5;
-            //}
+            Studente.Privacy = !Studente.Privacy;
         }
 
         #endregion
@@ -487,7 +478,9 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             Risposta objRisposta = new Risposta();
             try
             {
-                objRisposta = await dataPool.RegistraStudente(IsInformativaAccepted);
+                dataPool.Studente.Privacy = Studente.Privacy;
+
+                objRisposta = await dataPool.RegistraStudente();
 
                 if (objRisposta.Esito)
                 {

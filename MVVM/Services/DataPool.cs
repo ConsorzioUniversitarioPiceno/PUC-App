@@ -89,8 +89,6 @@ namespace PUC.MVVM.Services
 
             Ente = new EnteM();
             Studente = new StudenteM();
-
-            //Settings = new SettingsM();
         }
 
         #region Shared Methods
@@ -1827,7 +1825,7 @@ namespace PUC.MVVM.Services
             }
         }
 
-        public async Task<Risposta> RegistraStudente(bool informativa)
+        public async Task<Risposta> RegistraStudente()
         {
             Risposta objRisposta = new Risposta();
 
@@ -1840,7 +1838,7 @@ namespace PUC.MVVM.Services
                     cognome = Studente.Cognome,
                     password = Studente.Password,
                     idUniversita = Studente.SelectedUni?.IdUniversità,
-                    privacy = informativa
+                    privacy = Studente.Privacy
                 };
 
 
@@ -1866,6 +1864,365 @@ namespace PUC.MVVM.Services
                 // Gestione delle eccezioni
                 objRisposta.Esito = false;
                 objRisposta.Errore = new Errore("RegistraStudente", "", ex.Message);
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> LoadStudente()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("LoadStudente", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/studente/info-studente";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            var tempStud = JsonConvert.DeserializeObject<StudenteM>(objRisposta.Text);
+
+                            if (tempStud!= null)
+                            {
+                                Studente.IdStudente = tempStud.IdStudente;
+                                Studente.LikedCategorieList = tempStud.LikedCategorieList;
+                                Studente.DataDiNascita = tempStud.DataDiNascita;
+                                Studente.Nome = tempStud.Nome;
+                                Studente.Cognome = tempStud.Cognome;
+                                Studente.Indirizzo = tempStud.Indirizzo;
+                                Studente.Citta = tempStud.Citta;
+                                Studente.Nazione = tempStud.Nazione;
+                                Studente.Telefono = tempStud.Telefono;
+                                Studente.Privacy = tempStud.Privacy;
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("LoadStudente", "1.0", ex.Message);
+
+                }
+
+                return objRisposta;
+            }
+
+        }
+
+        public async Task<Risposta> LoadCategorieStudente()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("LoadStudente", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/studente/seleziona-categorie/{Studente.IdStudente}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            Studente.CategorieList = JsonConvert.DeserializeObject<ObservableCollection<CategorieM>>(objRisposta.Text);
+
+                            if (Studente.CategorieList != null && Studente.CategorieList.Count > 0)
+                            {
+                                foreach (var categoria in Studente.CategorieList) categoria.IsVisible = false;
+
+                                Studente.CategorieList[0].IsVisible = true;
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("LoadStudente", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+
+        }
+
+        public async Task<Risposta> LoadAttivitàStud(int page = 0, int size = 20, string chiave = "")
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("LoadOfferte", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/studente/lista-insegne?id={Studente.IdStudente}&idCategoria={Studente.SelectedCategoria.IdCategoria}&cerca=";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            var jsonResponse = JObject.Parse(objRisposta.Text);
+                            var contentArray = jsonResponse["content"]?.ToString();
+
+                            // Deserializza i nuovi elementi
+                            var nuoveOfferte = JsonConvert.DeserializeObject<ObservableCollection<OffertaM>>(contentArray);
+                            objRisposta.Risultato = nuoveOfferte;
+
+                            // Se prima pagina, inizializza la lista (se necessario)
+                            if (page == 0)
+                            {
+                                Seller.SelectedAttività.OfferteList = nuoveOfferte ?? new ObservableCollection<OffertaM>();
+                            }
+                            // Se pagina successiva, aggiungi i nuovi elementi alla lista esistente
+                            else if (nuoveOfferte != null && nuoveOfferte.Count > 0)
+                            {
+                                if (Seller.SelectedAttività.OfferteList == null)
+                                    Seller.SelectedAttività.OfferteList = new ObservableCollection<OffertaM>();
+
+                                foreach (var offerta in nuoveOfferte)
+                                {
+                                    Seller.SelectedAttività.OfferteList.Add(offerta);
+                                }
+                            }
+
+                            foreach (var offerta in Seller.SelectedAttività.OfferteList)
+                            {
+                                if (offerta.DataFine != null && offerta.DataFine < DateTime.Today)
+                                {
+                                    offerta.OffertaColor = "#FF0000 ";
+                                }
+                                else
+                                {
+                                    offerta.OffertaColor = "#1A2A48";
+                                }
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("LoadOfferte", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> GetDetailAttivitàStud(AttivitàM attività)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("GetDetailAttività", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/insegne/escom-insegna/{Seller.SelectedAttività.IdInsegna}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            var tempSeller = JsonConvert.DeserializeObject<AttivitàM>(objRisposta.Text);
+
+                            if (tempSeller != null)
+                            {
+                                // Deserializza la lista di immagini dal JSON
+                                var jsonResponse = JObject.Parse(objRisposta.Text);
+                                var fotoListJson = jsonResponse["escomInsegneFoto"] as JArray;
+
+                                if (fotoListJson != null)
+                                {
+                                    tempSeller.FotoList = new ObservableCollection<MediaM>();
+
+                                    foreach (var fotoJson in fotoListJson)
+                                    {
+                                        var media = new MediaM
+                                        {
+                                            Base64String = (string)fotoJson["immagine"],
+                                            IsLogo = (bool)fotoJson["isLogo"],
+                                            FileName = $"image_{fotoJson["id"]}.{fotoJson["estensione"]}",
+                                            ImageFile = Base64Converter.ConvertBase64ToImageSource((string)fotoJson["immagine"])
+                                        };
+
+                                        if (media.IsLogo)
+                                        {
+                                            tempSeller.Logo = media;
+                                        }
+                                        else
+                                        {
+                                            tempSeller.FotoList.Add(media);
+                                        }
+                                    }
+                                }
+
+                                var categoria = tempSeller.SelectedCategoria;
+                                Seller.SelectedAttività = tempSeller;
+                                Seller.SelectedAttività.SelectedCategoria = categoria;
+                            }
+                            else
+                            {
+                                objRisposta.Esito = false;
+                                objRisposta.Errore = new Errore("GetDetailAttività", "1.0", "Errore nella deserializzazione dell'attività.");
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("GetDetailAttività", "1.0", ex.Message);
+                }
+
                 return objRisposta;
             }
         }

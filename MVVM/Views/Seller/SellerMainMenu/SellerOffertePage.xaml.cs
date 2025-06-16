@@ -14,7 +14,7 @@ public partial class SellerOffertePage : ContentView
     {
         if (BindingContext is SellerMainMenuVM viewModel)
         {
-            await viewModel.Load_Offerte();
+            await viewModel.LoadOfferte_();
         }
     }
 
