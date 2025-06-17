@@ -89,10 +89,13 @@ namespace PUC.MVVM.Models
         private ObservableCollection<AttivitàM>? _attivitàList;
 
         [ObservableProperty]
-        private ObservableCollection<NotificaM>? _notificheList;
+        private AttivitàM? _selectedAttività;
 
         [ObservableProperty]
-        private ObservableCollection<SellerM>? _likedSeller;
+        private ObservableCollection<AttivitàM>? _likedAttivitàList;
+
+        [ObservableProperty]
+        private ObservableCollection<NotificaM>? _notificheList;
 
         [ObservableProperty]
         private ObservableCollection<EventoM>? _bookedEvents;

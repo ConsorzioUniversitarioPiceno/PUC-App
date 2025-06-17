@@ -165,14 +165,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Compile Update="MVVM\AppShells\SellerAppShell.xaml.cs">
-	    <DependentUpon>SellerAppShell.xaml</DependentUpon>
-	  </Compile>
 	  <Compile Update="MVVM\AppShells\EnteAppShell.xaml.cs">
 	    <DependentUpon>EnteAppShell.xaml</DependentUpon>
-	  </Compile>
-	  <Compile Update="MVVM\AppShells\StudentAppShell.xaml.cs">
-	    <DependentUpon>StudentAppShell.xaml</DependentUpon>
 	  </Compile>
 	  <Compile Update="MVVM\Views\Ente\EnteMainMenu\EnteAddEventoPage.xaml.cs">
 	    <DependentUpon>EnteAddEventoPage.xaml</DependentUpon>
@@ -186,19 +180,13 @@
 	  <Compile Update="MVVM\Views\Seller\SellerMainMenu\SellerOffertePage.xaml.cs">
 	    <DependentUpon>SellerOffertePage.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="MVVM\Views\Student\StudentMainMenu\StudentEventDetailPage.xaml.cs">
-	    <DependentUpon>StudentEventDetailPage.xaml</DependentUpon>
-	  </Compile>
-	  <Compile Update="MVVM\Views\Student\StudentMainMenu\StudentBusinessDetailPage.xaml.cs">
-	    <DependentUpon>StudentBusinessDetailPage.xaml</DependentUpon>
+	  <Compile Update="MVVM\Views\Student\StudentMainMenu\StudentAttivitàDetailPage.xaml.cs">
+	    <DependentUpon>StudentAttivitàDetailPage.xaml</DependentUpon>
 	  </Compile>
 	</ItemGroup>
 
 	<ItemGroup>
 	  <MauiXaml Update="MVVM\AppShells\EnteAppShell.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="MVVM\AppShells\SellerAppShell.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Ente\EnteAccess\EnteRegistrationPage.xaml">
@@ -303,13 +291,7 @@
 	  <MauiXaml Update="MVVM\Views\Student\StudentAccess\StudentTermsPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentBusinessDetailPageStudentBusinessDetailPage.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentEventDetailPage.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentEventiPage.xaml">
+	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentAttivitàDetailPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentHomePage.xaml">

@@ -87,7 +87,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                                     break;
 
                                 case "STUDENTE":
-                                    //objRisposta = await dataPool.LoadStudente();
+                                    objRisposta = await dataPool.LoadStudente();
 
                                     if (objRisposta.Esito)
                                     {

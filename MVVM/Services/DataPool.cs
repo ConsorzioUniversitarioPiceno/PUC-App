@@ -1799,7 +1799,7 @@ namespace PUC.MVVM.Services
             }
         }
 
-        public async Task<Risposta> ValidaOTP( string otp, string email)
+        public async Task<Risposta> ValidaOTP(string otp, string email)
         {
             Risposta objRisposta = new Risposta();
 
@@ -1921,7 +1921,7 @@ namespace PUC.MVVM.Services
                         {
                             var tempStud = JsonConvert.DeserializeObject<StudenteM>(objRisposta.Text);
 
-                            if (tempStud!= null)
+                            if (tempStud != null)
                             {
                                 Studente.IdStudente = tempStud.IdStudente;
                                 Studente.LikedCategorieList = tempStud.LikedCategorieList;
@@ -2060,7 +2060,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/studente/lista-insegne?id={Studente.IdStudente}&idCategoria={Studente.SelectedCategoria.IdCategoria}&cerca=";
+                    string url = $"{Constants.BaseUrl}/api/studente/lista-insegne?page={page}&size={size}&id={Studente.IdStudente}&idCategoria={Studente.SelectedCategoria.IdCategoria}&cerca=";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -2076,38 +2076,28 @@ namespace PUC.MVVM.Services
                             var contentArray = jsonResponse["content"]?.ToString();
 
                             // Deserializza i nuovi elementi
-                            var nuoveOfferte = JsonConvert.DeserializeObject<ObservableCollection<OffertaM>>(contentArray);
-                            objRisposta.Risultato = nuoveOfferte;
+                            var nuoveAttività = JsonConvert.DeserializeObject<ObservableCollection<AttivitàM>>(contentArray);
+                            objRisposta.Risultato = nuoveAttività;
 
                             // Se prima pagina, inizializza la lista (se necessario)
                             if (page == 0)
                             {
-                                Seller.SelectedAttività.OfferteList = nuoveOfferte ?? new ObservableCollection<OffertaM>();
+                                Studente.AttivitàList = nuoveAttività ?? new ObservableCollection<AttivitàM>();
                             }
                             // Se pagina successiva, aggiungi i nuovi elementi alla lista esistente
-                            else if (nuoveOfferte != null && nuoveOfferte.Count > 0)
+                            else if (nuoveAttività != null && nuoveAttività.Count > 0)
                             {
-                                if (Seller.SelectedAttività.OfferteList == null)
-                                    Seller.SelectedAttività.OfferteList = new ObservableCollection<OffertaM>();
+                                if (Studente.AttivitàList == null)
+                                    Studente.AttivitàList = new ObservableCollection<AttivitàM>();
 
-                                foreach (var offerta in nuoveOfferte)
+                                foreach (var attività in nuoveAttività)
                                 {
-                                    Seller.SelectedAttività.OfferteList.Add(offerta);
+                                    Studente.AttivitàList.Add(attività);
                                 }
                             }
 
-                            foreach (var offerta in Seller.SelectedAttività.OfferteList)
-                            {
-                                if (offerta.DataFine != null && offerta.DataFine < DateTime.Today)
-                                {
-                                    offerta.OffertaColor = "#FF0000 ";
-                                }
-                                else
-                                {
-                                    offerta.OffertaColor = "#1A2A48";
-                                }
-                            }
                         }
+
                     }
                 }
                 catch (Exception ex)

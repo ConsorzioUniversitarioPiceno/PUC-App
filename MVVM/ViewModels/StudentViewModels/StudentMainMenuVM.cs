@@ -129,7 +129,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     case "StudentEventi":
 
                         EventiIconColor = "#E65C00";
-                        CurrentPage = navigation.GetPageAsync<StudentEventiPage>();
+                        //CurrentPage = navigation.GetPageAsync<StudentEventiPage>();
                         break;
 
                     case "SellerQRCode":
