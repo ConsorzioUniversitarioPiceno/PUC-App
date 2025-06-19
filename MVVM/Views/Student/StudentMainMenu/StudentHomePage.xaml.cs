@@ -13,7 +13,14 @@ public partial class StudentHomePage : ContentView
     {
         if (BindingContext is StudentMainMenuVM viewModel)
         {
-            await viewModel.LoadAttivit‡Stud_(null);
+            if (viewModel.IsHeartCategSelected)
+            {
+                await viewModel.LoadAttivit‡Stud_(null, true);
+            }
+            else
+            {
+                await viewModel.LoadAttivit‡Stud_(null, false);
+            }
         }
     }
 

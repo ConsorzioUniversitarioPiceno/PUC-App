@@ -170,7 +170,7 @@
                     </HorizontalStackLayout>-->
                     
 
-                    <Label Text="{x:Static icons:IconFontSolid.Heart}" TextColor="{Binding IsBusinessHearted}"
+                    <Label Text="{x:Static icons:IconFontSolid.Heart}" TextColor="{Binding Studente.SelectedAttività.IsHearted}"
                            FontFamily="FontAwesomeSolid" FontSize="Large"
                            HorizontalOptions="Center" VerticalOptions="Center"
                            Grid.Row="0" Grid.RowSpan="2" Grid.Column="1"/>

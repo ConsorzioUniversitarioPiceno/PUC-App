@@ -69,7 +69,7 @@
 
         <Border  Grid.Row="1" 
                  BackgroundColor="#F0F0F0" Stroke="#F0F0F0"
-                 Margin="10" Padding="20">
+                 Margin="10,0,10,0" Padding="20,10,20,10">
 
             <VerticalStackLayout>
 
@@ -82,12 +82,12 @@
                           VerticalOptions="Center"
                           Margin="10,0,10,0">
 
-                        <Label Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="LightGray"
+                        <Label Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="Grey"
                                FontFamily="FontAwesomeSolid" FontSize="Large"
                                VerticalOptions="Center" Grid.Column="0"/>
 
                         <Entry Text="{Binding ChiaveAttività, Mode=TwoWay}" TextColor="Black"
-                               Placeholder="Ascoli Piceno" PlaceholderColor="LightGray"
+                               Placeholder="Ascoli Piceno" PlaceholderColor="Grey"
                                FontSize="Small"
                                Grid.Column="1"
                                TextChanged="Entry_TextChanged"/>
@@ -112,13 +112,14 @@
 
                 </Border>
 
-                <Button Command="{Binding LoadAttivitàList_Command}"
-                        Text="Cerca" TextColor="White"
+                <Button Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}},
+                                  Path=LoadAttivitàBySearchBar_Command }"
+                        Text="CERCA" TextColor="White"
                         FontSize="Medium" FontAttributes="Bold"
                         BackgroundColor="#E65C00" 
                         HorizontalOptions="Fill" VerticalOptions="Center"
                         CornerRadius="20"
-                        Margin="30,20,30,0" />
+                        Margin="0,20,0,0" />
 
             </VerticalStackLayout>
 
@@ -128,46 +129,66 @@
 
         </Border>
 
-        <CollectionView Grid.Row="2"
-                        ItemsSource="{Binding Studente.CategorieList}"
-                        HorizontalOptions="Fill"
-                        HorizontalScrollBarVisibility="Never"
-                        Margin="20,10,20,10">
+        <Grid Grid.Row="2"
+              ColumnDefinitions="auto, *" ColumnSpacing="5"
+              Margin="20,10,20,10">
 
-            <CollectionView.ItemsLayout>
-                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="20"/>
-            </CollectionView.ItemsLayout>
 
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="models:CategorieM">
+            <Label  Text="{x:Static icons:IconFontSolid.Heart}" TextColor="{Binding HeartCateg}"
+                    FontSize="30" FontFamily="FontAwesomeSolid" 
+                    HorizontalOptions="Center" VerticalOptions="Start"
+                    Margin="0,0,10,0"
+                    Grid.Column="0">
 
-                    <Grid RowDefinitions="auto,auto" RowSpacing="5" Margin="5">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}},
+                                                    Path= LoadAttivitàHeartOnly_Command }"/>
+                </Label.GestureRecognizers>
 
-                        <Label Text="{Binding NomeCategoria}" TextColor="Grey"
-                               FontSize="Small" FontAttributes="Bold"
-                               Grid.Row="0"/>
+            </Label>
 
-                        <BoxView HeightRequest="3"
-                                 BackgroundColor="#E65C00"
-                                 HorizontalOptions="Fill"
-                                 Grid.Row="1"
-                                 IsVisible="{Binding IsVisible}"/>
+            <CollectionView Grid.Column="1"
+                            ItemsSource="{Binding Studente.CategorieList}"
+                            HorizontalOptions="Fill"
+                            HorizontalScrollBarVisibility="Never">
 
-                        <Grid.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}}, Path= LoadAttivitàStud_Command }" 
-                                                  CommandParameter="{Binding .}"/> 
-                        </Grid.GestureRecognizers>
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="20"/>
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:CategorieM">
+
+                        <Grid RowDefinitions="auto,auto" RowSpacing="10" >
+
+                            <Label Text="{Binding NomeCategoria}" TextColor="Grey"
+                                   FontSize="Small" FontAttributes="Bold"
+                                   Grid.Row="0"/>
+
+                            <BoxView HeightRequest="3"
+                                     BackgroundColor="#E65C00"
+                                     HorizontalOptions="Fill"
+                                     Grid.Row="1"
+                                     IsVisible="{Binding IsVisible}"/>
+
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}}, Path= LoadAttivitàWithCateg_Command }" 
+                                                      CommandParameter="{Binding .}"/> 
+                            </Grid.GestureRecognizers>
                         
-                    </Grid>
+                        </Grid>
 
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
 
-        </CollectionView>
+            </CollectionView>
+            
+        </Grid>
+
 
         <ScrollView Grid.Row="3">
 
-            <CollectionView ItemsSource="{Binding Studente.AttivitàList}"
+            <CollectionView ItemsSource="{Binding Studente.AttivitàList}" 
                             RemainingItemsThreshold="1"
                             RemainingItemsThresholdReached="OnRemainingItemsThresholdReached" >
 
@@ -176,13 +197,15 @@
 
                         <Border Stroke="Black"
                                 WidthRequest="350"
-                                HeightRequest="300">
+                                HeightRequest="250"
+                                Margin="0,0,0,20">
 
                             <Grid RowDefinitions="*,auto,*"
-                                      ColumnDefinitions="*,auto,*"
-                                      Padding="10">
+                                  ColumnDefinitions="*,auto,*"
+                                  Padding="10">
 
-                                <Image Source="{Binding Logo}" Aspect="AspectFit" MaximumWidthRequest="340" WidthRequest="330"
+                                <Image Source="{Binding Logo.ImageFile}" Aspect="AspectFit" MaximumWidthRequest="350" MaximumHeightRequest="150"
+                                       Margin="10"
                                        Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"/>
 
                                 <BoxView HeightRequest="0.5"
@@ -193,35 +216,36 @@
                                          Grid.Column="0" Grid.ColumnSpan="3"
                                          Grid.Row="1"/>
 
-                                <Grid  RowDefinitions="auto, auto, auto" RowSpacing="10"
-                                       Margin="10"
+                                <Grid  RowDefinitions="auto, auto, auto"
+                                       Margin="0,5,0,5"
                                        Grid.Row="2" Grid.Column="0">
 
                                     <Label  Text="{Binding NomeInsegna}" TextColor="Black"
-                                            FontSize="Small" FontAttributes="Bold"
-                                            HorizontalOptions="Center" VerticalOptions="Center"
+                                            FontSize="Medium" FontAttributes="Bold"
+                                            HorizontalOptions="Center" 
                                             Grid.Row="0"/>
 
                                     <Label  FontSize ="Small"
-                                            HorizontalOptions="Start" VerticalOptions="Start"
-                                            Margin="10" Grid.Row="1">
+                                            HorizontalOptions="Center"
+                                            Grid.Row="1">
 
                                         <Label.FormattedText>
                                             <FormattedString>
                                                 <Span Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="#E65C00" FontFamily="FontAwesomeSolid" />
-                                                <Span Text="{Binding Città}" TextColor="White" FontAttributes="Bold" />
+                                                <Span Text="  " />
+                                                <Span Text="{Binding Città}" TextColor="Grey"/>
                                             </FormattedString>
                                         </Label.FormattedText>
 
                                     </Label>
 
                                     <Button Text="Scopri" TextColor="White"
-                                            FontSize="Medium" FontAttributes="Bold"
+                                            FontSize="Small" FontAttributes="Bold"
                                             Background="#E65C00" 
-                                            HorizontalOptions="Fill" VerticalOptions="End"
-                                            CornerRadius="20"
+                                            HorizontalOptions="Fill" 
+                                            CornerRadius="20" Margin="10,10,10,0" 
                                             Grid.Row="2"
-                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}}, Path= SelectActivity_Command }" 
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}}, Path= ActivitySelected_Command }" 
                                             CommandParameter="{Binding .}"/> 
 
                                 </Grid>
@@ -233,26 +257,25 @@
                                           Margin="5"
                                           Grid.Column="1" Grid.Row="2"/>
 
-                                <Grid RowDefinitions="*,auto"
+                                <Grid RowDefinitions="auto,auto,auto" RowSpacing="5"
                                       Margin="10"
                                       Grid.Row="2" Grid.Column="2">
 
                                     <Image Source="sconto_arancio.png"
+                                           WidthRequest="40" Aspect="AspectFit"
                                            Grid.Row="0"/>
 
-                                    <Label  FontSize ="Small"
-                                            HorizontalOptions="Center" HorizontalTextAlignment="Center"
-                                            VerticalOptions="Center"
-                                            Grid.Row="1">
+                                    <Label HorizontalOptions="Center" HorizontalTextAlignment="Center"
+                                           VerticalOptions="Center" TextColor="Black"
+                                           Grid.Row="1">
 
                                         <Label.FormattedText>
                                             <FormattedString>
-                                                <Span Text="{Binding }" TextColor="Gray" FontAttributes="Bold"/>
-                                                <Span Text="&#10;"/>
-                                                <Span Text="{Binding SelectedOfferta.Titolo}" TextColor="Gray" FontAttributes="Bold" />
+                                                <Span Text="{Binding SelectedOfferta.DescrizioneSintetica}" FontAttributes="Bold" FontSize="Medium"/>
+                                                <Span Text="&#10;" />
+                                                <Span Text="{Binding SelectedOfferta.Titolo}" TextColor="Gray" FontAttributes="Bold" FontSize="Small"/>
                                             </FormattedString>
                                         </Label.FormattedText>
-
                                     </Label>
 
                                 </Grid>

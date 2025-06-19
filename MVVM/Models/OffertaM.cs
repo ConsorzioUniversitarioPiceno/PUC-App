@@ -55,6 +55,20 @@ namespace PUC.MVVM.Models
         [ObservableProperty]
         [JsonProperty("notifica")]
         private bool _sendNotifica;
+        public string DescrizioneSintetica
+        {
+            get
+            {
+                if (IsOmaggio)
+                    return "Omaggio";
+                else if (!string.IsNullOrEmpty(ScontoEuro))
+                    return $"Sconto di {ScontoEuro}";
+                else if (!string.IsNullOrEmpty(ScontoPercentuale))
+                    return $"Sconto del {ScontoPercentuale}%";
+                else
+                    return string.Empty;
+            }
+        }
 
     }
 

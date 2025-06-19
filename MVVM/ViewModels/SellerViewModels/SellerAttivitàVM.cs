@@ -204,8 +204,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                 selectedAttività.IsSelected = true;
 
-                Seller.SelectedAttività = selectedAttività;
-                dataPool.Seller.SelectedAttività = selectedAttività;
+                dataPool.Seller.SelectedAttività = Seller.SelectedAttività = selectedAttività;
 
                 await SecureStorage.SetAsync("pucIdSelectedAttivita", Seller.SelectedAttività.IdInsegna);
 

@@ -525,7 +525,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}";
+                    string url = $"{Constants.BaseUrl}/api/cancellazione-account";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -533,7 +533,6 @@ namespace PUC.MVVM.Services
 
                         HttpResponseMessage response = await client.DeleteAsync(url);
                         objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
-
                     }
                 }
                 catch (Exception ex)
@@ -2001,12 +2000,6 @@ namespace PUC.MVVM.Services
                         {
                             Studente.CategorieList = JsonConvert.DeserializeObject<ObservableCollection<CategorieM>>(objRisposta.Text);
 
-                            if (Studente.CategorieList != null && Studente.CategorieList.Count > 0)
-                            {
-                                foreach (var categoria in Studente.CategorieList) categoria.IsVisible = false;
-
-                                Studente.CategorieList[0].IsVisible = true;
-                            }
                         }
                     }
                 }
@@ -2050,7 +2043,7 @@ namespace PUC.MVVM.Services
             {
                 // Gestione delle eccezioni
                 objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("LoadOfferte", "1.1", ex.Message);
+                objRisposta.Errore = new Errore("LoadAttivitàStud", "1.1", ex.Message);
                 return objRisposta;
             }
 
@@ -2060,7 +2053,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/studente/lista-insegne?page={page}&size={size}&id={Studente.IdStudente}&idCategoria={Studente.SelectedCategoria.IdCategoria}&cerca=";
+                    string url = $"{Constants.BaseUrl}/api/studente/lista-insegne?page={page}&size={size}&id={Studente.IdStudente}&idCategoria={Studente.SelectedCategoria.IdCategoria}&cerca={chiave}";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -2073,29 +2066,72 @@ namespace PUC.MVVM.Services
                         if (objRisposta.Esito)
                         {
                             var jsonResponse = JObject.Parse(objRisposta.Text);
-                            var contentArray = jsonResponse["content"]?.ToString();
+                            var contentArray = jsonResponse["content"] as JArray;
 
-                            // Deserializza i nuovi elementi
-                            var nuoveAttività = JsonConvert.DeserializeObject<ObservableCollection<AttivitàM>>(contentArray);
-                            objRisposta.Risultato = nuoveAttività;
+                            ObservableCollection<AttivitàM> nuoveAttività = new();
 
-                            // Se prima pagina, inizializza la lista (se necessario)
+                            foreach (var item in contentArray)
+                            {
+                                var attività = new AttivitàM
+                                {
+                                    IdInsegna = item["id"]?.ToString(),
+                                    NomeInsegna = item["nomeInsegna"]?.ToString(),
+                                    Città = item["citta"]?.ToString(),
+                                    Logo = null,
+                                    SelectedOfferta = new OffertaM()
+                                };
+
+                                // Gestione immagine base64 se presente
+                                if (item["logo"] != null && item["logo"].Type == JTokenType.String)
+                                {
+                                    var media = new MediaM
+                                    {
+                                        ImageFile = Base64Converter.ConvertBase64ToImageSource(item["logo"]!.ToString())
+                                    };
+                                    attività.Logo = media;
+                                }
+                                else
+                                {
+                                    attività.Logo = new MediaM
+                                    {
+                                        ImageFile = ImageSource.FromFile("nologo_image.svg")
+                                    };
+                                }
+
+                                // Gestione offerta se presente
+                                if (item["offerta"] != null && item["offerta"].Type == JTokenType.Object)
+                                {
+                                    var offerta = item["offerta"];
+                                    attività.SelectedOfferta = new OffertaM
+                                    {
+                                        Titolo = offerta["titolo"]?.ToString() ?? string.Empty,
+                                        Descrizione = offerta["descrizione"]?.ToString() ?? string.Empty,
+                                        IsOmaggio = offerta["omaggio"]?.ToObject<bool>() ?? false,
+                                        ScontoPercentuale = offerta["scontoX100"]?.ToString(),
+                                        ScontoEuro = offerta["scontoValore"]?.ToString()
+                                    };
+                                }
+
+                                nuoveAttività.Add(attività);
+                            }
+
+                            // Inizializzazione o aggiunta alla lista esistente
                             if (page == 0)
                             {
-                                Studente.AttivitàList = nuoveAttività ?? new ObservableCollection<AttivitàM>();
+                                Studente.AttivitàList = nuoveAttività;
                             }
-                            // Se pagina successiva, aggiungi i nuovi elementi alla lista esistente
-                            else if (nuoveAttività != null && nuoveAttività.Count > 0)
+                            else
                             {
                                 if (Studente.AttivitàList == null)
                                     Studente.AttivitàList = new ObservableCollection<AttivitàM>();
 
-                                foreach (var attività in nuoveAttività)
+                                foreach (var att in nuoveAttività)
                                 {
-                                    Studente.AttivitàList.Add(attività);
+                                    Studente.AttivitàList.Add(att);
                                 }
                             }
 
+                            objRisposta.Risultato = nuoveAttività;
                         }
 
                     }
@@ -2104,7 +2140,7 @@ namespace PUC.MVVM.Services
                 {
                     // Gestione delle eccezioni
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("LoadOfferte", "1.0", ex.Message);
+                    objRisposta.Errore = new Errore("LoadAttivitàStud", "1.0", ex.Message);
                 }
 
                 return objRisposta;
@@ -2140,7 +2176,7 @@ namespace PUC.MVVM.Services
             {
                 // Gestione delle eccezioni
                 objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("GetDetailAttività", "1.1", ex.Message);
+                objRisposta.Errore = new Errore("GetDetailAttivitàStud", "1.1", ex.Message);
                 return objRisposta;
             }
 
@@ -2150,7 +2186,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/insegne/escom-insegna/{Seller.SelectedAttività.IdInsegna}";
+                    string url = $"{Constants.BaseUrl}/api/studente/info-insegna/{Studente.SelectedAttività.IdInsegna}";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -2161,9 +2197,9 @@ namespace PUC.MVVM.Services
 
                         if (objRisposta.Esito)
                         {
-                            var tempSeller = JsonConvert.DeserializeObject<AttivitàM>(objRisposta.Text);
+                            var tempStud = JsonConvert.DeserializeObject<AttivitàM>(objRisposta.Text);
 
-                            if (tempSeller != null)
+                            if (tempStud != null)
                             {
                                 // Deserializza la lista di immagini dal JSON
                                 var jsonResponse = JObject.Parse(objRisposta.Text);
@@ -2171,7 +2207,7 @@ namespace PUC.MVVM.Services
 
                                 if (fotoListJson != null)
                                 {
-                                    tempSeller.FotoList = new ObservableCollection<MediaM>();
+                                    tempStud.FotoList = new ObservableCollection<MediaM>();
 
                                     foreach (var fotoJson in fotoListJson)
                                     {
@@ -2185,23 +2221,21 @@ namespace PUC.MVVM.Services
 
                                         if (media.IsLogo)
                                         {
-                                            tempSeller.Logo = media;
+                                            tempStud.Logo = media;
                                         }
                                         else
                                         {
-                                            tempSeller.FotoList.Add(media);
+                                            tempStud.FotoList.Add(media);
                                         }
                                     }
                                 }
 
-                                var categoria = tempSeller.SelectedCategoria;
-                                Seller.SelectedAttività = tempSeller;
-                                Seller.SelectedAttività.SelectedCategoria = categoria;
+
                             }
                             else
                             {
                                 objRisposta.Esito = false;
-                                objRisposta.Errore = new Errore("GetDetailAttività", "1.0", "Errore nella deserializzazione dell'attività.");
+                                objRisposta.Errore = new Errore("GetDetailAttivitàStud", "1.0", "Errore nella deserializzazione dell'attività.");
                             }
                         }
                     }
@@ -2210,7 +2244,7 @@ namespace PUC.MVVM.Services
                 {
                     // Gestione delle eccezioni
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("GetDetailAttività", "1.0", ex.Message);
+                    objRisposta.Errore = new Errore("GetDetailAttivitàStud", "1.0", ex.Message);
                 }
 
                 return objRisposta;

@@ -10,6 +10,9 @@ namespace PUC.MVVM.Models
         private bool _isSelected;
 
         [ObservableProperty]
+        private bool _isHearted;
+
+        [ObservableProperty]
         [JsonProperty("id")]
         private string _idInsegna;
 
@@ -26,11 +29,11 @@ namespace PUC.MVVM.Models
         private string? _provincia;
 
         [ObservableProperty]
-        [JsonProperty("citta")] 
+        [JsonProperty("citta")]
         private string? _città;
 
         [ObservableProperty]
-        [JsonProperty("cap")] 
+        [JsonProperty("cap")]
         private string? _cap;
 
         [ObservableProperty]
@@ -92,6 +95,7 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         private ObservableCollection<OffertaM> _offerteList;
+
 
     }
 
