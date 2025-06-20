@@ -8,17 +8,16 @@
              x:DataType="viewmodels:StudentMainMenuVM"
              x:Class="PUC.MVVM.Views.Student.StudentMainMenu.StudentAttivitàDetailPage"
              Title="StudentAttivitàDetailPage"
-             BackgroundColor="White">
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto,*">
+    <Grid RowDefinitions="10*,90*">
         
         <Border Grid.Row="0" 
-                BackgroundColor="#E65C00" 
-                VerticalOptions="Start"
+                BackgroundColor="#E65C00"
                 Margin="-2">
-                
-
-            <Grid ColumnDefinitions=" auto, *"
+            
+            <Grid ColumnDefinitions=" 10*, 80*, 10*"
                   ColumnSpacing="10"
                   Margin="20,10,20,10">
 
@@ -43,13 +42,14 @@
 
         </Border>
 
-        <ScrollView Margin="20" Grid.Row="1">
+        <ScrollView Margin="10,0,10,0" Grid.Row="1">
 
             <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto"
-                  RowSpacing="20">
+                  RowSpacing="10">
 
                 <CollectionView ItemsSource="{Binding Studente.SelectedAttività.FotoList}" 
-                                HorizontalOptions="Fill"
+                                MaximumHeightRequest="200" MaximumWidthRequest="300"
+                                Margin="10"
                                 Grid.Row="0">
                     
                     <CollectionView.ItemsLayout>
@@ -60,8 +60,7 @@
                         <DataTemplate x:DataType="models:MediaM">
                             
                             <Image Source="{Binding ImageFile}" 
-                                   WidthRequest="350"  MaximumHeightRequest="400" 
-                                   Aspect="AspectFit"/>
+                                   MaximumWidthRequest="300"  Aspect="AspectFit"/>
                             
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
@@ -71,8 +70,8 @@
                 <Grid ColumnDefinitions="*, auto"
                       Grid.Row="1">
 
-                    <Image Source="{Binding Studente.SelectedAttività.Logo}" 
-                           WidthRequest="150" Aspect="AspectFill"
+                    <Image Source="{Binding Studente.SelectedAttività.Logo.ImageFile}"
+                           HeightRequest="100" Aspect="AspectFit"
                            Grid.Column="0"/>
 
                     <Label FontSize ="Title"
@@ -111,13 +110,12 @@
  
                     <Label  FontSize ="Medium"
                             HorizontalOptions="Start"
-                            Margin="10" 
                             Grid.Row="1" Grid.Column="0">
 
                         <Label.FormattedText>
                             <FormattedString>
                                 <Span Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="#E65C00" FontFamily="FontAwesomeSolid" />
-                                <Span Text="   " TextColor="Gray" />
+                                <Span Text=" " TextColor="Gray" />
                                 <Span Text="{Binding Studente.SelectedAttività.Città}" TextColor="Gray" />
                                 <Span Text=" - " TextColor="Gray" />
                                 <Span Text="{Binding Studente.SelectedAttività.Indirizzo}" TextColor="Gray" />
@@ -168,13 +166,27 @@
                         </Grid>
 
                     </HorizontalStackLayout>-->
-                    
 
-                    <Label Text="{x:Static icons:IconFontSolid.Heart}" TextColor="{Binding Studente.SelectedAttività.IsHearted}"
+
+                    <Label Text="{x:Static icons:IconFontSolid.Heart}" TextColor="#A0A0A0"
                            FontFamily="FontAwesomeSolid" FontSize="Large"
                            HorizontalOptions="Center" VerticalOptions="Center"
-                           Grid.Row="0" Grid.RowSpan="2" Grid.Column="1"/>
-                    
+                           Grid.Row="0" Grid.RowSpan="2" Grid.Column="1">
+
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" 
+                                         Binding="{Binding Studente.SelectedAttività.Preferito}" 
+                                         Value="True">
+                                <Setter Property="TextColor" Value="#E53935"/>
+                            </DataTrigger>
+                        </Label.Triggers>
+
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding MakeFavourite_Command}" />
+                        </Label.GestureRecognizers>
+                        
+                    </Label>
+
                 </Grid>
 
                 <BoxView HeightRequest="0.5"

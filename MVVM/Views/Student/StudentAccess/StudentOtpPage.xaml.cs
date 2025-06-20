@@ -29,4 +29,8 @@ public partial class StudentOtpPage : ContentPage
         }
     }
 
+    private void OnOtpBorderTapped(object sender, TappedEventArgs e)
+    {
+        HiddenEntry?.Focus();
+    }
 }

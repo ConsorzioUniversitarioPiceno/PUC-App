@@ -44,8 +44,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [ObservableProperty]
         private string _profileIconColor;
 
-        [ObservableProperty]
-        private string _heartCateg;
+        //[ObservableProperty]
+        //private string _heartCateg;
 
         #endregion
 
@@ -63,8 +63,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         private bool _isAttivitàLoading;
         [ObservableProperty]
         private bool _hasMoreItems = true;
-        [ObservableProperty]
-        private bool _isHeartCategSelected;
 
         #endregion
 
@@ -97,7 +95,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                 if (string.IsNullOrWhiteSpace(pageName))
                 {
-                    pageName = dataPool.Seller.MainMenuPage;
+                    pageName = dataPool.Studente.MainMenuPage;
 
                     if (string.IsNullOrWhiteSpace(pageName))
                     {
@@ -114,8 +112,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                         CurrentAttivitàPage = 0;
                         ChiaveAttività = string.Empty;
                         ChiaveAttivitàOld = null;
-                        HeartCateg = "#A0A0A0";
-                        IsHeartCategSelected = false;
 
                         objRisposta = await dataPool.LoadCategorieStudente();
 
@@ -126,9 +122,9 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                             if (Studente.CategorieList != null && Studente.CategorieList.Any())
                             {
                                 foreach (var categoria in Studente.CategorieList) categoria.IsVisible = false;
-                                Studente.CategorieList[0].IsVisible = true;
+                                Studente.CategorieList[1].IsVisible = true;
 
-                                objRisposta = await LoadAttivitàStud_(Studente.CategorieList[0]);
+                                objRisposta = await LoadAttivitàStud_(Studente.CategorieList[1]);
                                 if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
                             }
                         }
@@ -187,19 +183,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         }
 
         [RelayCommand]
-        public async Task LoadAttivitàHeartOnly_() => await LoadAttivitàStud_(null, true);
-
-        [RelayCommand]
-        public async Task LoadAttivitàWithCateg_(CategorieM categoria) => await LoadAttivitàStud_(categoria, false);
-
-        [RelayCommand]
-        public async Task LoadAttivitàBySearchBar_()
-        {
-            if(IsHeartCategSelected) await LoadAttivitàStud_(null, true);
-            else if (Studente.SelectedCategoria != null) await LoadAttivitàStud_(Studente.SelectedCategoria, false);
-        }
-
-        public async Task<Risposta> LoadAttivitàStud_(CategorieM? categoria = null, bool isHeart = false)
+        public async Task<Risposta> LoadAttivitàStud_(CategorieM? categoria = null)
         {
             Risposta objRisposta = new Risposta();
             try
@@ -207,18 +191,10 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 if (categoria != null)
                 {
                     foreach (var categ in Studente.CategorieList) categ.IsVisible = false;
-                    HeartCateg = "#A0A0A0";
                     categoria.IsVisible = true;
                 }
-                else if (isHeart)
-                {
-                    foreach (var categ in Studente.CategorieList) categ.IsVisible = false;
-                    HeartCateg = "#E53935";
 
-                    dataPool.Studente.SelectedCategoria.IdCategoria = Studente.SelectedCategoria.IdCategoria = 0;
-                }
-
-                if (ChiaveAttivitàOld == null || ChiaveAttività.Trim() != ChiaveAttivitàOld.Trim() || (categoria != null && categoria.IdCategoria != dataPool.Studente.SelectedCategoria.IdCategoria) || (isHeart != IsHeartCategSelected))
+                if (ChiaveAttivitàOld == null || ChiaveAttività.Trim() != ChiaveAttivitàOld.Trim() || (categoria != null && categoria.IdCategoria != dataPool.Studente.SelectedCategoria.IdCategoria))
                 {
                     CurrentAttivitàPage = 0;
                     HasMoreItems = true;
@@ -238,7 +214,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 IsAttivitàLoading = true;
                 IsLoading = true;
 
-                IsHeartCategSelected = isHeart;
                 if (categoria != null) dataPool.Studente.SelectedCategoria = Studente.SelectedCategoria = categoria;
 
                 if (string.IsNullOrEmpty(ChiaveAttività))
@@ -295,6 +270,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             return objRisposta;
         }
 
+        [RelayCommand]
         public async Task<Risposta> ActivitySelected_(AttivitàM attività)
         {
             Risposta objRisposta = new Risposta();
@@ -303,7 +279,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 IsLoading = true;
 
                 dataPool.Studente.SelectedAttività = attività;
-                objRisposta = await dataPool.GetDetailAttività();
+                objRisposta = await dataPool.GetDetailAttivitàStud(attività);
 
                 if (objRisposta.Esito)
                 {
@@ -319,6 +295,43 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             {
                 objRisposta.Esito = false;
                 await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - GetDetailAttività: {ex.Message}");
+            }
+
+            IsLoading = false;
+
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> MakeFavourite_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                if (Studente.SelectedAttività.Preferito)
+                {
+                    objRisposta = await dataPool.;
+
+                    if (objRisposta.Esito)
+                    {
+                        Studente.SelectedAttività = dataPool.Studente.SelectedAttività;
+                        await navigation.NavigateToPage<StudentAttivitàDetailPage>();
+                    }
+                    else
+                    {
+                        throw new Exception(objRisposta.Errore.Messaggio);
+                    }
+                }
+                else
+                {
+
+                }
+
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - MakeFavourite_: {ex.Message}");
             }
 
             IsLoading = false;

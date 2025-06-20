@@ -69,6 +69,18 @@ namespace PUC.MVVM.Models
         private int? _rating;
 
         [ObservableProperty]
+        [JsonProperty("preferito")]
+        private bool _preferito;
+
+        [ObservableProperty]
+        [JsonProperty("latitudine")]
+        private string? _latitudine;
+
+        [ObservableProperty]
+        [JsonProperty("longitudine")]
+        private string? _longitudine;
+
+        [ObservableProperty]
         [JsonProperty("categoria")]
         private CategorieM? _selectedCategoria;
 
@@ -96,7 +108,13 @@ namespace PUC.MVVM.Models
         [ObservableProperty]
         private ObservableCollection<OffertaM> _offerteList;
 
+        //With Scadenza
+        [ObservableProperty]
+        private ObservableCollection<OffertaM> _offerteWSList;
 
+        //WithOut Scadenza
+        [ObservableProperty]
+        private ObservableCollection<OffertaM> _offerteWoSList;
     }
 
 }

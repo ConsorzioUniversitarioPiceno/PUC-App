@@ -28,6 +28,7 @@ namespace PUC.MVVM.Models
         private string? _cognome;
 
         [ObservableProperty]
+        [JsonProperty("email")]
         private string? _email;
 
         [ObservableProperty]

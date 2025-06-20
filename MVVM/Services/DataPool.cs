@@ -1998,8 +1998,17 @@ namespace PUC.MVVM.Services
 
                         if (objRisposta.Esito)
                         {
-                            Studente.CategorieList = JsonConvert.DeserializeObject<ObservableCollection<CategorieM>>(objRisposta.Text);
+                            var categorie = JsonConvert.DeserializeObject<ObservableCollection<CategorieM>>(objRisposta.Text);
 
+                            var preferiti = new CategorieM
+                            {
+                                IdCategoria = 0,
+                                NomeCategoria = "Preferiti",
+                                IsVisible = false
+                            };
+
+                            categorie.Insert(0, preferiti);
+                            Studente.CategorieList = categorie;
                         }
                     }
                 }
@@ -2186,7 +2195,8 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/studente/info-insegna/{Studente.SelectedAttività.IdInsegna}";
+                    //string url = $"{Constants.BaseUrl}/api/studente/info-insegna/{Studente.SelectedAttività.IdInsegna}";
+                    string url = $"{Constants.BaseUrl}/api/insegne/escom-insegna/{Studente.SelectedAttività.IdInsegna}";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -2197,40 +2207,69 @@ namespace PUC.MVVM.Services
 
                         if (objRisposta.Esito)
                         {
-                            var tempStud = JsonConvert.DeserializeObject<AttivitàM>(objRisposta.Text);
+                            var tempActivity = JsonConvert.DeserializeObject<AttivitàM>(objRisposta.Text);
 
-                            if (tempStud != null)
+                            if (tempActivity != null)
                             {
                                 // Deserializza la lista di immagini dal JSON
                                 var jsonResponse = JObject.Parse(objRisposta.Text);
                                 var fotoListJson = jsonResponse["escomInsegneFoto"] as JArray;
+                                var offerteListJson = jsonResponse["escomInsegnaOfferte"] as JArray;
 
                                 if (fotoListJson != null)
                                 {
-                                    tempStud.FotoList = new ObservableCollection<MediaM>();
+                                    tempActivity.FotoList = new ObservableCollection<MediaM>();
 
                                     foreach (var fotoJson in fotoListJson)
                                     {
                                         var media = new MediaM
                                         {
-                                            Base64String = (string)fotoJson["immagine"],
                                             IsLogo = (bool)fotoJson["isLogo"],
-                                            FileName = $"image_{fotoJson["id"]}.{fotoJson["estensione"]}",
-                                            ImageFile = Base64Converter.ConvertBase64ToImageSource((string)fotoJson["immagine"])
+                                            ImageFile = Base64Converter.ConvertBase64ToImageSource((string?)fotoJson["immagine"])
                                         };
 
                                         if (media.IsLogo)
                                         {
-                                            tempStud.Logo = media;
+                                            tempActivity.Logo = media;
                                         }
                                         else
                                         {
-                                            tempStud.FotoList.Add(media);
+                                            tempActivity.FotoList.Add(media);
                                         }
                                     }
                                 }
 
+                                if (offerteListJson != null)
+                                {
+                                    tempActivity.OfferteWoSList = new ObservableCollection<OffertaM>();
+                                    tempActivity.OfferteWSList = new ObservableCollection<OffertaM>();
 
+                                    foreach (var offertaJson in offerteListJson)
+                                    {
+                                        var offerta = new OffertaM
+                                        {
+                                            IdOfferta = (string?)offertaJson["id"],
+                                            Titolo = (string?)offertaJson["titolo"],
+                                            Descrizione = (string?)offertaJson["descrizione"],
+                                            DataInizio = (DateTime?)offertaJson["dataInizio"],
+                                            DataFine = (DateTime?)offertaJson["dataScadenza"],
+                                            IsOmaggio = (bool)offertaJson["omaggio"],
+                                            ScontoEuro = (string?)offertaJson["scontovalore"],
+                                            ScontoPercentuale = (string?)offertaJson["scontoX100"],
+                                        };
+
+                                        if (offerta.DataFine == null)
+                                        {
+                                            tempActivity.OfferteWoSList.Add(offerta);
+                                        }
+                                        else
+                                        {
+                                            tempActivity.OfferteWSList.Add(offerta);
+                                        }
+                                    }
+                                }
+
+                                Studente.SelectedAttività = tempActivity;
                             }
                             else
                             {

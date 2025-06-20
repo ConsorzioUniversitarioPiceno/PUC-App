@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net9.0-android;</TargetFrameworks>
-		<!--<TargetFrameworks>net9.0-android;net9.0-ios;</TargetFrameworks>-->
+		<!--<TargetFrameworks>net9.0-android;</TargetFrameworks>-->
+		<TargetFrameworks>net9.0-android;net9.0-ios;</TargetFrameworks>
 		<OutputType>Exe</OutputType>
 		<RootNamespace>PUC</RootNamespace>
 		<UseMaui>true</UseMaui>
@@ -62,8 +62,8 @@
 
 	<PropertyGroup Condition="'$(TargetFramework)'=='net9.0-ios'">
 		<ProvisioningType>manual</ProvisioningType>
-		<CodesignKey>Apple Distribution: Consorzio Universitario Piceno (4SX7A48VTL)</CodesignKey>
-		<CodesignProvision>Iphone&amp;IpadProvProfDistribution</CodesignProvision>
+		<CodesignKey>Apple Development: Created via API (W3768CFR4G)</CodesignKey>
+		<CodesignProvision>Dev_Puc_Profile</CodesignProvision>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net9.0-ios|AnyCPU'">

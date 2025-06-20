@@ -394,7 +394,7 @@
                          Opacity="0.3"
                          HorizontalOptions="Fill" VerticalOptions="Center"/>
 
-                <Grid Grid.Row="15"
+                <Grid Grid.Row="15" IsEnabled="False"
                       ColumnDefinitions="*,auto"
                       Margin="20,0,20,0">
 
@@ -406,7 +406,6 @@
 
                     <CheckBox IsChecked="{Binding Seller.SelectedAttività.NewOfferta.SendNotifica} "
                               Color="#D3D3D3"
-                              IsEnabled="False"
                               VerticalOptions="Center" 
                               Grid.Column="1"/>
 

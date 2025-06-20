@@ -7,18 +7,18 @@ namespace PUC.MVVM.Models
     {
         [ObservableProperty]
         [JsonProperty("id")]
-        private string _idOfferta;
+        private string? _idOfferta;
 
         [ObservableProperty]
         [JsonProperty("titolo")]
-        private string _titolo;
+        private string? _titolo;
 
         [ObservableProperty]
         [JsonProperty("descrizione")]
-        private string _descrizione;
+        private string? _descrizione;
 
         [ObservableProperty]
-        private string _offertaColor;
+        private string? _offertaColor;
 
         [ObservableProperty]
         private bool _hasNoExpiration;
@@ -55,7 +55,7 @@ namespace PUC.MVVM.Models
         [ObservableProperty]
         [JsonProperty("notifica")]
         private bool _sendNotifica;
-        public string DescrizioneSintetica
+        public string? DescrizioneSintetica
         {
             get
             {
