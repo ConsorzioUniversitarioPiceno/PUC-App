@@ -31,7 +31,7 @@ namespace PUC.MVVM.Utilities
                 
                 case System.Net.HttpStatusCode.Unauthorized:
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("HandleResponse", "401", "Richiesta non autorizzata.");
+                    objRisposta.Errore = new Errore("HandleResponse", "401", "Richiesta non autorizzata. Credenziali errate.");
                     break;
 
                 case System.Net.HttpStatusCode.Forbidden:

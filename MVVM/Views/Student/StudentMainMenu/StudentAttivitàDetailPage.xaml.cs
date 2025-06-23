@@ -10,6 +10,16 @@ public partial class StudentAttivit‡DetailPage : ContentPage
         BindingContext = viewModel;
     }
 
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if (BindingContext is StudentMainMenuVM viewModel)
+        {
+            viewModel.InitializaDetailAttivit‡();
+        }
+    }
+
     protected override bool OnBackButtonPressed()
     {
         if (BindingContext is StudentMainMenuVM viewModel)

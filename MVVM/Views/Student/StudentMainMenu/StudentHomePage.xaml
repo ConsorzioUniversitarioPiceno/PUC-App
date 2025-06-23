@@ -147,7 +147,6 @@
 
                         <Grid RowDefinitions="auto,auto" RowSpacing="5" HorizontalOptions="Center">
 
-                            <!-- LABEL: NOME CATEGORIA -->
                             <Label Text="{Binding NomeCategoria}"
                                    TextColor="Grey"
                                    FontSize="Small"
@@ -155,14 +154,12 @@
                                    HorizontalOptions="Center"
                                    Grid.Row="0">
                                 <Label.Triggers>
-                                    <!-- Nascondi se è la categoria preferiti -->
                                     <DataTrigger TargetType="Label" Binding="{Binding IdCategoria}" Value="0">
                                         <Setter Property="IsVisible" Value="False" />
                                     </DataTrigger>
                                 </Label.Triggers>
                             </Label>
 
-                            <!-- LABEL: CUORE -->
                             <Label Text="{x:Static icons:IconFontSolid.Heart}"
                                    FontFamily="FontAwesomeSolid"
                                    FontSize="30"
@@ -189,7 +186,6 @@
 
                             </Label>
 
-                            <!-- BOXVIEW: sottolineatura -->
                             <BoxView HeightRequest="3"
                                      BackgroundColor="#E65C00"
                                      HorizontalOptions="Fill"
@@ -202,7 +198,6 @@
                                 </BoxView.Triggers>
                             </BoxView>
 
-                            <!-- TAP -->
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer 
                                     Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}}, Path=LoadAttivitàStud_Command}" 
@@ -226,7 +221,7 @@
                         <DataTemplate x:DataType="models:AttivitàM">
 
                             <Border Stroke="Black"
-                                    MaximumWidthRequest="350" MaximumHeightRequest="250" 
+                                    MaximumWidthRequest="350" HeightRequest="250" 
                                     Margin="10,0,10,20">
 
                                 <Grid RowDefinitions="*,auto,*"
@@ -256,7 +251,7 @@
                                                 Grid.Row="0"/>
 
                                         <Label  FontSize ="Small"
-                                                HorizontalOptions="Center"
+                                                HorizontalOptions="Center" HorizontalTextAlignment="Center"
                                                 Grid.Row="1">
 
                                             <Label.FormattedText>
@@ -282,12 +277,12 @@
                                                 <RoundRectangle CornerRadius="20" />
                                             </Border.StrokeShape>
 
-                                            <Border.GestureRecognizers>
-                                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}}, Path= ActivitySelected_Command }" 
-                                                                      CommandParameter="{Binding .}"/>
-                                            </Border.GestureRecognizers>
-
                                         </Border>
+
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}}, Path= ActivitySelected_Command }" 
+                                                                    CommandParameter="{Binding .}"/>
+                                        </Grid.GestureRecognizers>
 
                                     </Grid>
 
@@ -340,8 +335,6 @@
             </ScrollView>
 
         </Grid>
-
-
 
     </Grid>
 

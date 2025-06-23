@@ -13,15 +13,13 @@ namespace PUC.MVVM.Utilities
 #if DEBUG
 
         public static readonly string BaseUrl = "http://192.168.1.119:8086/ws-puk-3.4.4";
-
 #elif STAGING
 
         public static readonly string BaseUrl = "https://ws-puc.dynapp.it/ws-puk-3.4.4";
-
 #else
 
         public static readonly string BaseUrl = "https://picenouniversitycard.it/";
-
 #endif
+
     }
 }

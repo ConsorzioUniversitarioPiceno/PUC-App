@@ -20,6 +20,10 @@ namespace PUC.MVVM.Models
         private string _idStudente;
 
         [ObservableProperty]
+        [JsonProperty("token")]
+        private string _tokenJWT;
+
+        [ObservableProperty]
         [JsonProperty("nome")]
         private string? _nome;
 

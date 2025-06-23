@@ -66,6 +66,31 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
         #endregion
 
+        #region Offerte
+
+        [ObservableProperty]
+        private bool _isOfferteWSListVisible;
+
+        [ObservableProperty]
+        private bool _isOfferteWoSListVisible;
+        #endregion
+
+        #region Social
+
+        [ObservableProperty]
+        private bool _isWebSiteVisible;
+
+        [ObservableProperty]
+        private bool _isPhoneVisible;
+
+        [ObservableProperty]
+        private bool _isInstagramVisible;
+
+        [ObservableProperty]
+        private bool _isFacebookVisible;
+
+        #endregion
+
         public StudentMainMenuVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
             dataPool = cDataPool;
@@ -284,6 +309,9 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 if (objRisposta.Esito)
                 {
                     Studente.SelectedAttività = dataPool.Studente.SelectedAttività;
+
+
+
                     await navigation.NavigateToPage<StudentAttivitàDetailPage>();
                 }
                 else
@@ -302,33 +330,71 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             return objRisposta;
         }
 
+        public void InitializaDetailAttività()
+        {
+            IsWebSiteVisible = true;
+            IsPhoneVisible = false;
+            IsInstagramVisible = false;
+            IsFacebookVisible = false;
+
+            if (Studente.SelectedAttività.OfferteWSList != null && Studente.SelectedAttività.OfferteWSList.Any())
+            {
+                IsOfferteWSListVisible = true;
+            }
+            else { IsOfferteWSListVisible = false; }
+
+            if (Studente.SelectedAttività.OfferteWoSList != null && Studente.SelectedAttività.OfferteWoSList.Any())
+            {
+                IsOfferteWoSListVisible = true;
+            }
+            else { IsOfferteWoSListVisible = false; }
+
+        }
+
+        [RelayCommand]
+        public void ChangeSocialVisibility_(string social)
+        {
+            IsWebSiteVisible = false;
+            IsPhoneVisible = false;
+            IsInstagramVisible = false;
+            IsFacebookVisible = false;
+
+            switch (social)
+            {
+                case "WebSite":
+                    IsWebSiteVisible = true;
+                    break;
+
+                case "Phone":
+                    IsPhoneVisible = true;
+                    break;
+
+                case "Instagram":
+                    IsInstagramVisible = true;
+                    break;
+
+                case "Facebook":
+                    IsFacebookVisible = true;
+                    break;
+            }
+        }
+
         [RelayCommand]
         public async Task<Risposta> ChangeLikeStatus_()
         {
             Risposta objRisposta = new Risposta();
             try
             {
-                objRisposta = await dataPool.ChangeStatusAttività();
+                objRisposta = await dataPool.ChangeStatusAttività(Studente.SelectedAttività.Preferito);
 
                 if (objRisposta.Esito)
                 {
                     Studente.SelectedAttività.Preferito = !Studente.SelectedAttività.Preferito;
-                    dataPool.Studente.SelectedAttività.Preferito = Studente.SelectedAttività.Preferito;
                 }
                 else
                 {
                     throw new Exception(objRisposta.Errore.Messaggio);
                 }
-
-                //if (Studente.SelectedAttività.Preferito)
-                //{
-
-                //}
-                //else
-                //{
-
-                //}
-
             }
             catch (Exception ex)
             {
@@ -336,7 +402,47 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - ChangeLikeStatus_: {ex.Message}");
             }
 
-            IsLoading = false;
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> OffertaTapped_(OffertaM selectedOfferta)
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                Studente.SelectedAttività.SelectedOfferta = selectedOfferta;
+
+                if (selectedOfferta.DataFine == null)
+                {
+                    Studente.SelectedAttività.SelectedOfferta.PopupOffertaDurata = "Questa offerta non ha scadenza";
+                }
+                else
+                {
+                    Studente.SelectedAttività.SelectedOfferta.PopupOffertaDurata = $"Offerta valida dal {selectedOfferta.DataInizio:dd/MM/yyyy} al {selectedOfferta.DataFine:dd/MM/yyyy}";
+                }
+
+                if (string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && selectedOfferta.IsOmaggio)
+                {
+                    Studente.SelectedAttività.SelectedOfferta.PopupOffertaTipo = "Offerta: prodotto in omaggio";
+                }
+                else if (!string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && !selectedOfferta.IsOmaggio)
+                {
+                    Studente.SelectedAttività.SelectedOfferta.PopupOffertaTipo = $"Offerta: sconto di {selectedOfferta.ScontoEuro} euro";
+                }
+                else if (string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && !string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && !selectedOfferta.IsOmaggio)
+                {
+                    Studente.SelectedAttività.SelectedOfferta.PopupOffertaTipo = $"Offerta: sconto del {selectedOfferta.ScontoPercentuale}%";
+                }
+
+                await navigation.ShowPopupAsync<StudentOffertaDetailPopup>();
+
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - OffertaTapped: {ex.Message}");
+            }
 
             return objRisposta;
         }
@@ -348,6 +454,25 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         #endregion
 
         #region QrCode
+
+        public async Task<Risposta> GetTokenJWT_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                objRisposta = await dataPool.GetTokenJWT();
+
+                Studente.TokenJWT = dataPool.Studente.TokenJWT;
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - GetTokenJWT: {ex.Message}");
+            }
+
+            return objRisposta;
+        }
+
 
         #endregion
 

@@ -2090,7 +2090,6 @@ namespace PUC.MVVM.Services
                                     SelectedOfferta = new OffertaM()
                                 };
 
-                                // Gestione immagine base64 se presente
                                 if (item["logo"] != null && item["logo"].Type == JTokenType.String)
                                 {
                                     var media = new MediaM
@@ -2103,7 +2102,7 @@ namespace PUC.MVVM.Services
                                 {
                                     attività.Logo = new MediaM
                                     {
-                                        ImageFile = ImageSource.FromFile("nologo_image.svg")
+                                        ImageFile = ImageSource.FromFile("nologo_image.png")
                                     };
                                 }
 
@@ -2290,7 +2289,7 @@ namespace PUC.MVVM.Services
             }
         }
 
-        public async Task<Risposta> ChangeStatusAttività()
+        public async Task<Risposta> ChangeStatusAttività(bool oldStatus)
         {
             Risposta objRisposta = new Risposta();
 
@@ -2332,7 +2331,8 @@ namespace PUC.MVVM.Services
                     var requestBody = new
                     {
                         idAnagrafica = Studente.IdStudente,
-                        idEscomInsegna = Studente.SelectedAttività.IdInsegna
+                        idEscomInsegna = Studente.SelectedAttività.IdInsegna,
+                        vecchioStatus = oldStatus
                     };
 
                     string url = $"{Constants.BaseUrl}/api/studente/aggiungi-preferenza";
@@ -2360,6 +2360,72 @@ namespace PUC.MVVM.Services
                 return objRisposta;
             }
         }
+
+        public async Task<Risposta> GetTokenJWT()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("GetTokenJWT", "", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/studente/genera-qr";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            Studente.TokenJWT = JsonConvert.DeserializeObject<string>(objRisposta.Text);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("GetDetailAttivitàStud", "", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
         #endregion
 
     }

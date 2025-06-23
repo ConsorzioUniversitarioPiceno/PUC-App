@@ -62,13 +62,19 @@ namespace PUC.MVVM.Models
                 if (IsOmaggio)
                     return "Omaggio";
                 else if (!string.IsNullOrEmpty(ScontoEuro))
-                    return $"Sconto di {ScontoEuro}";
+                    return $"Sconto di €{ScontoEuro}";
                 else if (!string.IsNullOrEmpty(ScontoPercentuale))
                     return $"Sconto del {ScontoPercentuale}%";
                 else
                     return string.Empty;
             }
         }
+
+        [ObservableProperty]
+        private string _popupOffertaDurata;
+
+        [ObservableProperty]
+        private string _popupOffertaTipo;
 
     }
 
