@@ -42,29 +42,30 @@
 
         </Border>
 
-        <ScrollView Margin="10,0,10,0" Grid.Row="1">
+        <ScrollView Margin="10,10,10,0" Grid.Row="1">
 
             <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto"
                   RowSpacing="10">
 
-                <CollectionView ItemsSource="{Binding Studente.SelectedAttività.FotoList}" 
-                                MaximumHeightRequest="200" MaximumWidthRequest="300"
-                                Margin="10"
+                <CollectionView ItemsSource="{Binding Studente.SelectedAttività.FotoList}"
+                                HorizontalOptions="Fill"
+                                HorizontalScrollBarVisibility="Always"
                                 Grid.Row="0">
-                    
+
                     <CollectionView.ItemsLayout>
                         <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10"/>
                     </CollectionView.ItemsLayout>
 
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="models:MediaM">
-                            
-                            <Image Source="{Binding ImageFile}" 
-                                   MaximumWidthRequest="300"  Aspect="AspectFit"/>
-                            
+
+                            <Image Source="{Binding ImageFile}"
+                                   MaximumWidthRequest="300"
+                                   Aspect="AspectFit"/>
+
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
-                    
+
                 </CollectionView>
 
                 <Grid ColumnDefinitions="*, auto"
@@ -182,7 +183,7 @@
                         </Label.Triggers>
 
                         <Label.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding MakeFavourite_Command}" />
+                            <TapGestureRecognizer Command="{Binding ChangeLikeStatus_Command}" />
                         </Label.GestureRecognizers>
                         
                     </Label>
@@ -197,43 +198,60 @@
                          Margin="0,10,0,10"
                          Grid.Row="4"/>
 
-                <Border BackgroundColor="ForestGreen" 
-                        HorizontalOptions="Fill"
-                        Grid.Row="5">
+                <CollectionView ItemsSource="{Binding Studente.SelectedAttività.OfferteWSList}"
+                                HorizontalOptions="Fill"
+                                HorizontalScrollBarVisibility="Always"
+                                Grid.Row="5">
 
-                    <Grid RowDefinitions="auto, *"
-                          ColumnDefinitions="auto, *" ColumnSpacing="20"
-                          Padding="20,20,0,20">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10"/>
+                    </CollectionView.ItemsLayout>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:OffertaM">
+
+                            <Border BackgroundColor="ForestGreen" Stroke="Transparent"
+                                    HorizontalOptions="Fill"
+                                    Grid.Row="5">
+
+                                <Grid RowDefinitions="auto, *"
+                                      ColumnDefinitions="auto, *" ColumnSpacing="20"
+                                      Padding="20,20,0,20">
                         
-                        <Image Source="sconto_bianco.png" 
-                               Aspect="AspectFit" WidthRequest="70"
-                               Grid.Row="0" Grid.RowSpan="2"
-                               Grid.Column="0"/>
+                                    <Image Source="sconto_bianco.png" 
+                                           Aspect="AspectFit" WidthRequest="50"
+                                           Grid.Row="0" Grid.RowSpan="2"
+                                           Grid.Column="0"/>
 
-                        <Label Text="Offerta Temporanea" TextColor="White" 
-                               HorizontalOptions="Start"
-                               FontSize="Medium" FontAttributes="Bold"
-                               Grid.Row="0" Grid.Column="1"/>
-                        
-                        <!--Text="{Binding Business.Sconto, StringFormat='Sconto del {0}% su colazioni, pranzi e aperitivi' }"-->
-                        <Label Text="Sconto del 10% su colazioni, pranzi e aperitivi" TextColor="White" 
-                               HorizontalOptions="Start"
-                               VerticalOptions="Start"
-                               FontSize="Small"
-                               Grid.Row="1" Grid.Column="1"/>
+                                    <Label Text="{Binding Titolo}" TextColor="White" 
+                                           FontSize="Medium" FontAttributes="Bold"
+                                           HorizontalOptions="Start"
+                                           Grid.Row="0" Grid.Column="1"/>
 
-                    </Grid>
+                                    <Label Text="{Binding Descrizione}" TextColor="White" FontSize="Small"
+                                           LineBreakMode="TailTruncation"
+                                           HorizontalOptions="Start" VerticalOptions="Start"
+
+                                           Grid.Row="1" Grid.Column="1"/>
+
+                                </Grid>
                     
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="10" />
-                    </Border.StrokeShape>
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="10" />
+                                </Border.StrokeShape>
 
-                </Border>
+                            </Border>
+
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
 
                 <BoxView HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
-                         HorizontalOptions="FillAndExpand"
+                         HorizontalOptions="Fill"
                          VerticalOptions="Center"
                          Margin="0,10,0,10"
                          Grid.Row="6"/>
@@ -242,99 +260,111 @@
                         FontSize="Large" FontAttributes="Bold"
                         Grid.Row="7"/>
 
-                <Label  Text="{Binding Business.Descrizione}"
+                <Label  Text="{Binding Studente.SelectedAttività.Descrizione}"
                         TextColor="Black" FontSize="Medium"
                         Grid.Row="8"/>
 
                 <BoxView HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
-                         HorizontalOptions="FillAndExpand"
+                         HorizontalOptions="Fill"
                          VerticalOptions="Center"
                          Margin="0,10,0,10"
                          Grid.Row="9"/>
 
-                <Grid ColumnDefinitions="auto,auto,auto,auto,auto,auto" ColumnSpacing="10"
-                      Grid.Row="10">
 
-                    <Label Text="{x:Static icons:IconFontSolid.Globe}" TextColor="#E65C00"
-                           FontFamily="FontAwesomeSolid" FontSize="25"
-                           Grid.Column="0">
-                        <Label.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding ToggleUrlVisibilityCommand}" />
-                        </Label.GestureRecognizers>
-                    </Label>
+                <ScrollView Orientation="Horizontal"
+                            HorizontalScrollBarVisibility="Always"
+                            Grid.Row="10">
 
-                    <Label Text="www.nomesitoweb@gmail.it" TextColor="Black"
-                           FontSize="Small" FontAttributes="Bold" 
-                           HorizontalOptions="Center" VerticalOptions="Center"
-                           IsVisible="{Binding IsUrlVisible}"
-                           Grid.Column="1"/>
-                    
-                    <Label Text="{x:Static icons:IconFontSolid.Phone}" TextColor="#E65C00" 
-                           FontFamily="FontAwesomeSolid" FontSize="25" 
-                           Grid.Column="2">
-                        <Label.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding TogglePhoneVisibilityCommand}" />
-                        </Label.GestureRecognizers>
-                    </Label>
+                    <Grid ColumnDefinitions="auto,auto,auto,auto,auto,auto"
+                          ColumnSpacing="10">
 
-                    <Label Text="329.2598630"  TextColor="Black"
-                           FontSize="Small" FontAttributes="Bold" 
-                           HorizontalOptions="Center" VerticalOptions="Center"
-                           IsVisible="{Binding IsPhoneVisible}"
-                           Grid.Column="3" Margin="0,0,10,0"/>
-
-                    <Label Text="{x:Static icons:IconFontBrands.SquareInstagram}" TextColor="#E65C00"
-                           FontFamily="FontAwesomeBrands" FontSize="25" 
-                           Grid.Column="4" Margin="0,0,10,0" />
-
-                    <Label Text="{x:Static icons:IconFontBrands.SquareFacebook}" TextColor="#E65C00"
-                           FontFamily="FontAwesomeBrands" FontSize="25" 
-                           Grid.Column="5"/>
-
-                </Grid>
-                
-                <BoxView HeightRequest="0.5"
-                         BackgroundColor="Black"
-                         Opacity="0.3"
-                         HorizontalOptions="FillAndExpand"
-                         VerticalOptions="Center"
-                         Margin="0,10,0,10"
-                         Grid.Row="11"/>
-
-                <Border BackgroundColor="#E65C00" 
-                        HorizontalOptions="FillAndExpand"
-                        Grid.Row="12">
-
-                    <Grid RowDefinitions="auto, *"
-                          ColumnDefinitions="auto, *" ColumnSpacing="20"
-                          Padding="20,20,0,20">
-
-                        <Image Source="sconto_bianco.png" 
-                               Aspect="AspectFit" WidthRequest="70"
-                               Grid.Row="0" Grid.RowSpan="2"
+                        <Label Text="{x:Static icons:IconFontSolid.Globe}" TextColor="#E65C00"
+                               FontFamily="FontAwesomeSolid" FontSize="25"
                                Grid.Column="0"/>
 
-                        <Label Text="Offerta" TextColor="White" 
-                               HorizontalOptions="Start"
-                               FontSize="Medium" FontAttributes="Bold"
-                               Grid.Row="0" Grid.Column="1"/>
+                        <Label Text="{Binding Studente.SelectedAttività.SitoWeb}" TextColor="Black"
+                               FontSize="Small" FontAttributes="Bold" 
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               Grid.Column="1"/>
 
-                        <!--Text="{Binding Business.Sconto, StringFormat='Sconto del {0}% su colazioni, pranzi e aperitivi' }"-->
-                        <Label Text="Sconto del 10% su colazioni, pranzi e aperitivi" TextColor="White" 
-                               HorizontalOptions="Start"
-                               VerticalOptions="Start"
-                               FontSize="Small"
-                               Grid.Row="1" Grid.Column="1"/>
+                        <Label Text="{x:Static icons:IconFontSolid.Phone}" TextColor="#E65C00" 
+                               FontFamily="FontAwesomeSolid" FontSize="25" 
+                               Grid.Column="2"/>
+
+                        <Label Text="{Binding Studente.SelectedAttività.Telefono}"  TextColor="Black"
+                               FontSize="Small" FontAttributes="Bold" 
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               Grid.Column="3" Margin="0,0,10,0"/>
+
+                        <Label Text="{x:Static icons:IconFontBrands.SquareInstagram}" TextColor="#E65C00"
+                               FontFamily="FontAwesomeBrands" FontSize="25" 
+                               Grid.Column="4" Margin="0,0,10,0" />
+
+                        <Label Text="{x:Static icons:IconFontBrands.SquareFacebook}" TextColor="#E65C00"
+                               FontFamily="FontAwesomeBrands" FontSize="25" 
+                               Grid.Column="5"/>
 
                     </Grid>
 
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="10" />
-                    </Border.StrokeShape>
+                </ScrollView>
 
-                </Border>
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill"
+                         VerticalOptions="Center"
+                         Margin="0,10,0,10"
+                         Grid.Row="11"/>
+                
+                <CollectionView ItemsSource="{Binding Studente.SelectedAttività.OfferteWoSList}"
+                                HorizontalOptions="Fill"
+                                HorizontalScrollBarVisibility="Always"
+                                Grid.Row="12">
+
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10"/>
+                    </CollectionView.ItemsLayout>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:OffertaM">
+
+                            <Border BackgroundColor="#E65C00" Stroke="Transparent"
+                                    WidthRequest="350"
+                                    Grid.Row="5">
+
+                                <Grid RowDefinitions="auto, *"
+                                      ColumnDefinitions="auto, *" ColumnSpacing="10"
+                                      Padding="20">
+
+                                    <Image Source="sconto_bianco.png" 
+                                           Aspect="AspectFit" WidthRequest="50"
+                                           Grid.Row="0" Grid.RowSpan="2"
+                                           Grid.Column="0"/>
+
+                                    <Label Text="{Binding Titolo}" TextColor="White" 
+                                           FontSize="Medium" FontAttributes="Bold"
+                                           HorizontalOptions="Start" VerticalOptions="Start"
+                                           Grid.Row="0" Grid.Column="1"/>
+
+                                    <Label Text="{Binding Descrizione}" TextColor="White" FontSize="Small"
+                                           LineBreakMode="TailTruncation"
+                                           HorizontalOptions="Start" VerticalOptions="Start"
+                                           Grid.Row="1" Grid.Column="1"/>
+
+                                </Grid>
+
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="10" />
+                                </Border.StrokeShape>
+
+                            </Border>
+
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
 
             </Grid>
             

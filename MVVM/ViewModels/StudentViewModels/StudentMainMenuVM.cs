@@ -303,35 +303,37 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         }
 
         [RelayCommand]
-        public async Task<Risposta> MakeFavourite_()
+        public async Task<Risposta> ChangeLikeStatus_()
         {
             Risposta objRisposta = new Risposta();
             try
             {
-                if (Studente.SelectedAttività.Preferito)
-                {
-                    objRisposta = await dataPool.;
+                objRisposta = await dataPool.ChangeStatusAttività();
 
-                    if (objRisposta.Esito)
-                    {
-                        Studente.SelectedAttività = dataPool.Studente.SelectedAttività;
-                        await navigation.NavigateToPage<StudentAttivitàDetailPage>();
-                    }
-                    else
-                    {
-                        throw new Exception(objRisposta.Errore.Messaggio);
-                    }
+                if (objRisposta.Esito)
+                {
+                    Studente.SelectedAttività.Preferito = !Studente.SelectedAttività.Preferito;
+                    dataPool.Studente.SelectedAttività.Preferito = Studente.SelectedAttività.Preferito;
                 }
                 else
                 {
-
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
+
+                //if (Studente.SelectedAttività.Preferito)
+                //{
+
+                //}
+                //else
+                //{
+
+                //}
 
             }
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - MakeFavourite_: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - ChangeLikeStatus_: {ex.Message}");
             }
 
             IsLoading = false;
