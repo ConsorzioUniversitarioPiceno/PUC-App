@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult" 
              xmlns:page="clr-namespace:PUC.MVVM.Views.Seller.SellerMainMenu"
+             xmlns:models="clr-namespace:PUC.MVVM.Models"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.StudentViewModels"
              x:DataType="viewmodels:StudentMainMenuVM"
              x:Class="PUC.MVVM.Views.Student.StudentMainMenu.StudentProfilePage"
@@ -11,44 +12,19 @@
 
     <Grid RowDefinitions="auto,*">
 
-        <Border BackgroundColor="#E65C00" 
-            VerticalOptions="Start"
-            Grid.Row="0">
+        <Border  Grid.Row="0" 
+                 BackgroundColor="#E65C00">
 
-            <Grid ColumnDefinitions=" auto, *, auto"
-              ColumnSpacing="10"
-              Margin="20,10,20,10">
+            <Grid  ColumnDefinitions=" auto, *, auto"
+                   ColumnSpacing="10"
+                   Margin="20,10,20,10">
 
-                <Label Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
-                       FontFamily="FontAwesomeSolid"
-                       TextColor="White"
-                       FontSize="30"
-                       VerticalOptions="Center" Grid.Column="0">
-
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoBackCommand}"/>
-                    </Label.GestureRecognizers>
-
-                </Label>
-
-                <Label Text="Eventi" TextColor="white"
-                       FontSize="Title" FontAttributes="Bold"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center"
-                       Margin="10" Grid.Column="1"/>
-
-                <Label Text="{ x:Static icons:IconFontRegular.Bell }"
-                       FontFamily="FontAwesomeRegular"
-                       TextColor="White"
-                       FontSize="25"
-                       VerticalOptions="Center" 
-                       Grid.Column="2">
-
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToNotificheCommand}"/>
-                    </Label.GestureRecognizers>
-
-                </Label>
+                <Label  Text="Gestione Profilo" TextColor="White"
+                        FontSize="Large" FontAttributes="Bold"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Margin="10" 
+                        Grid.Column="1"/>
 
             </Grid>
 
@@ -74,7 +50,7 @@
 
                 </Border>
 
-                <Label  FontSize ="Title"
+                <Label  FontSize ="Medium"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
                         Margin="0,0,0,10" 
@@ -83,7 +59,7 @@
                     <Label.FormattedText>
                         <FormattedString>
                             <Span Text="Ciao " TextColor="Black"/>
-                            <Span Text="{Binding Student.Nome}" TextColor="Black" FontAttributes="Bold" />
+                            <Span Text="{Binding Studente.Nome}" TextColor="Black" FontAttributes="Bold" />
                         </FormattedString>
                     </Label.FormattedText>
 

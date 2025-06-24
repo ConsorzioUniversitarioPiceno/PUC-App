@@ -67,7 +67,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [ObservableProperty]
         private int _currentOffertePage = 0;
         [ObservableProperty]
-        private int _pageSize = 20;
+        private int _pageSize = SettingsM.PageSizeOfferteList;
         [ObservableProperty]
         private bool _isOfferteLoading;
         [ObservableProperty]

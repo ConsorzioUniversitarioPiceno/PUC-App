@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerSpinnerPage"
              Title="SellerSpinnerPage"
-             BackgroundColor="#CCFFFFFF">
+             BackgroundColor="#F9F9F9">
 
     <ActivityIndicator IsRunning="true" Color="#1A2A48"
                        MaximumWidthRequest="200" MaximumHeightRequest="200"

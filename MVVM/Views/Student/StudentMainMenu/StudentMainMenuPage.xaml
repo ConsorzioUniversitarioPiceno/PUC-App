@@ -14,7 +14,7 @@
         <ContentView Content="{Binding CurrentPage}" Grid.Row="0" />
 
         <ActivityIndicator IsRunning="{Binding IsLoading}" Grid.Row="0"
-                           MaximumWidthRequest="200" MaximumHeightRequest="200"
+                           WidthRequest="100" HeightRequest="100"
                            HorizontalOptions="Center" VerticalOptions="Center"
                            Color="#E65C00"/>
 

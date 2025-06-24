@@ -17,8 +17,8 @@ using PUC.MVVM.Views.Student.StudentAccess;
 using PUC.MVVM.Views.Student.StudentMainMenu;
 using Plugin.Firebase.CloudMessaging;
 using Microsoft.Maui.LifecycleEvents;
-using ZXing.Net.Maui.Controls;
 using Microsoft.Extensions.DependencyInjection;
+
 
 
 
@@ -112,7 +112,6 @@ namespace PUC
                 .UseMauiApp<App>()
                 .UseMauiCommunityToolkit()
                 .UseMauiCommunityToolkitMediaElement()
-                .UseBarcodeReader()
                 .RegisterFirebaseServices()
                 .ConfigureFonts(fonts =>
                 {

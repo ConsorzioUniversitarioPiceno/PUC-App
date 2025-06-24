@@ -146,7 +146,6 @@
 		<PackageReference Include="QRCoder" Version="1.6.0" />
 		<PackageReference Include="Xabe.FFmpeg" Version="6.0.1" />
 		<PackageReference Include="ZXing.Net.Maui" Version="0.4.0" />
-		<PackageReference Include="ZXing.Net.Maui.Controls" Version="0.4.0" />
 
 		<PackageReference Include="Plugin.Firebase.CloudMessaging" Version="3.1.2" />
 		
@@ -323,6 +322,9 @@
 		<MauiXaml Update="MVVM\Views\SharedView\PopupView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+		<MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentSpinnerPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
 	</ItemGroup>
 
 	<ItemGroup>

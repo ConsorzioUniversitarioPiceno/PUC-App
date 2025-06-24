@@ -6,6 +6,7 @@ using PUC.MVVM.Services;
 using PUC.MVVM.Views.Seller.SellerMainMenu;
 using PUC.MVVM.Views.SharedView;
 using PUC.MVVM.Views.Student.StudentMainMenu;
+using QRCoder;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -30,26 +31,20 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [ObservableProperty]
         private bool _isLoading;
 
-        #region IconColor
+        #region Home 
+
+        //IconColor
 
         [ObservableProperty]
         private string _homeIconColor;
-
         [ObservableProperty]
         private string _eventiIconColor;
-
         [ObservableProperty]
         private string _mapsIconColor;
-
         [ObservableProperty]
         private string _profileIconColor;
 
-        //[ObservableProperty]
-        //private string _heartCateg;
-
-        #endregion
-
-        #region SearchbarList
+        //SearchbarList
 
         [ObservableProperty]
         private string? _chiaveAttività = string.Empty;
@@ -58,36 +53,43 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [ObservableProperty]
         private int _currentAttivitàPage = 0;
         [ObservableProperty]
-        private int _pageSize = 20;
+        private int _pageSize = SettingsM.PageSizeAttivitàList;
         [ObservableProperty]
         private bool _isAttivitàLoading;
         [ObservableProperty]
         private bool _hasMoreItems = true;
 
-        #endregion
+        //FotoList
+        [ObservableProperty]
+        private bool _isFotoListLoading;
 
-        #region Offerte
+        //Offerte
 
         [ObservableProperty]
         private bool _isOfferteWSListVisible;
-
         [ObservableProperty]
         private bool _isOfferteWoSListVisible;
-        #endregion
 
-        #region Social
+        //Social
 
         [ObservableProperty]
         private bool _isWebSiteVisible;
-
         [ObservableProperty]
         private bool _isPhoneVisible;
-
         [ObservableProperty]
         private bool _isInstagramVisible;
-
         [ObservableProperty]
         private bool _isFacebookVisible;
+
+        #endregion
+
+        #region QrCode
+
+        [ObservableProperty]
+        private Timer _countdownTimer;
+
+        [ObservableProperty]
+        private bool _isTimerRunning;
 
         #endregion
 
@@ -117,6 +119,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             try
             {
                 IsLoading = true;
+                CountdownTimer?.Dispose();
 
                 if (string.IsNullOrWhiteSpace(pageName))
                 {
@@ -169,7 +172,18 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                         //CurrentPage = navigation.GetPageAsync<StudentEventiPage>();
                         break;
 
-                    case "SellerQRCode":
+                    case "StudentQRCode":
+
+                        objRisposta = await GenerateQRCode();
+
+                        if (objRisposta.Esito)
+                        {
+                            await StartTimer();
+                        }
+                        else
+                        {
+                            throw new Exception(objRisposta.Errore.Messaggio);
+                        }
 
                         CurrentPage = navigation.GetPageAsync<StudentQRCodePage>();
                         break;
@@ -192,6 +206,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             }
             catch (Exception ex)
             {
+                IsLoading = false;
                 objRisposta.Esito = false;
                 await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - Navigate: {ex.Message}");
             }
@@ -224,14 +239,20 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     CurrentAttivitàPage = 0;
                     HasMoreItems = true;
                     ChiaveAttivitàOld = ChiaveAttività;
-                    if (Studente.AttivitàList != null && Studente.AttivitàList.Any())
+
+                    await MainThread.InvokeOnMainThreadAsync(() =>
                     {
-                        Studente.AttivitàList.Clear();
-                    }
-                    else
-                    {
+                        //if (Studente.AttivitàList != null && Studente.AttivitàList.Any())
+                        //{
+                        //    Studente.AttivitàList.Clear();
+                        //}
+                        //else
+                        //{
+                        //    Studente.AttivitàList = new ObservableCollection<AttivitàM>();
+                        //}
+
                         Studente.AttivitàList = new ObservableCollection<AttivitàM>();
-                    }
+                    });
                 }
 
                 if (IsAttivitàLoading || !HasMoreItems) return new Risposta();
@@ -296,23 +317,109 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         }
 
         [RelayCommand]
-        public async Task<Risposta> ActivitySelected_(AttivitàM attività)
+        public async Task ActivitySelected_(AttivitàM attività)
+        {
+            dataPool.Studente.SelectedAttività = attività;
+            await navigation.NavigateToPage<StudentAttivitàDetailPage>();
+        }
+
+        public async Task<Risposta> InitAttivitàDetailPage()
         {
             Risposta objRisposta = new Risposta();
             try
             {
-                IsLoading = true;
+                IsFotoListLoading = true;
 
-                dataPool.Studente.SelectedAttività = attività;
-                objRisposta = await dataPool.GetDetailAttivitàStud(attività);
+                IsWebSiteVisible = true;
+                IsPhoneVisible = false;
+                IsInstagramVisible = false;
+                IsFacebookVisible = false;
+
+                objRisposta = await LoadDetailAttività();
+                if (!objRisposta.Esito) { throw new Exception(objRisposta.Errore.Messaggio); }
+
+                objRisposta = await LoadFotoAttività();
+                if (!objRisposta.Esito) { throw new Exception(objRisposta.Errore.Messaggio); }
+
+            }
+            catch (Exception ex)
+            {
+
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - initAttivitàDetailPage: {ex.Message}");
+            }
+            finally
+            {
+                IsFotoListLoading = false;
+            }
+
+            return objRisposta;
+
+            async Task<Risposta> LoadDetailAttività()
+            {
+                Risposta objRisposta = new Risposta();
+                try
+                {
+                    objRisposta = await dataPool.GetDetailAttivitàStud();
+
+                    if (objRisposta.Esito)
+                    {
+                        Studente.SelectedAttività = dataPool.Studente.SelectedAttività;
+
+                        IsOfferteWSListVisible = Studente.SelectedAttività.OfferteWSList?.Any() ?? false;
+                        IsOfferteWoSListVisible = Studente.SelectedAttività.OfferteWoSList?.Any() ?? false;
+                    }
+                    else
+                    {
+                        throw new Exception(objRisposta.Errore.Messaggio);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    objRisposta.Esito = false;
+                }
+
+                return objRisposta;
+            }
+
+            async Task<Risposta> LoadFotoAttività()
+            {
+                Risposta objRisposta = new Risposta();
+                try
+                {
+                    objRisposta = await dataPool.GetFotoAttivitàStud();
+
+                    if (objRisposta.Esito)
+                    {
+                        Studente.SelectedAttività.Logo = dataPool.Studente.SelectedAttività.Logo;
+                        Studente.SelectedAttività.FotoList = dataPool.Studente.SelectedAttività.FotoList;
+                    }
+                    else
+                    {
+                        throw new Exception(objRisposta.Errore.Messaggio);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    objRisposta.Esito = false;
+                }
+
+                return objRisposta;
+            }
+
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> ChangeLikeStatus_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                objRisposta = await dataPool.ChangeLikeStatusAttività(!Studente.SelectedAttività.Preferito);
 
                 if (objRisposta.Esito)
                 {
-                    Studente.SelectedAttività = dataPool.Studente.SelectedAttività;
-
-
-
-                    await navigation.NavigateToPage<StudentAttivitàDetailPage>();
+                    Studente.SelectedAttività.Preferito = !Studente.SelectedAttività.Preferito;
                 }
                 else
                 {
@@ -322,33 +429,10 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - GetDetailAttività: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - ChangeLikeStatus_: {ex.Message}");
             }
-
-            IsLoading = false;
 
             return objRisposta;
-        }
-
-        public void InitializaDetailAttività()
-        {
-            IsWebSiteVisible = true;
-            IsPhoneVisible = false;
-            IsInstagramVisible = false;
-            IsFacebookVisible = false;
-
-            if (Studente.SelectedAttività.OfferteWSList != null && Studente.SelectedAttività.OfferteWSList.Any())
-            {
-                IsOfferteWSListVisible = true;
-            }
-            else { IsOfferteWSListVisible = false; }
-
-            if (Studente.SelectedAttività.OfferteWoSList != null && Studente.SelectedAttività.OfferteWoSList.Any())
-            {
-                IsOfferteWoSListVisible = true;
-            }
-            else { IsOfferteWoSListVisible = false; }
-
         }
 
         [RelayCommand]
@@ -377,32 +461,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     IsFacebookVisible = true;
                     break;
             }
-        }
-
-        [RelayCommand]
-        public async Task<Risposta> ChangeLikeStatus_()
-        {
-            Risposta objRisposta = new Risposta();
-            try
-            {
-                objRisposta = await dataPool.ChangeStatusAttività(Studente.SelectedAttività.Preferito);
-
-                if (objRisposta.Esito)
-                {
-                    Studente.SelectedAttività.Preferito = !Studente.SelectedAttività.Preferito;
-                }
-                else
-                {
-                    throw new Exception(objRisposta.Errore.Messaggio);
-                }
-            }
-            catch (Exception ex)
-            {
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - ChangeLikeStatus_: {ex.Message}");
-            }
-
-            return objRisposta;
         }
 
         [RelayCommand]
@@ -455,14 +513,64 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
         #region QrCode
 
-        public async Task<Risposta> GetTokenJWT_()
+        private async Task StartTimer()
+        {
+            if (IsTimerRunning) return;
+
+            IsTimerRunning = true;
+
+            Studente.TimeLeft = SettingsM.QRCodeTimer;
+            CountdownTimer?.Dispose();
+
+            CountdownTimer = new Timer(async (state) =>
+            {
+                bool shouldRestart = false;
+
+                await MainThread.InvokeOnMainThreadAsync(() =>
+                {
+                    Studente.TimeLeft--;
+
+                    if (Studente.TimeLeft <= 0)
+                    {
+                        CountdownTimer?.Dispose();
+                        shouldRestart = true;
+                    }
+                });
+
+                if (shouldRestart)
+                {
+                    await MainThread.InvokeOnMainThreadAsync(async () =>
+                    {
+                        await GenerateQRCode();
+                        await StartTimer();
+                    });
+                }
+
+            }, null, 1000, 1000);
+        }
+
+        public async Task<Risposta> GenerateQRCode()
         {
             Risposta objRisposta = new Risposta();
             try
             {
                 objRisposta = await dataPool.GetTokenJWT();
 
+                if (!objRisposta.Esito)
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+
                 Studente.TokenJWT = dataPool.Studente.TokenJWT;
+
+                using (QRCodeGenerator qrGenerator = new QRCodeGenerator())
+                {
+                    QRCodeData qrCodeData = qrGenerator.CreateQrCode(Studente.TokenJWT, QRCodeGenerator.ECCLevel.Q);
+                    PngByteQRCode qrCode = new PngByteQRCode(qrCodeData);
+                    byte[] qrCodeBytes = qrCode.GetGraphic(20);
+
+                    Studente.QrCodeImage = ImageSource.FromStream(() => new MemoryStream(qrCodeBytes));
+                }
             }
             catch (Exception ex)
             {

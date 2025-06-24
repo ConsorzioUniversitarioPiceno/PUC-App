@@ -18,6 +18,11 @@ namespace PUC.MVVM.Models
         public static double DefaultDurationOfferte { get; set; } = 0;
         public static double MaxDurationOfferte { get; set; } = 0;
         public static double MaxAdvanceOfferte { get; set; } = 0;
+        public static int PageSizeAttivitàList { get; set; } = 0;
+        public static int PageSizeOfferteList { get; set; } = 0;
+        public static int QRCodeTimer { get; set; } = 0;
+        public static int OtpTimer { get; set; } = 0;
+        public static int MaxOtpRequest { get; set; } = 0;
 
         public static async Task GetSettings()
         {
@@ -55,6 +60,21 @@ namespace PUC.MVVM.Models
                                     break;
                                 case "MAX_ANTICIPAZIONE_OFFERTA":
                                     MaxAdvanceOfferte = string.IsNullOrEmpty(s) ? 0 : double.Parse(s);
+                                    break;
+                                case "PAGE_SIZE_ATTIVITÀLIST":
+                                    PageSizeAttivitàList = string.IsNullOrEmpty(s) ? 10 : int.Parse(s);
+                                    break;
+                                case "PAGE_SIZE_OFFERTELIST":
+                                    PageSizeOfferteList = string.IsNullOrEmpty(s) ? 10 : int.Parse(s);
+                                    break;
+                                case "QRCODE_TIMER":
+                                    QRCodeTimer = string.IsNullOrEmpty(s) ? 300 : int.Parse(s);
+                                    break;
+                                case "OTP_TIMER":
+                                    OtpTimer = string.IsNullOrEmpty(s) ? 180 : int.Parse(s);
+                                    break;
+                                case "MAX_OTP_REQUEST":
+                                    MaxOtpRequest = string.IsNullOrEmpty(s) ? 3 : int.Parse(s);
                                     break;
                             }
                         }

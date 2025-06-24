@@ -2155,7 +2155,7 @@ namespace PUC.MVVM.Services
             }
         }
 
-        public async Task<Risposta> GetDetailAttivitàStud(AttivitàM attività)
+        public async Task<Risposta> GetDetailAttivitàStud()
         {
             Risposta objRisposta = new Risposta();
 
@@ -2194,8 +2194,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    //string url = $"{Constants.BaseUrl}/api/studente/info-insegna/{Studente.SelectedAttività.IdInsegna}";
-                    string url = $"{Constants.BaseUrl}/api/insegne/escom-insegna/{Studente.SelectedAttività.IdInsegna}";
+                    string url = $"{Constants.BaseUrl}/api/studente/info-insegna/{Studente.SelectedAttività.IdInsegna}";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -2210,34 +2209,9 @@ namespace PUC.MVVM.Services
 
                             if (tempActivity != null)
                             {
-                                // Deserializza la lista di immagini dal JSON
                                 var jsonResponse = JObject.Parse(objRisposta.Text);
-                                var fotoListJson = jsonResponse["escomInsegneFoto"] as JArray;
+
                                 var offerteListJson = jsonResponse["escomInsegnaOfferte"] as JArray;
-
-                                if (fotoListJson != null)
-                                {
-                                    tempActivity.FotoList = new ObservableCollection<MediaM>();
-
-                                    foreach (var fotoJson in fotoListJson)
-                                    {
-                                        var media = new MediaM
-                                        {
-                                            IsLogo = (bool)fotoJson["isLogo"],
-                                            ImageFile = Base64Converter.ConvertBase64ToImageSource((string?)fotoJson["immagine"])
-                                        };
-
-                                        if (media.IsLogo)
-                                        {
-                                            tempActivity.Logo = media;
-                                        }
-                                        else
-                                        {
-                                            tempActivity.FotoList.Add(media);
-                                        }
-                                    }
-                                }
-
                                 if (offerteListJson != null)
                                 {
                                     tempActivity.OfferteWoSList = new ObservableCollection<OffertaM>();
@@ -2289,7 +2263,128 @@ namespace PUC.MVVM.Services
             }
         }
 
-        public async Task<Risposta> ChangeStatusAttività(bool oldStatus)
+        public async Task<Risposta> GetFotoAttivitàStud()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("GetFotoAttivitàStud", "", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/studente/foto-insegna/{Studente.SelectedAttività.IdInsegna}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            AttivitàM tempActivity = new AttivitàM();
+
+                            if (tempActivity != null)
+                            {
+                                var fotoListJson = JArray.Parse(objRisposta.Text);
+                                if (fotoListJson != null)
+                                {
+                                    tempActivity.FotoList = new ObservableCollection<MediaM>();
+
+                                    foreach (var fotoJson in fotoListJson)
+                                    {
+                                        var media = new MediaM
+                                        {
+                                            IsLogo = (bool)fotoJson["isLogo"],
+                                            ImageFile = Base64Converter.ConvertBase64ToImageSource((string?)fotoJson["immagine"])
+                                        };
+
+                                        if (media.IsLogo)
+                                        {
+                                            tempActivity.Logo = media;
+                                        }
+                                        else
+                                        {
+                                            tempActivity.FotoList.Add(media);
+                                        }
+                                    }
+                                }
+
+                                if (tempActivity.Logo == null)
+                                {
+                                    tempActivity.Logo = new MediaM
+                                    {
+                                        IsLogo = true,
+                                        ImageFile = ImageSource.FromFile("nologo_image.png")
+                                    };
+                                }
+
+                                if (tempActivity.FotoList == null || tempActivity.FotoList.Count == 0)
+                                {
+                                    tempActivity.FotoList = new ObservableCollection<MediaM>
+                                    {
+                                        new MediaM
+                                        {
+                                            IsLogo = false,
+                                            ImageFile = ImageSource.FromFile("nologo_image.png")
+                                        }
+                                    };
+                                }
+
+                                Studente.SelectedAttività.Logo = tempActivity.Logo;
+                                Studente.SelectedAttività.FotoList = tempActivity.FotoList;
+                            }
+                            else
+                            {
+                                objRisposta.Esito = false;
+                                objRisposta.Errore = new Errore("GetFotoAttivitàStud", "1.0", "Errore nella deserializzazione dell'attività.");
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("GetFotoAttivitàStud", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> ChangeLikeStatusAttività(bool newStatus)
         {
             Risposta objRisposta = new Risposta();
 
@@ -2332,7 +2427,7 @@ namespace PUC.MVVM.Services
                     {
                         idAnagrafica = Studente.IdStudente,
                         idEscomInsegna = Studente.SelectedAttività.IdInsegna,
-                        vecchioStatus = oldStatus
+                        stato = newStatus
                     };
 
                     string url = $"{Constants.BaseUrl}/api/studente/aggiungi-preferenza";
@@ -2411,7 +2506,8 @@ namespace PUC.MVVM.Services
 
                         if (objRisposta.Esito)
                         {
-                            Studente.TokenJWT = JsonConvert.DeserializeObject<string>(objRisposta.Text);
+                            var json = JObject.Parse(objRisposta.Text);
+                            Studente.TokenJWT = json["token"]?.ToString();
                         }
                     }
                 }

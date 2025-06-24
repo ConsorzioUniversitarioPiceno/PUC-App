@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PUC.MVVM.Views.Student.StudentMainMenu.StudentSpinnerPage"
+             Title="StudentSpinnerPage"
+             BackgroundColor="#F9F9F9">
+
+    <ActivityIndicator IsRunning="true" Color="#E65C00"
+                       MaximumWidthRequest="200" MaximumHeightRequest="200"
+                       HorizontalOptions="Center" VerticalOptions="Center"/>
+</ContentPage>

@@ -4,10 +4,11 @@ namespace PUC.MVVM.Views.Student.StudentMainMenu;
 
 public partial class StudentHomePage : ContentView
 {
-	public StudentHomePage()
+	public StudentHomePage(StudentMainMenuVM viewModel)
 	{
 		InitializeComponent();
-	}
+        BindingContext = viewModel;
+    }
 
     private async void OnRemainingItemsThresholdReached(object sender, EventArgs e)
     {

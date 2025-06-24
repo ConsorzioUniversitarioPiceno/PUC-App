@@ -24,6 +24,12 @@ namespace PUC.MVVM.Models
         private string _tokenJWT;
 
         [ObservableProperty]
+        private ImageSource _qrCodeImage;
+
+        [ObservableProperty]
+        private int _timeLeft;
+
+        [ObservableProperty]
         [JsonProperty("nome")]
         private string? _nome;
 

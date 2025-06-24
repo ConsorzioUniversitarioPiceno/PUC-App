@@ -84,7 +84,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
         private Timer? otpTimer;
 
-        private const int OtpTimeoutSeconds = 180;
+        private readonly int OtpTimeoutSeconds = SettingsM.OtpTimer;
 
         [ObservableProperty]
         private int _otpSecondsLeft;
@@ -93,7 +93,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         private bool _isResendEnabled;
 
         private int otpRequestCount = 0;
-        private const int MaxOtpRequests = 3;
+        private readonly int MaxOtpRequests = SettingsM.MaxOtpRequest;
 
         #endregion
 

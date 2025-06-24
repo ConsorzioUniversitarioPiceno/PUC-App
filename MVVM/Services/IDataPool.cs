@@ -78,8 +78,11 @@ namespace PUC.MVVM.Services
         Task<Risposta> LoadStudente();
         Task<Risposta> LoadCategorieStudente();
         Task<Risposta> LoadAttivitàStud(int page, int size, string chiave);
-        Task<Risposta> GetDetailAttivitàStud(AttivitàM attività);
-        Task<Risposta> ChangeStatusAttività(bool oldStatus);
+        Task<Risposta> GetDetailAttivitàStud();
+        Task<Risposta> GetFotoAttivitàStud();
+        Task<Risposta> ChangeLikeStatusAttività(bool oldStatus);
+        Task<Risposta> GetTokenJWT();
+
         #endregion
     }
 }
