@@ -15,6 +15,7 @@ using System.Net.Http.Headers;
 using Microsoft.VisualBasic;
 using Constants = PUC.MVVM.Utilities.Constants;
 using Newtonsoft.Json.Linq;
+using PUC.MVVM.Views.Student.StudentAccess;
 
 
 
@@ -872,7 +873,7 @@ namespace PUC.MVVM.Services
             {
                 // Gestione delle eccezioni
                 objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("AddAttività", "1.1", ex.Message);
+                objRisposta.Errore = new Errore("ModifySeller", "", ex.Message);
                 return objRisposta;
             }
 
@@ -910,7 +911,7 @@ namespace PUC.MVVM.Services
                 {
                     // Gestione delle eccezioni
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("AddAttività", "1.0", ex.Message);
+                    objRisposta.Errore = new Errore("ModifySeller", "", ex.Message);
                 }
 
                 return objRisposta;
@@ -1923,7 +1924,6 @@ namespace PUC.MVVM.Services
                             if (tempStud != null)
                             {
                                 Studente.IdStudente = tempStud.IdStudente;
-                                Studente.LikedCategorieList = tempStud.LikedCategorieList;
                                 Studente.DataDiNascita = tempStud.DataDiNascita;
                                 Studente.Nome = tempStud.Nome;
                                 Studente.Cognome = tempStud.Cognome;
@@ -1932,6 +1932,10 @@ namespace PUC.MVVM.Services
                                 Studente.Nazione = tempStud.Nazione;
                                 Studente.Telefono = tempStud.Telefono;
                                 Studente.Privacy = tempStud.Privacy;
+                                Studente.SelectedUni = tempStud.SelectedUni;
+                                Studente.Email = tempStud.Email;
+                                Studente.CorsoDiLaurea = tempStud.CorsoDiLaurea;
+
                             }
                         }
                     }
@@ -1940,7 +1944,6 @@ namespace PUC.MVVM.Services
                 {
                     objRisposta.Esito = false;
                     objRisposta.Errore = new Errore("LoadStudente", "1.0", ex.Message);
-
                 }
 
                 return objRisposta;
@@ -2449,7 +2452,7 @@ namespace PUC.MVVM.Services
                 {
                     // Gestione delle eccezioni
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("AddAttività", "1.0", ex.Message);
+                    objRisposta.Errore = new Errore("ChangeStatusAttività", "", ex.Message);
                 }
 
                 return objRisposta;
@@ -2516,6 +2519,256 @@ namespace PUC.MVVM.Services
                     // Gestione delle eccezioni
                     objRisposta.Esito = false;
                     objRisposta.Errore = new Errore("GetDetailAttivitàStud", "", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> LoadCorsiDiStudio()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                string url = $"{Constants.BaseUrl}/api/studenti/lista-corsi-universitari";
+
+                using (HttpClient client = new HttpClient())
+                {
+                    HttpResponseMessage response = await client.GetAsync(url);
+                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                    if (objRisposta.Esito)
+                    {
+                        Studente.CorsiDiLaureaList = JsonConvert.DeserializeObject<ObservableCollection<CorsoDiLaureaM>>(objRisposta.Text);
+                    }
+
+                    return objRisposta;
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("LoadCategories", "1.0", ex.Message);
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> LoadPreferenze()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("LoadPreferenze", "", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/studente/categorie-preferite-utente";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            Studente.PreferenzeList = JsonConvert.DeserializeObject<ObservableCollection<CategorieM>>(objRisposta.Text); 
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("LoadPreferenze", "", ex.Message);
+
+                }
+
+                return objRisposta;
+            }
+
+        }
+
+        public async Task<Risposta> ChangePreferenzaStatus(CategorieM preferenza)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("ChangePreferenzaStatus", "", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    var requestBody = new
+                    {
+                        idAnagrafica = Studente.IdStudente,
+                        idCategoria = Studente.SelectedAttività.IdInsegna,
+                        idPreferenza = preferenza.IdPreferenza
+                    };
+
+                    string url = $"{Constants.BaseUrl}/api/studente/aggiungi-preferenza";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        // Serializzazione del body della richiesta in formato JSON
+                        string jsonBody = JsonConvert.SerializeObject(requestBody);
+                        HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+                        // Invio della richiesta POST
+                        HttpResponseMessage response = await client.PostAsync(url, content);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            Studente.SelectedPreferenza = JsonConvert.DeserializeObject<CategorieM>(objRisposta.Text);
+
+                            if (string.IsNullOrEmpty(Studente.SelectedPreferenza.IdPreferenza)) { Studente.SelectedPreferenza.IsLiked = false; }
+                            else { Studente.SelectedPreferenza.IsLiked = true; }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("ChangePreferenzaStatus", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> ModifyStudente()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("ModifyStudente", "", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    var requestBody = new
+                    {
+                        password = string.IsNullOrEmpty(Studente.Password) ? null : Studente.Password,
+                        dataNascita = Studente.DataDiNascita,
+                        telefono = Studente.Telefono,
+                        indirizzo = Studente.Indirizzo
+                    };
+
+                    string url = $"{Constants.BaseUrl}/api/insegne/modifica-anagrafica";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        // Serializzazione del body della richiesta in formato JSON
+                        string jsonBody = JsonConvert.SerializeObject(requestBody);
+                        HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+                        // Invio della richiesta POST
+                        HttpResponseMessage response = await client.PostAsync(url, content);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("ModifyStudente", "", ex.Message);
                 }
 
                 return objRisposta;

@@ -327,8 +327,6 @@
 
                             </Border>
 
-
-
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
 

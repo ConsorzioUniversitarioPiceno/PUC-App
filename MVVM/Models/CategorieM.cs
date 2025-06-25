@@ -11,7 +11,7 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         [JsonProperty("idPreferenza")]
-        private int _idPreferenza;
+        private string? _idPreferenza;
 
         [ObservableProperty]
         [JsonProperty("nome_categoria")]

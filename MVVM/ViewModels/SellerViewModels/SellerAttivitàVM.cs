@@ -41,14 +41,14 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         #region Place Autocomplete Properties
 
-        [ObservableProperty]
-        private string _addressSearchText = "";
+        //[ObservableProperty]
+        //private string _addressSearchText = "";
 
-        [ObservableProperty]
-        private List<PlacePrediction> _addressSuggestions = new();
+        //[ObservableProperty]
+        //private List<PlacePrediction> _addressSuggestions = new();
 
-        [ObservableProperty]
-        private bool _isAddressSuggestionsVisible = false;
+        //[ObservableProperty]
+        //private bool _isAddressSuggestionsVisible = false;
 
         #endregion
 
@@ -105,85 +105,85 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
         }
 
-        #region Place Autocomplete
+        //#region Place Autocomplete
 
-        [RelayCommand]
-        private async Task SearchAddressesAsync()
-        {
-            if (string.IsNullOrWhiteSpace(AddressSearchText) || AddressSearchText.Length < 3)
-            {
-                AddressSuggestions.Clear();
-                IsAddressSuggestionsVisible = false;
-                return;
-            }
+        //[RelayCommand]
+        //private async Task SearchAddressesAsync()
+        //{
+        //    if (string.IsNullOrWhiteSpace(AddressSearchText) || AddressSearchText.Length < 3)
+        //    {
+        //        AddressSuggestions.Clear();
+        //        IsAddressSuggestionsVisible = false;
+        //        return;
+        //    }
 
-            try
-            {
-                var suggestions = await placesService.GetPlacePredictionsAsync(AddressSearchText);
-                AddressSuggestions = suggestions;
-                IsAddressSuggestionsVisible = suggestions.Any();
-            }
-            catch (Exception ex)
-            {
-                await pucPopupService.ShowAlertAsync("Errore ricerca indirizzi:", ex.Message);
+        //    try
+        //    {
+        //        var suggestions = await placesService.GetPlacePredictionsAsync(AddressSearchText);
+        //        AddressSuggestions = suggestions;
+        //        IsAddressSuggestionsVisible = suggestions.Any();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        await pucPopupService.ShowAlertAsync("Errore ricerca indirizzi:", ex.Message);
 
-            }
-        }
+        //    }
+        //}
 
-        [RelayCommand]
-        private async Task SelectAddressAsync(PlacePrediction selectedPrediction)
-        {
-            if (selectedPrediction == null) return;
+        //[RelayCommand]
+        //private async Task SelectAddressAsync(PlacePrediction selectedPrediction)
+        //{
+        //    if (selectedPrediction == null) return;
 
-            try
-            {
-                // Ottieni dettagli completi dell'indirizzo
-                var placeDetails = await placesService.GetPlaceDetailsAsync(selectedPrediction.PlaceId);
+        //    try
+        //    {
+        //        // Ottieni dettagli completi dell'indirizzo
+        //        var placeDetails = await placesService.GetPlaceDetailsAsync(selectedPrediction.PlaceId);
 
-                if (placeDetails != null)
-                {
-                    // Aggiorna l'indirizzo nell'oggetto
-                    Seller.SelectedAttività.Indirizzo = placeDetails.FormattedAddress;
+        //        if (placeDetails != null)
+        //        {
+        //            // Aggiorna l'indirizzo nell'oggetto
+        //            Seller.SelectedAttività.Indirizzo = placeDetails.FormattedAddress;
 
 
 
-                    // Aggiorna il testo di ricerca
-                    AddressSearchText = placeDetails.FormattedAddress;
-                }
-            }
-            catch (Exception ex)
-            {
-                await pucPopupService.ShowAlertAsync("Errore selezione indirizzo:", ex.Message);
-            }
-            finally
-            {
-                // Nascondi i suggerimenti
-                IsAddressSuggestionsVisible = false;
-                AddressSuggestions.Clear();
-            }
-        }
+        //            // Aggiorna il testo di ricerca
+        //            AddressSearchText = placeDetails.FormattedAddress;
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        await pucPopupService.ShowAlertAsync("Errore selezione indirizzo:", ex.Message);
+        //    }
+        //    finally
+        //    {
+        //        // Nascondi i suggerimenti
+        //        IsAddressSuggestionsVisible = false;
+        //        AddressSuggestions.Clear();
+        //    }
+        //}
 
-        partial void OnAddressSearchTextChanged(string value)
-        {
-            // Trigger della ricerca con debounce
-            Task.Run(async () =>
-            {
-                await Task.Delay(300); // Attendi 300ms prima di cercare
-                if (AddressSearchText == value) // Controlla se il testo è ancora lo stesso
-                {
-                    await SearchAddressesAsync();
-                }
-            });
-        }
+        //partial void OnAddressSearchTextChanged(string value)
+        //{
+        //    // Trigger della ricerca con debounce
+        //    Task.Run(async () =>
+        //    {
+        //        await Task.Delay(300); // Attendi 300ms prima di cercare
+        //        if (AddressSearchText == value) // Controlla se il testo è ancora lo stesso
+        //        {
+        //            await SearchAddressesAsync();
+        //        }
+        //    });
+        //}
 
-        [RelayCommand]
-        private void HideSuggestions()
-        {
-            IsAddressSuggestionsVisible = false;
-            AddressSuggestions.Clear();
-        }
+        //[RelayCommand]
+        //private void HideSuggestions()
+        //{
+        //    IsAddressSuggestionsVisible = false;
+        //    AddressSuggestions.Clear();
+        //}
 
-        #endregion
+        //#endregion
 
 
         #region ListaAttività

@@ -179,7 +179,12 @@
 
                         <Grid RowDefinitions="auto, auto" RowSpacing="5" >
 
-                            <Entry Text="{Binding AddressSearchText, Mode=TwoWay}" TextColor="#1A2A48"
+                            <Entry Text="{Binding Seller.SelectedAttività.Indirizzo, Mode=TwoWay}" TextColor="#1A2A48"
+                                   Placeholder="Inserisci l'indirizzo" PlaceholderColor="#AAAAAA" Keyboard="Text"
+                                   FontSize="Small" FontAttributes="Bold" Margin="10,0,0,0"
+                                   Grid.Row="0" />
+                            
+                            <!--<Entry Text="{Binding AddressSearchText, Mode=TwoWay}" TextColor="#1A2A48"
                                    Placeholder="Cerca e seleziona l'indirizzo..." PlaceholderColor="#AAAAAA" Keyboard="Text"
                                    FontSize="Small" FontAttributes="Bold" Margin="10,0,0,0"
                                    Grid.Row="0" />
@@ -223,7 +228,7 @@
                                     </DataTemplate>
                                 </CollectionView.ItemTemplate>
 
-                            </CollectionView>
+                            </CollectionView>-->
 
                         </Grid>
 

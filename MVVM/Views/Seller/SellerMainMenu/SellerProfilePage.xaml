@@ -341,7 +341,7 @@
 
 
                 <Button Grid.Row="8"
-                        Command="{Binding Modify_Profile_Command}"
+                        Command="{Binding ModifyProfile_Command}"
                         Text="Conferma" TextColor="White"
                         FontAttributes="Bold" FontSize="Medium"
                         BackgroundColor="#001f3d"
@@ -382,37 +382,6 @@
 
                 </Border>
 
-                <Border Grid.Row="9" 
-                        BackgroundColor="White"
-            		    Stroke="Red"
-                        WidthRequest="200"
-                        Padding="20,0,20,0" Margin="0,20,0,20">
-
-                    <Grid ColumnDefinitions="auto, *">
-
-                        <Label  Text="{ x:Static icons:IconFontSolid.ArrowRightFromBracket}" TextColor="Red"
-                                FontFamily="FontAwesomeSolid" FontSize="Large"
-                                HorizontalOptions="Center" VerticalOptions="Center" 
-                                Grid.Column="0"/>
-
-                        <Label Text="Logout" TextColor="Red"
-                               HorizontalOptions="Center" VerticalOptions="Center"
-                               FontSize="Medium" FontAttributes="Bold" 
-                               Margin="10"
-                               Grid.Column="1"/>
-
-                    </Grid>
-
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="20" />
-                    </Border.StrokeShape>
-
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding Logout_Command}" />
-                    </Border.GestureRecognizers>
-
-                </Border>
-
                 <Border Grid.Row="10" 
                         BackgroundColor="Red"
             		    Stroke="Red"
@@ -433,7 +402,7 @@
                     </Border.StrokeShape>
 
                     <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding Delete_Account_Command}" />
+                        <TapGestureRecognizer Command="{Binding DeleteAccount_Command}" />
                     </Border.GestureRecognizers>
 
                 </Border>

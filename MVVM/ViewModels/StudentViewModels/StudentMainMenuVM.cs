@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace PUC.MVVM.ViewModels.StudentViewModels
@@ -93,6 +94,47 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
         #endregion
 
+        #region Profile
+
+        [ObservableProperty]
+        private bool _isAltroSelected;
+
+        [ObservableProperty]
+        private string _altroCorsoDiLaurea;
+
+        [ObservableProperty]
+        private bool _isPwdVisible;
+
+        [ObservableProperty]
+        private string _pwdButtonTxt = "Modifica Password";
+
+        [ObservableProperty]
+        private string _pwd1;
+
+        [ObservableProperty]
+        private bool _pwdEye1;
+
+        [ObservableProperty]
+        private bool _pwdEyeSlash1 = true;
+
+        [ObservableProperty]
+        private bool _isPwd1Hidden = true;
+
+        [ObservableProperty]
+        private string _pwd2;
+
+        [ObservableProperty]
+        private bool _pwdEye2;
+
+        [ObservableProperty]
+        private bool _pwdEyeSlash2 = true;
+
+        [ObservableProperty]
+        private bool _isPwd2Hidden = true;
+
+        #endregion
+
+
         public StudentMainMenuVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
             dataPool = cDataPool;
@@ -119,7 +161,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             try
             {
                 IsLoading = true;
-                CountdownTimer?.Dispose();
 
                 if (string.IsNullOrWhiteSpace(pageName))
                 {
@@ -178,6 +219,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                         if (objRisposta.Esito)
                         {
+                            IsTimerRunning = false;
                             await StartTimer();
                         }
                         else
@@ -197,6 +239,18 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     case "StudentProfile":
 
                         ProfileIconColor = "#E65C00";
+
+                        objRisposta = await dataPool.LoadStudente();
+                        if (!objRisposta.Esito) { throw new Exception(objRisposta.Errore.Messaggio); }
+
+                        objRisposta = await dataPool.LoadCorsiDiStudio();
+                        if (!objRisposta.Esito) { throw new Exception(objRisposta.Errore.Messaggio); }
+
+                        objRisposta = await dataPool.LoadPreferenze();
+                        if (!objRisposta.Esito) { throw new Exception(objRisposta.Errore.Messaggio); }
+
+                        Studente = dataPool.Studente;
+
                         CurrentPage = navigation.GetPageAsync<StudentProfilePage>();
                         break;
                 }
@@ -590,11 +644,250 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
         #region Profile
 
+        [RelayCommand]
+        public void ShowPwd_()
+        {
+            IsPwdVisible = !IsPwdVisible;
+
+            if (IsPwdVisible)
+            {
+                PwdButtonTxt = "Annulla Modifica";
+
+                Pwd1 = string.Empty;
+                IsPwd1Hidden = true;
+                PwdEyeSlash1 = true;
+                PwdEye1 = false;
+
+                Pwd2 = string.Empty;
+                IsPwd2Hidden = true;
+                PwdEyeSlash2 = true;
+                PwdEye2 = false;
+
+            }
+            else
+            {
+                PwdButtonTxt = "Modifica Password";
+            }
+        }
+
+        [RelayCommand]
+        public void ShowPwd1()
+        {
+            IsPwd1Hidden = !IsPwd1Hidden;
+
+            if (IsPwd1Hidden)
+            {
+                PwdEyeSlash1 = true;
+                PwdEye1 = false;
+            }
+            else
+            {
+                PwdEyeSlash1 = false;
+                PwdEye1 = true;
+            }
+        }
+
+        [RelayCommand]
+        public void ShowPwd2()
+        {
+            IsPwd2Hidden = !IsPwd2Hidden;
+
+            if (IsPwd2Hidden)
+            {
+                PwdEyeSlash2 = true;
+                PwdEye2 = false;
+            }
+            else
+            {
+                PwdEyeSlash2 = false;
+                PwdEye2 = true;
+            }
+        }
+
+        public void AltroSelected()
+        {
+            if (Studente.CorsoDiLaurea.NomeCorso == "ALTRO")
+            {
+                IsAltroSelected = true;
+            }
+            else { IsAltroSelected = false; }
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> PreferenzaTapped_(CategorieM preferenza)
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                objRisposta = await dataPool.ChangePreferenzaStatus(preferenza);
+
+                if (objRisposta.Esito)
+                {
+                    preferenza = dataPool.Studente.SelectedPreferenza;
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - PreferenzaTapped_: {ex.Message}");
+            }
+
+            return objRisposta;
+        }
         #endregion
 
+        [RelayCommand]
+        public async Task<Risposta> ModifyProfile_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                IsLoading = true;
+
+                if (IsPwdVisible)
+                {
+                    if (string.IsNullOrWhiteSpace(Pwd1))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Inserisci la Password");
+                        return objRisposta;
+                    }
+
+                    string password = Pwd1.Trim();
+                    string confirmPassword = Pwd2.Trim();
+
+                    // Verifica se la password soddisfa i criteri di sicurezza
+                    string pattern = @"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#\$%\^&\*])(?=.{8,})";
+
+                    if (!Regex.IsMatch(password, pattern))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "La password deve contenere almeno 8 caratteri, inclusi una lettera maiuscola, una minuscola, un numero e un carattere speciale.");
+                        return objRisposta;
+                    }
+
+                    // Verifica se le password corrispondono
+                    if (password != confirmPassword)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Le password non corrispondono.");
+                        return objRisposta;
+                    }
+
+                    dataPool.Studente.Password = password;
+
+                }
+
+                dataPool.Studente.DataDiNascita = Studente.DataDiNascita;
+                dataPool.Studente.Indirizzo = Studente.Indirizzo;
+                dataPool.Studente.Telefono = Studente.Telefono;
+
+                if (IsAltroSelected)
+                {
+                    Studente.CorsoDiLaurea.NomeCorso = AltroCorsoDiLaurea;
+                }
+                dataPool.Studente.CorsoDiLaurea = Studente.CorsoDiLaurea;
 
 
+                objRisposta = await dataPool.ModifyStudente();
 
+                if (objRisposta.Esito)
+                {
+                    await pucPopupService.ShowAlertAsync("Successo", "Profilo aggiornato con successo");
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+            }
+            catch (Exception ex)
+            {
+                IsLoading = false;
+
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM -ModifyProfile: {ex.Message}");
+            }
+
+            IsLoading = false;
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> Logout_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                objRisposta = await dataPool.Logout();
+
+                if (objRisposta.Esito)
+                {
+                    await SecureStorage.SetAsync("pucTipoAccount", string.Empty);
+                    await SecureStorage.SetAsync("pucAuthToken", string.Empty);
+                    await SecureStorage.SetAsync("pucRefreshToken", string.Empty);
+                    await SecureStorage.SetAsync("pucFCMToken", string.Empty);
+                    await SecureStorage.SetAsync("pucUsername", string.Empty);
+
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - Logout: {ex.Message}");
+
+                return objRisposta;
+            }
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> DeleteAccount_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                bool confirmDelete = await pucPopupService.ShowConfirmationAsync("Conferma", "Sei sicuro di voler procedere con l'eliminazione dell'account? L'operazione non è recuperabile.", "Sì", "No");
+
+                if (!confirmDelete)
+                {
+                    return objRisposta;
+                }
+
+                objRisposta = await dataPool.DeleteAccount();
+
+                if (objRisposta.Esito)
+                {
+
+                    await SecureStorage.SetAsync("pucTipoAccount", string.Empty);
+                    await SecureStorage.SetAsync("pucAuthToken", string.Empty);
+                    await SecureStorage.SetAsync("pucRefreshToken", string.Empty);
+                    await SecureStorage.SetAsync("pucFCMToken", string.Empty);
+                    await SecureStorage.SetAsync("pucUsername", string.Empty);
+
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - DeleteAccount: {ex.Message}");
+
+                return objRisposta;
+            }
+        }
 
     }
 }

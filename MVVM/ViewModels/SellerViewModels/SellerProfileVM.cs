@@ -180,7 +180,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         [RelayCommand]
-        public async Task<Risposta> Modify_Profile_()
+        public async Task<Risposta> ModifyProfile_()
         {
             Risposta objRisposta = new Risposta();
             try
@@ -329,7 +329,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         [RelayCommand]
-        public async Task<Risposta> Delete_Account_()
+        public async Task<Risposta> DeleteAccount_()
         {
             Risposta objRisposta = new Risposta();
             try

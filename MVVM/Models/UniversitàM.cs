@@ -15,7 +15,7 @@ namespace PUC.MVVM.Models
         private string _dominioUniversità;
 
         [ObservableProperty]
-        [JsonProperty("nome_ateneo")]
+        [JsonProperty("nomeAteneo")]
         private string _nomeAteneo;
 
     }

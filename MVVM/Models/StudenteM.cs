@@ -21,10 +21,10 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         [JsonProperty("token")]
-        private string _tokenJWT;
+        private string? _tokenJWT;
 
         [ObservableProperty]
-        private ImageSource _qrCodeImage;
+        private ImageSource? _qrCodeImage;
 
         [ObservableProperty]
         private int _timeLeft;
@@ -71,36 +71,47 @@ namespace PUC.MVVM.Models
         private string? _pathQRCode;
 
         [ObservableProperty]
-        private RegolamentoM _regolamento;
+        private RegolamentoM? _regolamento;
 
         [ObservableProperty]
-        private InformativaM _informativa;
+        private InformativaM? _informativa;
 
         [ObservableProperty]
         [JsonProperty("privacy")]
         private bool _privacy;
 
         [ObservableProperty]
+        [JsonProperty("universitaCorsi")]
+        private CorsoDiLaureaM? _corsoDiLaurea;
+
+        [ObservableProperty]
+        private ObservableCollection<CorsoDiLaureaM>? _corsiDiLaureaList;
+
+        [ObservableProperty]
         private ObservableCollection<UniversitàM>? _uniList;
 
         [ObservableProperty]
-        private UniversitàM? _selectedUni;
+        [JsonProperty("universita")]
+        private UniversitàM _selectedUni;
 
         [ObservableProperty]
         private ObservableCollection<CategorieM>? _categorieList;
 
         [ObservableProperty]
-        private CategorieM? _selectedCategoria;
+        private CategorieM _selectedCategoria;
 
         [ObservableProperty]
         [JsonProperty("studentiPreferenze")]
-        private ObservableCollection<CategorieM>? _likedCategorieList;
+        private ObservableCollection<CategorieM>? _preferenzeList;
+
+        [ObservableProperty]
+        private CategorieM _selectedPreferenza;
 
         [ObservableProperty]
         private ObservableCollection<AttivitàM>? _attivitàList;
 
         [ObservableProperty]
-        private AttivitàM? _selectedAttività;
+        private AttivitàM _selectedAttività;
 
         [ObservableProperty]
         private ObservableCollection<AttivitàM>? _likedAttivitàList;

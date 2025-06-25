@@ -9,4 +9,12 @@ public partial class StudentProfilePage : ContentView
 		InitializeComponent();
         BindingContext = viewModel;
     }
+
+    private void Picker_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (BindingContext is StudentMainMenuVM viewModel)
+        {
+            viewModel.AltroSelected();
+        }
+    }
 }

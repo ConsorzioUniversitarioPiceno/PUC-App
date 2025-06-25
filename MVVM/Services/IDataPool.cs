@@ -82,6 +82,10 @@ namespace PUC.MVVM.Services
         Task<Risposta> GetFotoAttivitàStud();
         Task<Risposta> ChangeLikeStatusAttività(bool oldStatus);
         Task<Risposta> GetTokenJWT();
+        Task<Risposta> LoadCorsiDiStudio();
+        Task<Risposta> LoadPreferenze();
+        Task<Risposta> ChangePreferenzaStatus(CategorieM preferenza);
+        Task<Risposta> ModifyStudente();
 
         #endregion
     }
