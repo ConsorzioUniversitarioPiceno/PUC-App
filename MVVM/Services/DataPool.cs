@@ -1734,6 +1734,70 @@ namespace PUC.MVVM.Services
 
         #endregion
 
+        #region SellerQrCode
+
+        public async Task<Risposta> VerifyQrCode(string scannedQrCode)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("VerifyQrCode", "", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/insegne/check-qr?qr={scannedQrCode}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("VerifyQrCode", "", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        #endregion
 
         #endregion
 
@@ -2606,7 +2670,8 @@ namespace PUC.MVVM.Services
 
                         if (objRisposta.Esito)
                         {
-                            Studente.PreferenzeList = JsonConvert.DeserializeObject<ObservableCollection<CategorieM>>(objRisposta.Text); 
+                            var tempList = JsonConvert.DeserializeObject<ObservableCollection<CategorieM>>(objRisposta.Text);
+                            Studente.PreferenzeList = new ObservableCollection<CategorieM>(tempList.Where(x => x.IdCategoria != 0));
                         }
                     }
                 }
@@ -2664,11 +2729,11 @@ namespace PUC.MVVM.Services
                     var requestBody = new
                     {
                         idAnagrafica = Studente.IdStudente,
-                        idCategoria = Studente.SelectedAttività.IdInsegna,
+                        idCategoria = preferenza.IdCategoria,
                         idPreferenza = preferenza.IdPreferenza
                     };
 
-                    string url = $"{Constants.BaseUrl}/api/studente/aggiungi-preferenza";
+                    string url = $"{Constants.BaseUrl}/api/studente/modifica-preferenze";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -2686,8 +2751,17 @@ namespace PUC.MVVM.Services
                         {
                             Studente.SelectedPreferenza = JsonConvert.DeserializeObject<CategorieM>(objRisposta.Text);
 
-                            if (string.IsNullOrEmpty(Studente.SelectedPreferenza.IdPreferenza)) { Studente.SelectedPreferenza.IsLiked = false; }
-                            else { Studente.SelectedPreferenza.IsLiked = true; }
+                            Studente.SelectedPreferenza.IsLiked = !string.IsNullOrEmpty(Studente.SelectedPreferenza.IdPreferenza);
+                            Studente.SelectedPreferenza.NomeCategoria = preferenza.NomeCategoria;
+
+                            var index = Studente.PreferenzeList
+                                                .ToList()
+                                                .FindIndex(x => x.IdCategoria == preferenza.IdCategoria);
+
+                            if (index >= 0)
+                            {
+                                Studente.PreferenzeList[index] = Studente.SelectedPreferenza;
+                            }
                         }
                     }
                 }
@@ -2743,8 +2817,9 @@ namespace PUC.MVVM.Services
                 {
                     var requestBody = new
                     {
-                        password = string.IsNullOrEmpty(Studente.Password) ? null : Studente.Password,
+                        corsoDiLaurea = Studente.CorsoDiLaurea.NomeCorso,
                         dataNascita = Studente.DataDiNascita,
+                        password = string.IsNullOrEmpty(Studente.Password) ? null : Studente.Password,
                         telefono = Studente.Telefono,
                         indirizzo = Studente.Indirizzo
                     };

@@ -723,7 +723,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                 if (objRisposta.Esito)
                 {
-                    preferenza = dataPool.Studente.SelectedPreferenza;
+                    Studente.PreferenzeList = dataPool.Studente.PreferenzeList;
                 }
                 else
                 {
@@ -806,7 +806,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 IsLoading = false;
 
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM -ModifyProfile: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - ModifyProfile: {ex.Message}");
             }
 
             IsLoading = false;

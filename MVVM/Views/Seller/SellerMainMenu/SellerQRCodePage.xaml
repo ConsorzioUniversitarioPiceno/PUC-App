@@ -2,65 +2,41 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult" 
-             xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.Maui.Controls"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
+             xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
              x:DataType="viewmodels:SellerMainMenuVM"
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerQRCodePage"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
-    
-    <Grid RowDefinitions="auto, 15*, 15*, 45*, 20*" 
-          ColumnDefinitions="*,auto,*">
+
+    <Grid RowDefinitions="auto, auto, auto">
 
         <Border  BackgroundColor="#1A2A48" 
                  VerticalOptions="Start"
-                 Grid.Row="0"
-                 Grid.Column="0" Grid.ColumnSpan="3">
+                 Grid.Row="0">
 
-            <Grid  ColumnDefinitions=" *, auto"
-                   ColumnSpacing="10"
-                   Margin="20,10,20,10">
-
-                <Label  Text="QR CODE" TextColor="white"
-                        FontSize="Small" FontAttributes="Bold"
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center"
-                        Margin="10" Grid.Column="0"/>
-
-                <Label  Text="{ x:Static icons:IconFontRegular.Bell }"
-                        FontFamily="FontAwesomeRegular"
-                        TextColor="White"
-                        FontSize="25"
-                        VerticalOptions="Center" 
-                        Grid.Column="1">
-
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToNotificheCommand}"/>
-                    </Label.GestureRecognizers>
-
-                </Label>
-
-            </Grid>
+            <Label  Text="QR CODE" TextColor="white"
+                    FontSize="Small" FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Margin="10" />
 
         </Border>
 
-        <Label Text="QR Code Scanner" TextColor="Black"
-               FontSize="Title" FontAttributes="Bold"
-               HorizontalOptions="Center" VerticalOptions="Center"
-               Margin="10,0,10,0"
-               Grid.Row="1"
-               Grid.Column="0" Grid.ColumnSpan="3"/>
-
-        <Label Text="Fai scannerizzare il tuo QRCode per non lo so" TextColor="Black"
+        <Label Text="Scannerizza il QrCode per autenticare lo studente" TextColor="Black"
                FontSize="Medium"
                HorizontalOptions="Center" HorizontalTextAlignment="Center"
                VerticalOptions="Start"
                Margin="10,0,10,0"
-               Grid.Row="2"
-               Grid.Column="0" Grid.ColumnSpan="3"/>
+               Grid.Row="1" />
 
-       <!--plugin per scannerizzare i qr code-->
+        <zxing:CameraBarcodeReaderView
+            x:Name="cameraBarcodeReaderView"
+            BarcodesDetected="OnBarcodesDetected"
+            WidthRequest="300"  HeightRequest="300"
+            Grid.Row="2"/>
+
 
     </Grid>
-    
+
 </ContentView>

@@ -63,6 +63,12 @@ namespace PUC.MVVM.Services
         #region SellerNotifiche
         #endregion
 
+        #region SellerQrCode
+
+        Task<Risposta> VerifyQrCode(string scannedQrCode);
+
+        #endregion
+
         #endregion
 
         #region Ente Methods

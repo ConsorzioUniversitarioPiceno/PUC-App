@@ -856,5 +856,35 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         #endregion
+
+        #region QrCode
+
+        public async Task<Risposta> VerificaQrCodeStudente(string scannedQrCode)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await dataPool.VerifyQrCode(scannedQrCode);
+
+                if (objRisposta.Esito)
+                {
+                    await pucPopupService.ShowAlertAsync("Successo", $"QrCode valido");
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", $"QrCode non valido");
+                }
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - VerificaQrCodeStudente: {ex.Message}");
+            }
+
+            return objRisposta;
+        }
+
+        #endregion
+
     }
 }

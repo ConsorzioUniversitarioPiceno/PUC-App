@@ -81,14 +81,12 @@
             </Border>
 
             <Border Grid.Column="2"
-                    IsEnabled="False"
                     BackgroundColor="Transparent"
                     Stroke="Transparent"
                     Padding="0"
                     HorizontalOptions="Center"
                     VerticalOptions="Center"
-                    Margin="0,-40,0,0"
-                    IsVisible="False">
+                    Margin="0,-40,0,0">
 
                 <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
 

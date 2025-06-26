@@ -212,7 +212,7 @@
 
             </CollectionView>
 
-            <ScrollView Grid.Row="1" >
+            <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
 
                 <CollectionView ItemsSource="{Binding Studente.AttivitàList}" 
                                 VerticalScrollBarVisibility="Never"
