@@ -85,6 +85,10 @@ namespace PUC.MVVM.Models
         private CorsoDiLaureaM? _corsoDiLaurea;
 
         [ObservableProperty]
+        [JsonProperty("altro")]
+        private string? _altroCorsoDiLaurea;
+
+        [ObservableProperty]
         private ObservableCollection<CorsoDiLaureaM>? _corsiDiLaureaList;
 
         [ObservableProperty]

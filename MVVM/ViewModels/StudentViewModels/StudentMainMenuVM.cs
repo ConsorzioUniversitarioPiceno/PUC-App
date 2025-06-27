@@ -100,9 +100,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         private bool _isAltroSelected;
 
         [ObservableProperty]
-        private string _altroCorsoDiLaurea;
-
-        [ObservableProperty]
         private bool _isPwdVisible;
 
         [ObservableProperty]
@@ -241,7 +238,11 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                         ProfileIconColor = "#E65C00";
 
                         objRisposta = await dataPool.LoadStudente();
-                        if (!objRisposta.Esito) { throw new Exception(objRisposta.Errore.Messaggio); }
+                        if (objRisposta.Esito) 
+                        {
+                            if (Studente.CorsoDiLaurea != null && Studente.CorsoDiLaurea.NomeCorso == "ALTRO") { IsAltroSelected = true; }
+                        }
+                        else { throw new Exception(objRisposta.Errore.Messaggio); }
 
                         objRisposta = await dataPool.LoadCorsiDiStudio();
                         if (!objRisposta.Esito) { throw new Exception(objRisposta.Errore.Messaggio); }
@@ -569,38 +570,56 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
         private async Task StartTimer()
         {
-            if (IsTimerRunning) return;
+            Risposta objRisposta = new Risposta();
 
-            IsTimerRunning = true;
-
-            Studente.TimeLeft = SettingsM.QRCodeTimer;
-            CountdownTimer?.Dispose();
-
-            CountdownTimer = new Timer(async (state) =>
+            try
             {
-                bool shouldRestart = false;
+                if (IsTimerRunning) return;
 
-                await MainThread.InvokeOnMainThreadAsync(() =>
+                IsTimerRunning = true;
+
+                Studente.TimeLeft = SettingsM.QRCodeTimer;
+                CountdownTimer?.Dispose();
+
+                CountdownTimer = new Timer(async (state) =>
                 {
-                    Studente.TimeLeft--;
+                    bool shouldRestart = false;
 
-                    if (Studente.TimeLeft <= 0)
+                    await MainThread.InvokeOnMainThreadAsync(() =>
                     {
-                        CountdownTimer?.Dispose();
-                        shouldRestart = true;
-                    }
-                });
+                        Studente.TimeLeft--;
 
-                if (shouldRestart)
-                {
-                    await MainThread.InvokeOnMainThreadAsync(async () =>
-                    {
-                        await GenerateQRCode();
-                        await StartTimer();
+                        if (Studente.TimeLeft <= 0)
+                        {
+                            CountdownTimer?.Dispose();
+                            IsTimerRunning = false;
+                            shouldRestart = true;
+                        }
                     });
-                }
 
-            }, null, 1000, 1000);
+                    if (shouldRestart)
+                    {
+                        await MainThread.InvokeOnMainThreadAsync(async () =>
+                        {
+                            objRisposta = await GenerateQRCode();
+
+                            if (objRisposta.Esito)
+                            {
+                                await StartTimer(); 
+                            }
+                            else
+                            {
+                                await pucPopupService.ShowAlertAsync("Errore", "Impossibile generare nuovo QR Code.");
+                            }
+                        });
+                    }
+
+                }, null, 1000, 1000);
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - StartTimer: {ex.Message}");
+            }
         }
 
         public async Task<Risposta> GenerateQRCode()
@@ -706,11 +725,12 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
         public void AltroSelected()
         {
-            if (Studente.CorsoDiLaurea.NomeCorso == "ALTRO")
+            if (Studente.CorsoDiLaurea.NomeCorso == "ALTRO") { IsAltroSelected = true; }
+            else 
             {
-                IsAltroSelected = true;
+                IsAltroSelected = false;
+                Studente.AltroCorsoDiLaurea = null;
             }
-            else { IsAltroSelected = false; }
         }
 
         [RelayCommand]
@@ -782,12 +802,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 dataPool.Studente.DataDiNascita = Studente.DataDiNascita;
                 dataPool.Studente.Indirizzo = Studente.Indirizzo;
                 dataPool.Studente.Telefono = Studente.Telefono;
-
-                if (IsAltroSelected)
-                {
-                    Studente.CorsoDiLaurea.NomeCorso = AltroCorsoDiLaurea;
-                }
                 dataPool.Studente.CorsoDiLaurea = Studente.CorsoDiLaurea;
+                dataPool.Studente.AltroCorsoDiLaurea = Studente.AltroCorsoDiLaurea;
 
 
                 objRisposta = await dataPool.ModifyStudente();

@@ -1775,6 +1775,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
+                    //string url = $"{Constants.BaseUrl}/api/insegne/check-qr?qr={scannedQrCode}&idI={Seller.SelectedAttività.IdInsegna}";
                     string url = $"{Constants.BaseUrl}/api/insegne/check-qr?qr={scannedQrCode}";
 
                     using (HttpClient client = new HttpClient())
@@ -1999,6 +2000,7 @@ namespace PUC.MVVM.Services
                                 Studente.SelectedUni = tempStud.SelectedUni;
                                 Studente.Email = tempStud.Email;
                                 Studente.CorsoDiLaurea = tempStud.CorsoDiLaurea;
+                                Studente.AltroCorsoDiLaurea = tempStud.AltroCorsoDiLaurea;
 
                             }
                         }
@@ -2817,7 +2819,8 @@ namespace PUC.MVVM.Services
                 {
                     var requestBody = new
                     {
-                        corsoDiLaurea = Studente.CorsoDiLaurea.NomeCorso,
+                        idCorsoUniversitario = Studente.CorsoDiLaurea.IdCorso,
+                        altro = Studente.AltroCorsoDiLaurea,
                         dataNascita = Studente.DataDiNascita,
                         password = string.IsNullOrEmpty(Studente.Password) ? null : Studente.Password,
                         telefono = Studente.Telefono,

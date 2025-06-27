@@ -9,17 +9,18 @@
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto, auto, auto">
+    <Grid RowDefinitions="auto, auto, auto"
+          RowSpacing="20">
 
         <Border  BackgroundColor="#1A2A48" 
                  VerticalOptions="Start"
                  Grid.Row="0">
 
             <Label  Text="QR CODE" TextColor="white"
-                    FontSize="Small" FontAttributes="Bold"
+                    FontSize="Medium" FontAttributes="Bold"
                     HorizontalOptions="Center"
                     VerticalOptions="Center"
-                    Margin="10" />
+                    Margin="20" />
 
         </Border>
 
@@ -30,11 +31,23 @@
                Margin="10,0,10,0"
                Grid.Row="1" />
 
-        <zxing:CameraBarcodeReaderView
-            x:Name="cameraBarcodeReaderView"
-            BarcodesDetected="OnBarcodesDetected"
-            WidthRequest="300"  HeightRequest="300"
-            Grid.Row="2"/>
+
+
+        <Border Stroke="Black"
+                VerticalOptions="Center" Margin="20"
+                HeightRequest="300"
+                Grid.Row="2">
+
+            <zxing:CameraBarcodeReaderView
+                BarcodesDetected="OnBarcodesDetected"
+                IsDetecting="{Binding IsQrCodeDetecting}"
+                HeightRequest="300"/>
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="20" />
+            </Border.StrokeShape>
+
+        </Border>
 
 
     </Grid>

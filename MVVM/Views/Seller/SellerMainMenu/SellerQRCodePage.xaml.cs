@@ -19,11 +19,8 @@ public partial class SellerQRCodePage : ContentView
             var firstResult = e.Results.FirstOrDefault();
             if (firstResult != null)
             {
-                cameraBarcodeReaderView.IsDetecting = false;
-
                 await viewModel.VerificaQrCodeStudente(firstResult.Value);
 
-                cameraBarcodeReaderView.IsDetecting = true;
             }
         }
     }

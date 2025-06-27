@@ -31,6 +31,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [ObservableProperty]
         private bool _isLoading;
 
+        [ObservableProperty]
+        private bool _isQrCodeDetecting = true;
+
+        [ObservableProperty]
+        private bool _isQrCodeProcessing = false;
+
         #region IconColor
 
         [ObservableProperty]
@@ -865,20 +871,40 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
             try
             {
+                if (IsQrCodeProcessing) return objRisposta;
+
+                IsQrCodeProcessing = true;
+                IsQrCodeDetecting = false;
+
                 objRisposta = await dataPool.VerifyQrCode(scannedQrCode);
 
-                if (objRisposta.Esito)
+                MainThread.BeginInvokeOnMainThread(async () =>
                 {
-                    await pucPopupService.ShowAlertAsync("Successo", $"QrCode valido");
-                }
-                else
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", $"QrCode non valido");
-                }
+                    if (objRisposta.Esito)
+                    {
+                        await pucPopupService.ShowAlertAsync("Successo", $"QrCode valido");
+                    }
+                    else
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", $"QrCode non valido");
+                    }
+
+                    await Task.Delay(1000);
+                    IsQrCodeDetecting = true;
+                    IsQrCodeProcessing = false;
+                });
             }
             catch (Exception ex)
             {
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - VerificaQrCodeStudente: {ex.Message}");
+                MainThread.BeginInvokeOnMainThread(async () =>
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - VerificaQrCodeStudente: {ex.Message}");
+
+                    await Task.Delay(1000); 
+                    IsQrCodeDetecting = true;
+                    IsQrCodeProcessing = false;
+
+                });
             }
 
             return objRisposta;
