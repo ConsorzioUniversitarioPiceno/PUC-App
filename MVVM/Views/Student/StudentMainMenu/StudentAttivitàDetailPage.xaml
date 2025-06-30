@@ -276,6 +276,7 @@
 
                         <Label Text="{x:Static icons:IconFontSolid.Globe}" TextColor="#E65C00"
                                 FontFamily="FontAwesomeSolid" FontSize="25"
+                               IsVisible="{Binding IsWebSiteIconVisible}"
                                 Grid.Column="0">
 
                             <Label.GestureRecognizers>
@@ -293,6 +294,7 @@
 
                         <Label  Text="{x:Static icons:IconFontSolid.Phone}" TextColor="#E65C00" 
                                 FontFamily="FontAwesomeSolid" FontSize="25" 
+                                IsVisible="{Binding IsPhoneIconVisible}"
                                 Grid.Column="2">
 
                             <Label.GestureRecognizers>
@@ -309,6 +311,7 @@
                                 Grid.Column="3" Margin="0,0,10,0"/>
 
                         <Label  Text="{x:Static icons:IconFontBrands.SquareInstagram}" TextColor="#E65C00"
+                                IsVisible="{Binding IsInstagramIconVisible}"
                                 FontFamily="FontAwesomeBrands" FontSize="25" 
                                 Grid.Column="4" Margin="0,0,10,0">
 
@@ -327,6 +330,7 @@
 
                         <Label  Text="{x:Static icons:IconFontBrands.SquareFacebook}" TextColor="#E65C00"
                                 FontFamily="FontAwesomeBrands" FontSize="25" 
+                                IsVisible="{Binding IsFacebookIconVisible}"
                                 Grid.Column="6">
 
                             <Label.GestureRecognizers>

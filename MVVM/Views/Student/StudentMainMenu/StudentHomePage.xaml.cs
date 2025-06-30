@@ -4,9 +4,9 @@ namespace PUC.MVVM.Views.Student.StudentMainMenu;
 
 public partial class StudentHomePage : ContentView
 {
-	public StudentHomePage(StudentMainMenuVM viewModel)
-	{
-		InitializeComponent();
+    public StudentHomePage(StudentMainMenuVM viewModel)
+    {
+        InitializeComponent();
         BindingContext = viewModel;
     }
 
@@ -20,10 +20,28 @@ public partial class StudentHomePage : ContentView
 
     private void Entry_TextChanged(object sender, TextChangedEventArgs e)
     {
-        if (xMark != null)
+
+        if (BindingContext is StudentMainMenuVM viewModel)
         {
-            bool visible = e.NewTextValue?.Length > 0;
-            xMark.IsVisible = visible;
+            if (xMark != null)
+            {
+                bool visible = e.NewTextValue?.Length > 0;
+                xMark.IsVisible = visible;
+            }
+
+            int length = e.NewTextValue?.Length ?? 0;
+
+            if (length == 0 || length >= 4)
+            {
+                viewModel.CanSearch = true;
+                viewModel.CercaButtonColor = "#E65C00"; 
+            }
+            else
+            {
+                viewModel.CanSearch = false;
+                viewModel.CercaButtonColor = "#A9A9A9"; 
+            }
+
         }
     }
 }

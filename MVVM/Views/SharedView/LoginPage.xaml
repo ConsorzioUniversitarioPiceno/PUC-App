@@ -11,8 +11,8 @@
 
 
     <ScrollView>
-        
-        <Grid  RowDefinitions=" auto, *, auto, auto"
+
+        <Grid  RowDefinitions=" auto, *, auto, auto, auto"
                 RowSpacing="10"
                 Margin="20,20,20,20">
 
@@ -167,6 +167,12 @@
                     HorizontalOptions="Center" VerticalOptions="Start"
                     Margin="10"
                     Grid.Row="3"/>
+
+            <Label  Text="{Binding versione}" TextColor="Black"
+                    FontSize="Small" FontAttributes="Bold"
+                    HorizontalOptions="Center" VerticalOptions="Center"
+                    Margin="10"
+                    Grid.Row="4"/>
 
         </Grid>
 

@@ -47,6 +47,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
         //SearchbarList
 
+        public bool zeroInsegneTrovate;
+
         [ObservableProperty]
         private string? _chiaveAttività = string.Empty;
         [ObservableProperty]
@@ -60,6 +62,14 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [ObservableProperty]
         private bool _hasMoreItems = true;
 
+
+        //SearchButton 
+
+        [ObservableProperty]
+        private string? _cercaButtonColor;
+        [ObservableProperty]
+        private bool _canSearch = true;
+
         //FotoList
         [ObservableProperty]
         private bool _isFotoListLoading;
@@ -72,6 +82,16 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         private bool _isOfferteWoSListVisible;
 
         //Social
+
+        [ObservableProperty]
+        private bool _isWebSiteIconVisible;
+        [ObservableProperty]
+        private bool _isPhoneIconVisible;
+        [ObservableProperty]
+        private bool _isInstagramIconVisible;
+        [ObservableProperty]
+        private bool _isFacebookIconVisible;
+
 
         [ObservableProperty]
         private bool _isWebSiteVisible;
@@ -238,7 +258,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                         ProfileIconColor = "#E65C00";
 
                         objRisposta = await dataPool.LoadStudente();
-                        if (objRisposta.Esito) 
+                        if (objRisposta.Esito)
                         {
                             if (Studente.CorsoDiLaurea != null && Studente.CorsoDiLaurea.NomeCorso == "ALTRO") { IsAltroSelected = true; }
                         }
@@ -272,9 +292,10 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         #region Home
 
         [RelayCommand]
-        public void ResetChiave_()
+        public async Task ResetChiave_()
         {
             ChiaveAttività = string.Empty;
+            await LoadAttivitàStud_();
         }
 
         [RelayCommand]
@@ -294,20 +315,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     CurrentAttivitàPage = 0;
                     HasMoreItems = true;
                     ChiaveAttivitàOld = ChiaveAttività;
-
-                    await MainThread.InvokeOnMainThreadAsync(() =>
-                    {
-                        //if (Studente.AttivitàList != null && Studente.AttivitàList.Any())
-                        //{
-                        //    Studente.AttivitàList.Clear();
-                        //}
-                        //else
-                        //{
-                        //    Studente.AttivitàList = new ObservableCollection<AttivitàM>();
-                        //}
-
-                        Studente.AttivitàList = new ObservableCollection<AttivitàM>();
-                    });
+                    Studente.AttivitàList = new ObservableCollection<AttivitàM>();
                 }
 
                 if (IsAttivitàLoading || !HasMoreItems) return new Risposta();
@@ -325,11 +333,11 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 {
                     ChiaveAttività = ChiaveAttività.Trim();
 
-                    if (ChiaveAttività.Length < 4)
-                    {
-                        await pucPopupService.ShowAlertAsync("Errore", "La chiave di ricerca deve contenere almeno 4 caratteri.");
-                        return objRisposta;
-                    }
+                    //if (ChiaveAttività.Length <= 4)
+                    //{
+                    //    await pucPopupService.ShowAlertAsync("Errore", "La chiave di ricerca deve contenere almeno 4 caratteri.");
+                    //    return objRisposta;
+                    //}
 
                     objRisposta = await dataPool.LoadAttivitàStud(CurrentAttivitàPage, PageSize, ChiaveAttività);
                 }
@@ -349,7 +357,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                     Studente.AttivitàList = dataPool.Studente.AttivitàList;
 
-                    if (Studente.AttivitàList == null || !Studente.AttivitàList.Any()) await pucPopupService.ShowAlertAsync("Attenzione", "Nessun Punto Vendita trovato per questa categoria");
+                    if (Studente.AttivitàList == null || !Studente.AttivitàList.Any()) zeroInsegneTrovate = true;
                 }
                 else
                 {
@@ -385,16 +393,43 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             {
                 IsFotoListLoading = true;
 
-                IsWebSiteVisible = true;
-                IsPhoneVisible = false;
-                IsInstagramVisible = false;
-                IsFacebookVisible = false;
+                var attività = Studente?.SelectedAttività;
+
+                if (attività is null)
+                {
+                    SetIconVisibility(false, false, false, false);
+                    ChangeSocialVisibility_(""); 
+                    return objRisposta;
+                }
+
+                IsWebSiteIconVisible = !string.IsNullOrEmpty(attività.SitoWeb);
+                IsPhoneIconVisible = !string.IsNullOrEmpty(attività.Telefono);
+                IsInstagramIconVisible = !string.IsNullOrEmpty(attività.Instagram);
+                IsFacebookIconVisible = !string.IsNullOrEmpty(attività.Facebook);
+
+                // Mostra il primo valore disponibile
+                if (IsWebSiteIconVisible)
+                    ChangeSocialVisibility_("WebSite");
+                else if (IsPhoneIconVisible)
+                    ChangeSocialVisibility_("Phone");
+                else if (IsInstagramIconVisible)
+                    ChangeSocialVisibility_("Instagram");
+                else if (IsFacebookIconVisible)
+                    ChangeSocialVisibility_("Facebook");
+                else
+                    ChangeSocialVisibility_("");
 
                 objRisposta = await LoadDetailAttività();
-                if (!objRisposta.Esito) { throw new Exception(objRisposta.Errore.Messaggio); }
+                if (!objRisposta.Esito)
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
 
                 objRisposta = await LoadFotoAttività();
-                if (!objRisposta.Esito) { throw new Exception(objRisposta.Errore.Messaggio); }
+                if (!objRisposta.Esito)
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
 
             }
             catch (Exception ex)
@@ -490,6 +525,14 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             return objRisposta;
         }
 
+        private void SetIconVisibility(bool website, bool phone, bool instagram, bool facebook)
+        {
+            IsWebSiteIconVisible = website;
+            IsPhoneIconVisible = phone;
+            IsInstagramIconVisible = instagram;
+            IsFacebookIconVisible = facebook;
+        }
+
         [RelayCommand]
         public void ChangeSocialVisibility_(string social)
         {
@@ -560,7 +603,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             return objRisposta;
         }
 
-        #endregion 
+        #endregion
 
         #region Eventi
 
@@ -605,7 +648,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                             if (objRisposta.Esito)
                             {
-                                await StartTimer(); 
+                                await StartTimer();
                             }
                             else
                             {
@@ -726,7 +769,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         public void AltroSelected()
         {
             if (Studente.CorsoDiLaurea.NomeCorso == "ALTRO") { IsAltroSelected = true; }
-            else 
+            else
             {
                 IsAltroSelected = false;
                 Studente.AltroCorsoDiLaurea = null;
@@ -758,7 +801,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
             return objRisposta;
         }
-        #endregion
 
         [RelayCommand]
         public async Task<Risposta> ModifyProfile_()
@@ -905,5 +947,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             }
         }
 
+        #endregion
     }
 }

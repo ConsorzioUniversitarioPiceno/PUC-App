@@ -9,7 +9,7 @@
                 x:DataType="viewmodels:StudentMainMenuVM"
                 x:Class="PUC.MVVM.Views.Student.StudentMainMenu.StudentOffertaDetailPopup"
                 NavigationPage.HasNavigationBar="False"
-                HeightRequest="500" WidthRequest="300" Margin="10" 
+                MaximumHeightRequest="500" WidthRequest="300" Margin="10" 
                 BackgroundColor="#F9F9F9">
 
 
