@@ -122,11 +122,23 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Label Text="{Binding Seller.Username}" TextColor="#001f3d"
-                               FontSize="Small"
-                               HorizontalOptions="Fill"
-                               VerticalOptions="Center"
-                               Margin="20,0,20,0"/>
+                        <StackLayout>
+                            
+                            <Label Text="{Binding Seller.Username}" TextColor="#001f3d"
+                                   FontSize="Small"
+                                   HorizontalOptions="Fill"
+                                   VerticalOptions="Center"
+                                   Margin="20,0,20,0"
+                                   IsVisible="{Binding PecIsNotNull}"/>
+
+                            <Entry Text="{Binding Seller.Username}" TextColor="#001f3d"
+                                   FontSize="Small"
+                                   HorizontalOptions="Fill"
+                                   VerticalOptions="Center"
+                                   Margin="20,0,20,0"
+                                   IsVisible="{Binding PecIsNull}"/>
+                            
+                        </StackLayout>
 
                     </Border>
                 </Grid>
@@ -276,12 +288,23 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Label Text="{Binding Seller.RagioneSociale}" TextColor="#001f3d"
-                                FontSize="Small"
-                                HorizontalOptions="Fill"
-                                VerticalOptions="Center"
-                                Margin="20,0,20,0"/>
+                        <StackLayout>
 
+                            <Label Text="{Binding Seller.RagioneSociale}" TextColor="#001f3d"
+                                   FontSize="Small"
+                                   HorizontalOptions="Fill"
+                                   VerticalOptions="Center"
+                                   Margin="20,0,20,0"
+                                   IsVisible="{Binding PecIsNotNull }"/>
+
+                            <Entry Text="{Binding Seller.RagioneSociale}" TextColor="#001f3d"
+                                   FontSize="Small"
+                                   HorizontalOptions="Fill"
+                                   VerticalOptions="Center"
+                                   Margin="20,0,20,0"
+                                   IsVisible="{Binding PecIsNull }"/>
+
+                        </StackLayout>
                     </Border>
                 </Grid>
 

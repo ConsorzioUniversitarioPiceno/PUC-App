@@ -68,6 +68,11 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [ObservableProperty]
         private double _infBtnOpacity = 0.5;
 
+        [ObservableProperty]
+        private bool _pecIsNull;
+
+        [ObservableProperty]
+        private bool _pecIsNotNull;
 
         public SellerSignUpVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
@@ -226,6 +231,19 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     {
                         IsSearchPIVAVisible = false;
                         IsPIVANotUsed = true;
+
+                        if (string.IsNullOrEmpty(Seller.Username)|| Seller.Username == "null")
+                        {
+                            Seller.Username = string.Empty;
+
+                            PecIsNotNull = false;
+                            PecIsNull = true;
+                        }
+                        else
+                        {
+                            PecIsNotNull = true;
+                            PecIsNull = false;
+                        }
 
                     }
                     else

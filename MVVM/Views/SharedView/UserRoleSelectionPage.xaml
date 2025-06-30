@@ -13,7 +13,7 @@
 
         <Grid Grid.Row="0"
               ColumnDefinitions="15*, 70*, 15*"
-              Margin="30,0,30,0">
+              Margin="30,20,30,0">
 
             <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
                     FontFamily="FontAwesomeSolid"
