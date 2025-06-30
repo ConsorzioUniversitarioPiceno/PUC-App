@@ -12,7 +12,7 @@
 
     <ScrollView>
         
-        <Grid  RowDefinitions=" auto, *, auto"
+        <Grid  RowDefinitions=" auto, *, auto, auto"
                 RowSpacing="10"
                 Margin="20,20,20,20">
 
@@ -156,12 +156,17 @@
 
             </Grid>
 
-            <Image  Source="logo_carisap.png" 
-                    MaximumWidthRequest="250" Aspect="AspectFit"
+            <Image  Source="cup_logo_orizzontale.png"
+                    MaximumHeightRequest="80" Aspect="AspectFit"
                     HorizontalOptions="Center" VerticalOptions="Start"
-                    Margin="20,20,20,0"
+                    Margin="10"
                     Grid.Row="2"/>
-                
+
+            <Image  Source="logo_carisap.png" 
+                    MaximumHeightRequest="80" Aspect="AspectFit"
+                    HorizontalOptions="Center" VerticalOptions="Start"
+                    Margin="10"
+                    Grid.Row="3"/>
 
         </Grid>
 

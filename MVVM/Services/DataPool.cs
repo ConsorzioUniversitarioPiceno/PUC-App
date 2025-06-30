@@ -1404,6 +1404,72 @@ namespace PUC.MVVM.Services
 
         #endregion
 
+        #region SellerQrCode
+
+        public async Task<Risposta> VerifyQrCode(string scannedQrCode)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("VerifyQrCode", "", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/insegne/check-qr?qr={scannedQrCode}&idI={Seller.SelectedAttività.IdInsegna}";
+                    //string url = $"{Constants.BaseUrl}/api/insegne/check-qr?qr={scannedQrCode}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("VerifyQrCode", "", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        #endregion
+
         #region SellerOfferte
 
         public async Task<Risposta> LoadOfferte(int page = 0, int size = 20, bool scadute = false, string chiave = "", string sort = "")
@@ -1734,71 +1800,6 @@ namespace PUC.MVVM.Services
 
         #endregion
 
-        #region SellerQrCode
-
-        public async Task<Risposta> VerifyQrCode(string scannedQrCode)
-        {
-            Risposta objRisposta = new Risposta();
-
-            try
-            {
-                objRisposta = await ExecuteRequest();
-
-                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
-                {
-                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
-
-                    if (refreshResponse.Esito)
-                    {
-                        objRisposta = await ExecuteRequest();
-                    }
-                    else
-                    {
-                        objRisposta.Esito = false;
-                        objRisposta.Errore.Numero = "401";
-                    }
-                }
-
-                return objRisposta;
-            }
-            catch (Exception ex)
-            {
-                // Gestione delle eccezioni
-                objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("VerifyQrCode", "", ex.Message);
-                return objRisposta;
-            }
-
-            async Task<Risposta> ExecuteRequest()
-            {
-                Risposta objRisposta = new Risposta();
-
-                try
-                {
-                    //string url = $"{Constants.BaseUrl}/api/insegne/check-qr?qr={scannedQrCode}&idI={Seller.SelectedAttività.IdInsegna}";
-                    string url = $"{Constants.BaseUrl}/api/insegne/check-qr?qr={scannedQrCode}";
-
-                    using (HttpClient client = new HttpClient())
-                    {
-                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
-
-                        HttpResponseMessage response = await client.GetAsync(url);
-                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
-
-                    }
-                }
-                catch (Exception ex)
-                {
-                    // Gestione delle eccezioni
-                    objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("VerifyQrCode", "", ex.Message);
-                }
-
-                return objRisposta;
-            }
-        }
-
-        #endregion
 
         #endregion
 

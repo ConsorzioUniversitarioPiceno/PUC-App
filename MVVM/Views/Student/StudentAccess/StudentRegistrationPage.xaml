@@ -55,7 +55,7 @@
                         Grid.Row="1">
 
                     <Entry Text="{Binding Studente.Nome}" TextColor="Black"
-                           FontSize="Small" FontAttributes="Bold" 
+                           FontSize="Small" FontAttributes="Bold" Keyboard="Text"
                            Margin="20,0,20,0"/>
 
                     <Border.StrokeShape>
@@ -78,7 +78,7 @@
                         Grid.Row="1">
 
                     <Entry Text="{Binding Studente.Cognome}" TextColor="Black"
-                           FontSize="Small" FontAttributes="Bold" 
+                           FontSize="Small" FontAttributes="Bold" Keyboard="Text"
                            Margin="20,0,20,0"/>
 
                     <Border.StrokeShape>
@@ -113,7 +113,9 @@
 
             </Grid>
 
-            <Grid RowDefinitions="auto, *" RowSpacing="10"
+            <Grid IsEnabled="{Binding IsUniChoosed}"
+                  IsVisible="{Binding IsUniChoosed}" 
+                  RowDefinitions="auto, *" RowSpacing="10"
                   Grid.Row="4">
 
                 <Label Text="Email Università" TextColor="Black" 
@@ -123,10 +125,10 @@
                 <Border Stroke="Black"
                         Grid.Row="1">
 
-                    <Entry Text="{Binding Studente.Email}" TextColor="Black"
+                    <Entry x:Name="EmailEntry"
+                           Text="{Binding Studente.Email}" TextColor="Black"
                            FontSize="Small" FontAttributes="Bold" Keyboard="Email"
                            Placeholder="{Binding Studente.SelectedUni.DominioUniversità}" PlaceholderColor="#AAAAAA"
-                           IsEnabled="{Binding IsUniChoosed}"
                            Unfocused="Entry_Unfocused"
                            Margin="20,0,20,0"/>
 

@@ -32,6 +32,15 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         private bool _isUniChoosed;
 
         [ObservableProperty]
+        private int _emailSelectionStart;
+
+        [ObservableProperty]
+        private int _emailSelectionLength;
+
+        [ObservableProperty]
+        private bool _shouldRefocusEntry;
+
+        [ObservableProperty]
         private string _pwd1;
 
         [ObservableProperty]
@@ -172,41 +181,41 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 IsUniChoosed = true;
             }
         }
-        public async void CheckEmail()
+        public async Task<bool> CheckEmail()
         {
             if ((!string.IsNullOrEmpty(Studente.Email)) && Studente.SelectedUni != null)
             {
+                ShouldRefocusEntry = false;
+
                 // Estrai il dominio dall'email dello studente
                 string email = Studente.Email;
                 int index = email.IndexOf('@');
                 if (index == -1)
                 {
-                    await pucPopupService.ShowAlertAsync("Attenzione", "L'email non contiene un dominio valido");
+                    await pucPopupService.ShowAlertAsync("Attenzione", $"L'email non contiene un dominio valido. I domini validi sono: {Studente.SelectedUni.DominioUniversità}");
                     Studente.Email = string.Empty;
-                    return;
+                    return false;
                 }
                 string domain = email.Substring(index);
-
-                // Dividi la stringa DominioUniversità in base al carattere '/'
                 string[] validDomains = Studente.SelectedUni.DominioUniversità.Split('/');
 
-                // Controlla se il dominio dell'email dello studente è presente nell'array di domini validi
-                bool isValid = false;
-                foreach (string validDomain in validDomains)
-                {
-                    if (domain.Equals(validDomain, StringComparison.OrdinalIgnoreCase))
-                    {
-                        isValid = true;
-                        break;
-                    }
-                }
+                bool isValid = validDomains.Any(validDomain =>
+                    domain.Equals(validDomain, StringComparison.OrdinalIgnoreCase));
 
                 if (!isValid)
                 {
-                    await pucPopupService.ShowAlertAsync("Attenzione", "Il dominio dell'email non corrisponde a quello della tua università.");
-                    Studente.Email = string.Empty;
+                    await pucPopupService.ShowAlertAsync("Attenzione", $"Il dominio dell'email non corrisponde. I domini validi sono: {Studente.SelectedUni.DominioUniversità}");
+                    // Calcola selezione
+                    EmailSelectionStart = index + 1;
+                    EmailSelectionLength = email.Length - EmailSelectionStart;
+                    ShouldRefocusEntry = true;
+                    return false;
                 }
+
+                return true;
             }
+
+            return false;
         }
 
         [RelayCommand]
@@ -272,6 +281,11 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci la tua Mail Universitaria");
                     return objRisposta;
+                }
+
+                if (ShouldRefocusEntry)
+                {
+                    return objRisposta; 
                 }
 
                 if (string.IsNullOrWhiteSpace(Pwd1))

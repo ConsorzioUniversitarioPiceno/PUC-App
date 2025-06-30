@@ -28,11 +28,21 @@ public partial class StudentRegistrationPage : ContentPage
         }
     }
 
-    private void Entry_Unfocused(object sender, FocusEventArgs e)
+    private async void Entry_Unfocused(object sender, FocusEventArgs e)
     {
         if (BindingContext is StudentSignUpVM viewModel)
         {
-            viewModel.CheckEmail();
+            bool isValid = await viewModel.CheckEmail();
+
+            if (!isValid && viewModel.ShouldRefocusEntry)
+            {
+                Dispatcher.Dispatch(() =>
+                {
+                    EmailEntry.Focus();
+                    EmailEntry.CursorPosition = viewModel.EmailSelectionStart;
+                    EmailEntry.SelectionLength = viewModel.EmailSelectionLength;
+                });
+            }
         }
     }
 
