@@ -27,9 +27,6 @@ namespace PUC.MVVM.Models
         private ImageSource? _qrCodeImage;
 
         [ObservableProperty]
-        private int _timeLeft;
-
-        [ObservableProperty]
         [JsonProperty("nome")]
         private string? _nome;
 
@@ -126,5 +123,17 @@ namespace PUC.MVVM.Models
         [ObservableProperty]
         private ObservableCollection<EventoM>? _bookedEvents;
 
+
+        [ObservableProperty]
+        private int _timeLeft;
+
+        [ObservableProperty]
+        private bool _isPrivacyAccepted;
+
+        [ObservableProperty]
+        private bool _yesRadioButton = false;
+
+        [ObservableProperty]
+        private bool _noRadioButton = false;
     }
 }

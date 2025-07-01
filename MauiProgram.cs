@@ -177,6 +177,7 @@ namespace PUC
             builder.Services.AddTransient<SellerInformativaPage>();
             builder.Services.AddTransient<SellerHomePage>();
             builder.Services.AddTransient<SellerProfilePage>();
+            builder.Services.AddTransient<StudentInformativaProfilePage>();
             builder.Services.AddTransient<SellerListaAttivitàPage>(); 
             builder.Services.AddTransient<SellerAddAttivitàPage>();
             builder.Services.AddTransient<SellerOffertePage>(); 

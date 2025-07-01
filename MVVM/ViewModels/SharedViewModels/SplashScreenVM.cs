@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using PUC.CustomResult;
 using PUC.MVVM.Models;
 using PUC.MVVM.Services;
+using PUC.MVVM.Utilities;
 using PUC.MVVM.Views.Ente.EnteMainMenu;
 using PUC.MVVM.Views.Seller.SellerMainMenu;
 using PUC.MVVM.Views.SharedView;
@@ -25,6 +26,9 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
         [ObservableProperty]
         private UtenteM _utente;
 
+        [ObservableProperty]
+        private string _versione = Constants.AppVersion;
+
         public SplashScreenVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
             dataPool = cDataPool;
@@ -41,7 +45,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
             Utente.TokenFMC = await SecureStorage.GetAsync("pucFCMToken") ?? string.Empty;
             Utente.Username = await SecureStorage.GetAsync("pucUsername") ?? string.Empty;
 
-            await Task.Delay(1500).ContinueWith(t =>
+            await Task.Delay(2000).ContinueWith(t =>
             {
                 MainThread.InvokeOnMainThreadAsync(async () =>
                 {
@@ -60,7 +64,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                             switch (Utente.TipoAccount)
                             {
                                 case "ESERCENTE":
-                                    objRisposta = await dataPool.LoadAttività();
+                                    //objRisposta = await dataPool.LoadAttività();
 
                                     if (objRisposta.Esito)
                                     {

@@ -128,7 +128,7 @@
 
 	<ItemGroup>
 
-		<PackageReference Include="Camera.MAUI" Version="1.5.1" />
+		<!--<PackageReference Include="Camera.MAUI" Version="1.5.1" />-->
 
 		<PackageReference Include="CommunityToolkit.Maui" Version="12.0.0" />
 		<PackageReference Include="CommunityToolkit.Maui.Core" Version="12.0.0" />
@@ -300,6 +300,9 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentHomePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentInformativaProfilePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentMainMenuPage.xaml">

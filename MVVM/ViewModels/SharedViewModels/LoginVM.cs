@@ -26,8 +26,6 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
         private readonly INavigationService navigation;
         private readonly IPucPopupService pucPopupService;
 
-        public string versione = Constants.AppVersion;
-
         [ObservableProperty]
         private UtenteM _utente;
 

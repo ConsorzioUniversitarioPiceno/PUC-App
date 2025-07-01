@@ -8,10 +8,17 @@
              BackgroundColor="White">
 
     <Grid>
+        
         <Image Source="puc_splash.png"
                Aspect="Fill"
-               HorizontalOptions="Fill"
-               VerticalOptions="Fill" />
+               HorizontalOptions="Fill" VerticalOptions="Fill" 
+               Grid.Row="0"/>
+
+        <Label  Text="{Binding Versione, StringFormat= 'v{0}'}" TextColor="Black"
+                FontSize="Small" FontAttributes="Bold"
+                HorizontalOptions="End" VerticalOptions="End"
+                Margin="5"/>
+
     </Grid>
     
 </ContentPage>

@@ -2,7 +2,7 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult" 
-             xmlns:page="clr-namespace:PUC.MVVM.Views.Seller.SellerMainMenu"
+             xmlns:page="clr-namespace:PUC.MVVM.Views.Student.StudentMainMenu"
              xmlns:models="clr-namespace:PUC.MVVM.Models"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.StudentViewModels"
              x:DataType="viewmodels:StudentMainMenuVM"
@@ -16,12 +16,31 @@
                  BackgroundColor="#E65C00" Stroke="#E65C00"
                  Margin="-2">
 
+            <Grid ColumnDefinitions="10*,80*,10*"
+                  Margin="20">
 
-            <Label  Text="GESTIONE PROFILO" TextColor="White"
-                    FontSize="Medium" FontAttributes="Bold"
-                    HorizontalOptions="Center"
-                    VerticalOptions="Center"
-                    Margin="20"/>
+                <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
+                            FontFamily="FontAwesomeSolid"
+                            TextColor="White"
+                            FontSize="25"
+                            HorizontalOptions="Center" VerticalOptions="Center" 
+                            Grid.Column="0">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:StudentMainMenuPage}}, Path=BindingContext.NavigateCommand}" 
+                                              CommandParameter="StudentProfile" />
+                    </Label.GestureRecognizers>
+
+                </Label>
+                
+                <Label  Text="GESTIONE PROFILO" TextColor="White"
+                        FontSize="Medium" FontAttributes="Bold"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Grid.Column="1"/>
+                
+            </Grid>
+            
 
         </Border>
 
@@ -29,7 +48,7 @@
         <ScrollView VerticalScrollBarVisibility="Never" 
                     Grid.Row="1">
 
-            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto" RowSpacing="5"
+            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto" RowSpacing="5"
                   Margin="10,10,10,10">
 
                 <Border Grid.Row="0"
@@ -246,6 +265,64 @@
                          Grid.Row="15"/>
 
                 <Grid Grid.Row="16"
+                      RowDefinitions="auto,auto" RowSpacing="5"
+                      ColumnDefinitions="auto, *" ColumnSpacing="20">
+
+                    <Label FontSize="Small" 
+                           HorizontalOptions="Start" VerticalOptions="Center"
+                           Grid.Row="0" Grid.Column="0">
+
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{x:Static icons:IconFontSolid.Pencil}" TextColor="#E65C00" FontFamily="FontAwesomeSolid"  />
+                                <Span Text="  Consenso" TextColor="Black" FontAttributes="Bold"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+
+                    </Label>
+
+                    <Grid Grid.Row="0" Grid.Column="1"
+                          ColumnDefinitions="auto, auto" ColumnSpacing="20"
+                          HorizontalOptions="End" VerticalOptions="Center">
+
+                        <RadioButton Content="Sì" TextColor="#E65C00" BorderColor="#E65C00"
+                                     InputTransparent="True"
+                                     IsChecked="{Binding Studente.YesRadioButton}" 
+                                     VerticalOptions="Center"
+                                     Grid.Column="0"/>
+
+                        <RadioButton Content="No" TextColor="#E65C00" BorderColor="#E65C00"
+                                     InputTransparent="True"
+                                     IsChecked="{Binding Studente.NoRadioButton }"
+                                     VerticalOptions="Center"
+                                     Grid.Column="1"/>
+
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ChangeConsentStatus_Command }" />
+                        </Grid.GestureRecognizers>
+
+                    </Grid>
+                    
+
+                    <Label Text="Informativa Privacy" TextColor="#E65C00"
+                           FontSize="Small" FontAttributes="Bold" TextDecorations="Underline"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
+
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer   Command="{Binding OpenInformativa_Command}"/>
+                        </Label.GestureRecognizers>
+
+                    </Label>
+
+                </Grid>
+
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.5"
+                         Grid.Row="17"/>
+
+                <Grid Grid.Row="18"
                       RowDefinitions="auto, auto, auto"
                       VerticalOptions="Start">
 
@@ -367,7 +444,7 @@
 
                 </Grid>
 
-                <Button Grid.Row="17" 
+                <Button Grid.Row="19" 
                         Text="SALVA" TextColor="White"
                         FontSize="Small" FontAttributes="Bold"
                         BackgroundColor="#E65C00" 
@@ -376,10 +453,11 @@
                         Margin="20"
                         Command="{Binding ModifyProfile_Command}"/>
 
-                <Grid Grid.Row="18" 
+
+                <Grid Grid.Row="20" 
                       RowDefinitions="auto, *" RowSpacing="5"
                       HorizontalOptions="Fill" 
-                      IsVisible="{Binding Studente.Privacy}">
+                      IsVisible="{Binding Studente.IsPrivacyAccepted}">
 
                     <Label Text="Seleziona le categorie di interesse per ricevere le notifiche." TextColor="Black"
                            FontSize="Small" FontAttributes="Bold"
@@ -431,10 +509,10 @@
                          BackgroundColor="Black"
                          Opacity="0.5"
                          Margin="0,10,0,10"
-                         IsVisible="{Binding Studente.Privacy}"
-                         Grid.Row="19"/>
+                         IsVisible="{Binding IsPrivacyAccepted}"
+                         Grid.Row="21"/>
 
-                <Border Grid.Row="20" 
+                <Border Grid.Row="22" 
                         BackgroundColor="White"
             		    Stroke="Red"
                         WidthRequest="200"
@@ -465,7 +543,7 @@
 
                 </Border>
 
-                <Border Grid.Row="21" 
+                <Border Grid.Row="23" 
                         BackgroundColor="Red"
             		    Stroke="Red"
                         WidthRequest="300"

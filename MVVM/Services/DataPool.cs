@@ -549,7 +549,7 @@ namespace PUC.MVVM.Services
 
         #endregion
 
-        #region Seller Methods
+        #region Seller 
 
         #region SellerAccesso
 
@@ -2752,19 +2752,7 @@ namespace PUC.MVVM.Services
 
                         if (objRisposta.Esito)
                         {
-                            Studente.SelectedPreferenza = JsonConvert.DeserializeObject<CategorieM>(objRisposta.Text);
-
-                            Studente.SelectedPreferenza.IsLiked = !string.IsNullOrEmpty(Studente.SelectedPreferenza.IdPreferenza);
-                            Studente.SelectedPreferenza.NomeCategoria = preferenza.NomeCategoria;
-
-                            var index = Studente.PreferenzeList
-                                                .ToList()
-                                                .FindIndex(x => x.IdCategoria == preferenza.IdCategoria);
-
-                            if (index >= 0)
-                            {
-                                Studente.PreferenzeList[index] = Studente.SelectedPreferenza;
-                            }
+                            objRisposta.Risultato = JsonConvert.DeserializeObject<CategorieM>(objRisposta.Text);
                         }
                     }
                 }
@@ -2825,7 +2813,8 @@ namespace PUC.MVVM.Services
                         dataNascita = Studente.DataDiNascita,
                         password = string.IsNullOrEmpty(Studente.Password) ? null : Studente.Password,
                         telefono = Studente.Telefono,
-                        indirizzo = Studente.Indirizzo
+                        indirizzo = Studente.Indirizzo,
+                        privacy = Studente.Privacy
                     };
 
                     string url = $"{Constants.BaseUrl}/api/insegne/modifica-anagrafica";

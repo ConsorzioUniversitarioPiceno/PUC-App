@@ -14,6 +14,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using static QRCoder.PayloadGenerator;
 
 namespace PUC.MVVM.ViewModels.StudentViewModels
 {
@@ -47,8 +48,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
         //SearchbarList
 
-        public bool zeroInsegneTrovate;
-
+        [ObservableProperty]
+        private bool _zeroInsegneTrovate = false;
         [ObservableProperty]
         private string? _chiaveAttività = string.Empty;
         [ObservableProperty]
@@ -61,7 +62,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         private bool _isAttivitàLoading;
         [ObservableProperty]
         private bool _hasMoreItems = true;
-
 
         //SearchButton 
 
@@ -207,11 +207,25 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                             if (Studente.CategorieList != null && Studente.CategorieList.Any())
                             {
-                                foreach (var categoria in Studente.CategorieList) categoria.IsVisible = false;
-                                Studente.CategorieList[1].IsVisible = true;
+                                if (Studente.SelectedCategoria != null)
+                                {
+                                    objRisposta = await LoadAttivitàStud_(Studente.SelectedCategoria);
+                                    if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
 
-                                objRisposta = await LoadAttivitàStud_(Studente.CategorieList[1]);
-                                if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
+                                    if (Studente.SelectedCategoria != null)
+                                    {
+                                        foreach (var categ in Studente.CategorieList) categ.IsVisible = false;
+
+                                        var categoriaToShow = Studente.CategorieList.FirstOrDefault(c => c.IdCategoria == Studente.SelectedCategoria.IdCategoria);
+                                        if (categoriaToShow != null)
+                                            categoriaToShow.IsVisible = true;
+                                    }
+                                }
+                                else
+                                {
+                                    objRisposta = await LoadAttivitàStud_(Studente.CategorieList[1]);
+                                    if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
+                                }
                             }
                         }
                         else
@@ -272,7 +286,23 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                         Studente = dataPool.Studente;
 
+                        if (Studente.Privacy)
+                        {
+                            Studente.IsPrivacyAccepted = true;
+
+                            Studente.YesRadioButton = true;
+                            Studente.NoRadioButton = false;
+                        }
+                        else
+                        {
+                            Studente.IsPrivacyAccepted = false;
+
+                            Studente.YesRadioButton = false;
+                            Studente.NoRadioButton = true;
+                        }
+
                         CurrentPage = navigation.GetPageAsync<StudentProfilePage>();
+
                         break;
                 }
 
@@ -295,7 +325,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         public async Task ResetChiave_()
         {
             ChiaveAttività = string.Empty;
-            await LoadAttivitàStud_();
+            await LoadAttivitàStud_(Studente.SelectedCategoria);
         }
 
         [RelayCommand]
@@ -304,6 +334,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             Risposta objRisposta = new Risposta();
             try
             {
+                IsLoading = true;
+
                 if (categoria != null)
                 {
                     foreach (var categ in Studente.CategorieList) categ.IsVisible = false;
@@ -321,26 +353,16 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 if (IsAttivitàLoading || !HasMoreItems) return new Risposta();
 
                 IsAttivitàLoading = true;
-                IsLoading = true;
 
-                if (categoria != null) dataPool.Studente.SelectedCategoria = Studente.SelectedCategoria = categoria;
-
-                if (string.IsNullOrEmpty(ChiaveAttività))
+                if (categoria != null)
                 {
-                    objRisposta = await dataPool.LoadAttivitàStud(CurrentAttivitàPage, PageSize, "");
+                    dataPool.Studente.SelectedCategoria = Studente.SelectedCategoria = categoria;
                 }
-                else
-                {
-                    ChiaveAttività = ChiaveAttività.Trim();
 
-                    //if (ChiaveAttività.Length <= 4)
-                    //{
-                    //    await pucPopupService.ShowAlertAsync("Errore", "La chiave di ricerca deve contenere almeno 4 caratteri.");
-                    //    return objRisposta;
-                    //}
+                ChiaveAttività = ChiaveAttività?.Trim() ?? "";
 
-                    objRisposta = await dataPool.LoadAttivitàStud(CurrentAttivitàPage, PageSize, ChiaveAttività);
-                }
+                objRisposta = await dataPool.LoadAttivitàStud(CurrentAttivitàPage, PageSize, ChiaveAttività);
+
 
                 if (objRisposta.Esito)
                 {
@@ -357,7 +379,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                     Studente.AttivitàList = dataPool.Studente.AttivitàList;
 
-                    if (Studente.AttivitàList == null || !Studente.AttivitàList.Any()) zeroInsegneTrovate = true;
+                    ZeroInsegneTrovate = Studente.AttivitàList == null || !Studente.AttivitàList.Any();
                 }
                 else
                 {
@@ -398,7 +420,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 if (attività is null)
                 {
                     SetIconVisibility(false, false, false, false);
-                    ChangeSocialVisibility_(""); 
+                    ChangeSocialVisibility_("");
                     return objRisposta;
                 }
 
@@ -776,6 +798,53 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             }
         }
 
+
+        [RelayCommand]
+        public void ChangeConsentStatus_()
+        {
+            Studente.Privacy = !Studente.Privacy;
+
+            if (Studente.Privacy)
+            {
+                Studente.YesRadioButton = true;
+                Studente.NoRadioButton = false;
+            }
+            else
+            {
+                Studente.YesRadioButton = false;
+                Studente.NoRadioButton = true;
+            }
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> OpenInformativa_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                objRisposta = await dataPool.GetUrlInformativa("STUDENTE");
+
+                if (objRisposta.Esito)
+                {
+                    Studente.Informativa = dataPool.Studente.Informativa;
+
+                    if (!string.IsNullOrEmpty(Studente.Informativa.Valore))
+                        await Launcher.Default.OpenAsync(new Uri(Studente.Informativa.Valore));
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - AcceptInformativa_: {ex.Message}");
+            }
+
+            return objRisposta;
+        }
+
         [RelayCommand]
         public async Task<Risposta> PreferenzaTapped_(CategorieM preferenza)
         {
@@ -784,9 +853,10 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             {
                 objRisposta = await dataPool.ChangePreferenzaStatus(preferenza);
 
-                if (objRisposta.Esito)
+                if (objRisposta.Esito && objRisposta.Risultato is CategorieM result)
                 {
-                    Studente.PreferenzeList = dataPool.Studente.PreferenzeList;
+                    preferenza.IdPreferenza = result.IdPreferenza;
+                    preferenza.IsLiked = !string.IsNullOrEmpty(preferenza.IdPreferenza);
                 }
                 else
                 {
@@ -846,6 +916,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 dataPool.Studente.Telefono = Studente.Telefono;
                 dataPool.Studente.CorsoDiLaurea = Studente.CorsoDiLaurea;
                 dataPool.Studente.AltroCorsoDiLaurea = Studente.AltroCorsoDiLaurea;
+                dataPool.Studente.Privacy = Studente.Privacy;
 
 
                 objRisposta = await dataPool.ModifyStudente();
@@ -853,6 +924,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 if (objRisposta.Esito)
                 {
                     await pucPopupService.ShowAlertAsync("Successo", "Profilo aggiornato con successo");
+                    await Navigate("StudentProfile");
                 }
                 else
                 {

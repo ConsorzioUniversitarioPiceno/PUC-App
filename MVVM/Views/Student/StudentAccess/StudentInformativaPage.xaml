@@ -57,7 +57,7 @@
 
             <Label Text="Letto ed Approvato"  TextColor="Black"
                     FontSize="Small" FontAttributes="Bold"
-                    HorizontalOptions="Start" VerticalOptions="End"
+                    HorizontalOptions="Start" VerticalOptions="Center"
                     Grid.Row="0" Grid.Column="1"/>
 
             <Grid.GestureRecognizers>

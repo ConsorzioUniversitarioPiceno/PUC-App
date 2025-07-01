@@ -78,27 +78,26 @@
                         VerticalOptions="Center"
                         Grid.Column="1">
 
-                    <Grid ColumnDefinitions="auto,*, auto"
-                          ColumnSpacing="10"
-                          VerticalOptions="Center"
+                    <Grid RowDefinitions="auto, auto" 
+                          ColumnDefinitions="auto,*, auto" ColumnSpacing="10"
                           Margin="10,0,10,0">
 
                         <Label Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="Grey"
                                FontFamily="FontAwesomeSolid" FontSize="Large"
-                               VerticalOptions="Center" Grid.Column="0"/>
+                               VerticalOptions="Center" Grid.Row="0" Grid.Column="0"/>
 
                         <Entry Text="{Binding ChiaveAttività, Mode=TwoWay}" TextColor="Black"
                                Placeholder="Ascoli Piceno" PlaceholderColor="Grey"
                                FontSize="Small"
                                VerticalOptions="Center"
-                               Grid.Column="1"
+                               Grid.Row="0" Grid.Column="1"
                                TextChanged="Entry_TextChanged"/>
 
                         <Label  x:Name="xMark" Text="{x:Static icons:IconFontSolid.Xmark}" TextColor="Black"
                                 IsVisible="False"
                                 FontSize="Medium" FontFamily="FontAwesomeSolid" 
                                 HorizontalOptions="Center" VerticalOptions="Center"
-                                Grid.Column="2">
+                                Grid.Row="0" Grid.Column="2">
 
                             <Label.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding ResetChiave_Command}" />
@@ -107,8 +106,9 @@
                         </Label>
 
                         <Label Text="min 4 char" TextColor="Black"
-                               FontFamily="FontAwesomeSolid" FontSize="Micro"
-                               HorizontalOptions="End" VerticalOptions="End" Margin="5"/>
+                               FontSize="Micro"
+                               HorizontalOptions="End" VerticalOptions="End"
+                               Grid.Row="1" Grid.Column="2"/>
 
                     </Grid>
 
@@ -126,7 +126,7 @@
                         BackgroundColor="{Binding CercaButtonColor}" 
                         HorizontalOptions="Fill" VerticalOptions="Center"
                         CornerRadius="20"
-                        Margin="0,20,0,0" />
+                        Margin="0,5,0,0" />
 
             </VerticalStackLayout>
 
@@ -344,8 +344,8 @@
 
             <Label Text="Nessun Punto Vendita trovato per questa categoria." TextColor="Black"
                    FontFamily="FontAwesomeSolid" FontSize="Small"
-                   HorizontalOptions="Center" VerticalOptions="Center"
-                   IsVisible="{Binding zeroInsegneTrovate}"
+                   HorizontalOptions="Center" HorizontalTextAlignment="Center" VerticalOptions="Center"
+                   IsVisible="{Binding ZeroInsegneTrovate}"
                    Grid.Row="1"/>
             
         </Grid>
