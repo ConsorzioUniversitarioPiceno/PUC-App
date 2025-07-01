@@ -28,7 +28,7 @@
 
                     <Label.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:StudentMainMenuPage}}, Path=BindingContext.NavigateCommand}" 
-                                              CommandParameter="StudentProfile" />
+                                              CommandParameter="StudentHome" />
                     </Label.GestureRecognizers>
 
                 </Label>

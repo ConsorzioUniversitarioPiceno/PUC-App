@@ -325,6 +325,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         public async Task ResetChiave_()
         {
             ChiaveAttività = string.Empty;
+            ChiaveAttivitàOld = null;
             await LoadAttivitàStud_(Studente.SelectedCategoria);
         }
 

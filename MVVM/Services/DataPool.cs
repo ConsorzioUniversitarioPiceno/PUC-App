@@ -92,7 +92,7 @@ namespace PUC.MVVM.Services
             Studente = new StudenteM();
         }
 
-        #region Shared Methods
+        #region Shared 
 
         public void ClearData()
         {
@@ -1807,7 +1807,7 @@ namespace PUC.MVVM.Services
 
         #endregion
 
-        #region Student Methods
+        #region Student 
 
         public async Task<Risposta> LoadUni()
         {
@@ -2817,7 +2817,7 @@ namespace PUC.MVVM.Services
                         privacy = Studente.Privacy
                     };
 
-                    string url = $"{Constants.BaseUrl}/api/insegne/modifica-anagrafica";
+                    string url = $"{Constants.BaseUrl}/api/studente/modifica-anagrafica/{Studente.IdStudente}";
 
                     using (HttpClient client = new HttpClient())
                     {

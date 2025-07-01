@@ -142,6 +142,8 @@
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
 
 		<PackageReference Include="QRCoder" Version="1.6.0" />
+
+		<PackageReference Include="SkiaSharp.Views.Maui.Controls" Version="3.119.0" />
 		<PackageReference Include="Xabe.FFmpeg" Version="6.0.1" />
 
 		<PackageReference Include="Plugin.Firebase.CloudMessaging" Version="3.1.2" />
