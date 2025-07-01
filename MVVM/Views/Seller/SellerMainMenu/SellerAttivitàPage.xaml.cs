@@ -16,7 +16,9 @@ public partial class SellerAttivitàPage : ContentPage
 
         if (BindingContext is SellerAttivitàVM viewModel)
         {
-            if (!viewModel.IsSpinnerActive) {  await viewModel.Get_Detail_Attività(); }
+            if (!viewModel.IsSpinnerActive && viewModel.CanGetDetails) {  await viewModel.Get_Detail_Attività(); }
+
+            viewModel.CanGetDetails = true;
            
             await viewModel.Load_Categories();
         }

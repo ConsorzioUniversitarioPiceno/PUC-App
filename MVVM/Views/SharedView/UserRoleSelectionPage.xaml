@@ -60,10 +60,9 @@
             </Grid>
 
             <Grid Grid.Row="2"
-                  IsEnabled="False">
+                  IsVisible="False">
 
-                <Image  Source="sei_un_ente.png" 
-                        IsVisible="False"/>
+                <Image  Source="sei_un_ente.png" />
 
                 <Grid.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding Sono_Un_EnteCommand}" />

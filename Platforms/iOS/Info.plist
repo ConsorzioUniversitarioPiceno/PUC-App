@@ -30,9 +30,10 @@
 		<true/>
 
 		<key>NSCameraUsageDescription</key>
-		<string>Questa app necessita dell'accesso alla fotocamera per scattare foto</string>
+		<string>Consenti l'accesso alla fotocamera per scattare foto della tua attività commerciale da utilizzare nella pagina profilo.</string>
+
 		<key>NSPhotoLibraryUsageDescription</key>
-		<string>Questa app necessita dell'accesso alla galleria per selezionare foto</string>
+		<string>Consenti l'accesso alla libreria foto per selezionare immagini della tua attività commerciale da utilizzare nella pagina profilo.</string>
 
 		<key>XSAppIconAssets</key>
 		<string>Assets.xcassets/puc_icon.appiconset</string>

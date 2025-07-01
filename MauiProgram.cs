@@ -115,7 +115,6 @@ namespace PUC
                 .UseMauiApp<App>()
                 .UseBarcodeReader()
                 .UseMauiCommunityToolkit()
-                .UseMauiCommunityToolkitMediaElement()
                 .RegisterFirebaseServices()
                 .ConfigureFonts(fonts =>
                 {
