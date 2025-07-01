@@ -509,7 +509,7 @@
                          BackgroundColor="Black"
                          Opacity="0.5"
                          Margin="0,10,0,10"
-                         IsVisible="{Binding IsPrivacyAccepted}"
+                         IsVisible="{Binding Studente.IsPrivacyAccepted}"
                          Grid.Row="21"/>
 
                 <Border Grid.Row="22" 
