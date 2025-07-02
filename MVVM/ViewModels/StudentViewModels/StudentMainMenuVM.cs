@@ -912,6 +912,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                 }
 
+                if (Studente.CorsoDiLaurea == null) { Studente.CorsoDiLaurea = new CorsoDiLaureaM(); }
+
                 dataPool.Studente.DataDiNascita = Studente.DataDiNascita;
                 dataPool.Studente.Indirizzo = Studente.Indirizzo;
                 dataPool.Studente.Telefono = Studente.Telefono;

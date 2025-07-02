@@ -8,7 +8,7 @@ namespace PUC.MVVM.Utilities
 {
     public static class Constants
     {
-        public static readonly string AppVersion = "1.1";
+        public static readonly string AppVersion = "1.2";
         public static readonly string KeyApiPlace = "AIzaSyCrULENBekp9r3DEjF1Os3KCF-4gYcpCoY";
 
 

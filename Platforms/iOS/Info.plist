@@ -45,10 +45,10 @@
 		<string>PUC</string>
 
 		<key>CFBundleVersion</key>
-		<string>14</string>
+		<string>16</string>
 
 		<key>CFBundleShortVersionString</key>
-		<string>1.0.1</string>
+		<string>1.0.2</string>
 
 		<key>ITSAppUsesNonExemptEncryption</key>
 		<false/>

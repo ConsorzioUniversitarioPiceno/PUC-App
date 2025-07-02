@@ -64,7 +64,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                             switch (Utente.TipoAccount)
                             {
                                 case "ESERCENTE":
-                                    //objRisposta = await dataPool.LoadAttività();
+                                    objRisposta = await dataPool.LoadAttività();
 
                                     if (objRisposta.Esito)
                                     {
