@@ -15,7 +15,7 @@ namespace PUC.MVVM.Models
         private int _idCorso;
 
         [ObservableProperty]
-        [JsonProperty("designazione_corso")]
+        [JsonProperty("designazioneCorso")]
         private string _nomeCorso;
     }
 }

@@ -7,13 +7,13 @@
       }
 
       .cls-2 {
-        stroke: #e96c21;
+        stroke: #E65C00;
         stroke-miterlimit: 10;
         stroke-width: 10.94px;
       }
 
       .cls-3 {
-        fill: #e96c21;
+        fill: #E65C00;
       }
     </style>
   </defs>

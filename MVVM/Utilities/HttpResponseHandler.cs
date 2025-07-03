@@ -24,6 +24,11 @@ namespace PUC.MVVM.Utilities
                     }
                     break;
 
+                case System.Net.HttpStatusCode.Continue:
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("HandleResponse", "100", "Continua");
+                    break;
+
                 case System.Net.HttpStatusCode.BadRequest:
                     objRisposta.Esito = false;
                     objRisposta.Errore = new Errore("HandleResponse", "400", "Richiesta non valida");

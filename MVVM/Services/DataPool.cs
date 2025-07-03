@@ -1446,7 +1446,6 @@ namespace PUC.MVVM.Services
                 try
                 {
                     string url = $"{Constants.BaseUrl}/api/insegne/check-qr?qr={scannedQrCode}&idI={Seller.SelectedAttività.IdInsegna}";
-                    //string url = $"{Constants.BaseUrl}/api/insegne/check-qr?qr={scannedQrCode}";
 
                     using (HttpClient client = new HttpClient())
                     {

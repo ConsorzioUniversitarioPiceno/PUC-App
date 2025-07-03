@@ -84,6 +84,9 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         //Social
 
         [ObservableProperty]
+        private bool _isAnySocialVisible;
+
+        [ObservableProperty]
         private bool _isWebSiteIconVisible;
         [ObservableProperty]
         private bool _isPhoneIconVisible;
@@ -212,14 +215,14 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                                     objRisposta = await LoadAttivitàStud_(Studente.SelectedCategoria);
                                     if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
 
-                                    if (Studente.SelectedCategoria != null)
-                                    {
-                                        foreach (var categ in Studente.CategorieList) categ.IsVisible = false;
+                                    //if (Studente.SelectedCategoria != null)
+                                    //{
+                                    //    foreach (var categ in Studente.CategorieList) categ.IsVisible = false;
 
-                                        var categoriaToShow = Studente.CategorieList.FirstOrDefault(c => c.IdCategoria == Studente.SelectedCategoria.IdCategoria);
-                                        if (categoriaToShow != null)
-                                            categoriaToShow.IsVisible = true;
-                                    }
+                                    //    var categoriaToShow = Studente.CategorieList.FirstOrDefault(c => c.IdCategoria == Studente.SelectedCategoria.IdCategoria);
+                                    //    if (categoriaToShow != null)
+                                    //        categoriaToShow.IsVisible = true;
+                                    //}
                                 }
                                 else
                                 {
@@ -274,7 +277,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                         objRisposta = await dataPool.LoadStudente();
                         if (objRisposta.Esito)
                         {
-                            if (Studente.CorsoDiLaurea != null && Studente.CorsoDiLaurea.NomeCorso == "ALTRO") { IsAltroSelected = true; }
+                            if (dataPool.Studente.CorsoDiLaurea != null && dataPool.Studente.CorsoDiLaurea.NomeCorso == "ALTRO") { IsAltroSelected = true; }
                         }
                         else { throw new Exception(objRisposta.Errore.Messaggio); }
 
@@ -306,14 +309,15 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                         break;
                 }
 
-                IsLoading = false;
-
             }
             catch (Exception ex)
             {
-                IsLoading = false;
                 objRisposta.Esito = false;
                 await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - Navigate: {ex.Message}");
+            }
+            finally
+            {
+                IsLoading = false;
             }
 
             return objRisposta;
@@ -327,6 +331,15 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             ChiaveAttività = string.Empty;
             ChiaveAttivitàOld = null;
             await LoadAttivitàStud_(Studente.SelectedCategoria);
+
+            //if (Studente.SelectedCategoria != null)
+            //{
+            //    foreach (var categ in Studente.CategorieList) categ.IsVisible = false;
+
+            //    var categoriaToShow = Studente.CategorieList.FirstOrDefault(c => c.IdCategoria == Studente.SelectedCategoria.IdCategoria);
+            //    if (categoriaToShow != null)
+            //        categoriaToShow.IsVisible = true;
+            //}
         }
 
         [RelayCommand]
@@ -337,11 +350,11 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             {
                 IsLoading = true;
 
-                if (categoria != null)
-                {
-                    foreach (var categ in Studente.CategorieList) categ.IsVisible = false;
-                    categoria.IsVisible = true;
-                }
+                //if (categoria != null)
+                //{
+                //    foreach (var categ in Studente.CategorieList) categ.IsVisible = false;
+                //    categoria.IsVisible = true;
+                //}
 
                 if (ChiaveAttivitàOld == null || ChiaveAttività.Trim() != ChiaveAttivitàOld.Trim() || (categoria != null && categoria.IdCategoria != dataPool.Studente.SelectedCategoria.IdCategoria))
                 {
@@ -349,6 +362,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     HasMoreItems = true;
                     ChiaveAttivitàOld = ChiaveAttività;
                     Studente.AttivitàList = new ObservableCollection<AttivitàM>();
+                    //if(Studente.AttivitàList != null && Studente.AttivitàList.Any()) Studente.AttivitàList.Clear();
                 }
 
                 if (IsAttivitàLoading || !HasMoreItems) return new Risposta();
@@ -395,6 +409,15 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
             finally
             {
+                if (categoria != null)
+                {
+                    foreach (var categ in Studente.CategorieList) categ.IsVisible = false;
+
+                    var categoriaToShow = Studente.CategorieList.FirstOrDefault(c => c.IdCategoria == Studente.SelectedCategoria.IdCategoria);
+                    if (categoriaToShow != null)
+                        categoriaToShow.IsVisible = true;
+                }
+
                 IsAttivitàLoading = false;
                 IsLoading = false;
             }
@@ -405,7 +428,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [RelayCommand]
         public async Task ActivitySelected_(AttivitàM attività)
         {
-            dataPool.Studente.SelectedAttività = attività;
+            dataPool.Studente.SelectedAttività = Studente.SelectedAttività = attività;
             await navigation.NavigateToPage<StudentAttivitàDetailPage>();
         }
 
@@ -413,34 +436,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         {
             Risposta objRisposta = new Risposta();
             try
-            {
+            { 
                 IsFotoListLoading = true;
-
-                var attività = Studente?.SelectedAttività;
-
-                if (attività is null)
-                {
-                    SetIconVisibility(false, false, false, false);
-                    ChangeSocialVisibility_("");
-                    return objRisposta;
-                }
-
-                IsWebSiteIconVisible = !string.IsNullOrEmpty(attività.SitoWeb);
-                IsPhoneIconVisible = !string.IsNullOrEmpty(attività.Telefono);
-                IsInstagramIconVisible = !string.IsNullOrEmpty(attività.Instagram);
-                IsFacebookIconVisible = !string.IsNullOrEmpty(attività.Facebook);
-
-                // Mostra il primo valore disponibile
-                if (IsWebSiteIconVisible)
-                    ChangeSocialVisibility_("WebSite");
-                else if (IsPhoneIconVisible)
-                    ChangeSocialVisibility_("Phone");
-                else if (IsInstagramIconVisible)
-                    ChangeSocialVisibility_("Instagram");
-                else if (IsFacebookIconVisible)
-                    ChangeSocialVisibility_("Facebook");
-                else
-                    ChangeSocialVisibility_("");
 
                 objRisposta = await LoadDetailAttività();
                 if (!objRisposta.Esito)
@@ -453,6 +450,30 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 {
                     throw new Exception(objRisposta.Errore.Messaggio);
                 }
+
+                if (Studente.SelectedAttività is null)
+                {
+                    SetIconVisibility(false, false, false, false);
+                    ChangeSocialVisibility_("");
+                    return objRisposta;
+                }
+
+                IsWebSiteIconVisible = !string.IsNullOrEmpty(Studente.SelectedAttività.SitoWeb);
+                IsPhoneIconVisible = !string.IsNullOrEmpty(Studente.SelectedAttività.Telefono);
+                IsInstagramIconVisible = !string.IsNullOrEmpty(Studente.SelectedAttività.Instagram);
+                IsFacebookIconVisible = !string.IsNullOrEmpty(Studente.SelectedAttività.Facebook);
+
+                // Mostra il primo valore disponibile
+                if (IsWebSiteIconVisible)
+                    ChangeSocialVisibility_("WebSite");
+                else if (IsPhoneIconVisible)
+                    ChangeSocialVisibility_("Phone");
+                else if (IsInstagramIconVisible)
+                    ChangeSocialVisibility_("Instagram");
+                else if (IsFacebookIconVisible)
+                    ChangeSocialVisibility_("Facebook");
+                else
+                    ChangeSocialVisibility_("");
 
             }
             catch (Exception ex)
@@ -559,6 +580,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [RelayCommand]
         public void ChangeSocialVisibility_(string social)
         {
+            IsAnySocialVisible = true;
+
             IsWebSiteVisible = false;
             IsPhoneVisible = false;
             IsInstagramVisible = false;
@@ -580,6 +603,10 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                 case "Facebook":
                     IsFacebookVisible = true;
+                    break;
+
+                case "":
+                    IsAnySocialVisible = false;
                     break;
             }
         }

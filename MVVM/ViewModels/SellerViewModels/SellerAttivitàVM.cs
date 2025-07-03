@@ -12,7 +12,6 @@ using System.Diagnostics;
 
 namespace PUC.MVVM.ViewModels.SellerViewModels
 {
-
     public partial class SellerAttivitàVM : ObservableObject
     {
         private readonly IDataPool dataPool;

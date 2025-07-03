@@ -49,7 +49,7 @@
                     <Label.FormattedText>
                         <FormattedString>
                             <Span Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="White" FontFamily="FontAwesomeSolid"/>
-                            <Span Text="{Binding Seller.SelectedAttività.Città, StringFormat= ' {0}'}" TextColor="#E96C21" FontAttributes="Bold" />
+                            <Span Text="{Binding Seller.SelectedAttività.Città, StringFormat= ' {0}'}" TextColor="#E65C00" FontAttributes="Bold" />
                             <Span Text=" &#10;   " TextColor="White" />
                             <Span Text="{Binding Seller.SelectedAttività.NomeInsegna}" TextColor="White" />
                         </FormattedString>

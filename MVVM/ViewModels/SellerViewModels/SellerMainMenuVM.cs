@@ -882,11 +882,15 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 {
                     if (objRisposta.Esito)
                     {
-                        await pucPopupService.ShowAlertAsync("Successo", $"QrCode valido");
+                        await pucPopupService.ShowAlertAsync("Successo", $"QrCode valido.");
+                    }
+                    else if(!objRisposta.Esito && objRisposta.Errore.Numero == "101")
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", $"QrCode già validato.");
                     }
                     else
                     {
-                        await pucPopupService.ShowAlertAsync("Errore", $"QrCode non valido");
+                        await pucPopupService.ShowAlertAsync("Errore", $"QrCode non valido.");
                     }
 
                     await Task.Delay(1000);
@@ -898,12 +902,19 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             {
                 MainThread.BeginInvokeOnMainThread(async () =>
                 {
-                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - VerificaQrCodeStudente: {ex.Message}");
+                    if (objRisposta.Errore.Numero == "401")
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                        await navigation.NavigateToPage<LoginPage>();
+                    }
+                    else
+                    {
+                        await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - VerificaQrCodeStudente: {ex.Message}");
 
-                    await Task.Delay(1000); 
-                    IsQrCodeDetecting = true;
-                    IsQrCodeProcessing = false;
-
+                        await Task.Delay(1000);
+                        IsQrCodeDetecting = true;
+                        IsQrCodeProcessing = false;
+                    }
                 });
             }
 
