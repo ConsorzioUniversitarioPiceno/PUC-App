@@ -275,20 +275,19 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                         ProfileIconColor = "#E65C00";
 
-                        objRisposta = await dataPool.LoadStudente();
-                        if (objRisposta.Esito)
-                        {
-                            if (dataPool.Studente.CorsoDiLaurea != null && dataPool.Studente.CorsoDiLaurea.NomeCorso == "ALTRO") { IsAltroSelected = true; }
-                        }
-                        else { throw new Exception(objRisposta.Errore.Messaggio); }
-
                         objRisposta = await dataPool.LoadCorsiDiStudio();
                         if (!objRisposta.Esito) { throw new Exception(objRisposta.Errore.Messaggio); }
 
                         objRisposta = await dataPool.LoadPreferenze();
                         if (!objRisposta.Esito) { throw new Exception(objRisposta.Errore.Messaggio); }
+                       
+                        objRisposta = await dataPool.LoadStudente();
+                        if (!objRisposta.Esito) { throw new Exception(objRisposta.Errore.Messaggio); }
 
                         Studente = dataPool.Studente;
+
+                        if (Studente.CorsoDiLaurea != null && Studente.CorsoDiLaurea.NomeCorso == "ALTRO" ) { IsAltroSelected = true; }
+
 
                         if (Studente.Privacy)
                         {
@@ -819,14 +818,20 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             }
         }
 
-        public void AltroSelected()
+        public void CorsoSelected()
         {
-            if (Studente.CorsoDiLaurea.NomeCorso == "ALTRO") { IsAltroSelected = true; }
-            else
+            if (Studente.CorsoDiLaureaSelezionato != null)
             {
-                IsAltroSelected = false;
-                Studente.AltroCorsoDiLaurea = null;
+                Studente.CorsoDiLaurea = Studente.CorsoDiLaureaSelezionato;
+
+                if (Studente.CorsoDiLaurea.NomeCorso == "ALTRO") { IsAltroSelected = true; }
+                else
+                {
+                    IsAltroSelected = false;
+                    Studente.AltroCorsoDiLaurea = null;
+                }
             }
+
         }
 
 

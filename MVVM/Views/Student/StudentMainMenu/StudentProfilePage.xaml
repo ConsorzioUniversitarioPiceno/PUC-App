@@ -135,7 +135,7 @@
 
                     <Picker Title="{Binding Studente.CorsoDiLaurea.NomeCorso}" TitleColor="Grey" TextColor="Grey"
                             FontSize="Small" FontAttributes="Bold"
-                            SelectedItem="{Binding Studente.CorsoDiLaurea}"
+                            SelectedItem="{Binding Studente.CorsoDiLaureaSelezionato}"
                             ItemsSource="{Binding Studente.CorsiDiLaureaList}"
                             ItemDisplayBinding="{Binding NomeCorso}"
                             SelectedIndexChanged="Picker_SelectedIndexChanged"

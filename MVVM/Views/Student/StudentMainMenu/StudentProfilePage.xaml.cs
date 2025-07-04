@@ -14,7 +14,7 @@ public partial class StudentProfilePage : ContentView
     {
         if (BindingContext is StudentMainMenuVM viewModel)
         {
-            viewModel.AltroSelected();
+            viewModel.CorsoSelected();
         }
     }
 }
