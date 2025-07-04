@@ -265,14 +265,14 @@
 
                     <Border MinimumHeightRequest="60"
                             Stroke="#001f3d"
-                            VerticalOptions="Center"
+                            
                             Grid.Row="1">
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <StackLayout>
+                        <StackLayout VerticalOptions="Center">
 
                             <Label Text="{Binding Seller.RagioneSociale}" TextColor="#001f3d"
                                    FontSize="Small"
@@ -551,6 +551,7 @@
 
                         <Entry Text="{Binding Seller.Promoter}" TextColor="#001f3d"
                                Placeholder="Codice Promoter" PlaceholderColor="#001f3d"
+                               TextTransform="Uppercase"
                                FontSize="Small"
                                HorizontalOptions="Fill"
                                VerticalOptions="Center"
