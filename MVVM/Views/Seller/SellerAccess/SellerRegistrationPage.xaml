@@ -112,7 +112,7 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <StackLayout>
+                        <StackLayout VerticalOptions="Center">
                             
                             <Label Text="{Binding Seller.Username}" TextColor="#001f3d"
                                    FontSize="Small"
@@ -265,9 +265,7 @@
 
                     <Border MinimumHeightRequest="60"
                             Stroke="#001f3d"
-                            Margin="0"
-                            Padding="0"
-                            VerticalOptions="Start"
+                            VerticalOptions="Center"
                             Grid.Row="1">
 
                         <Border.StrokeShape>

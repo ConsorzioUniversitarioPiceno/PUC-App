@@ -124,6 +124,7 @@ namespace PUC.MVVM.Models
         private ObservableCollection<EventoM>? _bookedEvents;
 
 
+
         [ObservableProperty]
         private int _timeLeft;
 
@@ -135,5 +136,8 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         private bool _noRadioButton = false;
+
+        [ObservableProperty]
+        private string? _chiaveAttivitàOld;
     }
 }

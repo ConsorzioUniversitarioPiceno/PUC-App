@@ -17,6 +17,7 @@ public partial class SellerRegistrationPage : ContentPage
         if (BindingContext is SellerSignUpVM viewModel)
         {
             await viewModel.Load_Categories();
+            await viewModel.Load_Promoter();
         }
     }
 

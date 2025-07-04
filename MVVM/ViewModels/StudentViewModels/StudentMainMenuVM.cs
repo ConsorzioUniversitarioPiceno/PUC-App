@@ -52,8 +52,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         private bool _zeroInsegneTrovate = false;
         [ObservableProperty]
         private string? _chiaveAttività = string.Empty;
-        [ObservableProperty]
-        private string? _chiaveAttivitàOld;
+        //[ObservableProperty]
+        //private string? _chiaveAttivitàOld;
         [ObservableProperty]
         private int _currentAttivitàPage = 0;
         [ObservableProperty]
@@ -61,7 +61,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [ObservableProperty]
         private bool _isAttivitàLoading;
         [ObservableProperty]
-        private bool _hasMoreItems = true;
+        private bool _hasMoreItems;
 
         //SearchButton 
 
@@ -198,9 +198,10 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 {
                     case "StudentHome":
 
+                        HasMoreItems = true;
                         CurrentAttivitàPage = 0;
                         ChiaveAttività = string.Empty;
-                        ChiaveAttivitàOld = null;
+                        Studente.ChiaveAttivitàOld = null;
 
                         objRisposta = await dataPool.LoadCategorieStudente();
 
@@ -329,7 +330,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         public async Task ResetChiave_()
         {
             ChiaveAttività = string.Empty;
-            ChiaveAttivitàOld = null;
+            Studente.ChiaveAttivitàOld = null;
             await LoadAttivitàStud_(Studente.SelectedCategoria);
 
             //if (Studente.SelectedCategoria != null)
@@ -342,6 +343,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             //}
         }
 
+
+        //da migliorare
         [RelayCommand]
         public async Task<Risposta> LoadAttivitàStud_(CategorieM? categoria = null)
         {
@@ -356,11 +359,11 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 //    categoria.IsVisible = true;
                 //}
 
-                if (ChiaveAttivitàOld == null || ChiaveAttività.Trim() != ChiaveAttivitàOld.Trim() || (categoria != null && categoria.IdCategoria != dataPool.Studente.SelectedCategoria.IdCategoria))
+                if (Studente.ChiaveAttivitàOld == null || ChiaveAttività.Trim() != Studente.ChiaveAttivitàOld.Trim() || (categoria != null && categoria.IdCategoria != dataPool.Studente.SelectedCategoria.IdCategoria))
                 {
                     CurrentAttivitàPage = 0;
                     HasMoreItems = true;
-                    ChiaveAttivitàOld = ChiaveAttività;
+                    Studente.ChiaveAttivitàOld = ChiaveAttività;
                     Studente.AttivitàList = new ObservableCollection<AttivitàM>();
                     //if(Studente.AttivitàList != null && Studente.AttivitàList.Any()) Studente.AttivitàList.Clear();
                 }

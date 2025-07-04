@@ -594,6 +594,36 @@ namespace PUC.MVVM.Services
             }
         }
 
+        public async Task<Risposta> LoadPromoter()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                string url = $"{Constants.BaseUrl}/api/esercenti/lista-promoter";
+
+                using (HttpClient client = new HttpClient())
+                {
+                    HttpResponseMessage response = await client.GetAsync(url);
+                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                    if (objRisposta.Esito)
+                    {
+                        Seller.PromoterList = JsonConvert.DeserializeObject<ObservableCollection<string>>(objRisposta.Text);
+                    }
+
+                    return objRisposta;
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("LoadUni", "", ex.Message);
+
+                return objRisposta;
+            }
+        }
+
         public async Task<Risposta> CercaEsercente(string partitaIva)
         {
             Risposta objRisposta = new Risposta();

@@ -33,6 +33,7 @@ namespace PUC.MVVM.Services
 
         #region SellerAccesso
         Task<Risposta> LoadCategories(bool isSignUp);
+        Task<Risposta> LoadPromoter();
         Task<Risposta> CercaEsercente(string partitaIva);
         Task<Risposta> GetUrlRegolamento(string tipoAccount);
         Task<Risposta> GetUrlInformativa(string tipoAccount);

@@ -72,5 +72,8 @@ namespace PUC.MVVM.Models
         [JsonProperty("giorniScadenza")]
         private string _giorniScadenza;
 
+        [ObservableProperty]
+        private ObservableCollection<string>? _promoterList;
+
     }
 }

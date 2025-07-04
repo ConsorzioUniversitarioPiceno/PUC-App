@@ -203,6 +203,31 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             return objRisposta;
         }
 
+        public async Task<Risposta> Load_Promoter()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                objRisposta = await dataPool.LoadPromoter();
+
+                if (objRisposta.Esito)
+                {
+                    Seller.PromoterList = dataPool.Seller.PromoterList;
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpVM - LoadPromoter: {ex.Message}");
+            }
+
+            return objRisposta;
+        }
+
         [RelayCommand]
         public async Task<Risposta> Cerca_Esercente()
         {
@@ -357,6 +382,17 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 else if (!UseInsegna)
                 {
                     Seller.SelectedAttività.NomeInsegna = string.Empty;
+                }
+
+                if (!string.IsNullOrEmpty(Seller.Promoter))
+                {
+                    var promoCode = Seller.Promoter.Trim();
+
+                    if ((Seller.PromoterList != null && !Seller.PromoterList.Contains(promoCode)) || Seller.PromoterList == null)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Codice Promoter non valido");
+                        return;
+                    }
                 }
 
                 dataPool.Seller = Seller;
