@@ -132,7 +132,7 @@ namespace PUC
             builder.Services.AddSingleton<IPucPopupService, PucPopupService>();
             builder.Services.AddHttpClient<IPlacesService, PlacesService>();
 
-            // Register ViewModels
+            //ViewModels
 
             //Shared
             builder.Services.AddTransient<SplashScreenVM>();
@@ -153,6 +153,7 @@ namespace PUC
             builder.Services.AddTransient<StudentFeedbackVM>();
             builder.Services.AddTransient<StudentBusinessDetailVM>();
 
+            //Views
 
             //Shared Views
             builder.Services.AddTransient<SplashScreen>();
@@ -185,6 +186,7 @@ namespace PUC
             //Ente Views
             builder.Services.AddTransient<EnteRegistrationPage>();
             builder.Services.AddTransient<EnteTermsPage>();
+            builder.Services.AddTransient<EnteInformativaPage>();
             builder.Services.AddTransient<EnteHomePage>();
             builder.Services.AddTransient<EnteEventiPage>();
             builder.Services.AddTransient<EnteAddEventoPage>();
