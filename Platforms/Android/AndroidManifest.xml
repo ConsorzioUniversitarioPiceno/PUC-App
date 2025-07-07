@@ -6,23 +6,23 @@
 		
 	<!--versione debug http-->
 
-	<application android:allowBackup="true"
+	<!--<application android:allowBackup="true"
 				 android:icon="@mipmap/puc_icon"
 				 android:theme="@style/MainTheme"
 				 android:supportsRtl="true"
 				 android:label="PUC"
 				 android:requestLegacyExternalStorage="true"
 				 android:usesCleartextTraffic="true"
-				 android:networkSecurityConfig="@xml/network_security_config">
+				 android:networkSecurityConfig="@xml/network_security_config">-->
 
 		<!--versione staging/release https-->
 
-		<!--<application android:allowBackup="true"
+		<application android:allowBackup="true"
 					 android:icon="@mipmap/puc_icon"
 					 android:theme="@style/MainTheme"
 					 android:supportsRtl="true"
 					 android:label="PUC"
-					 android:requestLegacyExternalStorage="true">-->
+					 android:requestLegacyExternalStorage="true">
 
 
 		<receiver

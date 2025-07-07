@@ -62,8 +62,8 @@
 
 	<PropertyGroup Condition="'$(TargetFramework)'=='net9.0-ios'">
 		<ProvisioningType>manual</ProvisioningType>
-		<CodesignKey>Apple Development: Created via API (W3768CFR4G)</CodesignKey>
-		<CodesignProvision>Dev_Puc_Profile</CodesignProvision>
+		<CodesignKey>Apple Distribution: Consorzio Universitario Piceno (4SX7A48VTL)</CodesignKey>
+		<CodesignProvision>Distr_Puc_Profile</CodesignProvision>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net9.0-ios|AnyCPU'">
