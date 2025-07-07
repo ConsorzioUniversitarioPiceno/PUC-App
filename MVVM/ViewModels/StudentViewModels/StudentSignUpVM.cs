@@ -473,7 +473,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         }
 
         [RelayCommand]
-        public async Task GoTo_Informativa_()
+        public async Task GoToInformativa_()
         {
             await navigation.NavigateToPage<StudentInformativaPage>();
         }

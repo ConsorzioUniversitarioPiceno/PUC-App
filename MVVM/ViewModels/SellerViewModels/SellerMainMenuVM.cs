@@ -37,6 +37,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [ObservableProperty]
         private bool _isQrCodeProcessing = false;
 
+
         #region IconColor
 
         [ObservableProperty]
@@ -62,7 +63,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         #endregion
 
-        #region Property e variabili specifiche offerte
+        #region OfferteProp
 
         [ObservableProperty]
         private string? _chiaveOfferta = string.Empty;
@@ -214,7 +215,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         #region Homepage
 
-        [RelayCommand] public async Task GoTo_Profile_() { await navigation.NavigateToPage<SellerProfilePage>(); }
+        [RelayCommand] public async Task GoToProfile_() { await navigation.NavigateToPage<SellerProfilePage>(); }
         [RelayCommand] public async Task GoTo_ListaAttività_() { await navigation.NavigateToPage<SellerListaAttivitàPage>(); }
         [RelayCommand] public async Task GoTo_GestioneAttività_() { await navigation.NavigateToPage<SellerAttivitàPage>(); }
 

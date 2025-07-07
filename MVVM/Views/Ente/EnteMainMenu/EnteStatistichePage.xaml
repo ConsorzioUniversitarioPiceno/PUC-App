@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult"  
+             xmlns:page="clr-namespace:PUC.MVVM.Views.Ente.EnteMainMenu"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.EnteViewModels"
+             x:DataType="viewmodels:EnteMainMenuVM"
              x:Class="PUC.MVVM.Views.Ente.EnteMainMenu.EnteStatistichePage"
-             Title="EnteStatistichePage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
-</ContentPage>
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
+    
+</ContentView>

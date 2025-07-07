@@ -67,7 +67,7 @@
         </Grid>
 
         <Button Text="Continua" TextColor="White" BackgroundColor="#E65C00"
-                Command="{Binding GoTo_Informativa_Command}"
+                Command="{Binding GoToInformativa_Command}"
                 IsEnabled="{Binding IsTermsAccepted}"
                 Opacity="{Binding TermsBtnOpacity}"
                 FontSize="Small" FontAttributes="Bold"

@@ -1,24 +1,26 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:icons="clr-namespace:PUC.CustomResult" 
+             xmlns:icons="clr-namespace:PUC.CustomResult"  
+             xmlns:page="clr-namespace:PUC.MVVM.Views.Ente.EnteMainMenu"
+             xmlns:models="clr-namespace:PUC.MVVM.Models"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.EnteViewModels"
+             x:DataType="viewmodels:EnteMainMenuVM"
              x:Class="PUC.MVVM.Views.Ente.EnteMainMenu.EnteEventiPage"
-             Title="EnteEventiPage"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto, auto, auto, *"
-          RowSpacing="20">
+    <Grid RowDefinitions="auto, auto, auto, *, auto" RowSpacing="0">
 
-        <Border  BackgroundColor="#BBAA80" 
-                 VerticalOptions="Start"
-                 Grid.Row="0">
+        <Border BackgroundColor="#BBAA80" 
+                VerticalOptions="Start"
+                Margin="-2"
+                Grid.Row="0">
 
-            <Grid  ColumnDefinitions=" auto, *, auto"
-                   ColumnSpacing="10"
+            <Grid  ColumnDefinitions=" 15*, 70*, 15*" ColumnSpacing="10"
                    Margin="20,10,20,10">
 
-                <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft}"
+                <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
                         FontFamily="FontAwesomeSolid"
                         TextColor="White"
                         FontSize="30"
@@ -26,129 +28,92 @@
                         Grid.Column="0">
 
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToProfileCommand}"/>
+                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:EnteMainMenuPage}},
+                                                        Path=BindingContext.NavigateCommand}"
+                                              CommandParameter="SellerHome"/>
                     </Label.GestureRecognizers>
 
                 </Label>
 
-                <Label   FontSize ="Medium"
-                         HorizontalOptions="Center"
-                         VerticalOptions="Center"
-                         Margin="10" 
-                         Grid.Column="1">
+                <Label  Text="GESTIONE EVENTI" TextColor="White"
+                        FontAttributes="Bold" FontSize ="Small"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Margin="10" 
+                        Grid.Column="1"/>
 
-                    <Label.FormattedText>
-                        <FormattedString>
-                            <Span Text="GESTIONE " TextColor="White" FontAttributes="Bold" />
-                            <Span Text="EVENTI" TextColor="White" FontAttributes="Bold" />
-                        </FormattedString>
-                    </Label.FormattedText>
+            </Grid>
+
+        </Border>
+
+        <Border Grid.Row="1" 
+                BackgroundColor="White" 
+                Padding="20,0,20,0" Margin="20">
+
+            <Grid ColumnDefinitions="*, auto, auto" ColumnSpacing="20">
+
+                <Entry  Text="{Binding ChiaveEvento, Mode=TwoWay}" TextColor="#BBAA80"
+                        FontSize="Medium" FontAttributes="Bold"
+                        HorizontalOptions="Fill" VerticalOptions="Center"
+                        Keyboard="Text"
+                        Grid.Column="0"
+                        TextChanged="Entry_TextChanged"/>
+
+
+                <Label  x:Name="xMark" Text="{x:Static icons:IconFontSolid.Xmark}" TextColor="#BBAA80"
+                        IsVisible="False"
+                        FontSize="Medium" FontFamily="FontAwesomeSolid" 
+                        HorizontalOptions="Center" VerticalOptions="Center"
+                        Grid.Column="1">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ResetChiave_Command}" />
+                    </Label.GestureRecognizers>
 
                 </Label>
 
-                <Label  Text="{ x:Static icons:IconFontRegular.Bell }"
-                        FontFamily="FontAwesomeRegular"
-                        TextColor="White"
-                        FontSize="25"
-                        VerticalOptions="Center" 
+                <Label Text="{x:Static icons:IconFontSolid.MagnifyingGlass}" TextColor="#BBAA80"
+                        FontFamily="FontAwesomeSolid" FontSize="Large"
+                        HorizontalOptions="Center" VerticalOptions="Center"
                         Grid.Column="2">
 
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToNotificheCommand}"/>
+                        <TapGestureRecognizer Command="{Binding LoadEventi_Command}" />
                     </Label.GestureRecognizers>
 
                 </Label>
 
             </Grid>
 
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="50" />
+            </Border.StrokeShape>
+
         </Border>
 
-        <Grid ColumnDefinitions="*, auto" ColumnSpacing="20"
-              Margin="20"
-              Grid.Row="1">
-
-            <Border BackgroundColor="White" 
-                    VerticalOptions="Start"
-                    Padding="15,0,15,0"
-                    Grid.Row="0">
-
-                <Grid ColumnDefinitions="*, auto" ColumnSpacing="20">
-
-                    <Entry Text="{Binding SearchKeyText, Mode=TwoWay}" TextColor="Black"
-                           FontSize="Medium" FontAttributes="Bold"
-                           HorizontalOptions="Fill" VerticalOptions="Center"
-                           Grid.Column="0"/>
-
-                    <Label Text="{x:Static icons:IconFontSolid.MagnifyingGlass}" TextColor="Black"
-                           FontFamily="FontAwesomeSolid" FontSize="Large"
-                           HorizontalOptions="Center" VerticalOptions="Center"
-                           Grid.Column="1"/>
-
-                </Grid>
-
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="50" />
-                </Border.StrokeShape>
-
-            </Border>
-
-            <Picker Title="Ordina" TitleColor="Black" 
-                    FontSize="Small" FontAttributes="Bold"
-                    HorizontalOptions="Center"
-                    VerticalOptions="Center"
-                    BackgroundColor="Transparent" 
-                    SelectedItem="{Binding SelectedFilter}"
-                    ItemDisplayBinding="{Binding Nome}"
-                    ItemsSource="{Binding FilterList}"
-                    Grid.Column="1">
-
-                <Picker.Items>
-                    <x:String>Data più recente</x:String>
-                    <x:String>Data più vecchia</x:String>
-                    <x:String>Titolo A-Z</x:String>
-                    <x:String>Titolo Z-A</x:String>
-                </Picker.Items>
-
-            </Picker>
-
-        </Grid>
-
         <Border Stroke="#BBAA80" BackgroundColor="#BBAA80"
-                Margin="20,0,20,20"
-                Padding="20"
+                Margin="20,0,20,10"
+                Padding="20,10,20,10"
                 Grid.Row="2">
 
-            <Grid RowDefinitions="*,*"
-                  ColumnDefinitions="auto, *">
+            <Grid ColumnDefinitions="auto, *" ColumnSpacing="10">
 
                 <Border Background="White"
                         StrokeShape="Ellipse"
-                        HeightRequest="60"
-                        WidthRequest="60"
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center"
-                        Grid.Row="0" Grid.RowSpan="2"
+                        HeightRequest="30" WidthRequest="30"
+                        HorizontalOptions="Center" VerticalOptions="Center"
                         Grid.Column="0">
 
                     <Label Text="{x:Static icons:IconFontRegular.Plus}" TextColor="#BBAA80"
-                                   FontSize="35" FontFamily="FontAwesomeRegular" 
-                                   HorizontalOptions="Center" VerticalOptions="Center"/>
-
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding AddEventoCommand}" />
-                    </Border.GestureRecognizers>
+                           FontSize="15" FontFamily="FontAwesomeRegular" 
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
 
                 </Border>
 
                 <Label Text="Aggiungi Evento" TextColor="White"
-                       FontSize="Large" FontAttributes="Bold"
+                       FontSize="Medium" FontAttributes="Bold"
                        HorizontalOptions="Center" VerticalOptions="Center"
-                       Grid.Row="0" Grid.Column="1"/>
-
-                <Label Text="Lorem ipsum dolor sit ametm" TextColor="White"
-                       FontSize="Small" 
-                       HorizontalOptions="Center" VerticalOptions="Center"
-                       Grid.Row="1" Grid.Column="1"/>
+                       Grid.Column="1"/>
 
             </Grid>
 
@@ -156,68 +121,112 @@
                 <RoundRectangle CornerRadius="20" />
             </Border.StrokeShape>
 
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding GoTo_AddEvento_Command}" />
+            </Border.GestureRecognizers>
+
         </Border>
 
         <ScrollView Grid.Row="3">
 
-            <CollectionView ItemsSource="{Binding EventiList}" >
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <VerticalStackLayout>
+            <Grid RowDefinitions=" auto,*">
 
-                            <BoxView HeightRequest="0.5"
-                                     BackgroundColor="#BBAA80"
-                                     Opacity="0.3"
-                                     HorizontalOptions="Fill"
-                                     VerticalOptions="Center"/>
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="#BBAA80"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill"
+                         VerticalOptions="Center"
+                         Margin="0,0,0,2"
+                         Grid.Row="0"/>
 
-                            <Grid RowDefinitions="*,*" 
-                                  ColumnDefinitions="auto, *, auto"
-                                  Margin="20,10,20,10">
+                <CollectionView ItemsSource="{Binding Ente.EventiList}" 
+                                RemainingItemsThreshold="1"
+                                RemainingItemsThresholdReached= "OnRemainingItemsThresholdReached"
+                                MaximumHeightRequest="550"
+                                VerticalOptions="Start"
+                                Grid.Row="1">
 
-                                <Border Background="#BBAA80"
-                                        StrokeShape="Ellipse"
-                                        HeightRequest="50" WidthRequest="50"
-                                        HorizontalOptions="Center" VerticalOptions="Center"
-                                        Margin="0,0,20,0"
-                                        Grid.Row="0" Grid.RowSpan="2"
-                                        Grid.Column="0">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:EventoM">
+                            <VerticalStackLayout>
 
-                                    <Label Text="{x:Static icons:IconFontSolid.Pencil}" TextColor="White"
-                                           FontSize="20" FontFamily="FontAwesomeSolid" 
-                                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                                <Grid RowDefinitions="*,*" 
+                                      ColumnDefinitions="auto, *, auto"
+                                      Margin="20,10,20,10">
 
-                                    <Border.GestureRecognizers>
-                                        <TapGestureRecognizer Command="{Binding ModifyEventoCommand}" />
-                                    </Border.GestureRecognizers>
+                                    <Border BackgroundColor="#BBAA80"
+                                            StrokeShape="Ellipse"
+                                            HeightRequest="50" WidthRequest="50"
+                                            HorizontalOptions="Center" VerticalOptions="Center"
+                                            Margin="0,0,20,0"
+                                            Grid.Row="0" Grid.RowSpan="2"
+                                            Grid.Column="0">
 
-                                </Border>
+                                        <Label Text="{x:Static icons:IconFontSolid.Pencil}" TextColor="White"
+                                               FontSize="Medium" FontFamily="FontAwesomeSolid" 
+                                               HorizontalOptions="Center" VerticalOptions="Center"/>
 
-                                <Label Text="{Binding Evento.Nome}" TextColor="Black"
-                                       FontSize="Large" FontAttributes="Bold"
-                                       HorizontalOptions="Start" VerticalOptions="End"
-                                       Grid.Row="0" Grid.Column="1"/>
+                                    </Border>
 
-                                <Label Text="{Binding Evento.Descrizione}" TextColor="Black"
-                                       FontSize="Small" 
-                                       HorizontalOptions="Start" VerticalOptions="Start"
-                                       Grid.Row="1" Grid.Column="1"/>
+                                    <Label Text="{Binding Titolo}" TextColor="Black"
+                                           FontSize="Medium" FontAttributes="Bold"
+                                           HorizontalOptions="Start" VerticalOptions="End"
+                                           Grid.Row="0" Grid.Column="1"/>
 
-                                <Label Text="{x:Static icons:IconFontRegular.TrashCan}" TextColor="Black"
-                                       FontSize="30" FontFamily="FontAwesomeRegular" 
-                                       HorizontalOptions="Center" VerticalOptions="Center"
-                                       Grid.Row="0" Grid.RowSpan="2"
-                                       Grid.Column="2"/>
+                                    <Label Text="{Binding Descrizione}" TextColor="Black"
+                                           FontSize="Small" 
+                                           HorizontalOptions="Start" VerticalOptions="Start"
+                                           Grid.Row="1" Grid.Column="1"/>
 
-                            </Grid>
+                                    <Label Text="{x:Static icons:IconFontRegular.TrashCan}" TextColor="#BBAA80"
+                                           FontSize="Large" FontFamily="FontAwesomeRegular" 
+                                           HorizontalOptions="Center" VerticalOptions="Center"
+                                           Grid.Row="0" Grid.RowSpan="2"
+                                           Grid.Column="2">
 
-                        </VerticalStackLayout>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+                                        <Label.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:EnteMainMenuVM}}, Path=Delete_Evento_Command}" CommandParameter="{Binding .}"/>
+                                        </Label.GestureRecognizers>
+                                    </Label>
+
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:EnteMainMenuVM}}, Path=SelectEvento_Command}" CommandParameter="{Binding .}"/>
+                                    </Grid.GestureRecognizers>
+
+                                </Grid>
+
+                                <BoxView HeightRequest="0.5"
+                                         BackgroundColor="#BBAA80"
+                                         Opacity="0.3"
+                                         HorizontalOptions="Fill"
+                                         VerticalOptions="Center"/>
+
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+            </Grid>
+
 
         </ScrollView>
 
+        <Grid   IsVisible="{Binding IsEventiLoading}" 
+                RowDefinitions="auto,auto" RowSpacing="5"
+                Padding="20"
+                HorizontalOptions="Center"
+                Grid.Row="4">
+
+            <ActivityIndicator IsRunning="{Binding IsEventiLoading}" 
+                                           Grid.Row="0"/>
+
+            <Label Text="Caricamento..." TextColor="#BBAA80"
+                               HorizontalOptions="Center" 
+                               Grid.Row="1"/>
+
+        </Grid>
+
     </Grid>
 
-</ContentPage>
+</ContentView>

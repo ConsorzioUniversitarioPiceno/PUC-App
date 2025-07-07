@@ -59,8 +59,7 @@
                 </Grid.GestureRecognizers>
             </Grid>
 
-            <Grid Grid.Row="2"
-                  IsVisible="False">
+            <Grid Grid.Row="2">
 
                 <Image  Source="sei_un_ente.png" />
 

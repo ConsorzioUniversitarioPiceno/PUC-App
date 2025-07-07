@@ -66,8 +66,7 @@
                                Keyboard="Telephone"
                                Placeholder="Inserisci la Partita IVA"
                                FontSize="Medium"
-                               HorizontalOptions="Fill"
-                               VerticalOptions="Center"
+                               HorizontalOptions="Fill" VerticalOptions="Center"
                                Margin="20,0,20,0"/>
 
                     </Border>
@@ -75,7 +74,7 @@
                 </Grid>
 
                 <Button IsVisible="{Binding IsSearchPIVAVisible}" 
-                        Command="{Binding Cerca_EsercenteCommand}"
+                        Command="{Binding SearchSeller_Command}"
                         Grid.Row="3"
                         Text="Cerca" TextColor="White"
                         FontAttributes="Bold" 
@@ -562,7 +561,7 @@
                 </Grid>
 
                 <Button Grid.Row="10"
-                        Command="{Binding Get_RegolamentoCommand}"
+                        Command="{Binding GoToRegolamento_Command}"
                         Text="Conferma Dati"  TextColor="White"
                         FontAttributes="Bold"
                         FontSize="Small"

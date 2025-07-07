@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.EnteViewModels"
+             x:DataType="viewmodels:EnteMainMenuVM"
+             x:Class="PUC.MVVM.Views.Ente.EnteMainMenu.EnteMainMenuPage"
+             Title="EnteMainMenuPage"
+             BackgroundColor="#F9F9F9"
+             NavigationPage.HasNavigationBar="false">
+
+    <Grid RowDefinitions="*, Auto">
+
+        <ContentView Content="{Binding CurrentPage}" Grid.Row="0" />
+
+        <ActivityIndicator IsRunning="{Binding IsLoading}" Grid.Row="0"
+                           MaximumWidthRequest="200" MaximumHeightRequest="200"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+
+        <Grid Grid.Row="1" 
+              ColumnDefinitions="19*,19*,24*,19*,19*"
+              Padding="0,5,0,5"
+              BackgroundColor="White">
+
+            <Border Grid.Column="0"
+                    BackgroundColor="Transparent"
+                    Stroke="Transparent"
+                    Padding="0"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
+
+                    <Label Text="{ x:Static icons:IconFontSolid.House }" TextColor="{Binding HomeIconColor}"
+                           FontFamily="FontAwesomeSolid"
+                           FontSize="Large"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.Row="0"/>
+
+                    <Label Text="Home" TextColor="#BBAA80"
+                           FontSize="Caption"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.Row="1"/>
+
+                </Grid>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NavigateCommand}" CommandParameter="EnteHome" />
+                </Border.GestureRecognizers>
+            </Border>
+
+            <Border Grid.Column="1"
+                    BackgroundColor="Transparent"
+                    Stroke="Transparent"
+                    Padding="0"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
+
+                    <Label Text="{ x:Static icons:IconFontSolid.CalendarDay }" TextColor="{Binding EventiIconColor}"
+                           FontFamily="FontAwesomeSolid"
+                           FontSize="Large"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.Row="0"/>
+
+                    <Label Text="Eventi" TextColor="#BBAA80"
+                           FontSize="Caption"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.Row="1"/>
+
+                </Grid>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NavigateCommand}" CommandParameter="EnteEventi" />
+                </Border.GestureRecognizers>
+            </Border>
+
+            <Border Grid.Column="2"
+                    BackgroundColor="Transparent"
+                    Stroke="Transparent"
+                    Padding="0"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Margin="0,-40,0,0">
+
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
+
+                    <Border BackgroundColor="#BBAA80"
+                            Padding="10"
+                            HeightRequest="60"
+                            WidthRequest="60"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+
+                        <Label Text="{ x:Static icons:IconFontSolid.Qrcode }" TextColor="White"
+                               FontFamily="FontAwesomeSolid"
+                               FontSize="36"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="50" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                    <Label Text="Qr Code" TextColor="#BBAA80"
+                           FontSize="Caption"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.Row="1"/>
+
+                </Grid>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NavigateCommand}" CommandParameter="EnteQRCode" />
+                </Border.GestureRecognizers>
+            </Border>
+
+            <Border Grid.Column="3"
+                    IsEnabled="False"
+                    BackgroundColor="Transparent"
+                    Stroke="Transparent"
+                    Padding="0"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    IsVisible="False">
+
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
+
+                    <Label Text="{ x:Static icons:IconFontSolid.Bullhorn }" TextColor="{Binding NotificheIconColor}"
+                           FontFamily="FontAwesomeSolid"
+                           FontSize="Large"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.Row="0"/>
+
+                    <Label Text="Notifiche" TextColor="#BBAA80"
+                           FontSize="Caption"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.Row="1"/>
+
+                </Grid>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NavigateCommand}" CommandParameter="EnteNotifiche" />
+                </Border.GestureRecognizers>
+            </Border>
+
+            <Border Grid.Column="4"
+                    IsEnabled="False"
+                    BackgroundColor="Transparent"
+                    Stroke="Transparent"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    IsVisible="False">
+
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
+
+                    <Label Text="{ x:Static icons:IconFontSolid.ChartSimple }" TextColor="{Binding StatisticheIconColor}"
+                           FontFamily="FontAwesomeSolid"
+                           FontSize="Large"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.Row="0"/>
+
+                    <Label Text="Statistiche" TextColor="#BBAA80"
+                           FontSize="Caption"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Grid.Row="1"/>
+
+                </Grid>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NavigateCommand}" CommandParameter="EnteStatistiche" />
+                </Border.GestureRecognizers>
+            </Border>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

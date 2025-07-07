@@ -13,14 +13,14 @@ namespace PUC.MVVM.Services
         Uri Endpoint { get; set; }
         UtenteM Utente { get; set; }
         SellerM Seller { get; set; }
-        AttivitàM Attività { get; set; }
-        OffertaM Offerta { get; set; }
         EnteM Ente { get; set; }
         StudenteM Studente { get; set; }
 
         #region Shared Methods
 
         void ClearData();
+        Task<Risposta> GetUrlRegolamento(string tipoAccount);
+        Task<Risposta> GetUrlInformativa(string tipoAccount);
         Task<Risposta> Login(UtenteM utente);
         Task<Risposta> RefreshToken(string refreshToken);
         Task<Risposta> Logout();
@@ -35,8 +35,6 @@ namespace PUC.MVVM.Services
         Task<Risposta> LoadCategories(bool isSignUp);
         Task<Risposta> LoadPromoter();
         Task<Risposta> CercaEsercente(string partitaIva);
-        Task<Risposta> GetUrlRegolamento(string tipoAccount);
-        Task<Risposta> GetUrlInformativa(string tipoAccount);
         Task<Risposta> RegistraEsercente();
         Task<Risposta> CheckAttivazioneEsercente();
         #endregion
@@ -73,6 +71,10 @@ namespace PUC.MVVM.Services
         #endregion
 
         #region Ente Methods
+
+        Task<Risposta> CercaEnte(string codiceFiscale);
+        Task<Risposta> InviaCandidatura();
+        Task<Risposta> LoadEnte();
 
         #endregion
 

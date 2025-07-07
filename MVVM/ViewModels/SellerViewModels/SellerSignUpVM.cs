@@ -17,7 +17,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         private readonly INavigationService navigation;
         private readonly IPucPopupService pucPopupService;
 
-        #region SellerProp
+        #region Prop
 
         [ObservableProperty]
         private SellerM _seller;
@@ -229,7 +229,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         [RelayCommand]
-        public async Task<Risposta> Cerca_Esercente()
+        public async Task<Risposta> SearchSeller_()
         {
             Risposta objRisposta = new Risposta();
             try
@@ -294,13 +294,13 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerSignUpVM - CercaInfoEsercente: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Errore", $"Errore SellerSignUpVM - CercaInfoEsercente: {ex.Message}");
                 return objRisposta;
             }
         }
 
         [RelayCommand]
-        public async Task Get_Regolamento()
+        public async Task GoToRegolamento_()
         {
             Risposta objRisposta = new Risposta();
             try
@@ -421,7 +421,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         [RelayCommand]
-        public async Task GoTo_Informativa_()
+        public async Task GoToInformativa_()
         {
             await navigation.NavigateToPage<SellerInformativaPage>();
         }

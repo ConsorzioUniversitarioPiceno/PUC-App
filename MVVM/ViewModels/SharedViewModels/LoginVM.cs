@@ -119,7 +119,20 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                             break;
 
                         case "ENTE":
-                            await navigation.NavigateToPage<EnteAppShell>();
+
+                            objRisposta = await dataPool.LoadEnte();
+
+                            if (objRisposta.Esito)
+                            {
+                                dataPool.Ente.MainMenuPage = "EnteHome";
+                                await navigation.NavigateToPage<EnteMainMenuPage>();
+                            }
+                            else
+                            {
+                                Utente.Password = string.Empty;
+                                throw new Exception(objRisposta.Errore.Messaggio);
+                            }
+
                             break;
 
                         case "STUDENTE":

@@ -33,11 +33,11 @@ namespace PUC.MVVM.Services
         [ObservableProperty]
         private SellerM _seller;
 
-        [ObservableProperty]
-        private AttivitàM _attività;
+        //[ObservableProperty]
+        //private AttivitàM _attività;
 
-        [ObservableProperty]
-        private OffertaM _offerta;
+        //[ObservableProperty]
+        //private OffertaM _offerta;
 
         [ObservableProperty]
         private EnteM _ente;
@@ -85,8 +85,8 @@ namespace PUC.MVVM.Services
                 Informativa = new InformativaM(),
             };
 
-            Attività = new AttivitàM();
-            Offerta = new OffertaM();
+            //Attività = new AttivitàM();
+            //Offerta = new OffertaM();
 
             Ente = new EnteM();
             Studente = new StudenteM();
@@ -133,8 +133,8 @@ namespace PUC.MVVM.Services
                 Informativa = new InformativaM(),
             };
 
-            Attività = new AttivitàM();
-            Offerta = new OffertaM();
+            //Attività = new AttivitàM();
+            //Offerta = new OffertaM();
 
             Ente = new EnteM();
             Studente = new StudenteM();
@@ -1832,7 +1832,143 @@ namespace PUC.MVVM.Services
 
         #endregion
 
-        #region Ente Methods
+        #region Ente 
+
+        public async Task<Risposta> CercaEnte(string codiceFiscale)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                string url = $"{Constants.BaseUrl}/";
+
+                using (HttpClient client = new HttpClient())
+                {
+                    HttpResponseMessage response = await client.GetAsync(url);
+                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                    return objRisposta;
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("CercaEsercente by P.IVA", "1.2", ex.Message);
+            }
+
+            return objRisposta;
+        }
+
+        public async Task<Risposta> InviaCandidatura()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                var requestBody = new
+                {
+                    informativaPrivacy = "true",
+                    nome = Ente.Nome,
+                    descrizione = Ente.Descrizione
+                };
+
+                // URL dell'endpoint
+                string url = $"{Constants.BaseUrl}/api/enti/invia-candidatura/{Ente.CodiceFiscale}";
+
+                using (HttpClient client = new HttpClient())
+                {
+                    // Serializzazione del body della richiesta in formato JSON
+                    string jsonBody = JsonConvert.SerializeObject(requestBody);
+                    HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+                    // Invio della richiesta POST
+                    HttpResponseMessage response = await client.PostAsync(url, content);
+
+                    objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("InviaCandidatura", "", ex.Message);
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> LoadEnte()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("LoadEnte", "", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/ente/info-ente";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            var tempEnte = JsonConvert.DeserializeObject<EnteM>(objRisposta.Text);
+
+                            if (tempEnte != null)
+                            {
+                               
+
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("LoadEnte", "", ex.Message);
+                }
+
+                return objRisposta;
+            }
+
+        }
 
         #endregion
 

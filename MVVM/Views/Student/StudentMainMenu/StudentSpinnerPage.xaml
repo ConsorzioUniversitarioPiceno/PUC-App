@@ -6,6 +6,6 @@
              BackgroundColor="#F9F9F9">
 
     <ActivityIndicator IsRunning="true" Color="#E65C00"
-                       MaximumWidthRequest="200" MaximumHeightRequest="200"
+                       Scale="2"
                        HorizontalOptions="Center" VerticalOptions="Center"/>
 </ContentPage>

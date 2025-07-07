@@ -1,6 +1,6 @@
 namespace PUC.MVVM.Views.Ente.EnteMainMenu;
 
-public partial class EnteNotifichePage : ContentPage
+public partial class EnteNotifichePage : ContentView
 {
 	public EnteNotifichePage()
 	{

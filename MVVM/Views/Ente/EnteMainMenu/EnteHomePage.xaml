@@ -1,41 +1,37 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:icons="clr-namespace:PUC.CustomResult" 
+             xmlns:icons="clr-namespace:PUC.CustomResult"  
+             xmlns:page="clr-namespace:PUC.MVVM.Views.Ente.EnteMainMenu"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.EnteViewModels"
+             x:DataType="viewmodels:EnteMainMenuVM"
              x:Class="PUC.MVVM.Views.Ente.EnteMainMenu.EnteHomePage"
-             Title="EnteHomePage"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto, auto, 80*, 20*"
-          RowSpacing="20">
+    <Grid RowDefinitions="auto, auto, 80*, 20*" RowSpacing="10">
 
-        <Border BackgroundColor="#BBAA80" 
-             VerticalOptions="Start"
-             Grid.Row="0">
+        <Border  BackgroundColor="#BBAA80" Stroke="#BBAA80"
+                 Margin="-2"
+                 Grid.Row="0">
 
-            <Grid ColumnDefinitions=" auto, *, auto"
-               ColumnSpacing="10"
-               Margin="20,10,20,10">
+            <Grid  ColumnDefinitions=" auto, *, auto, auto" ColumnSpacing="10"
+                   RowDefinitions="auto,auto"
+                   Margin="10,15,10,15">
 
-                <Label Text="{ x:Static icons:IconFontSolid.CircleUser }"
-                    FontFamily="FontAwesomeSolid"
-                    TextColor="White"
-                    FontSize="30"
-                    VerticalOptions="Center" 
-                    Grid.Column="0">
+                <Image Source="user_icon.png"
+                       WidthRequest="60" Aspect="AspectFit"
+                       VerticalOptions="Center"
+                       Grid.Row="0" Grid.RowSpan="2" Grid.Column="0">
 
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToProfileCommand}"/>
-                    </Label.GestureRecognizers>
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToProfile_Command}"/>
+                    </Image.GestureRecognizers>
+                </Image>
 
-                </Label>
-
-                <Label   FontSize ="Title"
-                         HorizontalOptions="Start"
-                         VerticalOptions="Center"
-                         Margin="10" 
-                         Grid.Column="1">
+                <Label  FontSize ="Medium"
+                        HorizontalOptions="Start" VerticalOptions="Center"
+                        Grid.Row="0" Grid.Column="1">
 
                     <Label.FormattedText>
                         <FormattedString>
@@ -46,15 +42,31 @@
 
                 </Label>
 
+                <Label  FontSize ="Small"
+                        HorizontalOptions="Start" VerticalOptions="Start"
+                        Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Margin="0,-5,0,0">
+
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="White" FontFamily="FontAwesomeSolid"/>
+                            <Span Text="{Binding Ente.Città, StringFormat= ' {0}'}" TextColor="#E65C00" FontAttributes="Bold" />
+                            <Span Text=" &#10;   " TextColor="White" />
+                            <Span Text="{Binding Ente.Nome}" TextColor="White" />
+                        </FormattedString>
+                    </Label.FormattedText>
+
+                </Label>
+
                 <Label Text="{ x:Static icons:IconFontRegular.Bell }"
-                    FontFamily="FontAwesomeRegular"
-                    TextColor="White"
-                    FontSize="25"
-                    VerticalOptions="Center" 
-                    Grid.Column="2">
+                        FontFamily="FontAwesomeRegular"
+                        TextColor="White"
+                        FontSize="25"
+                        VerticalOptions="Center" 
+                        Margin="10"
+                        Grid.Row="0" Grid.Column="3">
 
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToNotificheCommand}"/>
+                        <TapGestureRecognizer Command="{Binding GoTo_Notifiche_Command}"/>
                     </Label.GestureRecognizers>
 
                 </Label>
@@ -63,7 +75,7 @@
 
         </Border>
 
-        <Grid   RowDefinitions="auto, auto, auto" RowSpacing="15"
+        <Grid   RowDefinitions="auto, auto, auto" RowSpacing="20"
                 Margin="30,0,30,0"
                 Grid.Row="1">
 
@@ -71,47 +83,56 @@
                    WidthRequest="100" Aspect="AspectFit"
                    Grid.Row="0"/>
 
-            <Label Text="Lorem Ipsum dolor sit" TextColor="Black"
+            <Label Text="I tuoi strumenti" TextColor="#BBAA80"
                    FontSize="Large" FontAttributes="Bold"
                    HorizontalOptions="Center" VerticalOptions="Center"
                    Grid.Row="1"/>
-
-            <Label Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." TextColor="Black"
-                   FontSize="Small"
-                   HorizontalOptions="Center" VerticalOptions="Center"
-                   HorizontalTextAlignment="Center"
-                   Grid.Row="2"/>
-
         </Grid>
 
         <Grid RowDefinitions="*,*" RowSpacing="20"
               ColumnDefinitions="*,*" ColumnSpacing="20"
-              Margin="30,0,30,20"
+              Margin="20,0,20,0"
               Grid.Row="2">
 
-            <ImageButton Source="gestione_eventi_ente.png"
-                         WidthRequest="150" Aspect="AspectFit"
-                         Command="{Binding GoToGestioneOfferteCommand}"
-                         Grid.Row="0" Grid.Column="0"/>
+            <Image Source="gestione_eventi_ente.png"
+                   Grid.Row="0" Grid.Column="0">
 
-            <ImageButton Source="invia_notifica_ente.png"
-                         WidthRequest="150" Aspect="AspectFit"
-                         Command="{Binding GoToInviaNotificheCommand}"
-                         Grid.Row="0" Grid.Column="1"/>
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:EnteMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="EnteEventi" />
+                </Image.GestureRecognizers>
 
-            <ImageButton Source="gestione_profilo_ente.png"
-                         WidthRequest="150" Aspect="AspectFit"
-                         Command="{Binding GoToGestioneProfioCommand}"
-                         Grid.Row="1" Grid.Column="0"/>
+            </Image>
 
-            <ImageButton Source="visualizza_statistiche_ente.png"
-                         WidthRequest="150" Aspect="AspectFit"
-                         Command="{Binding GoToVisualizzaStatistiche}"
-                         Grid.Row="1" Grid.Column="1"/>
+            <Image Source="invia_notifica_ente.png"
+                   Grid.Row="1" Grid.Column="0">
 
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:EnteMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="EnteNotifiche" />
+                </Image.GestureRecognizers>
+
+            </Image>
+
+            <Image Source="gestione_profilo_ente.png"
+                   Grid.Row="0" Grid.Column="1">
+
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GoToProfile_Command}" />
+                </Image.GestureRecognizers>
+
+            </Image>
+
+            <Image Source="visualizza_statistiche_ente.png"
+                   IsVisible="False"
+                   Grid.Row="1" Grid.Column="1">
+
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:EnteMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="EnteStatistiche" />
+                </Image.GestureRecognizers>
+
+            </Image>
 
         </Grid>
 
     </Grid>
 
-</ContentPage>
+</ContentView>

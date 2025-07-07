@@ -25,7 +25,7 @@
                        Grid.Row="0" Grid.RowSpan="2" Grid.Column="0">
                     
                     <Image.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoTo_Profile_Command}"/>
+                        <TapGestureRecognizer Command="{Binding GoToProfile_Command}"/>
                     </Image.GestureRecognizers>
                 </Image>
 

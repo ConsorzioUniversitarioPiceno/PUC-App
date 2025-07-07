@@ -6,15 +6,17 @@ namespace PUC.MVVM.Models
 {
     public partial class EnteM : ObservableObject
     {
+        [ObservableProperty]
+        private string _mainMenuPage;
 
         [ObservableProperty]
-        private Guid _idEnte;
+        private string _idEnte;
 
         [ObservableProperty]
         private string? _codiceFiscale;
 
         [ObservableProperty]
-        private string? _nomeEnte;
+        private string? _nome;
 
         [ObservableProperty]
         private string? _telefono;
@@ -59,6 +61,12 @@ namespace PUC.MVVM.Models
         private int? _rating;
 
         [ObservableProperty]
+        private RegolamentoM _regolamento;
+
+        [ObservableProperty]
+        private InformativaM _informativa;
+
+        [ObservableProperty]
         private ObservableCollection<string>? _pathFoto;
 
         [ObservableProperty]
@@ -71,12 +79,4 @@ namespace PUC.MVVM.Models
         private ObservableCollection<StatisticaM>? _statisticheList;
 
     }
-
-    public class AddettoApiResult
-    {
-        public bool Esito { get; set; }
-        public EnteM RisultatoEnte { get; set; }
-        public Errore Errore { get; set; }
-    }
-
 }

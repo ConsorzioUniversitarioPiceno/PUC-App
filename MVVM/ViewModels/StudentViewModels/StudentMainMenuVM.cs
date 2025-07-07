@@ -834,7 +834,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
         }
 
-
         [RelayCommand]
         public void ChangeConsentStatus_()
         {

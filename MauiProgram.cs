@@ -146,6 +146,7 @@ namespace PUC
 
             //Ente
             builder.Services.AddTransient<EnteSignUpVM>();
+            builder.Services.AddTransient<EnteMainMenuVM>();
 
             //Studente
             builder.Services.AddTransient<StudentSignUpVM>();

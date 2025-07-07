@@ -66,7 +66,7 @@
         </Grid>
 
         <Button Text="Continua"
-                Command="{Binding GoTo_Informativa_Command}"
+                Command="{Binding GoToInformativa_Command}"
                 IsEnabled="{Binding IsTermsAccepted}"
                 Opacity="{Binding TermsBtnOpacity}"
                 FontSize="Small"
