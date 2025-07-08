@@ -94,6 +94,12 @@ namespace PUC.MVVM.Models
         private ObservableCollection<MediaM>? _fotoList;
 
         [ObservableProperty]
+        private NotificaM? _selectedNotifica;
+
+        [ObservableProperty]
+        private NotificaM? _newNotifica;
+
+        [ObservableProperty]
         private ObservableCollection<NotificaM>? _notificheList;
 
         [ObservableProperty]

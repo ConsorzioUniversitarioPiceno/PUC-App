@@ -42,11 +42,11 @@ namespace PUC.MVVM.Models
         private bool _isPercentage;
 
         [ObservableProperty]
-        [JsonProperty("scontoX100")]
-        private string? _scontoPercentuale;
+        private bool _isEuro;
 
         [ObservableProperty]
-        private bool _isEuro;
+        [JsonProperty("scontoX100")]
+        private string? _scontoPercentuale;
 
         [ObservableProperty]
         [JsonProperty("scontoValore")]

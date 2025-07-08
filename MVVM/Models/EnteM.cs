@@ -70,7 +70,19 @@ namespace PUC.MVVM.Models
         private ObservableCollection<string>? _pathFoto;
 
         [ObservableProperty]
+        private EventoM? _selectedEvento;
+
+        [ObservableProperty]
+        private EventoM? _newEvento;
+
+        [ObservableProperty]
         private ObservableCollection<EventoM>? _eventiList;
+
+        [ObservableProperty]
+        private NotificaM? _selectedNotifica;
+
+        [ObservableProperty]
+        private NotificaM? _newNotifica;
 
         [ObservableProperty]
         private ObservableCollection<NotificaM>? _notificheList;

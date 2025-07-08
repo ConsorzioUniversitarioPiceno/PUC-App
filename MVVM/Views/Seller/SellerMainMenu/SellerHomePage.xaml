@@ -114,7 +114,6 @@
             </Image>
 
             <Image Source="invia_notifica_esercente.png"
-                   IsVisible="False"
                    Grid.Row="1" Grid.Column="0">
 
                 <Image.GestureRecognizers>

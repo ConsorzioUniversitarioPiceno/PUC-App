@@ -352,11 +352,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             {
                 IsLoading = true;
 
-                //if (categoria != null)
-                //{
-                //    foreach (var categ in Studente.CategorieList) categ.IsVisible = false;
-                //    categoria.IsVisible = true;
-                //}
 
                 if (Studente.ChiaveAttivitàOld == null || ChiaveAttività.Trim() != Studente.ChiaveAttivitàOld.Trim() || (categoria != null && categoria.IdCategoria != dataPool.Studente.SelectedCategoria.IdCategoria))
                 {
@@ -364,7 +359,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     HasMoreItems = true;
                     Studente.ChiaveAttivitàOld = ChiaveAttività;
                     Studente.AttivitàList = new ObservableCollection<AttivitàM>();
-                    //if(Studente.AttivitàList != null && Studente.AttivitàList.Any()) Studente.AttivitàList.Clear();
                 }
 
                 if (IsAttivitàLoading || !HasMoreItems) return new Risposta();

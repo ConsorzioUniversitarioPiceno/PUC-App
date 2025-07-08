@@ -416,7 +416,7 @@
                 </Grid>
 
                 <Button Grid.Row="16"
-                        Command="{Binding Add_Offerta_Command}"
+                        Command="{Binding AddOfferta_Command}"
                         Text="Aggiungi Offerta" TextColor="White"
                         FontAttributes="Bold"
                         FontSize="Small"

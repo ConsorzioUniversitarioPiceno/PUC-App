@@ -83,6 +83,12 @@
 
                 </Label>
 
+                <Label Text="min 4 char" TextColor="Black"
+                       FontSize="Micro"
+                       HorizontalOptions="End" VerticalOptions="End"
+                       Grid.Column="0" Grid.ColumnSpan="3"
+                       Margin="3"/>
+
             </Grid>
 
             <Border.StrokeShape>

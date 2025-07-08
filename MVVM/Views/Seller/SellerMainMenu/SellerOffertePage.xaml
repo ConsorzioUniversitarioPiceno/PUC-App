@@ -3,9 +3,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult" 
              xmlns:page="clr-namespace:PUC.MVVM.Views.Seller.SellerMainMenu"
-             x:DataType="viewmodels:SellerMainMenuVM"
              xmlns:models="clr-namespace:PUC.MVVM.Models"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
+             x:DataType="viewmodels:SellerMainMenuVM"
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerOffertePage"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
@@ -82,6 +82,12 @@
                     </Label.GestureRecognizers>
                     
                 </Label>
+
+                <Label Text="min 4 char" TextColor="Black"
+                       FontSize="Micro"
+                       HorizontalOptions="End" VerticalOptions="End"
+                       Grid.Column="0" Grid.ColumnSpan="3"
+                       Margin="3"/>
 
             </Grid>
 
@@ -185,7 +191,7 @@
                                            Grid.Column="2">
 
                                         <Label.GestureRecognizers>
-                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SellerMainMenuVM}}, Path=Delete_Offerta_Command}" CommandParameter="{Binding .}"/>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SellerMainMenuVM}}, Path=DeleteOfferta_Command}" CommandParameter="{Binding .}"/>
                                         </Label.GestureRecognizers>
                                     </Label>
 

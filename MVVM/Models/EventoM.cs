@@ -1,15 +1,21 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Newtonsoft.Json;
 using System.Collections.ObjectModel;
 
 namespace PUC.MVVM.Models
 {
     public partial class EventoM : ObservableObject
     {
+        [ObservableProperty]
+        [JsonProperty("id")]
+        private string? _idEvento;
 
         [ObservableProperty]
+        [JsonProperty("titolo")]
         private string? _titolo;
 
         [ObservableProperty]
+        [JsonProperty("descrizione")]
         private string? _descrizione;
 
         [ObservableProperty]
@@ -22,7 +28,7 @@ namespace PUC.MVVM.Models
         private string? _location;
 
         [ObservableProperty]
-        private ObservableCollection<string>? _pathFoto;
+        private ObservableCollection<MediaM>? _fotoList;
 
         [ObservableProperty]
         private bool? _hasLimitedSeats;
@@ -37,39 +43,49 @@ namespace PUC.MVVM.Models
         private int _availableSeats;
 
         [ObservableProperty]
-        private TipoEvento _tipo;
+        [JsonProperty("omaggio")]
+        private bool _isOmaggio;
 
         [ObservableProperty]
-        private bool? _isFree;
+        [JsonProperty("paid")]
+        private bool _isPaid;
 
         [ObservableProperty]
-        private decimal? _prezzo;
+        [JsonProperty("prezzo")]
+        private string? _prezzoEvento;
 
         [ObservableProperty]
-        private TipoScontoEvento _tipoSconto;
+        private bool _isPercentage;
 
         [ObservableProperty]
-        private decimal? _percentualeSconto;
+        private bool _isEuro;
 
         [ObservableProperty]
-        private decimal? _scontoEuro;
+        [JsonProperty("scontoX100")]
+        private string? _scontoPercentuale;
 
-        //public bool InviaNotifica { get; set; }
+        [ObservableProperty]
+        [JsonProperty("scontoValore")]
+        private string? _scontoEuro;
 
-    }
+        [ObservableProperty]
+        [JsonProperty("notifica")]
+        private bool _sendNotifica;
+        public string? DescrizioneSintetica
+        {
+            get
+            {
+                if (IsOmaggio)
+                    return "Omaggio";
+                else if (!string.IsNullOrEmpty(ScontoEuro))
+                    return $"Sconto di €{ScontoEuro}";
+                else if (!string.IsNullOrEmpty(ScontoPercentuale))
+                    return $"Sconto del {ScontoPercentuale}%";
+                else
+                    return string.Empty;
+            }
+        }
 
-    public enum TipoEvento
-    {
-        Nessuno,
-        Gratuito,
-        APagamento
-    }
-
-    public enum TipoScontoEvento
-    {
-        Nessuno,
-        ScontoPercentuale,
-        ScontoEuro
     }
 
 }

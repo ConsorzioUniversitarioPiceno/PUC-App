@@ -69,6 +69,8 @@ namespace PUC.MVVM.Services
                     },
                     SelectedOfferta = new OffertaM(),
                     OfferteList = new ObservableCollection<OffertaM>(),
+                    NewNotifica = new NotificaM(),
+                    NotificheList = new ObservableCollection<NotificaM>(),
 
                 },
                 NewAttività = new AttivitàM
@@ -80,6 +82,8 @@ namespace PUC.MVVM.Services
                     },
                     FotoList = new ObservableCollection<MediaM>(),
                     OfferteList = new ObservableCollection<OffertaM>(),
+                    NewNotifica = new NotificaM(),
+                    NotificheList = new ObservableCollection<NotificaM>(),
                 },
                 Regolamento = new RegolamentoM(),
                 Informativa = new InformativaM(),
@@ -117,6 +121,8 @@ namespace PUC.MVVM.Services
                     },
                     SelectedOfferta = new OffertaM(),
                     OfferteList = new ObservableCollection<OffertaM>(),
+                    NewNotifica = new NotificaM(),
+                    NotificheList = new ObservableCollection<NotificaM>(),
 
                 },
                 NewAttività = new AttivitàM
@@ -128,6 +134,8 @@ namespace PUC.MVVM.Services
                     },
                     FotoList = new ObservableCollection<MediaM>(),
                     OfferteList = new ObservableCollection<OffertaM>(),
+                    NewNotifica = new NotificaM(),
+                    NotificheList = new ObservableCollection<NotificaM>(),
                 },
                 Regolamento = new RegolamentoM(),
                 Informativa = new InformativaM(),
@@ -1436,7 +1444,7 @@ namespace PUC.MVVM.Services
 
         #region SellerQrCode
 
-        public async Task<Risposta> VerifyQrCode(string scannedQrCode)
+        public async Task<Risposta> VerifyQrCodeSeller(string scannedQrCode)
         {
             Risposta objRisposta = new Risposta();
 
@@ -1465,7 +1473,7 @@ namespace PUC.MVVM.Services
             {
                 // Gestione delle eccezioni
                 objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("VerifyQrCode", "", ex.Message);
+                objRisposta.Errore = new Errore("VerifyQrCodeSeller", "", ex.Message);
                 return objRisposta;
             }
 
@@ -1490,7 +1498,7 @@ namespace PUC.MVVM.Services
                 {
                     // Gestione delle eccezioni
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("VerifyQrCode", "", ex.Message);
+                    objRisposta.Errore = new Errore("VerifyQrCodeSeller", "", ex.Message);
                 }
 
                 return objRisposta;
@@ -1501,7 +1509,7 @@ namespace PUC.MVVM.Services
 
         #region SellerOfferte
 
-        public async Task<Risposta> LoadOfferte(int page = 0, int size = 20, bool scadute = false, string chiave = "", string sort = "")
+        public async Task<Risposta> LoadOfferte(int page = 0, int size = 10, bool scadute = false, string chiave = "", string sort = "")
         {
             Risposta objRisposta = new Risposta();
 
@@ -1827,6 +1835,308 @@ namespace PUC.MVVM.Services
 
         #region SellerNotifiche
 
+        public async Task<Risposta> LoadNotifiche(int page = 0, int size = 10, bool scadute = false, string chiave = "", string sort = "")
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("LoadNotifiche", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/insegne/lista_notifiche?page={page}&size={size}&idInsegna={Seller.SelectedAttività.IdInsegna}&scadute={scadute}&ricerca={chiave}&sort={sort}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            var jsonResponse = JObject.Parse(objRisposta.Text);
+                            var contentArray = jsonResponse["content"]?.ToString();
+
+                            // Deserializza i nuovi elementi
+                            var nuoveNotifiche = JsonConvert.DeserializeObject<ObservableCollection<NotificaM>>(contentArray);
+                            objRisposta.Risultato = nuoveNotifiche;
+
+                            // Se prima pagina, inizializza la lista (se necessario)
+                            if (page == 0)
+                            {
+                                Seller.SelectedAttività.NotificheList = nuoveNotifiche ?? new ObservableCollection<NotificaM>();
+                            }
+                            // Se pagina successiva, aggiungi i nuovi elementi alla lista esistente
+                            else if (nuoveNotifiche != null && nuoveNotifiche.Count > 0)
+                            {
+                                if (Seller.SelectedAttività.NotificheList == null)
+                                    Seller.SelectedAttività.NotificheList = new ObservableCollection<NotificaM>();
+
+                                foreach (var notifica in nuoveNotifiche)
+                                {
+                                    Seller.SelectedAttività.NotificheList.Add(notifica);
+                                }
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("LoadNotifiche", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> AddNotifica()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("AddNotifica", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    var requestBody = new
+                    {
+                        idInsegna = Seller.SelectedAttività.IdInsegna,
+                        titolo = Seller.SelectedAttività.NewNotifica.Titolo,
+                        descrizione = Seller.SelectedAttività.NewNotifica.Descrizione,
+                        dataInvio = Seller.SelectedAttività.NewNotifica.DataInvio,
+                        oraInvio = Seller.SelectedAttività.NewNotifica.OraInvio,
+                    };
+
+                    string url = $"{Constants.BaseUrl}/api/insegne/aggiungi_notifica";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        // Serializzazione del body della richiesta in formato JSON
+                        string jsonBody = JsonConvert.SerializeObject(requestBody);
+                        HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+                        // Invio della richiesta POST
+                        HttpResponseMessage response = await client.PostAsync(url, content);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("AddNotifica", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> ModifyNotifica()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("AddNotifica", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    var requestBody = new
+                    {
+                        titolo = Seller.SelectedAttività.NewNotifica.Titolo,
+                        descrizione = Seller.SelectedAttività.NewNotifica.Descrizione,
+                        dataInvio = Seller.SelectedAttività.NewNotifica.DataInvio,
+                        oraInvio = Seller.SelectedAttività.NewNotifica.OraInvio,
+                    };
+
+                    string url = $"{Constants.BaseUrl}/api/insegne/modifica_offerta/{Seller.SelectedAttività.SelectedNotifica.IdNotifica}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        // Serializzazione del body della richiesta in formato JSON
+                        string jsonBody = JsonConvert.SerializeObject(requestBody);
+                        HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+                        // Invio della richiesta POST
+                        HttpResponseMessage response = await client.PostAsync(url, content);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("AddOfferta", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> DeleteNotifica(NotificaM deletableNotifica)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+
+                    }
+                }
+
+                return objRisposta;
+
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("DeleteNotifica", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/insegne/elimina_offerta/{deletableNotifica.IdNotifica}/{Seller.SelectedAttività.IdInsegna}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.DeleteAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            Seller.SelectedAttività.NotificheList.Remove(deletableNotifica);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("DeleteNotifica", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
         #endregion
 
 
@@ -1873,7 +2183,7 @@ namespace PUC.MVVM.Services
                 };
 
                 // URL dell'endpoint
-                string url = $"{Constants.BaseUrl}/api/enti/invia-candidatura/{Ente.CodiceFiscale}";
+                string url = $"{Constants.BaseUrl}/api/enti/stato-candidatura/{Ente.CodiceFiscale}";
 
                 using (HttpClient client = new HttpClient())
                 {
@@ -1968,6 +2278,398 @@ namespace PUC.MVVM.Services
                 return objRisposta;
             }
 
+        }
+
+        #region EnteEventi
+
+        public async Task<Risposta> LoadEventi(int page = 0, int size = 10, string chiave = "", string sort = "")
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("LoadEventi", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/insegne/lista_enti?page={page}&size={size}&idInsegna={Ente.IdEnte}&ricerca={chiave}&sort={sort}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            var jsonResponse = JObject.Parse(objRisposta.Text);
+                            var contentArray = jsonResponse["content"]?.ToString();
+
+                            // Deserializza i nuovi elementi
+                            var nuoviEventi = JsonConvert.DeserializeObject<ObservableCollection<EventoM>>(contentArray);
+                            objRisposta.Risultato = nuoviEventi;
+
+                            // Se prima pagina, inizializza la lista (se necessario)
+                            if (page == 0)
+                            {
+                                Ente.EventiList = nuoviEventi ?? new ObservableCollection<EventoM>();
+                            }
+                            // Se pagina successiva, aggiungi i nuovi elementi alla lista esistente
+                            else if (nuoviEventi != null && nuoviEventi.Count > 0)
+                            {
+                                if (Ente.EventiList == null)
+                                    Ente.EventiList = new ObservableCollection<EventoM>();
+
+                                foreach (var offerta in nuoviEventi)
+                                {
+                                    Ente.EventiList.Add(offerta);
+                                }
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("LoadEventi", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> AddEvento()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("AddEvento", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    var requestBody = new
+                    {
+                        idEnte = Ente.IdEnte,
+                        titolo = Ente.NewEvento.Titolo,
+                        descrizione = Ente.NewEvento.Descrizione,
+                        dataInizio = Ente.NewEvento.Data.ToString("yyyy-MM-dd"),
+                        orarioInizio = Ente.NewEvento.Orario.ToString(),
+                        location = Ente.NewEvento.Location,
+                        foto = Ente.NewEvento.FotoList != null && Ente.NewEvento.FotoList.Any() ? Ente.NewEvento.FotoList.Select(foto => new
+                        {
+                            immagine = foto.Base64String,
+                        }).ToList() : null,
+                        omaggio = Ente.NewEvento.IsOmaggio,
+                        prezzo = string.IsNullOrEmpty(Ente.NewEvento.PrezzoEvento) ? null : Ente.NewEvento.PrezzoEvento,
+                        scontoValore = string.IsNullOrEmpty(Ente.NewEvento.ScontoEuro) ? null : Ente.NewEvento.ScontoEuro,
+                        scontoX100 = string.IsNullOrEmpty(Ente.NewEvento.ScontoPercentuale) ? null : Ente.NewEvento.ScontoPercentuale,
+                        hasLimitedSeats = Ente.NewEvento.HasLimitedSeats,
+                        nLimitedSeats = Ente.NewEvento.TotalSeats,
+                        notifica = Ente.NewEvento.SendNotifica,
+                    };
+
+                    string url = $"{Constants.BaseUrl}/api/enti/aggiungi_evento";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        // Serializzazione del body della richiesta in formato JSON
+                        string jsonBody = JsonConvert.SerializeObject(requestBody);
+                        HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+                        // Invio della richiesta POST
+                        HttpResponseMessage response = await client.PostAsync(url, content);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("AddEvento", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> ModifyEvento()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("ModifyEvento", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    var requestBody = new
+                    {
+                        idEnte = Ente.IdEnte,
+                        titolo = Ente.SelectedEvento.Titolo,
+                        descrizione = Ente.SelectedEvento.Descrizione,
+                        dataInizio = Ente.SelectedEvento.Data.ToString("yyyy-MM-dd"),
+                        orarioInizio = Ente.SelectedEvento.Orario.ToString(),
+                        location = Ente.SelectedEvento.Location,
+                        foto = Ente.SelectedEvento.FotoList != null && Ente.SelectedEvento.FotoList.Any() ? Ente.SelectedEvento.FotoList.Select(foto => new
+                        {
+                            immagine = foto.Base64String,
+                        }).ToList() : null,
+                        omaggio = Ente.SelectedEvento.IsOmaggio,
+                        prezzo = string.IsNullOrEmpty(Ente.SelectedEvento.PrezzoEvento) ? null : Ente.SelectedEvento.PrezzoEvento,
+                        scontoValore = string.IsNullOrEmpty(Ente.SelectedEvento.ScontoEuro) ? null : Ente.SelectedEvento.ScontoEuro,
+                        scontoX100 = string.IsNullOrEmpty(Ente.SelectedEvento.ScontoPercentuale) ? null : Ente.SelectedEvento.ScontoPercentuale,
+                        hasLimitedSeats = Ente.SelectedEvento.HasLimitedSeats,
+                        nLimitedSeats = Ente.SelectedEvento.TotalSeats,
+                        notifica = Ente.SelectedEvento.SendNotifica,
+                    };
+
+                    string url = $"{Constants.BaseUrl}/api/enti/modifica_evento/{Ente.SelectedEvento.IdEvento}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        // Serializzazione del body della richiesta in formato JSON
+                        string jsonBody = JsonConvert.SerializeObject(requestBody);
+                        HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+                        // Invio della richiesta POST
+                        HttpResponseMessage response = await client.PostAsync(url, content);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("ModifyEvento", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> DeleteEvento(EventoM deletableEvento)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+
+                    }
+                }
+
+                return objRisposta;
+
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("DeleteEvento", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/enti/elimina_evento/{deletableEvento.IdEvento}/{Ente.IdEnte}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.DeleteAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            Ente.EventiList.Remove(deletableEvento);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("DeleteEvento", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        #endregion
+
+        public async Task<Risposta> VerifyQrCodeEnte(string scannedQrCode)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("VerifyQrCodeEnte", "", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/enti/check-qr?qr={scannedQrCode}&idI={Ente.IdEnte}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("VerifyQrCodeEnte", "", ex.Message);
+                }
+
+                return objRisposta;
+            }
         }
 
         #endregion

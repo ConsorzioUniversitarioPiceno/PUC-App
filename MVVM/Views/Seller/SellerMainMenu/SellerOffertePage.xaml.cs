@@ -7,7 +7,6 @@ public partial class SellerOffertePage : ContentView
     public SellerOffertePage()
     {
         InitializeComponent();
-
     }
 
     private async void OnRemainingItemsThresholdReached(object sender, EventArgs e)

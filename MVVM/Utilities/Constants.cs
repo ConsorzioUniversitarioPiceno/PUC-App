@@ -11,8 +11,6 @@ namespace PUC.MVVM.Utilities
     {
         public static readonly string AppVersion = "1.2";
         public static readonly string KeyApiPlace = "AIzaSyCrULENBekp9r3DEjF1Os3KCF-4gYcpCoY";
-        public static readonly string CupContatti = "https://www.cup.ap.it/contatti/";
-
 
 #if DEBUG
 

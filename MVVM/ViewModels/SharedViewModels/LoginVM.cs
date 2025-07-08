@@ -2,7 +2,6 @@
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Maui.Storage;
 using PUC.CustomResult;
-using PUC.MVVM.AppShells;
 using PUC.MVVM.Models;
 using PUC.MVVM.Services;
 using PUC.MVVM.Utilities;

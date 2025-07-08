@@ -132,28 +132,28 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                 {
                     switch (objRisposta.Text)
                     {
-                        case "NONTROVATA":
+                        case "1":
 
                             await navigation.GoBackFromModal();
                             NoApplicationFound = true;
 
                             break;
 
-                        case "INCORSO":
+                        case "2":
 
                             await navigation.GoBackFromModal();
                             await navigation.ShowPopupAsync<CandidaturaInCorsoPage>();
 
                             break;
 
-                        case "APPROVATA":
+                        case "3":
 
                             await navigation.GoBackFromModal();
                             await navigation.ShowPopupAsync<CandidaturaApprovata>();
 
                             break;
 
-                        case "RIFIUTATA":
+                        case "4":
 
                             await navigation.GoBackFromModal();
                             await navigation.ShowPopupAsync<CandidaturaRifiutata>();
@@ -178,7 +178,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
             }
         }
 
-        [RelayCommand] public async static Task ContattaCUP() { await Launcher.Default.OpenAsync(new Uri(Constants.CupContatti)); }
+        [RelayCommand] public async static Task ContattaCUP() { await Launcher.Default.OpenAsync(new Uri(SettingsM.CupContatti)); }
 
         [RelayCommand]
         public async Task GoToRegolamento_()

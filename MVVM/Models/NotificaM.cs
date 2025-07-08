@@ -4,6 +4,8 @@ namespace PUC.MVVM.Models
 {
     public partial class NotificaM : ObservableObject
     {
+        [ObservableProperty]
+        private int _idNotifica;
 
         [ObservableProperty]
         private string? _titolo;

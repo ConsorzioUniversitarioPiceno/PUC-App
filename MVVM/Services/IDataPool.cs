@@ -60,11 +60,17 @@ namespace PUC.MVVM.Services
         #endregion
 
         #region SellerNotifiche
+
+        Task<Risposta> LoadNotifiche(int page, int size, bool scadute, string chiave, string sort);
+        Task<Risposta> AddNotifica();
+        Task<Risposta> ModifyNotifica();
+        Task<Risposta> DeleteNotifica(NotificaM deletableNotifica);
+
         #endregion
 
         #region SellerQrCode
 
-        Task<Risposta> VerifyQrCode(string scannedQrCode);
+        Task<Risposta> VerifyQrCodeSeller(string scannedQrCode);
 
         #endregion
 
@@ -75,6 +81,17 @@ namespace PUC.MVVM.Services
         Task<Risposta> CercaEnte(string codiceFiscale);
         Task<Risposta> InviaCandidatura();
         Task<Risposta> LoadEnte();
+
+        #region EnteEventi
+
+        Task<Risposta> LoadEventi(int page, int size, string chiave, string sort);
+        Task<Risposta> AddEvento();
+        Task<Risposta> ModifyEvento();
+        Task<Risposta> DeleteEvento(EventoM deletableEvento);
+
+        #endregion
+
+        Task<Risposta> VerifyQrCodeEnte(string scannedQrCode);
 
         #endregion
 
