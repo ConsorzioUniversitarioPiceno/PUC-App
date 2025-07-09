@@ -87,7 +87,7 @@
                        FontSize="Micro"
                        HorizontalOptions="End" VerticalOptions="End"
                        Grid.Column="0" Grid.ColumnSpan="3"
-                       Margin="3"/>
+                       Margin="4"/>
 
             </Grid>
 

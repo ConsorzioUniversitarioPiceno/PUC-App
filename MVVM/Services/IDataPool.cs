@@ -61,7 +61,7 @@ namespace PUC.MVVM.Services
 
         #region SellerNotifiche
 
-        Task<Risposta> LoadNotifiche(int page, int size, bool scadute, string chiave, string sort);
+        Task<Risposta> LoadNotifiche(int page, int size, string chiave);
         Task<Risposta> AddNotifica();
         Task<Risposta> ModifyNotifica();
         Task<Risposta> DeleteNotifica(NotificaM deletableNotifica);

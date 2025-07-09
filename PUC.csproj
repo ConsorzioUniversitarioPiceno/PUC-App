@@ -240,6 +240,9 @@
 	  <MauiXaml Update="MVVM\Views\Ente\EnteMainMenu\EnteNotifichePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Ente\EnteMainMenu\EnteProfilePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Ente\EnteMainMenu\EnteQRCodePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

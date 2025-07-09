@@ -130,12 +130,22 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
                 if (objRisposta.Esito)
                 {
+                    NoApplicationFound = false;
+
                     switch (objRisposta.Text)
                     {
-                        case "1":
+                        case "":
 
                             await navigation.GoBackFromModal();
                             NoApplicationFound = true;
+
+                            break;
+
+                        case "1":
+
+                            await navigation.GoBackFromModal();
+                            await navigation.ShowPopupAsync<CandidaturaApprovata>();
+                            await navigation.NavigateToPage<LoginPage>();
 
                             break;
 
@@ -143,20 +153,15 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
                             await navigation.GoBackFromModal();
                             await navigation.ShowPopupAsync<CandidaturaInCorsoPage>();
+                            await navigation.NavigateToPage<LoginPage>();
 
                             break;
 
                         case "3":
 
                             await navigation.GoBackFromModal();
-                            await navigation.ShowPopupAsync<CandidaturaApprovata>();
-
-                            break;
-
-                        case "4":
-
-                            await navigation.GoBackFromModal();
                             await navigation.ShowPopupAsync<CandidaturaRifiutata>();
+                            await navigation.NavigateToPage<LoginPage>();
 
                             break;
 
@@ -173,7 +178,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Errore", $"Errore SellerSignUpVM - CercaInfoEsercente: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Errore", $"SellerSignUpVM - SearchEnte_: {ex.Message}");
                 return objRisposta;
             }
         }
@@ -195,6 +200,12 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                 if (string.IsNullOrWhiteSpace(Ente.Descrizione))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci una descrizione per l'Ente");
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(Ente.CodiceFiscale))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci un Codice Fiscale per l'Ente");
                     return;
                 }
 

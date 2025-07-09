@@ -590,7 +590,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         [RelayCommand]
-        public async Task<Risposta> Add_Attività_()
+        public async Task<Risposta> AddAttività_()
         {
             Risposta objRisposta = new Risposta();
 
@@ -609,12 +609,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
 
                 if (string.IsNullOrWhiteSpace(Seller.NewAttività.Cap))
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci il Cap della città in cui è situata l'Attività");
-                    return objRisposta;
-                }
-
-                if (string.IsNullOrWhiteSpace(Seller.NewAttività.Provincia))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci il Cap della città in cui è situata l'Attività");
                     return objRisposta;
@@ -1053,6 +1047,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.Città))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci la città in cui è situata l'Attività");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.Cap))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci il Cap della città in cui è situata l'Attività");
                     return objRisposta;
                 }
 

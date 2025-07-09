@@ -66,17 +66,13 @@
 
         </Grid>
 
-        <Button Text="Continua"
+        <Button Text="Continua" TextColor="White" BackgroundColor="#BBAA80"
                 Command="{Binding GoToInformativa_Command}"
                 IsEnabled="{Binding IsTermsAccepted}"
                 Opacity="{Binding TermsBtnOpacity}"
-                FontSize="Small"
-                FontAttributes="Bold"
-                BackgroundColor="#BBAA80"
-                TextColor="White"
-                CornerRadius="20"
+                FontSize="Small" FontAttributes="Bold"
+                WidthRequest="150" CornerRadius="20"
                 HorizontalOptions="Center"
-                WidthRequest="150" 
                 Grid.Row="4"/>
 
     </Grid>

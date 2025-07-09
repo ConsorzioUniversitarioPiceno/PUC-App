@@ -51,7 +51,8 @@
         <ScrollView Grid.Row="1">
 
             <Grid RowDefinitions="auto, auto, auto, auto, auto, auto, auto, auto, auto, auto,
-                                  auto, auto, auto, auto, auto, auto, auto" RowSpacing="15" 
+                                  auto, auto, auto, auto, auto, auto, auto" 
+                  RowSpacing="15" 
                   Margin="10,30,10,40">
 
                 <Grid Grid.Row="0"
@@ -93,7 +94,7 @@
                             
                             <Entry Text="{Binding Seller.SelectedAttività.NewOfferta.Titolo, Mode=TwoWay}" TextColor="#1A2A48"
                                    Keyboard="Text"
-                                   Placeholder="Il tuo Titolo" PlaceholderColor="Grey"
+                                   Placeholder="Titolo dell'offerta" PlaceholderColor="Grey"
                                    FontSize="Small" FontAttributes="Bold" MaxLength="50" 
                                    Margin="0,0,0,5"/>
 
@@ -128,7 +129,7 @@
                         <Grid Padding="10,0,10,5">
 
                             <Editor Text="{Binding Seller.SelectedAttività.NewOfferta.Descrizione, Mode=TwoWay}" TextColor="#1A2A48"
-                                    Placeholder="Inserisci la descrizione della tua offerta" PlaceholderColor="Grey"
+                                    Placeholder="Inserisci la descrizione della offerta" PlaceholderColor="Grey"
                                     FontSize="Small" FontAttributes="Bold" MaxLength="2000"
                                     Keyboard="Text"
                                     AutoSize="TextChanges" MinimumHeightRequest="100"

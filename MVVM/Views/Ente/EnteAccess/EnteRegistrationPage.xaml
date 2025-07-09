@@ -15,7 +15,7 @@
               Padding="20">
 
             <Grid Grid.Row="0"
-                  RowDefinitions="auto, auto, auto" RowSpacing="20">
+                  RowDefinitions="auto, auto" RowSpacing="20">
 
                 <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
                         FontFamily="FontAwesomeSolid"
@@ -33,13 +33,13 @@
                 <Image Source="logo_ente.png"  
                        Aspect="AspectFit" WidthRequest="100"
                        HorizontalOptions="Center" VerticalOptions="Center" 
-                       Grid.Row="1"/>
+                       Grid.Row="0"/>
 
 
                 <Label Text="Invia Candidatura" TextColor="Black"
                    FontSize="Title" FontAttributes="Bold"
                    HorizontalOptions="Center" VerticalOptions="Center"
-                   Grid.Row="2"/>
+                   Grid.Row="1"/>
 
             </Grid>
 
@@ -68,8 +68,8 @@
                         FontSize="Medium" FontAttributes="Bold"
                         BackgroundColor="#BBAA80" 
                         HorizontalOptions="Fill" VerticalOptions="Center"
-                         WidthRequest="250" CornerRadius="20"
-                        Margin="30,20,30,0" Padding="15"
+                        WidthRequest="150" CornerRadius="20"
+                        Margin="0,20,0,0" 
                         Grid.Row="2"/>
 
             </Grid>
@@ -84,23 +84,23 @@
                        Grid.Row="0"/>
 
                 <Label  Text="Procedi alla Candidatura" TextColor="Black"
-                        FontSize="Large" FontAttributes="Bold"
+                        FontSize="Medium" FontAttributes="Bold"
                         HorizontalOptions="Center" VerticalOptions="Center"
                         Margin="0,0,0,10" Grid.Row="1"/>
 
-                <Grid RowDefinitions="auto, *" RowSpacing="10"
+                <Grid RowDefinitions="auto, *" RowSpacing="1"
                       Grid.Row="2">
 
                     <Label Text="Nome Ente" TextColor="Black"
-                           FontSize="Medium" FontAttributes="Bold"
+                           FontSize="Small" FontAttributes="Bold"
                            Grid.Row="0"/>
 
                     <Border Stroke="Black"
                             Grid.Row="1">
 
-                        <Entry Text="{Binding Ente.CodiceFiscale}" TextColor="Black"
-                               FontSize="Medium" FontAttributes="Bold" 
-                               Margin="20,0,20,0"/>
+                        <Label Text="{Binding Ente.Nome}" TextColor="Black"
+                               FontSize="Small" FontAttributes="Bold" 
+                               Margin="20,10,20,10"/>
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
@@ -109,21 +109,21 @@
 
                 </Grid>
 
-                <Grid RowDefinitions="auto, auto" RowSpacing="10"
+                <Grid RowDefinitions="auto, auto" RowSpacing="1"
                       Grid.Row="3">
 
                     <Label Text="Descrizione" TextColor="Black"
-                           FontSize="Medium" FontAttributes="Bold"
+                           FontSize="Small" FontAttributes="Bold"
                            Grid.Row="0"/>
 
                     <Border Stroke="Black"
                             Grid.Row="1">
 
                         <Editor Text="{Binding Ente.Descrizione}" TextColor="Black"
-                                FontSize="Medium" FontAttributes="Bold" AutoSize="TextChanges"
+                                FontSize="Small" FontAttributes="Bold" AutoSize="TextChanges"
                                 Placeholder="Breve descrizione dell'attività svolta" PlaceholderColor="#AAAAAA"
                                 HorizontalOptions="Fill" VerticalOptions="Center"
-                                MinimumHeightRequest="150"
+                                MinimumHeightRequest="100"
                                 Margin="20,0,20,0"/>
 
                         <Border.StrokeShape>
@@ -133,13 +133,13 @@
 
                 </Grid>
 
-                <Button Command="{Binding GoToRegolamento_Tapped}"
+                <Button Command="{Binding GoToRegolamento_Command}"
                         Text="CONTINUA" TextColor="White"
                         FontSize="Medium" FontAttributes="Bold"
                         BackgroundColor="#C9BC9C" 
                         HorizontalOptions="Fill" VerticalOptions="Center"
-                        CornerRadius="20"
-                        Margin="30,30,30,0" Padding="15"
+                        WidthRequest="200" CornerRadius="20"
+                        Margin="0,30,0,0" 
                         Grid.Row="4"/>
 
             </Grid>

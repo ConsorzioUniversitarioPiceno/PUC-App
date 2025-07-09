@@ -9,7 +9,7 @@
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto, auto, 80*, 20*" RowSpacing="10">
+    <Grid RowDefinitions="auto, auto, *" RowSpacing="10">
 
         <Border  BackgroundColor="#1A2A48" Stroke="#1A2A48"
                  Margin="-2"
@@ -85,7 +85,7 @@
 
         </Border>
 
-        <Grid   RowDefinitions="auto, auto, auto" RowSpacing="20"
+        <Grid   RowDefinitions="auto, auto, auto"
                 Margin="30,0,30,0"
                 Grid.Row="1">
 
@@ -97,32 +97,37 @@
                    FontSize="Large" FontAttributes="Bold"
                    HorizontalOptions="Center" VerticalOptions="Center"
                    Grid.Row="1"/>
-                    </Grid>
+        </Grid>
 
-        <Grid RowDefinitions="*,*" RowSpacing="20"
-              ColumnDefinitions="*,*" ColumnSpacing="20"
-              Margin="20,0,20,0"
+        <Grid RowDefinitions="*,*" RowSpacing="10"
+              ColumnDefinitions="*,*" ColumnSpacing="10"
+              Margin="10,0,10,20"
               Grid.Row="2">
 
             <Image Source="gestione_offerte_esercente.png"
+                   HorizontalOptions="Fill" Aspect="AspectFit"
                    Grid.Row="0" Grid.Column="0">
 
                 <Image.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:SellerMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="SellerOfferte" />
+                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:SellerMainMenuPage}}, Path=BindingContext.NavigateCommand}" 
+                                          CommandParameter="SellerOfferte" />
                 </Image.GestureRecognizers>
 
             </Image>
 
             <Image Source="invia_notifica_esercente.png"
+                   HorizontalOptions="Fill" Aspect="AspectFit"
                    Grid.Row="1" Grid.Column="0">
 
                 <Image.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:SellerMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="SellerNotifiche" />
+                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:SellerMainMenuPage}}, Path=BindingContext.NavigateCommand}" 
+                                          CommandParameter="SellerNotifiche" />
                 </Image.GestureRecognizers>
 
             </Image>
 
             <Image Source="gestione_attivita_esercente.png"
+                   HorizontalOptions="Fill" Aspect="AspectFit"
                    Grid.Row="0" Grid.Column="1">
 
                 <Image.GestureRecognizers>
@@ -132,11 +137,13 @@
             </Image>
 
             <Image Source="visualizza_statistiche_esercente.png"
+                   HorizontalOptions="Fill" Aspect="AspectFit"
                    IsVisible="False"
                    Grid.Row="1" Grid.Column="1">
 
                 <Image.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:SellerMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="SellerStatistiche" />
+                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:SellerMainMenuPage}}, Path=BindingContext.NavigateCommand}" 
+                                          CommandParameter="SellerStatistiche" />
                 </Image.GestureRecognizers>
 
             </Image>

@@ -490,7 +490,7 @@
                 </Grid>
 
                 <Button Grid.Row="16"
-                        Command="{Binding Add_Attività_Command}"
+                        Command="{Binding AddAttività_Command}"
                         Text="Aggiungi" TextColor="White"
                         FontAttributes="Bold"
                         FontSize="Small"

@@ -180,6 +180,7 @@ namespace PUC
             builder.Services.AddTransient<SellerOffertaDetailPage>();
             builder.Services.AddTransient<SellerNotifichePage>();
             builder.Services.AddTransient<SellerAddNotificaPage>();
+            builder.Services.AddTransient<SellerNotificaDetailPage>();
             builder.Services.AddTransient<SellerQRCodePage>();
             builder.Services.AddTransient<SellerAttivitàPage>();
             builder.Services.AddTransient<SellerStatistichePage>();
@@ -192,10 +193,11 @@ namespace PUC
             builder.Services.AddTransient<EnteEventiPage>();
             builder.Services.AddTransient<EnteAddEventoPage>();
             builder.Services.AddTransient<EnteNotifichePage>();
-            //builder.Services.AddTransient<EnteAddNotificaPage>();
+            builder.Services.AddTransient<EnteAddNotificaPage>();
+            builder.Services.AddTransient<EnteNotificaDetailPage>();
             builder.Services.AddTransient<EnteQRCodePage>();
             builder.Services.AddTransient<EnteStatistichePage>();
-            //builder.Services.AddTransient<EnteProfilePage>();
+            builder.Services.AddTransient<EnteProfilePage>();
 
             //Studente Views
             builder.Services.AddTransient<StudentRegistrationPage>();

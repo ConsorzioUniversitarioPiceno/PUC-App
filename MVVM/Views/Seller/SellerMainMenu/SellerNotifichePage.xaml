@@ -10,7 +10,7 @@
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto, auto, auto, *, auto" RowSpacing="0">
+    <Grid RowDefinitions="auto, auto, auto, *, auto" RowSpacing="20">
 
         <Border BackgroundColor="#1A2A48" 
                 VerticalOptions="Start"
@@ -46,7 +46,7 @@
 
         </Border>
 
-        <Border Grid.Row="1" 
+        <Border Grid.Row="1"                   IsVisible="False"
                 BackgroundColor="White" 
                 Padding="20,0,20,0" Margin="20">
 

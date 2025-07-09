@@ -869,7 +869,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
                 if (string.IsNullOrEmpty(ChiaveNotifica))
                 {
-                    objRisposta = await dataPool.LoadNotifiche(CurrentNotifichePage, PageSizeNotifiche, false, "", "dataScadenza");
+                    objRisposta = await dataPool.LoadNotifiche(CurrentNotifichePage, PageSizeNotifiche,"");
                 }
                 else
                 {
@@ -881,7 +881,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                         return objRisposta;
                     }
 
-                    objRisposta = await dataPool.LoadNotifiche(CurrentNotifichePage, PageSizeNotifiche, true, ChiaveNotifica, "dataCreazione,desc");
+                    objRisposta = await dataPool.LoadNotifiche(CurrentNotifichePage, PageSizeNotifiche, ChiaveNotifica);
                 }
 
                 if (objRisposta.Esito)
@@ -932,8 +932,8 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
         public void InitilizeAddNotifica()
         {
-            Ente.NewNotifica.DataInvio = DateTime.Today;
-            Ente.NewNotifica.OraInvio = DateTime.Now.AddMinutes(10).TimeOfDay;
+            Ente.NewNotifica.DataInvio = DateOnly.FromDateTime(DateTime.Now.AddDays(1));
+            Ente.NewNotifica.OraInvio = new TimeOnly(12, 0);
         }
 
         [RelayCommand]

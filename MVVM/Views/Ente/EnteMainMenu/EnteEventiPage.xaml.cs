@@ -13,7 +13,7 @@ public partial class EnteEventiPage : ContentView
     {
         if (BindingContext is EnteMainMenuVM viewModel)
         {
-            await viewModel.LoadEventi();
+            await viewModel.LoadEventi_();
         }
     }
 

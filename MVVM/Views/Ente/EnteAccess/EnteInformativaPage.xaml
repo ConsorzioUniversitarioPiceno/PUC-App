@@ -58,19 +58,18 @@
 
         </Border>
 
-        <Grid RowDefinitions="auto" 
-              ColumnDefinitions="Auto, *" ColumnSpacing="10" 
+        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="15" 
               Grid.Row="3">
 
-            <CheckBox IsChecked="{Binding IsInformativaAccepted}" 
+            <CheckBox IsChecked="{Binding IsInformativaAccepted}" Color="#BBAA80" Scale="1.5"
                       InputTransparent="True"
-                      Color="#001f3d" Scale="1.5"
-                      Grid.Row="0" Grid.Column="0" />
+                      VerticalOptions="Center"
+                      Grid.Column="0" />
 
             <Label Text="Letto ed Approvato"  TextColor="Black"
                     FontSize="Small"
-                    VerticalOptions="End" Margin="0,0,0,5"
-                    Grid.Row="0" Grid.Column="1"/>
+                    VerticalOptions="Center"
+                    Grid.Column="1"/>
 
             <Grid.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding ActivateInformativaButtonCommand}" />

@@ -16,7 +16,7 @@ public partial class SellerAddNotificaPage : ContentPage
 
         if (BindingContext is SellerMainMenuVM viewModel)
         {
-            viewModel.InitilizeAddOfferta();
+            viewModel.InitilizeAddNotifica();
         }
     }
     protected override bool OnBackButtonPressed()

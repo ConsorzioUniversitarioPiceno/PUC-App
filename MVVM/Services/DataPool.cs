@@ -170,7 +170,7 @@ namespace PUC.MVVM.Services
                                 break;
 
                             case "ENTE":
-                                //Ente.Regolamento = JsonConvert.DeserializeObject<RegolamentoM>(objRisposta.Text);
+                                Ente.Regolamento = JsonConvert.DeserializeObject<RegolamentoM>(objRisposta.Text);
                                 break;
 
                             case "STUDENTE":
@@ -178,8 +178,6 @@ namespace PUC.MVVM.Services
                                 break;
 
                         }
-
-                        Seller.Regolamento = JsonConvert.DeserializeObject<RegolamentoM>(objRisposta.Text);
                     }
 
                     return objRisposta;
@@ -216,7 +214,7 @@ namespace PUC.MVVM.Services
                                 break;
 
                             case "ENTE":
-                                //Ente.Informativa = JsonConvert.DeserializeObject<InformativaM>(objRisposta.Text);
+                                Ente.Informativa = JsonConvert.DeserializeObject<InformativaM>(objRisposta.Text);
                                 break;
 
                             case "STUDENTE":
@@ -1835,7 +1833,7 @@ namespace PUC.MVVM.Services
 
         #region SellerNotifiche
 
-        public async Task<Risposta> LoadNotifiche(int page = 0, int size = 10, bool scadute = false, string chiave = "", string sort = "")
+        public async Task<Risposta> LoadNotifiche(int page = 0, int size = 10,  string chiave = "")
         {
             Risposta objRisposta = new Risposta();
 
@@ -1874,7 +1872,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/insegne/lista_notifiche?page={page}&size={size}&idInsegna={Seller.SelectedAttività.IdInsegna}&scadute={scadute}&ricerca={chiave}&sort={sort}";
+                    string url = $"{Constants.BaseUrl}/api/insegne/lista-notifiche?page={page}&size={size}";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -1966,12 +1964,11 @@ namespace PUC.MVVM.Services
                     {
                         idInsegna = Seller.SelectedAttività.IdInsegna,
                         titolo = Seller.SelectedAttività.NewNotifica.Titolo,
-                        descrizione = Seller.SelectedAttività.NewNotifica.Descrizione,
-                        dataInvio = Seller.SelectedAttività.NewNotifica.DataInvio,
-                        oraInvio = Seller.SelectedAttività.NewNotifica.OraInvio,
+                        corpo = Seller.SelectedAttività.NewNotifica.Descrizione,
+                        oraDiInvio = $"{Seller.SelectedAttività.NewNotifica.DataInvio}T{Seller.SelectedAttività.NewNotifica.OraInvio}",
                     };
 
-                    string url = $"{Constants.BaseUrl}/api/insegne/aggiungi_notifica";
+                    string url = $"{Constants.BaseUrl}/api/insegne/notifica";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -2150,12 +2147,14 @@ namespace PUC.MVVM.Services
 
             try
             {
-                string url = $"{Constants.BaseUrl}/";
+                string url = $"{Constants.BaseUrl}/api/enti/stato-candidatura/{codiceFiscale}";
 
                 using (HttpClient client = new HttpClient())
                 {
                     HttpResponseMessage response = await client.GetAsync(url);
                     objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                    objRisposta.Text = JObject.Parse(objRisposta.Text)?["esito"]?.ToString() ?? string.Empty;
 
                     return objRisposta;
                 }
@@ -2183,7 +2182,7 @@ namespace PUC.MVVM.Services
                 };
 
                 // URL dell'endpoint
-                string url = $"{Constants.BaseUrl}/api/enti/stato-candidatura/{Ente.CodiceFiscale}";
+                string url = $"{Constants.BaseUrl}/api/enti/invia-candidatura/{Ente.CodiceFiscale}";
 
                 using (HttpClient client = new HttpClient())
                 {
@@ -2884,7 +2883,6 @@ namespace PUC.MVVM.Services
             }
 
         }
-
         public async Task<Risposta> LoadCategorieStudente()
         {
             Risposta objRisposta = new Risposta();

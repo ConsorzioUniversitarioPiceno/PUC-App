@@ -155,6 +155,11 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                 else
                 {
                     Utente.Password = string.Empty;
+
+                    IsPwdHidden = true;
+                    PwdEyeSlash = true;
+                    PwdEye = false;
+
                     throw new Exception(objRisposta.Errore.Messaggio);
                 }
             }
