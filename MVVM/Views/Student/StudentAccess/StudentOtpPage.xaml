@@ -141,7 +141,7 @@
             </Border>
             
 
-            <Label  Text="{Binding OtpSecondsLeft, StringFormat='Potrai richiedere un nuovo codice tra {0} secondi'}" TextColor="#001f3d" 
+            <Label  Text="{Binding OtpSecondsLeft, StringFormat='Potrai richiedere un nuovo codice tra {0} secondi'}" TextColor="#1A2A48" 
                     FontSize="Small"
                     HorizontalOptions="Center" HorizontalTextAlignment="Center"
                     Margin="20,0,20,0"

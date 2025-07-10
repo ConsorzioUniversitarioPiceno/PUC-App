@@ -352,7 +352,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             {
                 IsLoading = true;
 
-
                 if (Studente.ChiaveAttivitàOld == null || ChiaveAttività.Trim() != Studente.ChiaveAttivitàOld.Trim() || (categoria != null && categoria.IdCategoria != dataPool.Studente.SelectedCategoria.IdCategoria))
                 {
                     CurrentAttivitàPage = 0;

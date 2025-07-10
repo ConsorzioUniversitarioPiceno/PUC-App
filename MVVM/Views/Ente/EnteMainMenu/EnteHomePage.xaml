@@ -9,7 +9,7 @@
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto, auto, 80*, 20*" RowSpacing="10">
+    <Grid RowDefinitions="auto, auto, *" RowSpacing="10">
 
         <Border  BackgroundColor="#BBAA80" Stroke="#BBAA80"
                  Margin="-2"
@@ -48,9 +48,6 @@
 
                     <Label.FormattedText>
                         <FormattedString>
-                            <Span Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="White" FontFamily="FontAwesomeSolid"/>
-                            <Span Text="{Binding Ente.Città, StringFormat= ' {0}'}" TextColor="#E65C00" FontAttributes="Bold" />
-                            <Span Text=" &#10;   " TextColor="White" />
                             <Span Text="{Binding Ente.Nome}" TextColor="White" />
                         </FormattedString>
                     </Label.FormattedText>
@@ -75,7 +72,7 @@
 
         </Border>
 
-        <Grid   RowDefinitions="auto, auto, auto" RowSpacing="20"
+        <Grid   RowDefinitions="auto, auto, auto"
                 Margin="30,0,30,0"
                 Grid.Row="1">
 
@@ -89,30 +86,36 @@
                    Grid.Row="1"/>
         </Grid>
 
-        <Grid RowDefinitions="*,*" RowSpacing="20"
-              ColumnDefinitions="*,*" ColumnSpacing="20"
-              Margin="20,0,20,0"
+        <Grid RowDefinitions="*,*" RowSpacing="10"
+              ColumnDefinitions="*,*" ColumnSpacing="10"
+              Margin="10,10,10,20"
               Grid.Row="2">
 
             <Image Source="gestione_eventi_ente.png"
+                   HorizontalOptions="Fill" Aspect="AspectFit"
                    Grid.Row="0" Grid.Column="0">
 
                 <Image.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:EnteMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="EnteEventi" />
+                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:EnteMainMenuPage}}, Path=BindingContext.NavigateCommand}" 
+                                          CommandParameter="EnteEventi" />
                 </Image.GestureRecognizers>
 
             </Image>
 
             <Image Source="invia_notifica_ente.png"
+                   HorizontalOptions="Fill" Aspect="AspectFit"
+                   IsVisible="False"
                    Grid.Row="1" Grid.Column="0">
 
                 <Image.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:EnteMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="EnteNotifiche" />
+                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:EnteMainMenuPage}}, Path=BindingContext.NavigateCommand}" 
+                                          CommandParameter="EnteNotifiche" />
                 </Image.GestureRecognizers>
 
             </Image>
 
             <Image Source="gestione_profilo_ente.png"
+                   HorizontalOptions="Fill" Aspect="AspectFit"
                    Grid.Row="0" Grid.Column="1">
 
                 <Image.GestureRecognizers>
@@ -122,11 +125,13 @@
             </Image>
 
             <Image Source="visualizza_statistiche_ente.png"
+                   HorizontalOptions="Fill" Aspect="AspectFit"
                    IsVisible="False"
                    Grid.Row="1" Grid.Column="1">
 
                 <Image.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:EnteMainMenuPage}}, Path=BindingContext.NavigateCommand}" CommandParameter="EnteStatistiche" />
+                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:EnteMainMenuPage}}, Path=BindingContext.NavigateCommand}" 
+                                          CommandParameter="EnteStatistiche" />
                 </Image.GestureRecognizers>
 
             </Image>

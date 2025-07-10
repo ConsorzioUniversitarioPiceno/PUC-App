@@ -1,12 +1,300 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             xmlns:icons="clr-namespace:PUC.CustomResult" 
+             xmlns:models="clr-namespace:PUC.MVVM.Models"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.EnteViewModels"
+             x:DataType="viewmodels:EnteMainMenuVM"
              x:Class="PUC.MVVM.Views.Ente.EnteMainMenu.EnteProfilePage"
-             Title="EnteProfilePage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             Title="EnteProfilePage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
+
+    <Grid  RowDefinitions="auto,*">
+
+        <Border  BackgroundColor="#BBAA80" 
+                 Margin="-2"
+                 Grid.Row="0">
+
+            <Grid  ColumnDefinitions=" 15*, 70*, 15*"
+                   Margin="20,10,20,10">
+
+                <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft}"
+                        FontFamily="FontAwesomeSolid"
+                        TextColor="White"
+                        FontSize="30"
+                        VerticalOptions="Center" 
+                        Grid.Column="0">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBack_ToMainMenu_Command}"
+                                              CommandParameter="EnteHome" />
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+                <Label   Text="GESTIONE PROFILO" TextColor="White" 
+                         FontAttributes="Bold" FontSize ="Small"
+                         HorizontalOptions="Center"
+                         VerticalOptions="Center"
+                         Margin="10" 
+                         Grid.Column="1"/>
+
+            </Grid>
+
+        </Border>
+
+        <ScrollView Grid.Row="1"
+                    VerticalScrollBarVisibility="Never"
+                    Margin="20,0,20,0">
+
+            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto" RowSpacing="20">
+
+                <Grid   Grid.Row="0"
+                        RowDefinitions="*,*"
+                        ColumnDefinitions="30*, 70*" ColumnSpacing="20"
+                        Margin="0,20,0,20">
+
+                    <Image  Source="ente_profile_icon.png" 
+                            VerticalOptions="Center"
+                            Grid.Row="0" Grid.RowSpan="2"
+                            Grid.Column="0"/>
+
+                    <Label  Text="Dati Utente" TextColor="#BBAA80"
+                            FontSize="Large" FontAttributes="Bold"
+                            HorizontalOptions="Start" VerticalOptions="Center"
+                            Grid.Row="0" Grid.Column="1"/>
+
+                    <!--<Label  Text="Modifica le informazioni del tuo profilo, cambia la password dell'account o effettua il logout" TextColor="#BBAA80"
+                            FontSize="Small" FontAttributes="Bold"
+                            HorizontalOptions="Start" VerticalOptions="Start"
+                            Margin="0,0,5,0"
+                            Grid.Row="1" Grid.Column="1"/>-->
+
+                </Grid>
+
+                <Grid Grid.Row="1"
+                      RowDefinitions="auto,auto">
+
+                    <Label Text="Username(PEC)" TextColor="#BBAA80" 
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border BackgroundColor="White"
+            		        Stroke="#BBAA80"
+                            Margin="0,10,0,0"
+                            Grid.Row="1">
+
+                        <Label Text="{Binding Ente.Username}" TextColor="#AAAAAA"
+                               FontSize="Small" FontAttributes="Bold" Margin="10" />
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </Grid>
+
+                <Grid Grid.Row="2"
+                      RowDefinitions="auto,auto">
+
+                    <Label Text="Denominazione Sociale" TextColor="#BBAA80" 
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border BackgroundColor="White"
+            		        Stroke="#BBAA80"
+                            Margin="0,5,0,0"
+                            Grid.Row="1">
+
+                        <Label Text="{Binding Ente.Nome, Mode=TwoWay}" TextColor="#AAAAAA"
+                               FontSize="Small" FontAttributes="Bold" Margin="10"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </Grid>
+
+                <Grid Grid.Row="3"
+                      RowDefinitions="auto, auto, auto"
+                      VerticalOptions="Start">
+
+                    <Border Stroke="#BBAA80"
+                            VerticalOptions="Start"
+                            Margin="0,10,0,10"
+                            Grid.Row="0">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                        <Grid ColumnDefinitions="*, auto">
+
+                            <Entry Text="{Binding Pwd1}" TextColor="#BBAA80"
+                                   IsPassword="{Binding IsPwd1Hidden}"
+                                   Placeholder="Modifica password"
+                                   FontSize="Small"
+                                   HorizontalOptions="Fill"
+                                   VerticalOptions="Center"
+                                   Margin="10,0,0,0"
+                                   Grid.Column="0" />
+
+                            <Label Text="{ x:Static icons:IconFontRegular.EyeSlash }"
+                                   IsVisible="{Binding PwdEyeSlash1}"
+                                   FontFamily="FontAwesomeRegular"
+                                   TextColor="#BBAA80"
+                                   FontSize="15"
+                                   HorizontalOptions="Start" VerticalOptions="Center"
+                                   Margin="0,0,20,0"
+                                   Grid.Column="1">
+
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowPwd1Command}"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+
+                            <Label Text="{ x:Static icons:IconFontRegular.Eye }"
+                                   IsVisible="{Binding PwdEye1}"
+                                   FontFamily="FontAwesomeRegular"
+                                   TextColor="#BBAA80"
+                                   FontSize="15"
+                                   HorizontalOptions="Start" VerticalOptions="Center"
+                                   Margin="0,0,20,0"
+                                   Grid.Column="1">
+
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowPwd1Command}"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+
+                        </Grid>
+
+                    </Border>
+
+                    <Border Stroke="#BBAA80"
+                            VerticalOptions="Start"
+                            Grid.Row="1">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                        <Grid ColumnDefinitions="*, auto">
+
+                            <Entry Text="{Binding Pwd2}" TextColor="#BBAA80"
+                                   IsPassword="{Binding IsPwd2Hidden}"
+                                   Placeholder="Conferma modifica password" 
+                                   FontSize="Small"
+                                   HorizontalOptions="Fill"
+                                   VerticalOptions="Center"
+                                   Margin="10,0,0,0"
+                                   Grid.Column="0"/>
+
+                            <Label Text="{ x:Static icons:IconFontRegular.EyeSlash }" TextColor="#BBAA80"
+                                   IsVisible="{Binding PwdEyeSlash2}"
+                                   FontFamily="FontAwesomeRegular"
+                                   FontSize="15"
+                                   HorizontalOptions="Start" VerticalOptions="Center"
+                                   Margin="0,0,20,0"
+                                   Grid.Column="1">
+
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowPwd2Command}"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+
+                            <Label Text="{ x:Static icons:IconFontRegular.Eye }" TextColor="#BBAA80"
+                                   IsVisible="{Binding PwdEye2}"
+                                   FontFamily="FontAwesomeRegular"
+                                   FontSize="15"
+                                   HorizontalOptions="Start" VerticalOptions="Center"
+                                   Margin="0,0,20,0"
+                                   Grid.Column="1">
+
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowPwd2Command}"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+
+                        </Grid>
+
+                    </Border>
+
+                    <Button Grid.Row="2"
+                            Text="Modifica Password" TextColor="White"
+                            FontAttributes="Bold" FontSize="Small"
+                            BackgroundColor="#BBAA80"
+                            HorizontalOptions="Center" VerticalOptions="Center"
+                            CornerRadius="20"
+                            WidthRequest="250" Margin="0,10,0,0"
+                            Command="{Binding ModifyProfile_Command}"/>
+
+                </Grid>
+
+                <Border Grid.Row="4" 
+                        BackgroundColor="White"
+            		    Stroke="Red"
+                        WidthRequest="200"
+                        Padding="20,0,20,0" Margin="0,20,0,20">
+
+                    <Grid ColumnDefinitions="auto, *">
+
+                        <Label  Text="{ x:Static icons:IconFontSolid.ArrowRightFromBracket}" TextColor="Red"
+                                FontFamily="FontAwesomeSolid" FontSize="Large"
+                                HorizontalOptions="Center" VerticalOptions="Center" 
+                                Grid.Column="0"/>
+
+                        <Label Text="Logout" TextColor="Red"
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               FontSize="Medium" FontAttributes="Bold" 
+                               Margin="10"
+                               Grid.Column="1"/>
+
+                    </Grid>
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20" />
+                    </Border.StrokeShape>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding Logout_Command}" />
+                    </Border.GestureRecognizers>
+
+                </Border>
+
+                <Border Grid.Row="5" 
+                        BackgroundColor="Red"
+            		    Stroke="Red"
+                        WidthRequest="280"
+                        Padding="20,0,20,0" Margin="0,0,0,40">
+
+                    <Grid ColumnDefinitions="*">
+
+                        <Label Text="Elimina Account" TextColor="White"
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               FontSize="Medium" FontAttributes="Bold" 
+                               Margin="10"/>
+
+                    </Grid>
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20" />
+                    </Border.StrokeShape>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding DeleteAccount_Command}" />
+                    </Border.GestureRecognizers>
+
+                </Border>
+
+            </Grid>
+
+        </ScrollView>
+
+    </Grid>
+
 </ContentPage>

@@ -23,7 +23,7 @@
                        WidthRequest="60" Aspect="AspectFit"
                        VerticalOptions="Center"
                        Grid.Row="0" Grid.RowSpan="2" Grid.Column="0">
-                    
+
                     <Image.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding GoToProfile_Command}"/>
                     </Image.GestureRecognizers>
@@ -117,6 +117,7 @@
 
             <Image Source="invia_notifica_esercente.png"
                    HorizontalOptions="Fill" Aspect="AspectFit"
+                   IsVisible="False"
                    Grid.Row="1" Grid.Column="0">
 
                 <Image.GestureRecognizers>

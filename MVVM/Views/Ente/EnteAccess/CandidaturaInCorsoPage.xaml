@@ -6,14 +6,17 @@
                xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.EnteViewModels"
                x:DataType="viewmodels:EnteSignUpVM"
                x:Class="PUC.MVVM.Views.Ente.EnteAccess.CandidaturaInCorsoPage"
-               BackgroundColor="#F9F9F9">
+               Margin="30" Padding="0"
+               BackgroundColor="#E9B623">
+
     
-    <Grid Margin="20">
+    <Grid>
     
         <Image Source="candidatura_in_corso.png" 
-               HorizontalOptions="Fill" Aspect="AspectFit"/>
+               Aspect="AspectFit"/>
 
     </Grid>
-    
+
+
 </toolkit:Popup>
     

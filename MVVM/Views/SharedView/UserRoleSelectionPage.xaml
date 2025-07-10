@@ -9,7 +9,7 @@
              BackgroundColor="White"
              NavigationPage.HasNavigationBar="False">
 
-    <VerticalStackLayout>
+    <Grid RowDefinitions="auto, *" >
 
         <Grid Grid.Row="0"
               ColumnDefinitions="15*, 70*, 15*"
@@ -31,13 +31,13 @@
             <Label  Text="REGISTRAZIONE" TextColor="Black"
                     FontSize="Medium" FontAttributes="Bold"
                     HorizontalOptions="Center" VerticalOptions="Center"
-                    Margin="20"
                     Grid.Column="1"/>
             
         </Grid>
-        
 
-        <Grid RowDefinitions="33*, 33*, 33*" RowSpacing="30"
+
+        <Grid Grid.Row="1" 
+              RowDefinitions="33*, 33*, 33*" 
               Margin="30,0,30,0">
 
             <Grid Grid.Row="0">
@@ -70,6 +70,6 @@
 
         </Grid>
 
-    </VerticalStackLayout>
+    </Grid>
 
 </ContentPage>

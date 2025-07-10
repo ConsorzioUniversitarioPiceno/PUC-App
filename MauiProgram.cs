@@ -189,6 +189,10 @@ namespace PUC
             builder.Services.AddTransient<EnteRegistrationPage>();
             builder.Services.AddTransient<EnteTermsPage>();
             builder.Services.AddTransient<EnteInformativaPage>();
+            builder.Services.AddTransient<CandidaturaInCorsoPage>();
+            builder.Services.AddTransient<CandidaturaApprovata>();
+            builder.Services.AddTransient<CandidaturaRifiutata>();
+            builder.Services.AddTransient<EnteMainMenuPage>();
             builder.Services.AddTransient<EnteHomePage>();
             builder.Services.AddTransient<EnteEventiPage>();
             builder.Services.AddTransient<EnteAddEventoPage>();

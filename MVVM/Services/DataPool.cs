@@ -2141,20 +2141,25 @@ namespace PUC.MVVM.Services
 
         #region Ente 
 
+        #region EnteAccess
+
         public async Task<Risposta> CercaEnte(string codiceFiscale)
         {
             Risposta objRisposta = new Risposta();
 
             try
             {
-                string url = $"{Constants.BaseUrl}/api/enti/stato-candidatura/{codiceFiscale}";
+                string url = $"{Constants.BaseUrl}/api/enti/invia-candidatura/{codiceFiscale}";
 
                 using (HttpClient client = new HttpClient())
                 {
                     HttpResponseMessage response = await client.GetAsync(url);
                     objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
 
-                    objRisposta.Text = JObject.Parse(objRisposta.Text)?["esito"]?.ToString() ?? string.Empty;
+                    var jsonData = JObject.Parse(objRisposta.Text)?["data"]?.ToString();
+                    if (!string.IsNullOrWhiteSpace(jsonData)) Ente = JsonConvert.DeserializeObject<EnteM>(jsonData); 
+                    Ente.StatoCandidatura = JObject.Parse(objRisposta.Text)?["esito"]?.ToString() ?? string.Empty;
+                    Ente.CodiceFiscale = codiceFiscale;
 
                     return objRisposta;
                 }
@@ -2176,13 +2181,14 @@ namespace PUC.MVVM.Services
             {
                 var requestBody = new
                 {
-                    informativaPrivacy = "true",
+                    codiceFiscale = Ente.CodiceFiscale,
                     nome = Ente.Nome,
-                    descrizione = Ente.Descrizione
+                    descrizione = Ente.Descrizione,
+                    indirizzo = Ente.Indirizzo
                 };
 
                 // URL dell'endpoint
-                string url = $"{Constants.BaseUrl}/api/enti/invia-candidatura/{Ente.CodiceFiscale}";
+                string url = $"{Constants.BaseUrl}/api/enti/inserisci-candidatura";
 
                 using (HttpClient client = new HttpClient())
                 {
@@ -2206,78 +2212,8 @@ namespace PUC.MVVM.Services
                 return objRisposta;
             }
         }
-
-        public async Task<Risposta> LoadEnte()
-        {
-            Risposta objRisposta = new Risposta();
-
-            try
-            {
-                objRisposta = await ExecuteRequest();
-
-                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
-                {
-                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
-
-                    if (refreshResponse.Esito)
-                    {
-                        objRisposta = await ExecuteRequest();
-                    }
-                    else
-                    {
-                        objRisposta.Esito = false;
-                        objRisposta.Errore.Numero = "401";
-                    }
-
-                }
-
-                return objRisposta;
-            }
-            catch (Exception ex)
-            {
-                // Gestione delle eccezioni
-                objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("LoadEnte", "", ex.Message);
-                return objRisposta;
-            }
-
-            async Task<Risposta> ExecuteRequest()
-            {
-                Risposta objRisposta = new Risposta();
-
-                try
-                {
-                    string url = $"{Constants.BaseUrl}/api/ente/info-ente";
-
-                    using (HttpClient client = new HttpClient())
-                    {
-                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
-
-                        HttpResponseMessage response = await client.GetAsync(url);
-                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
-
-                        if (objRisposta.Esito)
-                        {
-                            var tempEnte = JsonConvert.DeserializeObject<EnteM>(objRisposta.Text);
-
-                            if (tempEnte != null)
-                            {
-                               
-
-                            }
-                        }
-                    }
-                }
-                catch (Exception ex)
-                {
-                    objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("LoadEnte", "", ex.Message);
-                }
-
-                return objRisposta;
-            }
-
-        }
+        
+        #endregion
 
         #region EnteEventi
 
@@ -2320,7 +2256,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/insegne/lista_enti?page={page}&size={size}&idInsegna={Ente.IdEnte}&ricerca={chiave}&sort={sort}";
+                    string url = $"{Constants.BaseUrl}/api/ente/lista-eventi?page={page}&size={size}&sort={sort}";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -2350,9 +2286,9 @@ namespace PUC.MVVM.Services
                                 if (Ente.EventiList == null)
                                     Ente.EventiList = new ObservableCollection<EventoM>();
 
-                                foreach (var offerta in nuoviEventi)
+                                foreach (var evento in nuoviEventi)
                                 {
-                                    Ente.EventiList.Add(offerta);
+                                    Ente.EventiList.Add(evento);
                                 }
                             }
                         }
@@ -2610,6 +2546,8 @@ namespace PUC.MVVM.Services
 
         #endregion
 
+        #region EnteQrCode
+
         public async Task<Risposta> VerifyQrCodeEnte(string scannedQrCode)
         {
             Risposta objRisposta = new Risposta();
@@ -2670,6 +2608,155 @@ namespace PUC.MVVM.Services
                 return objRisposta;
             }
         }
+
+        #endregion
+
+        #region EnteProfile
+
+        public async Task<Risposta> LoadEnte()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("LoadEnte", "", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/ente/info-ente";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            var tempEnte = JsonConvert.DeserializeObject<EnteM>(objRisposta.Text);
+
+                            if (tempEnte != null)
+                            {
+                               Ente.Nome = tempEnte.Nome;
+                               Ente.Username = tempEnte.Username;
+                               Ente.CodiceFiscale = tempEnte.CodiceFiscale;
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("LoadEnte", "", ex.Message);
+                }
+
+                return objRisposta;
+            }
+
+        }
+
+        public async Task<Risposta> ModifyEnte()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("ModifyEnte", "", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    var requestBody = new
+                    {
+                        password = Ente.Password,
+                    };
+
+                    string url = $"{Constants.BaseUrl}/api/ente/modifica-ente";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        // Serializzazione del body della richiesta in formato JSON
+                        string jsonBody = JsonConvert.SerializeObject(requestBody);
+                        HttpContent content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+                        // Invio della richiesta POST
+                        HttpResponseMessage response = await client.PostAsync(url, content);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("ModifyEnte", "", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        #endregion
 
         #endregion
 

@@ -28,6 +28,9 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
         private EnteM _ente;
 
         [ObservableProperty]
+        private bool _applicationFound;
+
+        [ObservableProperty]
         private bool _noApplicationFound;
 
         [ObservableProperty]
@@ -51,6 +54,8 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
             pucPopupService = cPucPopupService;
 
             Ente = dataPool.Ente;
+
+            ApplicationFound = true;
             NoApplicationFound = false;
         }
 
@@ -130,13 +135,18 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
                 if (objRisposta.Esito)
                 {
+                    Ente = dataPool.Ente;
+
+                    ApplicationFound = true;
                     NoApplicationFound = false;
 
-                    switch (objRisposta.Text)
+                    switch (Ente.StatoCandidatura)
                     {
-                        case "":
+                        case "0":
 
                             await navigation.GoBackFromModal();
+
+                            ApplicationFound = false;
                             NoApplicationFound = true;
 
                             break;
@@ -183,7 +193,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
             }
         }
 
-        [RelayCommand] public async static Task ContattaCUP() { await Launcher.Default.OpenAsync(new Uri(SettingsM.CupContatti)); }
+        [RelayCommand] public async static Task ContattaCUP_() { await Launcher.Default.OpenAsync(new Uri(SettingsM.CupContatti)); }
 
         [RelayCommand]
         public async Task GoToRegolamento_()

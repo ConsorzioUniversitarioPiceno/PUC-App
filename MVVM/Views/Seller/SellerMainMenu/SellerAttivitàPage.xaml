@@ -274,15 +274,15 @@
                            Grid.Row="0"/>
 
                     <Border Grid.Row="1" 
-                            Stroke="#001f3d" 
+                            Stroke="#1A2A48" 
                             Margin="0,10,0,0">
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Picker Title="{Binding CategoriaSelezionata}" TitleColor="#001f3d"
-                                TextColor="#001f3d" 
+                        <Picker Title="{Binding CategoriaSelezionata}" TitleColor="#1A2A48"
+                                TextColor="#1A2A48" 
                                 FontSize="Medium" FontAttributes="Bold"
                                 HorizontalOptions="Fill" HorizontalTextAlignment="Center" VerticalOptions="Center"
                                 BackgroundColor="Transparent" 
@@ -557,7 +557,7 @@
                         Text="Conferma" TextColor="White"
                         FontAttributes="Bold"
                         FontSize="Medium"
-                        BackgroundColor="#001f3d"
+                        BackgroundColor="#1A2A48"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
                         CornerRadius="20"

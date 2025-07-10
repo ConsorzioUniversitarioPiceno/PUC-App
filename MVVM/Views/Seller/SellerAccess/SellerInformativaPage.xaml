@@ -14,7 +14,7 @@
 
         <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
                         FontFamily="FontAwesomeSolid"
-                        TextColor="#001f3d"
+                        TextColor="#1A2A48"
                         FontSize="25"
                         HorizontalOptions="Start" VerticalOptions="Start" 
                         Grid.Row="0">
@@ -64,7 +64,7 @@
 
             <CheckBox IsChecked="{Binding IsInformativaAccepted}" 
                       InputTransparent="True"
-                      Color="#001f3d" Scale="1.5"
+                      Color="#1A2A48" Scale="1.5"
                       Grid.Row="0" Grid.Column="0" />
 
             <Label Text="Letto ed Approvato"  TextColor="Black"
@@ -84,7 +84,7 @@
                 Opacity="{Binding InfBtnOpacity}"
                 FontSize="Small"
                 FontAttributes="Bold"
-                BackgroundColor="#001f3d"
+                BackgroundColor="#1A2A48"
                 CornerRadius="20"
                 HorizontalOptions="Center"
                 WidthRequest="150" 

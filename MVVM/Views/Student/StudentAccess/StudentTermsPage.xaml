@@ -14,7 +14,7 @@
 
         <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
                         FontFamily="FontAwesomeSolid"
-                        TextColor="#001f3d"
+                        TextColor="#1A2A48"
                         FontSize="25"
                         HorizontalOptions="Start" VerticalOptions="Start" 
                         Grid.Row="0">

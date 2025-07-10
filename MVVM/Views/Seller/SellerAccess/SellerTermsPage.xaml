@@ -48,7 +48,7 @@
         <Grid ColumnDefinitions="Auto, *" ColumnSpacing="15" 
               Grid.Row="3">
 
-            <CheckBox IsChecked="{Binding IsTermsAccepted}" Color="#001f3d" Scale="1.5" 
+            <CheckBox IsChecked="{Binding IsTermsAccepted}" Color="#1A2A48" Scale="1.5" 
                       InputTransparent="True"
                       VerticalOptions="Center"
                       Grid.Column="0"/>
@@ -64,7 +64,7 @@
             
         </Grid>
 
-        <Button Text="Continua" TextColor="White" BackgroundColor="#001f3d"
+        <Button Text="Continua" TextColor="White" BackgroundColor="#1A2A48"
                 Command="{Binding GoToInformativa_Command}"
                 IsEnabled="{Binding IsTermsAccepted}"
                 Opacity="{Binding TermsBtnOpacity}"

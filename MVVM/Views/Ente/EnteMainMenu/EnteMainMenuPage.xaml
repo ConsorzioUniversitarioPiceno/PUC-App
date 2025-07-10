@@ -13,7 +13,8 @@
 
         <ContentView Content="{Binding CurrentPage}" Grid.Row="0" />
 
-        <ActivityIndicator IsRunning="{Binding IsLoading}" Grid.Row="0"
+        <ActivityIndicator Grid.Row="0" 
+                           IsRunning="{Binding IsLoading}" Color="#BBAA80"
                            MaximumWidthRequest="200" MaximumHeightRequest="200"
                            HorizontalOptions="Center" VerticalOptions="Center"/>
 

@@ -81,6 +81,7 @@ namespace PUC.MVVM.Services
         Task<Risposta> CercaEnte(string codiceFiscale);
         Task<Risposta> InviaCandidatura();
         Task<Risposta> LoadEnte();
+        Task<Risposta> ModifyEnte();
 
         #region EnteEventi
 

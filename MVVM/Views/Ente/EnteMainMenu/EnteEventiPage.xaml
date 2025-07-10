@@ -30,7 +30,7 @@
                     <Label.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:EnteMainMenuPage}},
                                                         Path=BindingContext.NavigateCommand}"
-                                              CommandParameter="SellerHome"/>
+                                              CommandParameter="EnteEventi"/>
                     </Label.GestureRecognizers>
 
                 </Label>
@@ -48,7 +48,8 @@
 
         <Border Grid.Row="1" 
                 BackgroundColor="White" 
-                Padding="20,0,20,0" Margin="20">
+                Padding="20,0,20,0" Margin="20"
+                IsVisible="False">
 
             <Grid ColumnDefinitions="*, auto, auto" ColumnSpacing="20">
 
@@ -98,7 +99,7 @@
         </Border>
 
         <Border Stroke="#BBAA80" BackgroundColor="#BBAA80"
-                Margin="20,0,20,10"
+                Margin="20"
                 Padding="20,10,20,10"
                 Grid.Row="2">
 
@@ -133,90 +134,86 @@
 
         </Border>
 
-        <ScrollView Grid.Row="3">
+        <Grid RowDefinitions=" auto,auto"
+                Grid.Row="3">
 
-            <Grid RowDefinitions=" auto,*">
+            <BoxView HeightRequest="0.5"
+                        BackgroundColor="#BBAA80"
+                        Opacity="0.3"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Center"
+                        Margin="0,0,0,2"
+                        Grid.Row="0"/>
 
-                <BoxView HeightRequest="0.5"
-                         BackgroundColor="#BBAA80"
-                         Opacity="0.3"
-                         HorizontalOptions="Fill"
-                         VerticalOptions="Center"
-                         Margin="0,0,0,2"
-                         Grid.Row="0"/>
+            <CollectionView ItemsSource="{Binding Ente.EventiList}" 
+                            RemainingItemsThreshold="1"
+                            RemainingItemsThresholdReached= "OnRemainingItemsThresholdReached"
+                            MaximumHeightRequest="550"
+                            VerticalOptions="Start"
+                            Grid.Row="1">
 
-                <CollectionView ItemsSource="{Binding Ente.EventiList}" 
-                                RemainingItemsThreshold="1"
-                                RemainingItemsThresholdReached= "OnRemainingItemsThresholdReached"
-                                MaximumHeightRequest="550"
-                                VerticalOptions="Start"
-                                Grid.Row="1">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:EventoM">
+                        <VerticalStackLayout>
 
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate x:DataType="models:EventoM">
-                            <VerticalStackLayout>
+                            <Grid RowDefinitions="*,*" 
+                                    ColumnDefinitions="auto, *, auto"
+                                    Margin="20,10,20,10">
 
-                                <Grid RowDefinitions="*,*" 
-                                      ColumnDefinitions="auto, *, auto"
-                                      Margin="20,10,20,10">
+                                <Border BackgroundColor="#BBAA80"
+                                        StrokeShape="Ellipse"
+                                        HeightRequest="50" WidthRequest="50"
+                                        HorizontalOptions="Center" VerticalOptions="Center"
+                                        Margin="0,0,20,0"
+                                        Grid.Row="0" Grid.RowSpan="2"
+                                        Grid.Column="0">
 
-                                    <Border BackgroundColor="#BBAA80"
-                                            StrokeShape="Ellipse"
-                                            HeightRequest="50" WidthRequest="50"
-                                            HorizontalOptions="Center" VerticalOptions="Center"
-                                            Margin="0,0,20,0"
-                                            Grid.Row="0" Grid.RowSpan="2"
-                                            Grid.Column="0">
+                                    <Label Text="{x:Static icons:IconFontSolid.Pencil}" TextColor="White"
+                                            FontSize="Medium" FontFamily="FontAwesomeSolid" 
+                                            HorizontalOptions="Center" VerticalOptions="Center"/>
 
-                                        <Label Text="{x:Static icons:IconFontSolid.Pencil}" TextColor="White"
-                                               FontSize="Medium" FontFamily="FontAwesomeSolid" 
-                                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                                </Border>
 
-                                    </Border>
+                                <Label Text="{Binding Titolo}" TextColor="Black"
+                                        FontSize="Medium" FontAttributes="Bold"
+                                        HorizontalOptions="Start" VerticalOptions="End"
+                                        Grid.Row="0" Grid.Column="1"/>
 
-                                    <Label Text="{Binding Titolo}" TextColor="Black"
-                                           FontSize="Medium" FontAttributes="Bold"
-                                           HorizontalOptions="Start" VerticalOptions="End"
-                                           Grid.Row="0" Grid.Column="1"/>
+                                <Label Text="{Binding Descrizione}" TextColor="Black"
+                                        FontSize="Small" 
+                                        HorizontalOptions="Start" VerticalOptions="Start"
+                                        Grid.Row="1" Grid.Column="1"/>
 
-                                    <Label Text="{Binding Descrizione}" TextColor="Black"
-                                           FontSize="Small" 
-                                           HorizontalOptions="Start" VerticalOptions="Start"
-                                           Grid.Row="1" Grid.Column="1"/>
+                                <Label Text="{x:Static icons:IconFontRegular.TrashCan}" TextColor="#BBAA80"
+                                        FontSize="Large" FontFamily="FontAwesomeRegular" 
+                                        HorizontalOptions="Center" VerticalOptions="Center"
+                                        Grid.Row="0" Grid.RowSpan="2"
+                                        Grid.Column="2">
 
-                                    <Label Text="{x:Static icons:IconFontRegular.TrashCan}" TextColor="#BBAA80"
-                                           FontSize="Large" FontFamily="FontAwesomeRegular" 
-                                           HorizontalOptions="Center" VerticalOptions="Center"
-                                           Grid.Row="0" Grid.RowSpan="2"
-                                           Grid.Column="2">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:EnteMainMenuVM}}, Path=Delete_Evento_Command}" CommandParameter="{Binding .}"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
 
-                                        <Label.GestureRecognizers>
-                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:EnteMainMenuVM}}, Path=Delete_Evento_Command}" CommandParameter="{Binding .}"/>
-                                        </Label.GestureRecognizers>
-                                    </Label>
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:EnteMainMenuVM}}, Path=SelectEvento_Command}" CommandParameter="{Binding .}"/>
+                                </Grid.GestureRecognizers>
 
-                                    <Grid.GestureRecognizers>
-                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:EnteMainMenuVM}}, Path=SelectEvento_Command}" CommandParameter="{Binding .}"/>
-                                    </Grid.GestureRecognizers>
+                            </Grid>
 
-                                </Grid>
+                            <BoxView HeightRequest="0.5"
+                                        BackgroundColor="#BBAA80"
+                                        Opacity="0.3"
+                                        HorizontalOptions="Fill"
+                                        VerticalOptions="Center"/>
 
-                                <BoxView HeightRequest="0.5"
-                                         BackgroundColor="#BBAA80"
-                                         Opacity="0.3"
-                                         HorizontalOptions="Fill"
-                                         VerticalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
 
-                            </VerticalStackLayout>
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
+            </CollectionView>
 
-                </CollectionView>
-
-            </Grid>
-
-
-        </ScrollView>
+        </Grid>
 
         <Grid   IsVisible="{Binding IsEventiLoading}" 
                 RowDefinitions="auto,auto" RowSpacing="5"

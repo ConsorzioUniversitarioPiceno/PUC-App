@@ -225,7 +225,7 @@
                            FontSize="Small" FontAttributes="Bold"
                            Grid.Row="0"/>
 
-                    <Border Stroke="#001f3d"
+                    <Border Stroke="#1A2A48"
                             Margin="0,5,0,0" 
                             Grid.Row="1">
 
@@ -494,7 +494,7 @@
                         Text="Aggiungi" TextColor="White"
                         FontAttributes="Bold"
                         FontSize="Small"
-                        BackgroundColor="#001f3d"
+                        BackgroundColor="#1A2A48"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
                         CornerRadius="20"

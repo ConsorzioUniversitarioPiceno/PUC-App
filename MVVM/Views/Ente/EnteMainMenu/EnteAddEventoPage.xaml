@@ -1,440 +1,442 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:icons="clr-namespace:PUC.CustomResult" 
+             xmlns:icons="clr-namespace:PUC.CustomResult"  
+             xmlns:page="clr-namespace:PUC.MVVM.Views.Ente.EnteMainMenu"
+             xmlns:models="clr-namespace:PUC.MVVM.Models"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.EnteViewModels"
              x:Class="PUC.MVVM.Views.Ente.EnteMainMenu.EnteAddEventoPage"
              Title="EnteAddEventoPage"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
+    <Grid  RowDefinitions="auto,*" RowSpacing="10">
 
-    <ScrollView>
+        <Border  BackgroundColor="#BBAA80" Stroke="#BBAA80"
+                    VerticalOptions="Start"
+                    Margin="-2"
+                    Grid.Row="0">
 
-        <Grid RowDefinitions="auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto" RowSpacing="20"
-              Margin="0,0,0,50">
+            <Grid  ColumnDefinitions=" 10*, 80*, 10*"
+                    ColumnSpacing="10"
+                    Margin="20,10,20,10">
 
-            <Border  BackgroundColor="#BBAA80" 
-                     VerticalOptions="Start"
-                     Grid.Row="0">
+                <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
+                        FontFamily="FontAwesomeSolid"
+                        TextColor="White"
+                        FontSize="30"
+                        VerticalOptions="Center" 
+                        Grid.Column="0">
 
-                <Grid  ColumnDefinitions=" auto, *, auto"
-                       ColumnSpacing="10"
-                       Margin="20,10,20,10">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBack_ToMainMenu_Command}"
+                                                CommandParameter="EnteEventi"/>
+                    </Label.GestureRecognizers>
 
-                    <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
-                            FontFamily="FontAwesomeSolid"
-                            TextColor="White"
-                            FontSize="30"
-                            VerticalOptions="Center" 
-                            Grid.Column="0">
 
-                        <Label.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding GoToProfileCommand}"/>
-                        </Label.GestureRecognizers>
+                </Label>
 
-                    </Label>
-
-                    <Label   FontSize ="Medium"
-                             HorizontalOptions="Center"
-                             VerticalOptions="Center"
-                             Margin="10" 
-                             Grid.Column="1">
-
-                        <Label.FormattedText>
-                            <FormattedString>
-                                <Span Text="AGGIUNGI " TextColor="White" FontAttributes="Bold" />
-                                <Span Text="EVENTO" TextColor="White" FontAttributes="Bold" />
-                            </FormattedString>
-                        </Label.FormattedText>
-
-                    </Label>
-
-                    <Label  Text="{ x:Static icons:IconFontRegular.Bell }"
-                            FontFamily="FontAwesomeRegular"
-                            TextColor="White"
-                            FontSize="25"
-                            VerticalOptions="Center" 
-                            Grid.Column="2">
-
-                        <Label.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding GoToNotifiche_Command}"/>
-                        </Label.GestureRecognizers>
-
-                    </Label>
-
-                </Grid>
-
-            </Border>
-
-            <Grid RowDefinitions="*,*"
-                  ColumnDefinitions="auto, *" 
-                  Margin="20,0,20,0"
-                  Grid.Row="1">
-
-                <Image Source="add_evento_icon.png" 
-                       WidthRequest="80" Aspect="AspectFit"
-                       Grid.Row="0" Grid.RowSpan="2"
-                       Grid.Column="0"/>
-
-                <Label Text="Aggiungi Evento" TextColor="#BBAA80"
-                       FontSize="Large" FontAttributes="Bold"
-                       HorizontalOptions="Center" VerticalOptions="Center"
-                       Grid.Row="0" Grid.Column="1"/>
-
-                <Label Text="Aggiungi qui l'evento" TextColor="Black"
-                       FontSize="Small" FontAttributes="Bold"
-                       HorizontalOptions="Center" VerticalOptions="Start"
-                       Grid.Row="1" Grid.Column="1"/>
-
-            </Grid>
-
-            <BoxView HeightRequest="0.5"
-                     BackgroundColor="Black"
-                     Opacity="0.3"
-                     HorizontalOptions="FillAndExpand" VerticalOptions="Center"
-                     Grid.Row="2"/>
-
-            <VerticalStackLayout Grid.Row="3"
-                                 Margin="20,0,20,0">
-
-                <Label Text="Titolo" TextColor="Black" 
-                       FontSize="Medium" FontAttributes="Bold"/>
-
-                <Border BackgroundColor="White"
-            			Stroke="Black"
-                        Margin="0,10,0,0">
-
-                    <Entry Text="{Binding Evento.Titolo, Mode=TwoWay}" TextColor="Black"
-                           FontSize="Medium" FontAttributes="Bold" />
-
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="10" />
-                    </Border.StrokeShape>
-
-                </Border>
-
-            </VerticalStackLayout>
-
-            <BoxView HeightRequest="0.5"
-                     BackgroundColor="Black"
-                     Opacity="0.3"
-                     HorizontalOptions="FillAndExpand" VerticalOptions="Center"
-                     Grid.Row="4"/>
-
-            <VerticalStackLayout Grid.Row="5"
-                                 Margin="20,0,20,0">
-
-                <Label Text="Location" TextColor="Black" 
-                       FontSize="Medium" FontAttributes="Bold"/>
-
-                <Border BackgroundColor="White"
-            			Stroke="Black"
-                        Margin="0,10,0,0">
-
-                    <Entry Text="{Binding Evento.Location, Mode=TwoWay}" TextColor="Black"
-                           FontSize="Medium" FontAttributes="Bold" />
-
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="10" />
-                    </Border.StrokeShape>
-
-                </Border>
-
-            </VerticalStackLayout>
-
-            <BoxView HeightRequest="0.5"
-                     BackgroundColor="Black"
-                     Opacity="0.3"
-                     HorizontalOptions="FillAndExpand" VerticalOptions="Center"
-                     Grid.Row="6"/>
-
-            <VerticalStackLayout Grid.Row="7"
-                                 Margin="20,0,20,0">
-
-                <Label Text="Descrizione" TextColor="Black" 
-                       FontSize="Medium" FontAttributes="Bold"/>
-
-                <Border BackgroundColor="White"
-            			Stroke="Black"
-                        Margin="0,10,0,0">
-
-                    <Editor Text="{Binding Evento.Descrizione, Mode=TwoWay}" TextColor="Black"
-                            FontSize="Medium" FontAttributes="Bold"
-                            AutoSize="TextChanges" MinimumHeightRequest="150"/>
-
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="10" />
-                    </Border.StrokeShape>
-
-                </Border>
-
-            </VerticalStackLayout>
-
-            <BoxView HeightRequest="0.5"
-                     BackgroundColor="Black"
-                     Opacity="0.3"
-                     HorizontalOptions="FillAndExpand" VerticalOptions="Center"
-                     Grid.Row="8"/>
-
-            <Grid ColumnDefinitions ="*,auto" 
-                  Margin="20,0,20,0"
-                  Grid.Row="9">
-
-                <Label Text="Data" TextColor="Black"
-                       FontSize="Medium" FontAttributes="Bold" 
-                       VerticalOptions="Center"
-                       Grid.Column="0"/>
-
-                <DatePicker  Date="{Binding Evento.Data}" TextColor="#BBAA80"
-                             FontSize="Large" FontAttributes="Bold"
-                             VerticalOptions="Center" 
-                             Grid.Column="1"/>
-                 
-
-            </Grid>
-
-            <BoxView HeightRequest="0.5"
-                     BackgroundColor="Black"
-                     Opacity="0.3"
-                     HorizontalOptions="FillAndExpand" VerticalOptions="Center"
-                     Grid.Row="10"/>
-
-            <Grid ColumnDefinitions ="*,auto" 
-                  Margin="20,0,20,0"
-                  Grid.Row="11">
-
-                <Label Text="Orario" TextColor="Black"
-                       FontSize="Medium" FontAttributes="Bold" 
-                       VerticalOptions="Center"
-                       Grid.Column="0"/>
-
-                <TimePicker  Time="{Binding Evento.Orario}" TextColor="#BBAA80"
-                             FontSize="Large" FontAttributes="Bold"
-                             VerticalOptions="Center" 
-                             Grid.Column="1"/>
-            </Grid>
-
-            <BoxView HeightRequest="0.5"
-                     BackgroundColor="Black"
-                     Opacity="0.3"
-                     HorizontalOptions="FillAndExpand" VerticalOptions="Center"
-                     Grid.Row="12"/>
-
-            <Grid RowDefinitions="auto, auto" RowSpacing="10"
-                  ColumnDefinitions="*,auto"
-                  Margin="20,0,20,0"
-                  Grid.Row="13">
-
-                <Label Text="Upload Immagine" TextColor="Black"
-                       FontSize="Medium" FontAttributes="Bold" 
-                       VerticalOptions="Center"
-                       Grid.Row="0" Grid.Column="0"/>
-
-                <Label  FontSize ="Small"
-		                VerticalOptions="Center"
-                        Grid.Row="1" Grid.Column="0">
+                <Label   FontSize ="Medium"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            Margin="10" 
+                            Grid.Column="1">
 
                     <Label.FormattedText>
                         <FormattedString>
-                            <Span Text="{Binding Evento.NoFoto}" TextColor="Black"/>
-                            <Span Text="foto caricata\e" TextColor="Black"/>
+                            <Span Text="AGGIUNGI " TextColor="White" FontAttributes="Bold" />
+                            <Span Text="EVENTO" TextColor="White" FontAttributes="Bold" />
                         </FormattedString>
                     </Label.FormattedText>
 
                 </Label>
 
-                <ImageButton Source="ente_add_image_icon" 
-                             WidthRequest="70" HeightRequest="50"
-                             Grid.Row="0" Grid.RowSpan="2"
-                             Grid.Column="1"/>
-
             </Grid>
 
-            <BoxView HeightRequest="0.5"
-                     BackgroundColor="Black"
-                     Opacity="0.3"
-                     HorizontalOptions="Fill" VerticalOptions="Center"
-                     Grid.Row="14"/>
+        </Border>
+        <!-- INSERIRE 2 RADIOBUTTON 1 PER L'EVENTO GIORNO-SINGOLO E L'ALTRO PER L'EVENTO MULTI-GIORNO, ALLA SCLETA DI 1 TUTTI GLI EVENTUALI DATI DELL'ALTRO VANO AZZERATI-->
+        <ScrollView Grid.Row="1">
 
-            <Grid ColumnDefinitions="*, auto"
-                  Margin="10,0,20,0"
-                  Grid.Row="15">
+            <Grid RowDefinitions="auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto" RowSpacing="20"
+                  Margin="0,0,0,50">
 
-                <RadioButton Content="  Evento a Pagamento" TextColor="Black" 
+
+                <Grid RowDefinitions="*,*"
+                      ColumnDefinitions="auto, *" 
+                      Margin="20,0,20,0"
+                      Grid.Row="1">
+
+                    <Image Source="add_evento_icon.png" 
+                           WidthRequest="80" Aspect="AspectFit"
+                           Grid.Row="0" Grid.RowSpan="2"
+                           Grid.Column="0"/>
+
+                    <Label Text="Aggiungi Evento" TextColor="#BBAA80"
+                           FontSize="Large" FontAttributes="Bold"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           Grid.Row="0" Grid.Column="1"/>
+
+                    <Label Text="Aggiungi qui l'evento" TextColor="Black"
+                           FontSize="Small" FontAttributes="Bold"
+                           HorizontalOptions="Center" VerticalOptions="Start"
+                           Grid.Row="1" Grid.Column="1"/>
+
+                </Grid>
+
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="FillAndExpand" VerticalOptions="Center"
+                         Grid.Row="2"/>
+
+                <VerticalStackLayout Grid.Row="3"
+                                     Margin="20,0,20,0">
+
+                    <Label Text="Titolo" TextColor="Black" 
+                           FontSize="Medium" FontAttributes="Bold"/>
+
+                    <Border BackgroundColor="White"
+            			    Stroke="Black"
+                            Margin="0,10,0,0">
+
+                        <Entry Text="{Binding Evento.Titolo, Mode=TwoWay}" TextColor="Black"
+                               FontSize="Medium" FontAttributes="Bold" />
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="FillAndExpand" VerticalOptions="Center"
+                         Grid.Row="4"/>
+
+                <VerticalStackLayout Grid.Row="5"
+                                     Margin="20,0,20,0">
+
+                    <Label Text="Location" TextColor="Black" 
+                           FontSize="Medium" FontAttributes="Bold"/>
+
+                    <Border BackgroundColor="White"
+            			    Stroke="Black"
+                            Margin="0,10,0,0">
+
+                        <Entry Text="{Binding Evento.Location, Mode=TwoWay}" TextColor="Black"
+                               FontSize="Medium" FontAttributes="Bold" />
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="FillAndExpand" VerticalOptions="Center"
+                         Grid.Row="6"/>
+
+                <VerticalStackLayout Grid.Row="7"
+                                     Margin="20,0,20,0">
+
+                    <Label Text="Descrizione" TextColor="Black" 
+                           FontSize="Medium" FontAttributes="Bold"/>
+
+                    <Border BackgroundColor="White"
+            			    Stroke="Black"
+                            Margin="0,10,0,0">
+
+                        <Editor Text="{Binding Evento.Descrizione, Mode=TwoWay}" TextColor="Black"
+                                FontSize="Medium" FontAttributes="Bold"
+                                AutoSize="TextChanges" MinimumHeightRequest="150"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="FillAndExpand" VerticalOptions="Center"
+                         Grid.Row="8"/>
+
+                <Grid ColumnDefinitions ="*,auto" 
+                      Margin="20,0,20,0"
+                      Grid.Row="9">
+
+                    <Label Text="Data" TextColor="Black"
+                           FontSize="Medium" FontAttributes="Bold" 
+                           VerticalOptions="Center"
+                           Grid.Column="0"/>
+
+                    <DatePicker  Date="{Binding Evento.Data}" TextColor="#BBAA80"
+                                 FontSize="Large" FontAttributes="Bold"
+                                 VerticalOptions="Center" 
+                                 Grid.Column="1"/>
+                 
+
+                </Grid>
+
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="FillAndExpand" VerticalOptions="Center"
+                         Grid.Row="10"/>
+
+                <Grid ColumnDefinitions ="*,auto" 
+                      Margin="20,0,20,0"
+                      Grid.Row="11">
+
+                    <Label Text="Orario" TextColor="Black"
+                           FontSize="Medium" FontAttributes="Bold" 
+                           VerticalOptions="Center"
+                           Grid.Column="0"/>
+
+                    <TimePicker  Time="{Binding Evento.Orario}" TextColor="#BBAA80"
+                                 FontSize="Large" FontAttributes="Bold"
+                                 VerticalOptions="Center" 
+                                 Grid.Column="1"/>
+                </Grid>
+
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="FillAndExpand" VerticalOptions="Center"
+                         Grid.Row="12"/>
+
+                <Grid RowDefinitions="auto, auto" RowSpacing="10"
+                      ColumnDefinitions="*,auto"
+                      Margin="20,0,20,0"
+                      Grid.Row="13">
+
+                    <Label Text="Upload Immagine" TextColor="Black"
+                           FontSize="Medium" FontAttributes="Bold" 
+                           VerticalOptions="Center"
+                           Grid.Row="0" Grid.Column="0"/>
+
+                    <Label  FontSize ="Small"
+		                    VerticalOptions="Center"
+                            Grid.Row="1" Grid.Column="0">
+
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{Binding }" TextColor="Black"/>
+                                <Span Text="foto caricata\e" TextColor="Black"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+
+                    </Label>
+
+                    <Image Source="ente_add_image_icon" 
+                           WidthRequest="70" HeightRequest="50"
+                           Grid.Row="0" Grid.RowSpan="2"
+                           Grid.Column="1">
+
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer  />
+                        </Image.GestureRecognizers>
+                    
+                    </Image>
+
+                </Grid>
+
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill" VerticalOptions="Center"
+                         Grid.Row="14"/>
+
+                <Grid ColumnDefinitions="*, auto"
+                      Margin="10,0,20,0"
+                      Grid.Row="15">
+
+                    <RadioButton Content="  Evento a Pagamento" TextColor="#BBAA80" 
+                                 FontSize="Medium" FontAttributes="Bold"
+                                 IsChecked="{Binding IsEventPaid}"
+                                 Grid.Column="0"/>
+
+                    <Border BackgroundColor="LightGray"
+                            Padding="20,0,20,0"
+                            Grid.Column="1">
+
+                        <Entry  Text="{Binding Evento.PercentualeSconto}" TextColor="Black"
+                                Placeholder="0,00 €" PlaceholderColor="Black" 
+                                FontSize ="Large" FontAttributes="Bold"
+		                        HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </Grid>
+
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="FillAndExpand" VerticalOptions="Center"
+                         Grid.Row="16"/>
+
+                <RadioButton Content="  Evento Gratuito" TextColor="Black" 
                              FontSize="Medium" FontAttributes="Bold"
-                             IsChecked="{Binding IsEventPaid}"
-                             Grid.Column="0"/>
-
-                <Border BackgroundColor="LightGray"
-                        Padding="20,0,20,0"
-                        Grid.Column="1">
-
-                    <Entry  Text="{Binding Evento.PercentualeSconto}" TextColor="Black"
-                            Placeholder="0,00 €" PlaceholderColor="Black" 
-                            FontSize ="Large" FontAttributes="Bold"
-		                    HorizontalOptions="Center" VerticalOptions="Center"/>
-
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="10" />
-                    </Border.StrokeShape>
-
-                </Border>
-
-            </Grid>
-
-            <BoxView HeightRequest="0.5"
-                     BackgroundColor="Black"
-                     Opacity="0.3"
-                     HorizontalOptions="FillAndExpand" VerticalOptions="Center"
-                     Grid.Row="16"/>
-
-            <RadioButton Content="  Evento Gratuito" TextColor="Black" 
-                         FontSize="Medium" FontAttributes="Bold"
-                         IsChecked="{Binding IsEventFree}"
-                         Margin="10,0,20,0"
-                         Grid.Row="17"/>
+                             IsChecked="{Binding IsEventFree}"
+                             Margin="10,0,20,0"
+                             Grid.Row="17"/>
             
-            <BoxView HeightRequest="0.5"
-                     BackgroundColor="Black"
-                     Opacity="0.3"
-                     HorizontalOptions="FillAndExpand" VerticalOptions="Center"
-                     Grid.Row="18"/>
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="FillAndExpand" VerticalOptions="Center"
+                         Grid.Row="18"/>
 
-            <Grid ColumnDefinitions="auto,*, auto"
-                  Margin="10,0,20,0"
-                  Grid.Row="19">
+                <Grid ColumnDefinitions="auto,*, auto"
+                      Margin="10,0,20,0"
+                      Grid.Row="19">
 
-                <CheckBox IsChecked="{Binding Evento.IsSeatLimited}" Color="#BBAA80"
-                          Scale="1.5"
-                          VerticalOptions="Center" 
-                          Grid.Column="0"/>
+                    <CheckBox IsChecked="{Binding Evento.IsSeatLimited}" Color="#BBAA80"
+                              Scale="1.5"
+                              VerticalOptions="Center" 
+                              Grid.Column="0"/>
 
-                <Label Text=" Posti Limitati" TextColor="Black"
-                       FontSize="Large" FontAttributes="Bold" 
-                       VerticalOptions="Center"
-                       Grid.Column="1"/>
+                    <Label Text=" Posti Limitati" TextColor="Black"
+                           FontSize="Large" FontAttributes="Bold" 
+                           VerticalOptions="Center"
+                           Grid.Column="1"/>
 
-                <Border BackgroundColor="LightGray"
-                        Padding="20,0,20,0"
-                        Grid.Column="2">
+                    <Border BackgroundColor="LightGray"
+                            Padding="20,0,20,0"
+                            Grid.Column="2">
 
-                    <Entry  Text="{Binding Evento.Posti}" TextColor="Black"
-                            Placeholder="0" PlaceholderColor="Black" 
-                            FontSize ="Large" FontAttributes="Bold"
-		                    HorizontalOptions="Center" HorizontalTextAlignment="Center" VerticalOptions="Center"/>
+                        <Entry  Text="{Binding Evento.Posti}" TextColor="Black"
+                                Placeholder="0" PlaceholderColor="Black" 
+                                FontSize ="Large" FontAttributes="Bold"
+		                        HorizontalOptions="Center" HorizontalTextAlignment="Center" VerticalOptions="Center"/>
 
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="10" />
-                    </Border.StrokeShape>
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
 
-                </Border>
+                    </Border>
+
+                </Grid>
+
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="FillAndExpand" VerticalOptions="Center"
+                         Grid.Row="20"/>
+
+                <Grid ColumnDefinitions="*, auto"
+                      Margin="10,0,20,0"
+                      Grid.Row="21">
+
+                    <RadioButton Content="  Percentuale di Sconto" TextColor="Black" 
+                                 FontSize="Medium" FontAttributes="Bold"
+                                 IsChecked="{Binding IsDiscountPercentage}"
+                                 Grid.Column="0"/>
+
+                    <Border BackgroundColor="LightGray"
+                            Padding="20,0,20,0"
+                            Grid.Column="1">
+
+                        <Entry  Text="{Binding Evento.PercentualeSconto}" TextColor="Black"
+                                Placeholder="0 %" PlaceholderColor="Black" 
+                                FontSize ="Large" FontAttributes="Bold"
+		                        HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </Grid>
+
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="FillAndExpand" VerticalOptions="Center"
+                         Grid.Row="22"/>
+
+                <Grid ColumnDefinitions="*, auto"
+                      Margin="10,0,20,0"
+                      Grid.Row="23">
+
+                    <RadioButton Content="  Valore di Sconto in Euro" TextColor="Black" 
+                                 FontSize="Medium" FontAttributes="Bold"
+                                 IsChecked="{Binding IsDiscountEuros}"
+                                 HorizontalOptions="Start" VerticalOptions="Center"
+                                 Grid.Column="0"/>
+
+                    <Border BackgroundColor="LightGray"
+                            Padding="10,0,10,0"
+                            Grid.Column="1">
+
+                        <Entry  Text="{Binding Evento.EuroSconto}" TextColor="Black"
+                                Placeholder="0,00 €" PlaceholderColor="#1A2A48" 
+                                FontSize ="Large" FontAttributes="Bold"
+		                        HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </Grid>
+
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="FillAndExpand" VerticalOptions="Center"
+                         Grid.Row="24"/>
+
+
+                <Grid ColumnDefinitions="auto,*"
+                      Margin="10,0,20,0"
+                      Grid.Row="25">
+
+                    <CheckBox IsChecked="{Binding Evento.SendNotifica}" Color="#BBAA80"
+                              Scale="1.5"
+                              VerticalOptions="Center" 
+                              Grid.Column="0"/>
+
+                    <Label Text=" Invia Notifica" TextColor="Black"
+                           FontSize="Large" FontAttributes="Bold" 
+                           VerticalOptions="Center"
+                           Grid.Column="1"/>
+
+                </Grid>
+
+                <Button Command="{Binding AddEventoCommand}"
+                        Text="Aggiungi Evento"
+                        FontAttributes="Bold"
+                        FontSize="Large"
+                        BackgroundColor="#BBAA80"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        CornerRadius="20"
+                        WidthRequest="300"
+                        HeightRequest="60"
+                        Margin="0,30,0,0"
+                        Grid.Row="26"/>
 
             </Grid>
 
-            <BoxView HeightRequest="0.5"
-                     BackgroundColor="Black"
-                     Opacity="0.3"
-                     HorizontalOptions="FillAndExpand" VerticalOptions="Center"
-                     Grid.Row="20"/>
+        </ScrollView>
 
-            <Grid ColumnDefinitions="*, auto"
-                  Margin="10,0,20,0"
-                  Grid.Row="21">
-
-                <RadioButton Content="  Percentuale di Sconto" TextColor="Black" 
-                             FontSize="Medium" FontAttributes="Bold"
-                             IsChecked="{Binding IsDiscountPercentage}"
-                             Grid.Column="0"/>
-
-                <Border BackgroundColor="LightGray"
-                        Padding="20,0,20,0"
-                        Grid.Column="1">
-
-                    <Entry  Text="{Binding Evento.PercentualeSconto}" TextColor="Black"
-                            Placeholder="0 %" PlaceholderColor="Black" 
-                            FontSize ="Large" FontAttributes="Bold"
-		                    HorizontalOptions="Center" VerticalOptions="Center"/>
-
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="10" />
-                    </Border.StrokeShape>
-
-                </Border>
-
-            </Grid>
-
-            <BoxView HeightRequest="0.5"
-                     BackgroundColor="Black"
-                     Opacity="0.3"
-                     HorizontalOptions="FillAndExpand" VerticalOptions="Center"
-                     Grid.Row="22"/>
-
-            <Grid ColumnDefinitions="*, auto"
-                  Margin="10,0,20,0"
-                  Grid.Row="23">
-
-                <RadioButton Content="  Valore di Sconto in Euro" TextColor="Black" 
-                             FontSize="Medium" FontAttributes="Bold"
-                             IsChecked="{Binding IsDiscountEuros}"
-                             HorizontalOptions="Start" VerticalOptions="Center"
-                             Grid.Column="0"/>
-
-                <Border BackgroundColor="LightGray"
-                        Padding="10,0,10,0"
-                        Grid.Column="1">
-
-                    <Entry  Text="{Binding Evento.EuroSconto}" TextColor="Black"
-                            Placeholder="0,00 €" PlaceholderColor="#1A2A48" 
-                            FontSize ="Large" FontAttributes="Bold"
-		                    HorizontalOptions="Center" VerticalOptions="Center"/>
-
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="10" />
-                    </Border.StrokeShape>
-
-                </Border>
-
-            </Grid>
-
-            <BoxView HeightRequest="0.5"
-                     BackgroundColor="Black"
-                     Opacity="0.3"
-                     HorizontalOptions="FillAndExpand" VerticalOptions="Center"
-                     Grid.Row="24"/>
-
-
-
-            <Grid ColumnDefinitions="auto,*"
-                  Margin="10,0,20,0"
-                  Grid.Row="25">
-
-                <CheckBox IsChecked="{Binding Evento.SendNotifica}" Color="#BBAA80"
-                          Scale="1.5"
-                          VerticalOptions="Center" 
-                          Grid.Column="0"/>
-
-                <Label Text=" Invia Notifica" TextColor="Black"
-                       FontSize="Large" FontAttributes="Bold" 
-                       VerticalOptions="Center"
-                       Grid.Column="1"/>
-
-            </Grid>
-
-            <Button Command="{Binding AddEventoCommand}"
-                    Text="Aggiungi Evento"
-                    FontAttributes="Bold"
-                    FontSize="Large"
-                    BackgroundColor="#BBAA80"
-                    HorizontalOptions="Center"
-                    VerticalOptions="Center"
-                    CornerRadius="50"
-                    WidthRequest="300"
-                    HeightRequest="60"
-                    Margin="0,30,0,0"
-                    Grid.Row="26"/>
-
-        </Grid>
-
-    </ScrollView>
-
+    </Grid>
+    
 </ContentPage>

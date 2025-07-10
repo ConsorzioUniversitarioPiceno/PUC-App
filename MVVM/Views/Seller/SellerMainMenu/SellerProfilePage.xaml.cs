@@ -15,7 +15,7 @@ public partial class SellerProfilePage : ContentPage
         base.OnAppearing();
         if (BindingContext is SellerProfileVM viewModel)
         {
-            if (!viewModel.IsSpinnerActive) { await viewModel.Load_Seller(); }
+            if (!viewModel.IsSpinnerActive) { await viewModel.LoadSeller_(); }
         }
     }
 

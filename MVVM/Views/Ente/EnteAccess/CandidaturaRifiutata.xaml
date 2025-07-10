@@ -6,12 +6,14 @@
                xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.EnteViewModels"
                x:DataType="viewmodels:EnteSignUpVM"
                x:Class="PUC.MVVM.Views.Ente.EnteAccess.CandidaturaRifiutata"
-               BackgroundColor="#F9F9F9">
+               Margin="10" Padding="0"
+               BackgroundColor="#E93C21">
 
-    <Grid Margin="20">
+    <Grid>
 
         <Image Source="candidatura_rifiutata.png" 
-               HorizontalOptions="Fill" Aspect="AspectFit">
+               Aspect="AspectFit"
+               Margin="-5">
 
             <Image.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding ContattaCUP_Command}" />

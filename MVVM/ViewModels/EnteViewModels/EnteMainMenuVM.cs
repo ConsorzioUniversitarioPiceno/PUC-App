@@ -8,6 +8,7 @@ using PUC.MVVM.Views.Ente.EnteMainMenu;
 using PUC.MVVM.Views.SharedView;
 using System.Collections.ObjectModel;
 using System.Linq.Expressions;
+using System.Text.RegularExpressions;
 
 namespace PUC.MVVM.ViewModels.EnteViewModels
 {
@@ -39,7 +40,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
         private string _homeIconColor;
 
         [ObservableProperty]
-        private string _offerteIconColor;
+        private string _eventiIconColor;
 
         [ObservableProperty]
         private string _notificheIconColor;
@@ -92,6 +93,35 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
         #endregion
 
+        #region PWD
+
+        [ObservableProperty]
+        private string _pwd1;
+
+        [ObservableProperty]
+        private bool _pwdEye1;
+
+        [ObservableProperty]
+        private bool _pwdEyeSlash1 = true;
+
+        [ObservableProperty]
+        private bool _isPwd1Hidden = true;
+
+        [ObservableProperty]
+        private string _pwd2;
+
+        [ObservableProperty]
+        private bool _pwdEye2;
+
+        [ObservableProperty]
+        private bool _pwdEyeSlash2 = true;
+
+        [ObservableProperty]
+        private bool _isPwd2Hidden = true;
+
+        #endregion
+
+
         public EnteMainMenuVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
             dataPool = cDataPool;
@@ -129,7 +159,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                     }
                 }
 
-                HomeIconColor = OfferteIconColor = NotificheIconColor = StatisticheIconColor = "#999999";
+                HomeIconColor = EventiIconColor = NotificheIconColor = StatisticheIconColor = "#999999";
 
                 switch (pageName)
                 {
@@ -156,7 +186,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                             throw new Exception(objRisposta.Errore.Messaggio);
                         }
 
-                        OfferteIconColor = "#BBAA80";
+                        EventiIconColor = "#BBAA80";
                         CurrentPage = navigation.GetPageAsync<EnteEventiPage>();
                         break;
 
@@ -244,7 +274,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
                 if (string.IsNullOrEmpty(ChiaveEvento))
                 {
-                    objRisposta = await dataPool.LoadEventi(CurrentEventiPage, PageSizeEventi, "", "dataScadenza");
+                    objRisposta = await dataPool.LoadEventi(CurrentEventiPage, PageSizeEventi, "", "");
                 }
                 else
                 {
@@ -824,7 +854,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                     }
                     else
                     {
-                        await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - VerificaQrCodeStudente: {ex.Message}");
+                        await pucPopupService.ShowAlertAsync("Eccezione", $"Errore EnteMainMenuVM - VerificaQrCodeStudente: {ex.Message}");
 
                         await Task.Delay(1000);
                         IsQrCodeDetecting = true;
@@ -1108,5 +1138,248 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
         #endregion
 
+        #region Profile
+
+        [RelayCommand] public async Task GoToProfile_() { await navigation.NavigateToPage<EnteProfilePage>(); }
+
+        public async Task<Risposta> LoadEnte_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                IsLoading = true;
+
+                objRisposta = await dataPool.LoadEnte();
+
+                if (objRisposta.Esito)
+                {
+                    Ente = dataPool.Ente;
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+            }
+            catch (Exception ex)
+            {
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore EnteMainMenuVM - LoadEnte: {ex.Message}");
+                    await GoBack_();
+                }
+            }
+            finally { IsLoading = false; }
+
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public void ShowPwd1()
+        {
+            IsPwd1Hidden = !IsPwd1Hidden;
+
+            if (IsPwd1Hidden)
+            {
+                PwdEyeSlash1 = true;
+                PwdEye1 = false;
+            }
+            else
+            {
+                PwdEyeSlash1 = false;
+                PwdEye1 = true;
+            }
+        }
+
+        [RelayCommand]
+        public void ShowPwd2()
+        {
+            IsPwd2Hidden = !IsPwd2Hidden;
+
+            if (IsPwd2Hidden)
+            {
+                PwdEyeSlash2 = true;
+                PwdEye2 = false;
+            }
+            else
+            {
+                PwdEyeSlash2 = false;
+                PwdEye2 = true;
+            }
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> ModifyProfile_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                IsLoading = true;
+
+                if (string.IsNullOrWhiteSpace(Pwd1) || string.IsNullOrWhiteSpace(Pwd2))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci entrambe le password");
+                    return objRisposta;
+                }
+
+                string password = Pwd1.Trim();
+                string confirmPassword = Pwd2.Trim();
+
+                // Verifica se la password soddisfa i criteri di sicurezza
+                string pattern = @"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#\$%\^&\*])(?=.{8,})";
+
+                if (!Regex.IsMatch(password, pattern))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "La password deve contenere almeno 8 caratteri, inclusi una lettera maiuscola, una minuscola, un numero e un carattere speciale.");
+                    return objRisposta;
+                }
+
+                // Verifica se le password corrispondono
+                if (password != confirmPassword)
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Le password non corrispondono.");
+                    return objRisposta;
+                }
+
+                dataPool.Ente.Password = password;
+
+                objRisposta = await dataPool.ModifyEnte();
+
+                if (objRisposta.Esito)
+                {
+                    Pwd1 = string.Empty;
+                    IsPwd1Hidden = true;
+                    PwdEyeSlash1 = true;
+                    PwdEye1 = false;
+
+                    Pwd2 = string.Empty;
+                    IsPwd2Hidden = true;
+                    PwdEyeSlash2 = true;
+                    PwdEye2 = false;
+
+                    await pucPopupService.ShowAlertAsync("Successo", "Password aggiornata con successo");
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+            }
+            catch (Exception ex)
+            {
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore EnteMainMenuVM - ModifyProfile: {ex.Message}");
+                }
+            }
+
+            IsLoading = false;
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> Logout_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                objRisposta = await dataPool.Logout();
+
+                if (objRisposta.Esito)
+                {
+
+                    await SecureStorage.SetAsync("pucTipoAccount", string.Empty);
+                    await SecureStorage.SetAsync("pucAuthToken", string.Empty);
+                    await SecureStorage.SetAsync("pucRefreshToken", string.Empty);
+                    await SecureStorage.SetAsync("pucFCMToken", string.Empty);
+                    await SecureStorage.SetAsync("pucUsername", string.Empty);
+
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore EnteMainMenuVM - Logout: {ex.Message}");
+                }
+                return objRisposta;
+            }
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> DeleteAccount_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                bool confirmDelete = await pucPopupService.ShowConfirmationAsync("Conferma", "Sei sicuro di voler procedere con l'eliminazione dell'account? L'operazione non è recuperabile.", "Sì", "No");
+
+                if (!confirmDelete)
+                {
+                    return objRisposta;
+                }
+
+                objRisposta = await dataPool.DeleteAccount();
+
+                if (objRisposta.Esito)
+                {
+
+                    await SecureStorage.SetAsync("pucTipoAccount", string.Empty);
+                    await SecureStorage.SetAsync("pucAuthToken", string.Empty);
+                    await SecureStorage.SetAsync("pucRefreshToken", string.Empty);
+                    await SecureStorage.SetAsync("pucFCMToken", string.Empty);
+                    await SecureStorage.SetAsync("pucUsername", string.Empty);
+
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore EnteMainMenuVM - DeleteAccount: {ex.Message}");
+                }
+                return objRisposta;
+            }
+        }
+
+        #endregion
     }
 }
