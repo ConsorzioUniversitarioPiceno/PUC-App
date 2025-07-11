@@ -1,14 +1,17 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Maui.Controls;
+using Microsoft.Maui.Graphics;
 using PUC.CustomResult;
 using PUC.MVVM.Models;
 using PUC.MVVM.Services;
+using PUC.MVVM.Utilities;
 using PUC.MVVM.Views.Ente.EnteMainMenu;
 using PUC.MVVM.Views.SharedView;
 using System.Collections.ObjectModel;
 using System.Linq.Expressions;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 
 namespace PUC.MVVM.ViewModels.EnteViewModels
 {
@@ -322,7 +325,6 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                     await pucPopupService.ShowAlertAsync("Eccezione", $"Errore EnteMainMenuVM - LoadEventi_: {ex.Message}");
                 }
             }
-
             finally
             {
                 IsEventiLoading = false;
@@ -337,65 +339,264 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
         public void InitilizeAddEvento()
         {
-            Ente.NewEvento.Data = DateTime.Today;
-            Ente.NewEvento.Orario = DateTime.Now.AddMinutes(10).TimeOfDay;
+            Ente.NewEvento = new();
         }
 
         [RelayCommand]
         public async Task SelectEvento_(EventoM selectedEvento)
         {
-            try
-            {
-                Ente.SelectedEvento = selectedEvento;
-                dataPool.Ente.SelectedEvento = selectedEvento;
 
-                await navigation.NavigateToPage<EnteEventoDetailPage>();
-            }
-            catch (Exception ex)
-            {
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore EnteMainMenuVM - SelectEvento: {ex.Message}");
-            }
+            dataPool.Ente.SelectedEvento = Ente.SelectedEvento = selectedEvento;
+
+            await navigation.NavigateToPage<EnteEventoDetailPage>();
         }
 
-        public void InitilizeModEvento()
+        public async Task<Risposta> InitilizeModEvento()
         {
-            if (Ente.SelectedEvento != null)
+            Risposta objRisposta = new Risposta();
+            IsLoading = true;
+            try
             {
+                objRisposta = await dataPool.GetDetailEvento();
 
-                if (!string.IsNullOrEmpty(Ente.SelectedEvento.PrezzoEvento))
+                if (objRisposta.Esito)
                 {
-                    Ente.SelectedEvento.IsPaid = true;
-                    Ente.SelectedEvento.IsOmaggio = false;
+                    Ente.SelectedEvento = dataPool.Ente.SelectedEvento;
 
-                    PrezzoBgColor = "#F9F9F9";
-
-                    if (!string.IsNullOrEmpty(Ente.SelectedEvento.ScontoPercentuale))
+                    if(Ente.SelectedEvento.DataFine == null)
                     {
-                        Ente.SelectedEvento.IsPercentage = true;
 
-                        PercentageBgColor = "#F9F9F9";
-                        EuroBgColor = "#D3D3D3";
+                        Ente.SelectedEvento.IsSingleDay = true;
+                        Ente.SelectedEvento.IsMultiDay = false;
                     }
-                    else if (!string.IsNullOrEmpty(Ente.SelectedEvento.ScontoEuro))
+                    else
                     {
-                        Ente.SelectedEvento.IsEuro = true;
 
-                        EuroBgColor = "#F9F9F9";
-                        PercentageBgColor = "#D3D3D3";
+                        Ente.SelectedEvento.IsSingleDay = false;
+                        Ente.SelectedEvento.IsMultiDay = true;
                     }
                 }
                 else
                 {
-                    Ente.SelectedEvento.IsOmaggio = true;
-                    Ente.SelectedEvento.IsPaid = false;
-                    Ente.SelectedEvento.IsPercentage = false;
-                    Ente.SelectedEvento.IsEuro = false;
-
-                    EuroBgColor = "#D3D3D3";
-                    PercentageBgColor = "#D3D3D3";
-                    PrezzoBgColor = "#D3D3D3";
+                    throw new Exception(objRisposta.Errore.Messaggio);
                 }
             }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore EnteMainMenuVM - InitilizeModEvento: {ex.Message}");
+            }
+            finally { IsLoading = false; }
+
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public void SingleDay_(string placeHolder)
+        {
+            switch (placeHolder)
+            {
+                case "Add":
+
+                    if (!Ente.NewEvento.IsSingleDay)
+                    {
+                        Ente.NewEvento.IsSingleDay = true;
+                        Ente.NewEvento.IsMultiDay = false;
+
+                        Ente.NewEvento.Data = DateTime.Today.AddDays(1);
+                        Ente.NewEvento.Orario = TimeSpan.FromHours(12);
+                    }
+
+                    break;
+
+                case "Modify":
+
+                    if (!Ente.SelectedEvento.IsSingleDay)
+                    {
+                        Ente.SelectedEvento.IsSingleDay = true;
+                        Ente.SelectedEvento.IsMultiDay = false;
+
+                        Ente.SelectedEvento.Data = DateTime.Today.AddDays(1);
+                        Ente.SelectedEvento.Orario = TimeSpan.FromHours(12);
+                    }
+
+                    break;
+            }
+
+        }
+
+        [RelayCommand]
+        public void MultiDay_(string placeHolder)
+        {
+            switch (placeHolder)
+            {
+                case "Add":
+
+                    if (!Ente.NewEvento.IsMultiDay)
+                    {
+                        Ente.NewEvento.IsMultiDay = true;
+                        Ente.NewEvento.IsSingleDay = false;
+
+                        Ente.NewEvento.Data = DateTime.Today.AddDays(1);
+                        Ente.NewEvento.DataFine = DateTime.Today.AddDays(8);
+                    }
+
+                    break;
+
+                case "Modify":
+
+                    if (!Ente.SelectedEvento.IsMultiDay)
+                    {
+                        Ente.SelectedEvento.IsMultiDay = true;
+                        Ente.SelectedEvento.IsSingleDay = false;
+
+                        Ente.SelectedEvento.Data = DateTime.Today.AddDays(1);
+                        Ente.SelectedEvento.DataFine = DateTime.Today.AddDays(8);
+                    }
+
+                    break;
+            }
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> UploadFoto_(string placeHolder)
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                switch (placeHolder)
+                {
+                    case "Add":
+
+                        if (Ente.NewEvento.Foto != null)
+                        {
+                            // Mostra un messaggio di avviso
+                            bool replaceLogo = await pucPopupService.ShowConfirmationAsync("Sostituire Foto", "Se selezioni una nuova foto, la vecchia verrà sostituita. Vuoi continuare?");
+                            if (!replaceLogo)
+                            {
+                                objRisposta.Esito = false;
+                                return objRisposta;
+                            }
+                        }
+
+                        var status = await Permissions.RequestAsync<Permissions.Photos>();
+                        if (status != PermissionStatus.Granted)
+                        {
+                            await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi per accedere alle foto.");
+                            objRisposta.Esito = false;
+                            return objRisposta;
+                        }
+
+                        var photo = await MediaPicker.Default.PickPhotoAsync();
+                        if (photo != null)
+                        {
+                            string base64String = await Base64Converter.ConvertToBase64(photo);
+
+                            // Crea un nuovo oggetto MediaM per il logo
+                            var media = new MediaM
+                            {
+                                ImageFile = ImageSource.FromFile(photo.FullPath),
+                                Base64String = base64String
+                            };
+
+                            Ente.NewEvento.Foto = media;
+                            objRisposta.Esito = true;
+                        }
+                        else
+                        {
+                            objRisposta.Esito = false;
+                            await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto selezionata");
+                        }
+
+                        break;
+
+                    case "Modify":
+
+                        if (Ente.SelectedEvento.Foto != null)
+                        {
+                            // Mostra un messaggio di avviso
+                            bool replaceLogo = await pucPopupService.ShowConfirmationAsync("Sostituire Foto", "Se selezioni una nuova foto, la vecchia verrà sostituita. Vuoi continuare?");
+                            if (!replaceLogo)
+                            {
+                                objRisposta.Esito = false;
+                                return objRisposta;
+                            }
+                        }
+
+                        var status2 = await Permissions.RequestAsync<Permissions.Photos>();
+                        if (status2 != PermissionStatus.Granted)
+                        {
+                            await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi per accedere alle foto.");
+                            objRisposta.Esito = false;
+                            return objRisposta;
+                        }
+
+                        var photo2 = await MediaPicker.Default.PickPhotoAsync();
+                        if (photo2 != null)
+                        {
+                            string base64String = await Base64Converter.ConvertToBase64(photo2);
+
+                            // Crea un nuovo oggetto MediaM per il logo
+                            var media = new MediaM
+                            {
+                                ImageFile = ImageSource.FromFile(photo2.FullPath),
+                                Base64String = base64String
+                            };
+
+                            Ente.SelectedEvento.Foto = media;
+                            objRisposta.Esito = true;
+                        }
+                        else
+                        {
+                            objRisposta.Esito = false;
+                            await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto selezionata");
+                        }
+
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"EnteMainMenuVM - UploadFoto: {ex.Message}");
+            }
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public void LimitedSeats_(string placeHolder)
+        {
+            switch (placeHolder)
+            {
+                case "Add":
+
+                    Ente.NewEvento.HasLimitedSeats = !Ente.NewEvento.HasLimitedSeats;
+
+                    if (!Ente.NewEvento.HasLimitedSeats)
+                    {
+                        Ente.NewEvento.TotalSeats = "0";
+                    }
+
+                    break;
+
+                case "Modify":
+
+                    Ente.SelectedEvento.HasLimitedSeats = !Ente.SelectedEvento.HasLimitedSeats;
+
+                    if (!Ente.SelectedEvento.HasLimitedSeats)
+                    {
+                        Ente.SelectedEvento.TotalSeats = "0";
+                    }
+
+                    break;
+            }
+
+        }
+
+        [RelayCommand]
+        public void SendNotificaFlag_()
+        {
+            Ente.NewEvento.SendNotifica = !Ente.NewEvento.SendNotifica;
         }
 
         [RelayCommand]
@@ -496,12 +697,6 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
         }
 
         [RelayCommand]
-        public void SendNotificaFlag_()
-        {
-            Ente.NewEvento.SendNotifica = !Ente.NewEvento.SendNotifica;
-        }
-
-        [RelayCommand]
         public async Task<Risposta> AddEvento_()
         {
             Risposta objRisposta = new Risposta();
@@ -510,7 +705,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                 IsLoading = true;
                 if (string.IsNullOrWhiteSpace(Ente.NewEvento.Titolo))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci un nome per l'evento");
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci un titolo per l'evento");
                     return objRisposta;
                 }
 
@@ -520,75 +715,70 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                     return objRisposta;
                 }
 
-                if (Ente.NewEvento.Data == null)
+                if (string.IsNullOrWhiteSpace(Ente.NewEvento.Location))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci una data di inizio per l'evento");
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci una location per l'evento");
                     return objRisposta;
                 }
-                else if (Ente.NewEvento.Data < DateTime.Today)
+
+                if (Ente.NewEvento.Data < DateTime.Today)
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "La data di inizio non può essere precedente a oggi.");
                     return objRisposta;
                 }
-                else if (Ente.NewEvento.Data > DateTime.Today.AddDays(SettingsM.MaxAdvanceOfferte))
+                else if (Ente.NewEvento.Data > DateTime.Today.AddDays(90))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "La data di inizio è troppo lontana");
                     return objRisposta;
                 }
 
-                if (Ente.NewEvento.Orario == null)
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci un orario per l'inizio dell'evento");
-                    return objRisposta;
-                }
-                
-                if (!Ente.NewEvento.IsPercentage && !Ente.NewEvento.IsPaid)
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "Seleziona un tipo di evento (Omaggio/ A Pagamento)");
-                    return objRisposta;
-                }
-                if (Ente.NewEvento.IsPercentage)
-                {
-                    if (string.IsNullOrWhiteSpace(Ente.NewEvento.ScontoPercentuale))
-                    {
-                        await pucPopupService.ShowAlertAsync("Errore", "Inserisci un valore % o modifica il tipo di offerta");
-                        return objRisposta;
-                    }
-                    else if (!System.Text.RegularExpressions.Regex.IsMatch(Ente.NewEvento.ScontoPercentuale, @"^\d{1,2}$"))
-                    {
-                        await pucPopupService.ShowAlertAsync("Errore", "Formato valore percentuale non valido.");
-                        return objRisposta;
-                    }
-                    else if (int.Parse(Ente.NewEvento.ScontoPercentuale) < 5)
-                    {
-                        await pucPopupService.ShowAlertAsync("Errore", "Lo sconto percentuale non può essere inferiore a 5%");
-                        return objRisposta;
-                    }
-                }
-                
-                if (Ente.NewEvento.IsEuro)
-                {
-                    if (string.IsNullOrWhiteSpace(Ente.NewEvento.ScontoEuro))
-                    {
-                        await pucPopupService.ShowAlertAsync("Errore", "Inserisci un valore in Euro o modifica il tipo di offerta");
-                        return objRisposta;
-                    }
-                    else
-                    {
-                        Ente.NewEvento.ScontoEuro = Ente.NewEvento.ScontoEuro.Replace(',', '.');
+                //if (!Ente.NewEvento.IsPercentage && !Ente.NewEvento.IsPaid)
+                //{
+                //    await pucPopupService.ShowAlertAsync("Errore", "Seleziona un tipo di evento (Omaggio/ A Pagamento)");
+                //    return objRisposta;
+                //}
+                //if (Ente.NewEvento.IsPercentage)
+                //{
+                //    if (string.IsNullOrWhiteSpace(Ente.NewEvento.ScontoPercentuale))
+                //    {
+                //        await pucPopupService.ShowAlertAsync("Errore", "Inserisci un valore % o modifica il tipo di offerta");
+                //        return objRisposta;
+                //    }
+                //    else if (!System.Text.RegularExpressions.Regex.IsMatch(Ente.NewEvento.ScontoPercentuale, @"^\d{1,2}$"))
+                //    {
+                //        await pucPopupService.ShowAlertAsync("Errore", "Formato valore percentuale non valido.");
+                //        return objRisposta;
+                //    }
+                //    else if (int.Parse(Ente.NewEvento.ScontoPercentuale) < 5)
+                //    {
+                //        await pucPopupService.ShowAlertAsync("Errore", "Lo sconto percentuale non può essere inferiore a 5%");
+                //        return objRisposta;
+                //    }
+                //}
 
-                        if (!System.Text.RegularExpressions.Regex.IsMatch(Ente.NewEvento.ScontoEuro, @"^\d{1,3}([.]\d{1,2})?$"))
-                        {
-                            await pucPopupService.ShowAlertAsync("Errore", "Formato valore in euro non valido");
-                            return objRisposta;
-                        }
-                        else if (double.Parse(Ente.NewEvento.ScontoEuro) < 0.50)
-                        {
-                            await pucPopupService.ShowAlertAsync("Errore", "Lo sconto non può essere inferiore a 0.50 euro");
-                            return objRisposta;
-                        }
-                    }
-                }
+                //if (Ente.NewEvento.IsEuro)
+                //{
+                //    if (string.IsNullOrWhiteSpace(Ente.NewEvento.ScontoEuro))
+                //    {
+                //        await pucPopupService.ShowAlertAsync("Errore", "Inserisci un valore in Euro o modifica il tipo di offerta");
+                //        return objRisposta;
+                //    }
+                //    else
+                //    {
+                //        Ente.NewEvento.ScontoEuro = Ente.NewEvento.ScontoEuro.Replace(',', '.');
+
+                //        if (!System.Text.RegularExpressions.Regex.IsMatch(Ente.NewEvento.ScontoEuro, @"^\d{1,3}([.]\d{1,2})?$"))
+                //        {
+                //            await pucPopupService.ShowAlertAsync("Errore", "Formato valore in euro non valido");
+                //            return objRisposta;
+                //        }
+                //        else if (double.Parse(Ente.NewEvento.ScontoEuro) < 0.50)
+                //        {
+                //            await pucPopupService.ShowAlertAsync("Errore", "Lo sconto non può essere inferiore a 0.50 euro");
+                //            return objRisposta;
+                //        }
+                //    }
+                //}
 
                 dataPool.Ente.NewEvento = Ente.NewEvento;
 
@@ -633,88 +823,35 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
             try
             {
                 IsLoading = true;
-                if (string.IsNullOrWhiteSpace(Ente.NewEvento.Titolo))
+
+                if (string.IsNullOrWhiteSpace(Ente.SelectedEvento.Titolo))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci un nome per l'evento");
                     return objRisposta;
                 }
 
-                if (string.IsNullOrWhiteSpace(Ente.NewEvento.Descrizione))
+                if (string.IsNullOrWhiteSpace(Ente.SelectedEvento.Descrizione))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci una descrizione per l'evento");
                     return objRisposta;
                 }
 
-                if (Ente.NewEvento.Data == null)
+                if (string.IsNullOrWhiteSpace(Ente.SelectedEvento.Location))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci una data di inizio per l'evento");
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci una location per l'evento");
                     return objRisposta;
                 }
-                else if (Ente.NewEvento.Data < DateTime.Today)
+
+                if (Ente.SelectedEvento.Data < DateTime.Today)
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "La data di inizio non può essere precedente a oggi.");
                     return objRisposta;
                 }
-                else if (Ente.NewEvento.Data > DateTime.Today.AddDays(SettingsM.MaxAdvanceOfferte))
+                else if (Ente.SelectedEvento.Data > DateTime.Today.AddDays(90))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "La data di inizio è troppo lontana");
                     return objRisposta;
                 }
-
-                if (Ente.NewEvento.Orario == null)
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci un orario per l'inizio dell'evento");
-                    return objRisposta;
-                }
-
-                if (!Ente.NewEvento.IsPercentage && !Ente.NewEvento.IsPaid)
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "Seleziona un tipo di evento (Omaggio/ A Pagamento)");
-                    return objRisposta;
-                }
-                if (Ente.NewEvento.IsPercentage)
-                {
-                    if (string.IsNullOrWhiteSpace(Ente.NewEvento.ScontoPercentuale))
-                    {
-                        await pucPopupService.ShowAlertAsync("Errore", "Inserisci un valore % o modifica il tipo di evento");
-                        return objRisposta;
-                    }
-                    else if (!System.Text.RegularExpressions.Regex.IsMatch(Ente.NewEvento.ScontoPercentuale, @"^\d{1,2}$"))
-                    {
-                        await pucPopupService.ShowAlertAsync("Errore", "Formato valore percentuale non valido.");
-                        return objRisposta;
-                    }
-                    else if (int.Parse(Ente.NewEvento.ScontoPercentuale) < 5)
-                    {
-                        await pucPopupService.ShowAlertAsync("Errore", "Lo sconto percentuale non può essere inferiore a 5%");
-                        return objRisposta;
-                    }
-                }
-
-                if (Ente.NewEvento.IsEuro)
-                {
-                    if (string.IsNullOrWhiteSpace(Ente.NewEvento.ScontoEuro))
-                    {
-                        await pucPopupService.ShowAlertAsync("Errore", "Inserisci un valore in Euro o modifica il tipo di evento");
-                        return objRisposta;
-                    }
-                    else
-                    {
-                        Ente.NewEvento.ScontoEuro = Ente.NewEvento.ScontoEuro.Replace(',', '.');
-
-                        if (!System.Text.RegularExpressions.Regex.IsMatch(Ente.NewEvento.ScontoEuro, @"^\d{1,3}([.]\d{1,2})?$"))
-                        {
-                            await pucPopupService.ShowAlertAsync("Errore", "Formato valore in euro non valido");
-                            return objRisposta;
-                        }
-                        else if (double.Parse(Ente.NewEvento.ScontoEuro) < 0.50)
-                        {
-                            await pucPopupService.ShowAlertAsync("Errore", "Lo sconto non può essere inferiore a 0.50 euro");
-                            return objRisposta;
-                        }
-                    }
-                }
-
 
                 dataPool.Ente.SelectedEvento = Ente.SelectedEvento;
 
@@ -899,7 +1036,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
                 if (string.IsNullOrEmpty(ChiaveNotifica))
                 {
-                    objRisposta = await dataPool.LoadNotifiche(CurrentNotifichePage, PageSizeNotifiche,"");
+                    objRisposta = await dataPool.LoadNotifiche(CurrentNotifichePage, PageSizeNotifiche, "");
                 }
                 else
                 {

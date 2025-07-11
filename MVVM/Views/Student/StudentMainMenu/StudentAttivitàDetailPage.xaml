@@ -198,7 +198,7 @@
 
                                 <Grid RowDefinitions="auto,auto, *" 
                                       ColumnDefinitions="auto, *" ColumnSpacing="10"
-                                      HorizontalOptions="Center" VerticalOptions="Center" 
+                                      HorizontalOptions="Start" VerticalOptions="Center" 
                                       Margin="5">
                         
                                     <Image Source="sconto_bianco.png" 

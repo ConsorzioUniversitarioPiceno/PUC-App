@@ -395,18 +395,17 @@
                          Opacity="0.3"
                          HorizontalOptions="Fill" VerticalOptions="Center"/>
 
-                <Grid Grid.Row="15" IsEnabled="False"
+                <Grid Grid.Row="15" IsVisible="False"
                       ColumnDefinitions="*,auto"
                       Margin="20,0,20,0">
 
-                    <!--TextColor="#1A2A48"-->
-                    <Label Text="Invia Notifica" TextColor="#D3D3D3"
+                    <Label Text="Invia Notifica" TextColor="#1A2A48"
                            FontSize="Small" FontAttributes="Bold" 
                            VerticalOptions="Center"
                            Grid.Column="0"/>
 
                     <CheckBox IsChecked="{Binding Seller.SelectedAttività.NewOfferta.SendNotifica} "
-                              Color="#D3D3D3"
+                              Color="#1A2A48"
                               VerticalOptions="Center" 
                               Grid.Column="1"/>
 

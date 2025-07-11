@@ -15,7 +15,7 @@
 
         <ActivityIndicator Grid.Row="0" 
                            IsRunning="{Binding IsLoading}" Color="#BBAA80"
-                           MaximumWidthRequest="200" MaximumHeightRequest="200"
+                           Scale="2"
                            HorizontalOptions="Center" VerticalOptions="Center"/>
 
         <Grid Grid.Row="1" 

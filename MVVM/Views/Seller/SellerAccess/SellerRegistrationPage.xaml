@@ -63,7 +63,7 @@
 
                         <Entry Text="{Binding Seller.PartitaIva}"
                                TextColor="Black"
-                               Keyboard="Telephone"
+                               Keyboard="Numeric"
                                Placeholder="Inserisci la Partita IVA"
                                FontSize="Medium"
                                HorizontalOptions="Fill" VerticalOptions="Center"

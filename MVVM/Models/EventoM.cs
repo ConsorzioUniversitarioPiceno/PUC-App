@@ -19,28 +19,46 @@ namespace PUC.MVVM.Models
         private string? _descrizione;
 
         [ObservableProperty]
+        private bool _isSingleDay;
+
+        [ObservableProperty]
+        private bool _isMultiDay;
+
+        [ObservableProperty]
+        [JsonProperty("dataInizio")]
         private DateTime _data;
 
         [ObservableProperty]
+        [JsonProperty("orarioInizio")]
         private TimeSpan _orario;
 
         [ObservableProperty]
+        [JsonProperty("dataFine")]
+        private DateTime? _dataFine;
+
+        [ObservableProperty]
+        [JsonProperty("luogo")]
         private string? _location;
 
         [ObservableProperty]
-        private ObservableCollection<MediaM>? _fotoList;
+        [JsonProperty("immagineBase64")]
+        private string? _immagineBase64;
 
         [ObservableProperty]
-        private bool? _hasLimitedSeats;
+        private MediaM? _foto;
 
         [ObservableProperty]
-        private int _totalSeats;
+        private bool _hasLimitedSeats;
 
         [ObservableProperty]
-        private int _bookedSeats;
+        [JsonProperty("numeroPosti")]
+        private string? _totalSeats;
 
         [ObservableProperty]
-        private int _availableSeats;
+        private string? _bookedSeats;
+
+        [ObservableProperty]
+        private string? _availableSeats;
 
         [ObservableProperty]
         [JsonProperty("omaggio")]
@@ -51,7 +69,7 @@ namespace PUC.MVVM.Models
         private bool _isPaid;
 
         [ObservableProperty]
-        [JsonProperty("prezzo")]
+        [JsonProperty("costoEvento")]
         private string? _prezzoEvento;
 
         [ObservableProperty]
@@ -69,7 +87,7 @@ namespace PUC.MVVM.Models
         private string? _scontoEuro;
 
         [ObservableProperty]
-        [JsonProperty("notifica")]
+        [JsonProperty("inviaNotifica")]
         private bool _sendNotifica;
         public string? DescrizioneSintetica
         {

@@ -134,7 +134,7 @@
 
         </Border>
 
-        <Grid RowDefinitions=" auto,auto"
+        <Grid RowDefinitions=" auto,*"
                 Grid.Row="3">
 
             <BoxView HeightRequest="0.5"
@@ -191,7 +191,7 @@
                                         Grid.Column="2">
 
                                     <Label.GestureRecognizers>
-                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:EnteMainMenuVM}}, Path=Delete_Evento_Command}" CommandParameter="{Binding .}"/>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:EnteMainMenuVM}}, Path=DeleteEvento_Command}" CommandParameter="{Binding .}"/>
                                     </Label.GestureRecognizers>
                                 </Label>
 
@@ -222,7 +222,8 @@
                 Grid.Row="4">
 
             <ActivityIndicator IsRunning="{Binding IsEventiLoading}" 
-                                           Grid.Row="0"/>
+                               Color="#BBAA80"
+                               Grid.Row="0"/>
 
             <Label Text="Caricamento..." TextColor="#BBAA80"
                                HorizontalOptions="Center" 

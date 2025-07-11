@@ -13,7 +13,7 @@
 
         <Grid Grid.Row="0"
               ColumnDefinitions="15*, 70*, 15*"
-              Margin="20,0,20,0">
+              Margin="20,20,20,0">
 
             <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
                         FontFamily="FontAwesomeSolid"
@@ -38,11 +38,12 @@
 
         <Grid Grid.Row="1" 
               RowDefinitions="33*, 33*, 33*" 
-              Margin="30,0,30,0">
+              Margin="20,0,20,0">
 
             <Grid Grid.Row="0">
 
-                <Image  Source="sei_uno_studente.png" />
+                <Image  Source="sei_uno_studente.png" 
+                        Aspect="AspectFit"/>
 
                 <Grid.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding Sono_Uno_StudenteCommand}" />
@@ -52,7 +53,8 @@
 
             <Grid Grid.Row="1">
 
-                <Image  Source="sei_un_esercente.png" />
+                <Image  Source="sei_un_esercente.png" 
+                        Aspect="AspectFit"/>
 
                 <Grid.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding Sono_Un_EsercenteCommand}" />
@@ -61,7 +63,8 @@
 
             <Grid Grid.Row="2">
 
-                <Image  Source="sei_un_ente.png" />
+                <Image  Source="sei_un_ente.png" 
+                        Aspect="AspectFit"/>
 
                 <Grid.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding Sono_Un_EnteCommand}" />

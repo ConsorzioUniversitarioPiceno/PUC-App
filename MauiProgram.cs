@@ -196,6 +196,7 @@ namespace PUC
             builder.Services.AddTransient<EnteHomePage>();
             builder.Services.AddTransient<EnteEventiPage>();
             builder.Services.AddTransient<EnteAddEventoPage>();
+            builder.Services.AddTransient<EnteEventoDetailPage>();
             builder.Services.AddTransient<EnteNotifichePage>();
             builder.Services.AddTransient<EnteAddNotificaPage>();
             builder.Services.AddTransient<EnteNotificaDetailPage>();

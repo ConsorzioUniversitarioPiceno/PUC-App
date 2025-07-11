@@ -166,7 +166,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore LoginViewModel - Login: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"LoginVM - Login: {ex.Message}");
                 return;
             }
         }
@@ -214,7 +214,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore LoginViewModel - Login: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"LoginVM - Login: {ex.Message}");
                 return;
             }
         }

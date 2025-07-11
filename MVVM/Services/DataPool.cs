@@ -1833,7 +1833,7 @@ namespace PUC.MVVM.Services
 
         #region SellerNotifiche
 
-        public async Task<Risposta> LoadNotifiche(int page = 0, int size = 10,  string chiave = "")
+        public async Task<Risposta> LoadNotifiche(int page = 0, int size = 10, string chiave = "")
         {
             Risposta objRisposta = new Risposta();
 
@@ -2157,7 +2157,7 @@ namespace PUC.MVVM.Services
                     objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
 
                     var jsonData = JObject.Parse(objRisposta.Text)?["data"]?.ToString();
-                    if (!string.IsNullOrWhiteSpace(jsonData)) Ente = JsonConvert.DeserializeObject<EnteM>(jsonData); 
+                    if (!string.IsNullOrWhiteSpace(jsonData)) Ente = JsonConvert.DeserializeObject<EnteM>(jsonData);
                     Ente.StatoCandidatura = JObject.Parse(objRisposta.Text)?["esito"]?.ToString() ?? string.Empty;
                     Ente.CodiceFiscale = codiceFiscale;
 
@@ -2212,7 +2212,7 @@ namespace PUC.MVVM.Services
                 return objRisposta;
             }
         }
-        
+
         #endregion
 
         #region EnteEventi
@@ -2346,26 +2346,22 @@ namespace PUC.MVVM.Services
                 {
                     var requestBody = new
                     {
-                        idEnte = Ente.IdEnte,
-                        titolo = Ente.NewEvento.Titolo,
+                        immagine = Ente.NewEvento.Foto != null ? Ente.NewEvento.Foto.Base64String : null,
+                        luogo = Ente.NewEvento.Location,
                         descrizione = Ente.NewEvento.Descrizione,
-                        dataInizio = Ente.NewEvento.Data.ToString("yyyy-MM-dd"),
-                        orarioInizio = Ente.NewEvento.Orario.ToString(),
-                        location = Ente.NewEvento.Location,
-                        foto = Ente.NewEvento.FotoList != null && Ente.NewEvento.FotoList.Any() ? Ente.NewEvento.FotoList.Select(foto => new
-                        {
-                            immagine = foto.Base64String,
-                        }).ToList() : null,
+                        titolo = Ente.NewEvento.Titolo,
+                        costoEvento = string.IsNullOrEmpty(Ente.NewEvento.PrezzoEvento) ? null : Ente.NewEvento.PrezzoEvento,
                         omaggio = Ente.NewEvento.IsOmaggio,
-                        prezzo = string.IsNullOrEmpty(Ente.NewEvento.PrezzoEvento) ? null : Ente.NewEvento.PrezzoEvento,
-                        scontoValore = string.IsNullOrEmpty(Ente.NewEvento.ScontoEuro) ? null : Ente.NewEvento.ScontoEuro,
-                        scontoX100 = string.IsNullOrEmpty(Ente.NewEvento.ScontoPercentuale) ? null : Ente.NewEvento.ScontoPercentuale,
-                        hasLimitedSeats = Ente.NewEvento.HasLimitedSeats,
-                        nLimitedSeats = Ente.NewEvento.TotalSeats,
-                        notifica = Ente.NewEvento.SendNotifica,
+                        scontoValore = Ente.NewEvento.IsEuro && !string.IsNullOrWhiteSpace(Ente.NewEvento.ScontoEuro) ? Ente.NewEvento.ScontoEuro : null,
+                        scontoX100 = Ente.NewEvento.IsPercentage && !string.IsNullOrWhiteSpace(Ente.NewEvento.ScontoPercentuale) ? Ente.NewEvento.ScontoPercentuale : null,
+                        numeroPosti = Ente.NewEvento.HasLimitedSeats ? Ente.NewEvento.TotalSeats : null,
+                        inviaNotifica = Ente.NewEvento.SendNotifica,
+                        dataInizio = Ente.NewEvento.IsSingleDay ? Ente.NewEvento.Data.Date.Add(Ente.NewEvento.Orario).ToString("yyyy-MM-dd'T'HH:mm")
+                                   : Ente.NewEvento.Data.ToString("yyyy-MM-dd'T'00:00"),
+                        dataFine = Ente.NewEvento.IsSingleDay ? null : Ente.NewEvento.DataFine?.Date.ToString("yyyy-MM-dd'T'00:00:00"),
                     };
 
-                    string url = $"{Constants.BaseUrl}/api/enti/aggiungi_evento";
+                    string url = $"{Constants.BaseUrl}/api/ente/inserimento-evento";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -2385,6 +2381,91 @@ namespace PUC.MVVM.Services
                     // Gestione delle eccezioni
                     objRisposta.Esito = false;
                     objRisposta.Errore = new Errore("AddEvento", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> GetDetailEvento()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("GetDetailEvento", "", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/ente/info-evento/{Ente.SelectedEvento.IdEvento}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            var evento = JsonConvert.DeserializeObject<EventoM>(objRisposta.Text);
+
+                            if (evento != null)
+                            {
+                                Ente.SelectedEvento = evento;
+
+                                if (!string.IsNullOrEmpty(Ente.SelectedEvento.ImmagineBase64))
+                                {
+                                    Ente.SelectedEvento.Foto = new MediaM
+                                    {
+                                        Base64String = Ente.SelectedEvento.ImmagineBase64,
+                                        ImageFile = Base64Converter.ConvertBase64ToImageSource(Ente.SelectedEvento.ImmagineBase64)
+                                    };
+                                }
+
+                            }
+                            else
+                            {
+                                objRisposta.Esito = false;
+                                objRisposta.Errore = new Errore("GetDetailAttività", "1.0", "Errore nella deserializzazione dell'attività.");
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("GetDetailAttività", "1.0", ex.Message);
                 }
 
                 return objRisposta;
@@ -2432,26 +2513,22 @@ namespace PUC.MVVM.Services
                 {
                     var requestBody = new
                     {
-                        idEnte = Ente.IdEnte,
-                        titolo = Ente.SelectedEvento.Titolo,
-                        descrizione = Ente.SelectedEvento.Descrizione,
-                        dataInizio = Ente.SelectedEvento.Data.ToString("yyyy-MM-dd"),
-                        orarioInizio = Ente.SelectedEvento.Orario.ToString(),
-                        location = Ente.SelectedEvento.Location,
-                        foto = Ente.SelectedEvento.FotoList != null && Ente.SelectedEvento.FotoList.Any() ? Ente.SelectedEvento.FotoList.Select(foto => new
-                        {
-                            immagine = foto.Base64String,
-                        }).ToList() : null,
-                        omaggio = Ente.SelectedEvento.IsOmaggio,
-                        prezzo = string.IsNullOrEmpty(Ente.SelectedEvento.PrezzoEvento) ? null : Ente.SelectedEvento.PrezzoEvento,
-                        scontoValore = string.IsNullOrEmpty(Ente.SelectedEvento.ScontoEuro) ? null : Ente.SelectedEvento.ScontoEuro,
-                        scontoX100 = string.IsNullOrEmpty(Ente.SelectedEvento.ScontoPercentuale) ? null : Ente.SelectedEvento.ScontoPercentuale,
-                        hasLimitedSeats = Ente.SelectedEvento.HasLimitedSeats,
-                        nLimitedSeats = Ente.SelectedEvento.TotalSeats,
-                        notifica = Ente.SelectedEvento.SendNotifica,
+                        immagine = Ente.NewEvento.Foto != null ? Ente.NewEvento.Foto.Base64String : null,
+                        luogo = Ente.NewEvento.Location,
+                        descrizione = Ente.NewEvento.Descrizione,
+                        titolo = Ente.NewEvento.Titolo,
+                        costoEvento = string.IsNullOrEmpty(Ente.NewEvento.PrezzoEvento) ? null : Ente.NewEvento.PrezzoEvento,
+                        omaggio = Ente.NewEvento.IsOmaggio,
+                        scontoValore = Ente.NewEvento.IsEuro && !string.IsNullOrWhiteSpace(Ente.NewEvento.ScontoEuro) ? Ente.NewEvento.ScontoEuro : "",
+                        scontoX100 = Ente.NewEvento.IsPercentage && !string.IsNullOrWhiteSpace(Ente.NewEvento.ScontoPercentuale) ? Ente.NewEvento.ScontoPercentuale : "",
+                        numeroPosti = Ente.NewEvento.HasLimitedSeats ? Ente.NewEvento.TotalSeats : "0",
+                        inviaNotifica = Ente.NewEvento.SendNotifica,
+                        dataInizio = Ente.NewEvento.IsSingleDay ? Ente.NewEvento.Data.ToString("yyyy-MM-dd'T'00:00:00")
+                                   : Ente.NewEvento.Data.Date.Add(Ente.NewEvento.Orario).ToString("yyyy-MM-dd'T'HH:mm:ss"),
+                        dataFine = Ente.NewEvento.IsSingleDay ? null : Ente.NewEvento.DataFine?.Date.ToString("yyyy-MM-dd'T'00:00:00"),
                     };
 
-                    string url = $"{Constants.BaseUrl}/api/enti/modifica_evento/{Ente.SelectedEvento.IdEvento}";
+                    string url = $"{Constants.BaseUrl}/api/ente/modifica-evento/{Ente.SelectedEvento.IdEvento}";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -2518,7 +2595,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/enti/elimina_evento/{deletableEvento.IdEvento}/{Ente.IdEnte}";
+                    string url = $"{Constants.BaseUrl}/api/ente/cancella-evento/{deletableEvento.IdEvento}";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -2668,9 +2745,9 @@ namespace PUC.MVVM.Services
 
                             if (tempEnte != null)
                             {
-                               Ente.Nome = tempEnte.Nome;
-                               Ente.Username = tempEnte.Username;
-                               Ente.CodiceFiscale = tempEnte.CodiceFiscale;
+                                Ente.Nome = tempEnte.Nome;
+                                Ente.Username = tempEnte.Username;
+                                Ente.CodiceFiscale = tempEnte.CodiceFiscale;
                             }
                         }
                     }

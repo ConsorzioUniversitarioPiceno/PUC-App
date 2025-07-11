@@ -87,6 +87,7 @@ namespace PUC.MVVM.Services
 
         Task<Risposta> LoadEventi(int page, int size, string chiave, string sort);
         Task<Risposta> AddEvento();
+        Task<Risposta> GetDetailEvento();
         Task<Risposta> ModifyEvento();
         Task<Risposta> DeleteEvento(EventoM deletableEvento);
 
