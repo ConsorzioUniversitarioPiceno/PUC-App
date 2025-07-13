@@ -109,6 +109,9 @@ namespace PUC.MVVM.Services
         Task<Risposta> GetDetailAttivitàStud();
         Task<Risposta> GetFotoAttivitàStud();
         Task<Risposta> ChangeLikeStatusAttività(bool oldStatus);
+        Task<Risposta> LoadEventoStud(int page, int size, string chiave);
+        Task<Risposta> PrenotaEvento();
+        Task<Risposta> CancellaPrenotazione();
         Task<Risposta> GetTokenJWT();
         Task<Risposta> LoadCorsiDiStudio();
         Task<Risposta> LoadPreferenze();

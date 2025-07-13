@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult" 
+             xmlns:page="clr-namespace:PUC.MVVM.Views.Student.StudentMainMenu"
+             xmlns:models="clr-namespace:PUC.MVVM.Models"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.StudentViewModels"
+             x:DataType="viewmodels:StudentMainMenuVM"
+             x:Class="PUC.MVVM.Views.Student.StudentMainMenu.StudentEventiPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
+
+    <Grid RowDefinitions="auto, *"
+          RowSpacing="10">
+
+        <Border Grid.Row="0" 
+                BackgroundColor="#E65C00" 
+                VerticalOptions="Start"
+                Margin="-2">
+
+            <Grid ColumnDefinitions=" auto, *, auto"
+                  ColumnSpacing="10"
+                  Margin="20,10,20,10">
+
+                <Label  Text="Eventi" TextColor="White"
+                        FontSize ="Medium"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Margin="10" 
+                        Grid.Column="1"/>
+
+            </Grid>
+
+        </Border>
+
+        <!--<Border  Grid.Row="1" 
+                 BackgroundColor="#F0F0F0" Stroke="#F0F0F0"
+                 Margin="10,0,10,0" Padding="20,10,20,10">
+
+            <VerticalStackLayout>
+
+                <Border BackgroundColor="#F5F5F5" Stroke="#F5F5F5"
+                        VerticalOptions="Center"
+                        Grid.Column="1">
+
+                    <Grid RowDefinitions="auto, auto" 
+                          ColumnDefinitions="auto,*, auto" ColumnSpacing="10"
+                          Margin="10,0,10,0">
+
+                        <Label Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="Grey"
+                               FontFamily="FontAwesomeSolid" FontSize="Large"
+                               VerticalOptions="Center" Grid.Row="0" Grid.Column="0"/>
+
+                        <Entry Text="{Binding ChiaveAttività, Mode=TwoWay}" TextColor="Black"
+                               Placeholder="Ascoli Piceno" PlaceholderColor="Grey"
+                               FontSize="Small"
+                               VerticalOptions="Center"
+                               Grid.Row="0" Grid.Column="1"
+                               TextChanged="Entry_TextChanged"/>
+
+                        <Label  x:Name="xMark" Text="{x:Static icons:IconFontSolid.Xmark}" TextColor="Black"
+                                IsVisible="False"
+                                FontSize="Medium" FontFamily="FontAwesomeSolid" 
+                                HorizontalOptions="Center" VerticalOptions="Center"
+                                Grid.Row="0" Grid.Column="2">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ResetChiave_Command}" />
+                            </Label.GestureRecognizers>
+
+                        </Label>
+
+                        <Label Text="min 4 char" TextColor="Black"
+                               FontSize="Micro"
+                               HorizontalOptions="End" VerticalOptions="End"
+                               Grid.Row="1" Grid.Column="2"/>
+
+                    </Grid>
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+
+                </Border>
+
+                <Button Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}},
+                                  Path=LoadAttivitàStud_Command }"
+                        IsEnabled="{Binding CanSearch}"
+                        Text="CERCA" TextColor="White"
+                        FontSize="Medium" FontAttributes="Bold"
+                        BackgroundColor="{Binding CercaButtonColor}" 
+                        HorizontalOptions="Fill" VerticalOptions="Center"
+                        CornerRadius="20"
+                        Margin="0,5,0,0" />
+
+            </VerticalStackLayout>
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="20" />
+            </Border.StrokeShape>
+
+        </Border>-->
+
+        <Grid Grid.Row="2"
+              RowDefinitions="*" RowSpacing="5" 
+              Margin="20,10,20,0">
+
+            <CollectionView ItemsSource="{Binding Studente.EventsList}" 
+                            VerticalScrollBarVisibility="Never"
+                            RemainingItemsThreshold="5"
+                            RemainingItemsThresholdReached="OnRemainingItemsThresholdReached"
+                            VerticalOptions="Fill"
+                            Grid.Row="1">
+
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="5"/>
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:EventoM">
+
+                        <Border Stroke="Black"
+                                MaximumWidthRequest="350" HeightRequest="250" 
+                                Margin="10,0,10,20">
+
+                            <Grid RowDefinitions="auto, auto, *" RowSpacing="10"
+                                  ColumnDefinitions="auto,*" ColumnSpacing="10">
+
+                                <Image Source="{Binding Foto.ImageFile}" 
+                                       HeightRequest="100" Aspect="AspectFit"
+                                       Grid.Row="0" Grid.Column="0" Grid.RowSpan="3"/>
+
+                                <Label  Text="{Binding Data, StringFormat= '{0:dd/MM/yyyy}'}" TextColor="#E65C00"
+                                        FontSize="Medium" FontAttributes="Bold"
+                                        HorizontalOptions="Center" Margin="0,10,0,0"
+                                        Grid.Row="0" Grid.Column="1"/>
+
+                                <Label  Text="{Binding Titolo}" TextColor="Black"
+                                        FontSize="Medium" FontAttributes="Bold"
+                                        HorizontalOptions="Center" 
+                                        Grid.Row="1" Grid.Column="1"/>
+
+                                <Label  Text="{Binding Descrizione}" TextColor="#AAAAAA"
+                                        FontSize="Medium" FontAttributes="Bold"
+                                        HorizontalOptions="Center" Margin="0,0,0,10"
+                                        Grid.Row="1" Grid.Column="1"/>
+
+                            </Grid>
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}}, Path= EventoSelected_Command }" 
+                                                                CommandParameter="{Binding .}"/>
+                            </Border.GestureRecognizers>
+
+                        </Border>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </Grid>
+
+    </Grid>
+
+</ContentView>

@@ -522,7 +522,7 @@ namespace PUC.MVVM.Services
             {
                 // Gestione delle eccezioni
                 objRisposta.Esito = false;
-                objRisposta.Errore = new Errore("Logout", "1.1", ex.Message);
+                objRisposta.Errore = new Errore("DeleteAccount", "1.1", ex.Message);
                 return objRisposta;
             }
 
@@ -546,7 +546,7 @@ namespace PUC.MVVM.Services
                 {
                     // Gestione delle eccezioni
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("Logout", "1.0", ex.Message);
+                    objRisposta.Errore = new Errore("DeleteAccount", "1.0", ex.Message);
                 }
 
                 return objRisposta;
@@ -3549,6 +3549,239 @@ namespace PUC.MVVM.Services
                     // Gestione delle eccezioni
                     objRisposta.Esito = false;
                     objRisposta.Errore = new Errore("ChangeStatusAttività", "", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> LoadEventoStud(int page = 0, int size = 20, string chiave = "")
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("LoadEventoStud", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/studente/lista-eventi-enti?page={page}&size={size}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            var jsonResponse = JObject.Parse(objRisposta.Text);
+                            var contentArray = jsonResponse["content"]?.ToString();
+
+                            // Deserializza i nuovi elementi
+                            var nuoviEventi = JsonConvert.DeserializeObject<ObservableCollection<EventoM>>(contentArray);
+                            objRisposta.Risultato = nuoviEventi;
+
+                            // Se prima pagina, inizializza la lista (se necessario)
+                            if (page == 0)
+                            {
+                                if (nuoviEventi != null && nuoviEventi.Count > 0)
+                                {
+                                    foreach (var evento in nuoviEventi)
+                                    {
+                                        evento.Foto = new MediaM
+                                        {
+                                            Base64String = evento.ImmagineBase64,
+                                            ImageFile = Base64Converter.ConvertBase64ToImageSource(evento.ImmagineBase64)
+                                        };
+                                    }
+
+                                    Studente.EventsList = nuoviEventi;
+                                }
+                                else
+                                {
+                                    Studente.EventsList = new ObservableCollection<EventoM>();
+                                }
+                            }
+                            // Se pagina successiva, aggiungi i nuovi elementi alla lista esistente
+                            else if (nuoviEventi != null && nuoviEventi.Count > 0)
+                            {
+                                if (Studente.EventsList == null)
+                                    Studente.EventsList = new ObservableCollection<EventoM>();
+
+                                foreach (var evento in nuoviEventi)
+                                {
+                                   evento.Foto = new MediaM
+                                   {
+                                       Base64String = evento.ImmagineBase64,
+                                       ImageFile = Base64Converter.ConvertBase64ToImageSource(evento.ImmagineBase64)
+                                   };
+
+                                    Studente.EventsList.Add(evento);
+                                }
+                            }
+                        }
+
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("LoadEventoStud", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> PrenotaEvento()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("PrenotaEvento", "", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/studente/prenota-evento/{Studente.SelectedEvento.IdEvento}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        // Invio della richiesta POST
+                        HttpResponseMessage response = await client.PostAsync(url, null);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("PrenotaEvento", "", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> CancellaPrenotazione()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("CancellaPrenotazione", "", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/studente/cancella-prenotazione/{Studente.SelectedEvento.IdEvento}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        // Invio della richiesta POST
+                        HttpResponseMessage response = await client.DeleteAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("CancellaPrenotazione", "", ex.Message);
                 }
 
                 return objRisposta;
