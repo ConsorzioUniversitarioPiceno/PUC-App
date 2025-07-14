@@ -2,206 +2,215 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult" 
+             xmlns:models="clr-namespace:PUC.MVVM.Models"
+             xmlns:page="clr-namespace:PUC.MVVM.Views.Seller.SellerMainMenu"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
+             x:DataType="viewmodels:SellerMainMenuVM"
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerAddNotificaPage"
              Title="SellerAddNotificaPage"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
-    <ScrollView>
+    <Grid  RowDefinitions="auto,*">
 
-        <Grid RowDefinitions="auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto" RowSpacing="20"
-              Margin="0,0,0,50">
+        <Border BackgroundColor="#1A2A48" 
+                VerticalOptions="Start"
+                Margin="-2"
+                Grid.Row="0">
 
-            <Border  BackgroundColor="#1A2A48" 
-                     VerticalOptions="Start"
-                     Grid.Row="0">
+            <Grid  ColumnDefinitions=" 15*, 70*, 15*"
+                   ColumnSpacing="10"
+                   Margin="20,10,20,10">
 
-                <Grid  ColumnDefinitions=" auto, *, auto"
-                       ColumnSpacing="10"
-                       Margin="20,10,20,10">
+                <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
+                        FontFamily="FontAwesomeSolid"
+                        TextColor="White"
+                        FontSize="30"
+                        VerticalOptions="Center" 
+                        Grid.Column="0">
 
-                    <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
-                            FontFamily="FontAwesomeSolid"
-                            TextColor="White"
-                            FontSize="30"
-                            VerticalOptions="Center" 
-                            Grid.Column="0">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBack_ToMainMenu_Command}" 
+                                              CommandParameter="SellerNotifiche"/>
+                    </Label.GestureRecognizers>
 
-                        <Label.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding GoToProfileCommand}"/>
-                        </Label.GestureRecognizers>
+                </Label>
 
-                    </Label>
+                <Label  Text="AGGIUNGI NOTIFICA" TextColor="White"
+                        FontAttributes="Bold" FontSize ="Small"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Margin="10" 
+                        Grid.Column="1"/>
 
-                    <Label   FontSize ="Medium"
-                             HorizontalOptions="Center"
-                             VerticalOptions="Center"
-                             Margin="10" 
-                             Grid.Column="1">
+            </Grid>
 
-                        <Label.FormattedText>
-                            <FormattedString>
-                                <Span Text="AGGIUNGI " TextColor="White" FontAttributes="Bold" />
-                                <Span Text="NOTIFICA" TextColor="White" FontAttributes="Bold" />
-                            </FormattedString>
-                        </Label.FormattedText>
+        </Border>
 
-                    </Label>
+        <ScrollView Grid.Row="1">
 
-                    <Label  Text="{ x:Static icons:IconFontRegular.Bell }"
-                            FontFamily="FontAwesomeRegular"
-                            TextColor="White"
-                            FontSize="25"
-                            VerticalOptions="Center" 
-                            Grid.Column="2">
+            <Grid RowDefinitions="auto, auto, auto, auto, auto, auto, auto, auto, auto, auto" 
+                  RowSpacing="10" 
+                  Margin="10,30,10,40">
 
-                        <Label.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding GoToNotificheCommand}"/>
-                        </Label.GestureRecognizers>
+                <Grid Grid.Row="0"
+                      ColumnDefinitions="auto, *" 
+                      Margin="20,0,20,0">
 
-                    </Label>
+                    <Image Source="aggiungi_notifica.png" 
+                           WidthRequest="60" Aspect="AspectFit"
+                           Grid.Column="0"/>
+
+                    <Label Text="Inserisci i dati della tua notifica" TextColor="#1A2A48"
+                           FontSize="Small" FontAttributes="Bold"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           Margin="20,0,10,0"
+                           Grid.Column="1"/>
 
                 </Grid>
 
-            </Border>
+                <BoxView Grid.Row="1" 
+                         HeightRequest="0.5"
+                         BackgroundColor="#1A2A48"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill" VerticalOptions="Center"/>
 
-            <Grid RowDefinitions="*,*"
-                  ColumnDefinitions="auto, *" 
-                  Margin="20,0,20,0"
-                  Grid.Row="1">
+                <Grid Grid.Row="2"
+                      RowDefinitions="auto, *"
+                      Margin="20,0,20,0">
 
-                <Image Source="aggiungi_notifica.png" 
-                       WidthRequest="80" Aspect="AspectFit"
-                       Grid.Row="0" Grid.RowSpan="2"
-                       Grid.Column="0"/>
+                    <Label Text="Titolo" TextColor="#1A2A48" 
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
 
-                <Label Text="Aggiungi Notifica" TextColor="#1A2A48"
-                       FontSize="Large" FontAttributes="Bold"
-                       HorizontalOptions="Center" VerticalOptions="Center"
-                       Grid.Row="0" Grid.Column="1"/>
+                    <Border BackgroundColor="White"
+            			    Stroke="#1A2A48"
+                            Grid.Row="1">
 
-                <Label Text="Aggiungi qui la tua notifica" TextColor="#1A2A48"
-                       FontSize="Small" FontAttributes="Bold"
-                       HorizontalOptions="Center" VerticalOptions="Start"
-                       Grid.Row="1" Grid.Column="1"/>
+                        <Grid Padding="10,0,10,5">
 
-            </Grid>
+                            <Entry Text="{Binding Seller.SelectedAttività.NewNotifica.Titolo, Mode=TwoWay}" TextColor="#1A2A48"
+                                   Keyboard="Text"
+                                   Placeholder="Titolo della notifica" PlaceholderColor="Grey"
+                                   FontSize="Small" FontAttributes="Bold" MaxLength="50" 
+                                   Margin="0,0,0,5"/>
 
-            <BoxView HeightRequest="0.5"
-                     BackgroundColor="#1A2A48"
-                     Opacity="0.3"
-                     HorizontalOptions="FillAndExpand" VerticalOptions="Center"
-                     Grid.Row="2"/>
+                            <Label Text="max 50 caratteri" TextColor="#1A2A48" 
+                                   FontSize="Micro" FontAttributes="Bold"
+                                   HorizontalOptions="End" VerticalOptions="End"
+                                   Margin="0,5,0,0"/>
 
-           
-            <VerticalStackLayout Grid.Row="3"
-                                 Margin="20,0,20,0">
+                        </Grid>
 
-                <Label Text="Titolo" TextColor="#1A2A48" 
-                       FontSize="Large" FontAttributes="Bold"/>
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
 
-                <Border BackgroundColor="White"
-            			Stroke="Black"
-                        Margin="0,10,0,0">
+                    </Border>
 
-                    <Entry Text="{Binding Offerta.Titolo, Mode=TwoWay}" TextColor="#1A2A48"
-                           FontSize="Medium" FontAttributes="Bold" />
+                </Grid>
 
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="10" />
-                    </Border.StrokeShape>
+                <Grid Grid.Row="3"
+                      RowDefinitions="auto,*"
+                      Margin="20,0,20,0">
 
-                </Border>
+                    <Label Text="Descrizione" TextColor="#1A2A48" 
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
 
-            </VerticalStackLayout>
+                    <Border BackgroundColor="White"
+            			    Stroke="#1A2A48"
+                            Grid.Row="1">
 
-            <VerticalStackLayout Grid.Row="4"
-                                 Margin="20,0,20,0">
+                        <Grid Padding="10,0,10,5">
 
-                <Label Text="Descrizione" TextColor="#1A2A48" 
-                       FontSize="Large" FontAttributes="Bold"/>
+                            <Editor Text="{Binding Seller.SelectedAttività.NewNotifica.Descrizione, Mode=TwoWay}" TextColor="#1A2A48"
+                                    Placeholder="Inserisci la descrizione della notifica" PlaceholderColor="Grey"
+                                    FontSize="Small" FontAttributes="Bold" MaxLength="2000"
+                                    Keyboard="Text"
+                                    AutoSize="TextChanges" MinimumHeightRequest="100"
+                                    Margin="0,0,0,5"/>
 
-                <Border BackgroundColor="White"
-            			Stroke="Black"
-                        Margin="0,10,0,0">
+                            <Label Text="max 2000 caratteri" TextColor="#1A2A48" 
+                                   FontSize="Micro" FontAttributes="Bold"
+                                   HorizontalOptions="End" VerticalOptions="End"/>
 
-                    <Editor Text="{Binding Offerta.Titolo, Mode=TwoWay}" TextColor="#1A2A48"
-                            FontSize="Medium" FontAttributes="Bold"
-                            AutoSize="TextChanges" MinimumHeightRequest="150"/>
+                        </Grid>
 
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="10" />
-                    </Border.StrokeShape>
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
 
-                </Border>
+                    </Border>
 
-            </VerticalStackLayout>
+                </Grid>
 
-            <BoxView HeightRequest="0.5"
-                     BackgroundColor="#1A2A48"
-                     Opacity="0.3"
-                     HorizontalOptions="FillAndExpand" VerticalOptions="Center"
-                     Grid.Row="5"/>
+                <BoxView Grid.Row="4"
+                         HeightRequest="0.5"
+                         BackgroundColor="#1A2A48"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill" VerticalOptions="Center"/>
 
-            <Grid ColumnDefinitions ="*,auto" 
-                  Margin="20,0,20,0"
-                  Grid.Row="6">
+                <Grid Grid.Row="5"
+				      ColumnDefinitions ="auto,*" 
+                      Margin="20,0,0,0">
 
-                <Label Text="Data Invio" TextColor="#1A2A48"
-                       FontSize="Large" FontAttributes="Bold" 
-                       VerticalOptions="Center"
-                       Grid.Column="0"/>
+                    <Label Text="Data Invio" TextColor="#1A2A48"
+                           FontSize="Small" FontAttributes="Bold" 
+                           VerticalOptions="Center"
+                           Grid.Column="0"/>
 
-                <DatePicker  Date="{Binding Notifica.DataInvio}" TextColor="#1A2A48"
-                             FontSize="Large" FontAttributes="Bold"
-                             VerticalOptions="Center" 
-                             Grid.Column="1"/>
+                    <DatePicker  Date="{Binding Seller.SelectedAttività.NewNotifica.DataInvioBindable}" TextColor="#1A2A48"
+                                 FontSize="Medium" FontAttributes="Bold"
+                                 HorizontalOptions="Center" VerticalOptions="Center" 
+                                 Grid.Column="1"/>
 
-            </Grid>
+                </Grid>
 
-            <BoxView HeightRequest="0.5"
-                     BackgroundColor="#1A2A48"
-                     Opacity="0.3"
-                     HorizontalOptions="FillAndExpand" VerticalOptions="Center"
-                     Grid.Row="7"/>
+                <BoxView Grid.Row="6"
+                         HeightRequest="0.5"
+                         BackgroundColor="#1A2A48"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill" VerticalOptions="Center"/>
 
-            <Grid ColumnDefinitions ="*,auto" 
-                  Margin="20,0,20,0"
-                  Grid.Row="8">
+                <Grid Grid.Row="7"
+				      ColumnDefinitions ="auto,*" 
+                      Margin="20,0,0,0">
 
-                <Label Text="Data Invio" TextColor="#1A2A48"
-                       FontSize="Large" FontAttributes="Bold" 
-                       VerticalOptions="Center"
-                       Grid.Column="0"/>
+                    <Label Text="Ora Invio" TextColor="#1A2A48"
+                           FontSize="Small" FontAttributes="Bold" 
+                           VerticalOptions="Center"
+                           Grid.Column="0"/>
 
-                <TimePicker  Time="{Binding Notifica.OraInvio}" TextColor="#1A2A48"
-                             FontSize="Large" FontAttributes="Bold"
-                             VerticalOptions="Center" 
-                             Grid.Column="1"/>
+                    <TimePicker  Time="{Binding Seller.SelectedAttività.NewNotifica.OraInvioBindable}" TextColor="#1A2A48"
+                                 FontSize="Medium" FontAttributes="Bold"
+                                 HorizontalOptions="Center" VerticalOptions="Center" 
+                                 Grid.Column="1"/>
 
-            </Grid>
-            
-            <BoxView HeightRequest="0.5"
-                     BackgroundColor="#1A2A48"
-                     Opacity="0.3"
-                     HorizontalOptions="FillAndExpand" VerticalOptions="Center"
-                     Grid.Row="9"/>
+                </Grid>
 
-            <Button Command="{Binding InviaNotificaCommand}"
-                        Text="Invia Notifica"
+                <Label Grid.Row="8"
+                       Text="Le notifiche possono essere inviate:&#10;Dal lunedì al venerdì: 08:00/13:00 - 15:00/21:00&#10;Sabato: 10:00/13:00 - 16:00/19:00&#10;Domenica: nessuna notifica ammessa" 
+                       TextColor="#1A2A48" FontSize="Small"
+                       HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                <Button Grid.Row="9"
+                        Command="{Binding AddNotifica_Command}"
+                        Text="Invia Notifica" TextColor="White"
                         FontAttributes="Bold"
-                        FontSize="Large"
-                        BackgroundColor="#001f3d"
+                        FontSize="Small"
+                        BackgroundColor="#1A2A48"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
                         CornerRadius="20"
-                        WidthRequest="300"
-                        HeightRequest="60"
-                        Margin="0,30,0,0"
-                        Grid.Row="11"/>
+                        WidthRequest="250"
+                        Margin="0,30,0,0"/>
 
-        </Grid>
+            </Grid>
 
-    </ScrollView>
+        </ScrollView>
+
+    </Grid>
 
 </ContentPage>

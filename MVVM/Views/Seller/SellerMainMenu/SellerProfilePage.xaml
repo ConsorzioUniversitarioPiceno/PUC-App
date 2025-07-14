@@ -2,8 +2,8 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult" 
-             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
              xmlns:models="clr-namespace:PUC.MVVM.Models"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
              x:DataType="viewmodels:SellerProfileVM"
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerProfilePage"
              Title="SellerProfilePage"
@@ -100,7 +100,7 @@
                       VerticalOptions="Start">
 
                     <Border IsVisible="{Binding IsPwdVisible}"
-                            Stroke="Black"
+                            Stroke="#1A2A48"
                             VerticalOptions="Start"
                             Margin="0,10,0,10"
                             Grid.Row="0">
@@ -111,7 +111,7 @@
 
                         <Grid ColumnDefinitions="*, auto">
 
-                            <Entry Text="{Binding Pwd1}" TextColor="#001f3d"
+                            <Entry Text="{Binding Pwd1}" TextColor="#1A2A48"
                                    IsPassword="{Binding IsPwd1Hidden}"
                                    Placeholder="Inserisci password"
                                    FontSize="Small"
@@ -123,7 +123,7 @@
                             <Label Text="{ x:Static icons:IconFontRegular.EyeSlash }"
                                    IsVisible="{Binding PwdEyeSlash1}"
                                    FontFamily="FontAwesomeRegular"
-                                   TextColor="#001f3d"
+                                   TextColor="#1A2A48"
                                    FontSize="15"
                                    HorizontalOptions="Start" VerticalOptions="Center"
                                    Margin="0,0,20,0"
@@ -137,7 +137,7 @@
                             <Label Text="{ x:Static icons:IconFontRegular.Eye }"
                                    IsVisible="{Binding PwdEye1}"
                                    FontFamily="FontAwesomeRegular"
-                                   TextColor="#001f3d"
+                                   TextColor="#1A2A48"
                                    FontSize="15"
                                    HorizontalOptions="Start" VerticalOptions="Center"
                                    Margin="0,0,20,0"
@@ -153,7 +153,7 @@
                     </Border>
 
                     <Border IsVisible="{Binding IsPwdVisible}"
-                            Stroke="#001f3d"
+                            Stroke="#1A2A48"
                             VerticalOptions="Start"
                             Grid.Row="1">
 
@@ -163,7 +163,7 @@
 
                         <Grid ColumnDefinitions="*, auto">
 
-                            <Entry Text="{Binding Pwd2}" TextColor="#001f3d"
+                            <Entry Text="{Binding Pwd2}" TextColor="#1A2A48"
                                    IsPassword="{Binding IsPwd2Hidden}"
                                    Placeholder="Conferma password" 
                                    FontSize="Small"
@@ -172,7 +172,7 @@
                                    Margin="10,0,0,0"
                                    Grid.Column="0"/>
 
-                            <Label Text="{ x:Static icons:IconFontRegular.EyeSlash }" TextColor="#001f3d"
+                            <Label Text="{ x:Static icons:IconFontRegular.EyeSlash }" TextColor="#1A2A48"
                                    IsVisible="{Binding PwdEyeSlash2}"
                                    FontFamily="FontAwesomeRegular"
                                    FontSize="15"
@@ -185,7 +185,7 @@
                                 </Label.GestureRecognizers>
                             </Label>
 
-                            <Label Text="{ x:Static icons:IconFontRegular.Eye }" TextColor="#001f3d"
+                            <Label Text="{ x:Static icons:IconFontRegular.Eye }" TextColor="#1A2A48"
                                    IsVisible="{Binding PwdEye2}"
                                    FontFamily="FontAwesomeRegular"
                                    FontSize="15"
@@ -205,11 +205,11 @@
                     <Button Grid.Row="2"
                             Text="{Binding PwdButtonTxt}" TextColor="White"
                             FontAttributes="Bold" FontSize="Small"
-                            BackgroundColor="#001f3d"
+                            BackgroundColor="#1A2A48"
                             HorizontalOptions="Center"
                             VerticalOptions="Center"
                             CornerRadius="20"
-                            WidthRequest="200" Margin="0,10,0,0"
+                            WidthRequest="300" Margin="0,10,0,0"
                             Command="{Binding ShowPwd_Command}"/>
                     
                 </Grid>
@@ -344,7 +344,7 @@
                         Command="{Binding ModifyProfile_Command}"
                         Text="Conferma" TextColor="White"
                         FontAttributes="Bold" FontSize="Medium"
-                        BackgroundColor="#001f3d"
+                        BackgroundColor="#1A2A48"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
                         CornerRadius="20"

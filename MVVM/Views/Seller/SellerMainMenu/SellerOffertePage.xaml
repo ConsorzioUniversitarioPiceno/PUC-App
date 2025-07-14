@@ -3,9 +3,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult" 
              xmlns:page="clr-namespace:PUC.MVVM.Views.Seller.SellerMainMenu"
-             x:DataType="viewmodels:SellerMainMenuVM"
              xmlns:models="clr-namespace:PUC.MVVM.Models"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
+             x:DataType="viewmodels:SellerMainMenuVM"
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerOffertePage"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
@@ -17,8 +17,8 @@
                 Margin="-2"
                 Grid.Row="0">
 
-            <Grid  ColumnDefinitions=" 15*, 70*, 15*" ColumnSpacing="10"
-                   Margin="20,10,20,10">
+            <Grid  ColumnDefinitions=" 10*, 80*, 10*" ColumnSpacing="10"
+                   Margin="10">
 
                 <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
                         FontFamily="FontAwesomeSolid"
@@ -39,7 +39,7 @@
                         FontAttributes="Bold" FontSize ="Small"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
-                        Margin="10" 
+                        Margin="0,10,0,10" 
                         Grid.Column="1"/>
 
             </Grid>
@@ -82,6 +82,12 @@
                     </Label.GestureRecognizers>
                     
                 </Label>
+
+                <Label Text="min 4 car" TextColor="Black"
+                       FontSize="Micro"
+                       HorizontalOptions="End" VerticalOptions="End"
+                       Grid.Column="0" Grid.ColumnSpan="3"
+                       Margin="5"/>
 
             </Grid>
 
@@ -185,7 +191,7 @@
                                            Grid.Column="2">
 
                                         <Label.GestureRecognizers>
-                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SellerMainMenuVM}}, Path=Delete_Offerta_Command}" CommandParameter="{Binding .}"/>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SellerMainMenuVM}}, Path=DeleteOfferta_Command}" CommandParameter="{Binding .}"/>
                                         </Label.GestureRecognizers>
                                     </Label>
 
@@ -207,8 +213,13 @@
 
                 </CollectionView>
 
+                <Label Text="Nessuna Offerta trovata." TextColor="Black"
+                       FontSize="Small"
+                       HorizontalOptions="Center" HorizontalTextAlignment="Center" VerticalOptions="Center"
+                       IsVisible="{Binding ZeroOfferteTrovate}"
+                       Grid.Row="1"/>
+
             </Grid>
-            
 
         </ScrollView>
 
@@ -222,8 +233,8 @@
                                            Grid.Row="0"/>
 
             <Label Text="Caricamento..." TextColor="#1A2A48"
-                               HorizontalOptions="Center" 
-                               Grid.Row="1"/>
+                   HorizontalOptions="Center" 
+                   Grid.Row="1"/>
 
         </Grid>
 

@@ -107,6 +107,25 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
         #endregion
 
+
+        #region Eventi
+
+        [ObservableProperty]
+        private bool _zeroEventiTrovati = false;
+        [ObservableProperty]
+        private string? _chiaveEvento = string.Empty;
+        //[ObservableProperty]
+        //private string? _chiaveAttivitàOld;
+        [ObservableProperty]
+        private int _currentEventoPage = 0;
+        [ObservableProperty]
+        private int _pageSizeEventi = SettingsM.PageSizeAttivitàList;
+        [ObservableProperty]
+        private bool _isEventoLoading;
+        [ObservableProperty]
+        private bool _hasMoreEventi;
+
+        #endregion
         #region QrCode
 
         [ObservableProperty]
@@ -244,8 +263,16 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                     case "StudentEventi":
 
+                        HasMoreEventi = true;
+                        CurrentEventoPage = 0;
+                        ChiaveEvento = string.Empty;
+                        Studente.ChiaveEventoOld = null;
+
+                        objRisposta = await LoadEventiStud_();
+                        if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
+
                         EventiIconColor = "#E65C00";
-                        //CurrentPage = navigation.GetPageAsync<StudentEventiPage>();
+                        CurrentPage = navigation.GetPageAsync<StudentEventiPage>();
                         break;
 
                     case "StudentQRCode":
@@ -342,8 +369,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             //}
         }
 
-
-        //da migliorare
         [RelayCommand]
         public async Task<Risposta> LoadAttivitàStud_(CategorieM? categoria = null)
         {
@@ -352,19 +377,12 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             {
                 IsLoading = true;
 
-                //if (categoria != null)
-                //{
-                //    foreach (var categ in Studente.CategorieList) categ.IsVisible = false;
-                //    categoria.IsVisible = true;
-                //}
-
                 if (Studente.ChiaveAttivitàOld == null || ChiaveAttività.Trim() != Studente.ChiaveAttivitàOld.Trim() || (categoria != null && categoria.IdCategoria != dataPool.Studente.SelectedCategoria.IdCategoria))
                 {
                     CurrentAttivitàPage = 0;
                     HasMoreItems = true;
                     Studente.ChiaveAttivitàOld = ChiaveAttività;
                     Studente.AttivitàList = new ObservableCollection<AttivitàM>();
-                    //if(Studente.AttivitàList != null && Studente.AttivitàList.Any()) Studente.AttivitàList.Clear();
                 }
 
                 if (IsAttivitàLoading || !HasMoreItems) return new Risposta();
@@ -659,6 +677,106 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
         #region Eventi
 
+        //[RelayCommand]
+        //public async Task ResetChiave_()
+        //{
+        //    ChiaveAttività = string.Empty;
+        //    Studente.ChiaveAttivitàOld = null;
+        //    await LoadAttivitàStud_(Studente.SelectedCategoria);
+        //}
+
+        [RelayCommand]
+        public async Task<Risposta> LoadEventiStud_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                IsLoading = true;
+
+                if (Studente.ChiaveEventoOld == null || ChiaveEvento.Trim() != Studente.ChiaveEventoOld.Trim())
+                {
+                    CurrentEventoPage = 0;
+                    HasMoreEventi = true;
+                    Studente.ChiaveEventoOld = ChiaveEvento;
+                    Studente.EventsList = new ObservableCollection<EventoM>();
+                }
+
+                if (IsEventoLoading || !HasMoreEventi) return new Risposta();
+
+                IsEventoLoading = true;
+
+                ChiaveEvento = ChiaveEvento?.Trim() ?? "";
+
+                objRisposta = await dataPool.LoadEventoStud(CurrentEventoPage, PageSizeEventi, ChiaveEvento);
+
+
+                if (objRisposta.Esito)
+                {
+                    var loadedItems = objRisposta.Risultato as ObservableCollection<EventoM>;
+
+                    if (loadedItems == null || loadedItems.Count < PageSizeEventi)
+                    {
+                        HasMoreEventi = false;
+                    }
+                    else
+                    {
+                        CurrentEventoPage++;
+                    }
+
+                    Studente.EventsList = dataPool.Studente.EventsList;
+
+                    ZeroEventiTrovati = Studente.EventsList == null || !Studente.EventsList.Any();
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - LoadAEventiStud: {ex.Message}");
+            }
+
+            finally
+            {
+                IsEventoLoading = false;
+                IsLoading = false;
+            }
+
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public async Task EventoSelected_(EventoM evento)
+        {
+            dataPool.Studente.SelectedEvento = Studente.SelectedEvento = evento;
+            await navigation.NavigateToPage<StudentEventDetailPage>();
+        }
+
+        public async Task<Risposta> InitEventoDetailPage()
+        {
+            Risposta objRisposta = new Risposta();
+            IsLoading = true;
+            try
+            {
+                //objRisposta = await dataPool.GetDetailEvento();
+
+                //if (!objRisposta.Esito)
+                //{
+                //    throw new Exception(objRisposta.Errore.Messaggio);
+                //}
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"StudenteMainMenuVM - InitilizeEventoDetailPage: {ex.Message}");
+            }
+            finally { IsLoading = false; }
+
+            return objRisposta;
+        }
+
         #endregion
 
         #region QrCode
@@ -780,7 +898,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             }
             else
             {
-                PwdButtonTxt = "Modifica Password";
+                PwdButtonTxt = "Cambia Password";
             }
         }
 
@@ -833,7 +951,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             }
 
         }
-
 
         [RelayCommand]
         public void ChangeConsentStatus_()

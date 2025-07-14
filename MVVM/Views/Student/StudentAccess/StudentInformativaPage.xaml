@@ -9,12 +9,12 @@
              BackgroundColor="#F9F9F9"
              NavigationPage.HasNavigationBar="False">
 
-    <Grid RowDefinitions="auto, auto, 80*, 10*, 10*" RowSpacing="20"
+    <Grid RowDefinitions="auto, auto, *, auto, auto" RowSpacing="20"
           Padding="20">
 
         <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
                         FontFamily="FontAwesomeSolid"
-                        TextColor="#001f3d"
+                        TextColor="#1A2A48"
                         FontSize="25"
                         HorizontalOptions="Start" VerticalOptions="Start" 
                         Grid.Row="0">
@@ -37,7 +37,7 @@
                 TextColor="Black" 
                 Grid.Row="1"/>
 
-        <Border Stroke="Transparent" MinimumHeightRequest="1000" MinimumWidthRequest="200" 
+        <Border Stroke="Transparent" MinimumHeightRequest="280" MinimumWidthRequest="200" 
                 VerticalOptions="Fill" HorizontalOptions="Fill" 
                 Grid.Row="2">
 

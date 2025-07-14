@@ -36,7 +36,7 @@
 
                 </Label>
 
-                <Label   Text="AGGIUNGI INSEGNA" TextColor="White" 
+                <Label   Text="NUOVO PUNTO VENDITA" TextColor="White" 
                          FontAttributes="Bold" FontSize ="Small"
                          HorizontalOptions="Center" VerticalOptions="Center"
                          Margin="10" 
@@ -61,12 +61,7 @@
                             Grid.Row="0" Grid.RowSpan="2"
                             Grid.Column="0"/>
 
-                    <Label  Text="Aggiungi Insegna" TextColor="#1A2A48"
-                            FontSize="Medium" FontAttributes="Bold"
-                            HorizontalOptions="Start" VerticalOptions="Center"
-                            Grid.Row="0" Grid.Column="1"/>
-
-                    <Label  Text="Aggiungi qui un nuovo punto vendita" TextColor="#1A2A48"
+                    <Label  Text="Inserisci qui i dati del nuovo punto vendita" TextColor="#1A2A48"
                             FontSize="Small" FontAttributes="Bold"
                             HorizontalOptions="Start" VerticalOptions="Start"
                             Grid.Row="1" Grid.Column="1"/>
@@ -76,7 +71,7 @@
                 <Grid Grid.Row="1"
                       RowDefinitions="auto,auto">
 
-                    <Label Text="Nome Insegna" TextColor="#1A2A48" 
+                    <Label Text="Nome Insegna*" TextColor="#1A2A48" 
                            FontSize="Small" FontAttributes="Bold"
                            Grid.Row="0"/>
 
@@ -100,7 +95,7 @@
                 <Grid Grid.Row="2"
                       RowDefinitions="auto,auto">
 
-                    <Label Text="Città" TextColor="#1A2A48" 
+                    <Label Text="Città*" TextColor="#1A2A48" 
                            FontSize="Small" FontAttributes="Bold"
                            Grid.Row="0"/>
 
@@ -124,7 +119,7 @@
                 <Grid Grid.Row="3"
                       RowDefinitions="auto,auto">
 
-                    <Label Text="Cap" TextColor="#1A2A48" 
+                    <Label Text="Cap*" TextColor="#1A2A48" 
                            FontSize="Small"  FontAttributes="Bold"
                            Grid.Row="0"/>
 
@@ -171,7 +166,7 @@
                 <Grid Grid.Row="5"
                       RowDefinitions="auto,auto">
 
-                    <Label Text="Indirizzo" TextColor="#1A2A48" 
+                    <Label Text="Indirizzo*" TextColor="#1A2A48" 
                            FontSize="Small"  FontAttributes="Bold"
                            Grid.Row="0"/>
 
@@ -195,7 +190,7 @@
                 <Grid Grid.Row="6"
                       RowDefinitions="auto,auto">
 
-                    <Label Text="Descrizione" TextColor="#1A2A48" 
+                    <Label Text="Descrizione*" TextColor="#1A2A48" 
                            FontSize="Small" FontAttributes="Bold"
                            Grid.Row="0"/>
 
@@ -221,11 +216,11 @@
                 <Grid Grid.Row="7"
                       RowDefinitions="auto, auto">
 
-                    <Label Text="Categoria" TextColor="#1A2A48" 
+                    <Label Text="Categoria*" TextColor="#1A2A48" 
                            FontSize="Small" FontAttributes="Bold"
                            Grid.Row="0"/>
 
-                    <Border Stroke="#001f3d"
+                    <Border Stroke="#1A2A48"
                             Margin="0,5,0,0" 
                             Grid.Row="1">
 
@@ -253,7 +248,7 @@
                       ColumnDefinitions="auto, *" ColumnSpacing="10"
                       MaximumHeightRequest="120">
 
-                    <Label  Text="Upload Logo" TextColor="#1A2A48"
+                    <Label  Text=" Logo" TextColor="#1A2A48"
                             FontSize="Small" FontAttributes="Bold"
                             Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
 
@@ -280,16 +275,20 @@
                       ColumnDefinitions="auto, *" ColumnSpacing="10"
                       MaximumHeightRequest="120">
 
-                    <Label  Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
+                    <Grid  Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+                           ColumnDefinitions="auto, auto" ColumnSpacing="5">
 
-                        <Label.FormattedText>
-                            <FormattedString>
-                                <Span Text="Upload Foto " TextColor="#1A2A48" FontSize="Small" FontAttributes="Bold"/>
-                                <Span Text="(max 5)" TextColor="#1A2A48" FontSize="Small" />
-                            </FormattedString>
-                        </Label.FormattedText>
+                        <Label  Text="Foto" TextColor="#1A2A48"
+                                FontSize="Small" FontAttributes="Bold"
+                                VerticalOptions="Center"
+                                Grid.Column="0"/>
 
-                    </Label>
+                        <Label  Text="(max 5)" TextColor="#1A2A48"
+                                FontSize="Micro"
+                                VerticalOptions="Center"
+                                Grid.Column="1"/>
+
+                    </Grid>
 
                     <Image  Source="add_photo_icon.png"
                             HeightRequest="100" Aspect="AspectFit"
@@ -346,7 +345,7 @@
                     </CollectionView>
 
                 </Grid>
-
+ 
                 <Grid Grid.Row="10"
                       RowDefinitions="auto,auto">
 
@@ -432,7 +431,9 @@
                             Grid.Row="1">
 
                         <Entry Text="{Binding Seller.NewAttività.WhatsApp, Mode=TwoWay}" TextColor="#1A2A48"
-                               Keyboard="Numeric" FontSize="Small" Margin="10,0,0,0" />
+                               Keyboard="Numeric" FontSize="Small" 
+                               Placeholder="+393292598665" PlaceholderColor="#AAAAAA"
+                               Margin="10,0,0,0" />
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
@@ -455,7 +456,9 @@
                             Grid.Row="1">
 
                         <Entry Text="{Binding Seller.NewAttività.Telefono, Mode=TwoWay}" TextColor="#1A2A48"
-                               Keyboard="Numeric" FontSize="Small" Margin="10,0,0,0" />
+                               Keyboard="Numeric" FontSize="Small" 
+                               Placeholder="3292598665" PlaceholderColor="#AAAAAA"
+                               Margin="10,0,0,0" />
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
@@ -490,11 +493,11 @@
                 </Grid>
 
                 <Button Grid.Row="16"
-                        Command="{Binding Add_Attività_Command}"
+                        Command="{Binding AddAttività_Command}"
                         Text="Aggiungi" TextColor="White"
                         FontAttributes="Bold"
                         FontSize="Small"
-                        BackgroundColor="#001f3d"
+                        BackgroundColor="#1A2A48"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
                         CornerRadius="20"

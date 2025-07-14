@@ -125,6 +125,12 @@ namespace PUC.MVVM.Models
         private ObservableCollection<NotificaM>? _notificheList;
 
         [ObservableProperty]
+        private EventoM _selectedEvento;
+
+        [ObservableProperty]
+        private ObservableCollection<EventoM>? _eventsList;
+
+        [ObservableProperty]
         private ObservableCollection<EventoM>? _bookedEvents;
 
 
@@ -143,5 +149,8 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         private string? _chiaveAttivitàOld;
+
+        [ObservableProperty]
+        private string? _chiaveEventoOld;
     }
 }

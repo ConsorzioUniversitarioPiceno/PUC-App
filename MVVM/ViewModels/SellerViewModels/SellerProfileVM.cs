@@ -32,7 +32,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         private bool _isPwdVisible;
 
         [ObservableProperty]
-        private string _pwdButtonTxt = "Modifica Password";
+        private string _pwdButtonTxt = "Cambia Password";
 
         [ObservableProperty]
         private string _pwd1;
@@ -99,7 +99,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             else
             {
-                PwdButtonTxt = "Modifica Password";
+                PwdButtonTxt = "Cambia Password";
             }
         }
 
@@ -137,7 +137,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
         }
 
-        public async Task<Risposta> Load_Seller()
+        public async Task<Risposta> LoadSeller_()
         {
             Risposta objRisposta = new Risposta();
             try
@@ -168,7 +168,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 else
                 {
                     objRisposta.Esito = false;
-                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - LoadSeller: {ex.Message}");
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerProfileVM - LoadSeller: {ex.Message}");
                     await GoBack_();
                 }
             }
@@ -278,7 +278,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 else
                 {
                     objRisposta.Esito = false;
-                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM -ModifyProfile: {ex.Message}");
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerProfileVM - ModifyProfile: {ex.Message}");
                 }
             }
 
@@ -322,7 +322,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 else
                 {
                     objRisposta.Esito = false;
-                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - Logout: {ex.Message}");
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerProfileVM - Logout: {ex.Message}");
                 }
                 return objRisposta;
             }
@@ -371,7 +371,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 else
                 {
                     objRisposta.Esito = false;
-                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - DeleteAccount: {ex.Message}");
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerProfileVM - DeleteAccount: {ex.Message}");
                 }
                 return objRisposta;
             }

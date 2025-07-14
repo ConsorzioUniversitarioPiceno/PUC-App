@@ -180,10 +180,6 @@
 	</ItemGroup>
 	
 	<ItemGroup>
-		
-	  <Compile Update="MVVM\AppShells\EnteAppShell.xaml.cs">
-	    <DependentUpon>EnteAppShell.xaml</DependentUpon>
-	  </Compile>
 	  <Compile Update="MVVM\Views\Ente\EnteMainMenu\EnteAddEventoPage.xaml.cs">
 	    <DependentUpon>EnteAddEventoPage.xaml</DependentUpon>
 	  </Compile>
@@ -202,7 +198,13 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <MauiXaml Update="MVVM\AppShells\EnteAppShell.xaml">
+	  <MauiXaml Update="MVVM\Views\Ente\EnteAccess\CandidaturaApprovata.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Ente\EnteAccess\CandidaturaInCorsoPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Ente\EnteAccess\CandidaturaRifiutata.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Ente\EnteAccess\EnteInformativaPage.xaml">
@@ -217,19 +219,37 @@
 	  <MauiXaml Update="MVVM\Views\Ente\EnteMainMenu\EnteAddEventoPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Ente\EnteMainMenu\EnteAddNotificaPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Ente\EnteMainMenu\EnteEventiPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Ente\EnteMainMenu\EnteEventoDetailPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Ente\EnteMainMenu\EnteHomePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Ente\EnteMainMenu\EnteMainMenuPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Ente\EnteMainMenu\EnteNotificaDetailPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Ente\EnteMainMenu\EnteNotifichePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Ente\EnteMainMenu\EnteProfilePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Ente\EnteMainMenu\EnteQRCodePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Ente\EnteMainMenu\EnteStatistichePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Ente\EnteSpinnerPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Seller\SellerAccess\SellerInformativaPage.xaml">
@@ -254,6 +274,9 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerMainMenuPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerNotificaDetailPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerOffertaDetailPage.xaml">
@@ -311,6 +334,12 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentAttivitàDetailPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentEventDetailPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentEventiPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentHomePage.xaml">

@@ -146,6 +146,7 @@ namespace PUC
 
             //Ente
             builder.Services.AddTransient<EnteSignUpVM>();
+            builder.Services.AddTransient<EnteMainMenuVM>();
 
             //Studente
             builder.Services.AddTransient<StudentSignUpVM>();
@@ -179,6 +180,7 @@ namespace PUC
             builder.Services.AddTransient<SellerOffertaDetailPage>();
             builder.Services.AddTransient<SellerNotifichePage>();
             builder.Services.AddTransient<SellerAddNotificaPage>();
+            builder.Services.AddTransient<SellerNotificaDetailPage>();
             builder.Services.AddTransient<SellerQRCodePage>();
             builder.Services.AddTransient<SellerAttivitàPage>();
             builder.Services.AddTransient<SellerStatistichePage>();
@@ -187,14 +189,20 @@ namespace PUC
             builder.Services.AddTransient<EnteRegistrationPage>();
             builder.Services.AddTransient<EnteTermsPage>();
             builder.Services.AddTransient<EnteInformativaPage>();
+            builder.Services.AddTransient<CandidaturaInCorsoPage>();
+            builder.Services.AddTransient<CandidaturaApprovata>();
+            builder.Services.AddTransient<CandidaturaRifiutata>();
+            builder.Services.AddTransient<EnteMainMenuPage>();
             builder.Services.AddTransient<EnteHomePage>();
             builder.Services.AddTransient<EnteEventiPage>();
             builder.Services.AddTransient<EnteAddEventoPage>();
+            builder.Services.AddTransient<EnteEventoDetailPage>();
             builder.Services.AddTransient<EnteNotifichePage>();
-            //builder.Services.AddTransient<EnteAddNotificaPage>();
+            builder.Services.AddTransient<EnteAddNotificaPage>();
+            builder.Services.AddTransient<EnteNotificaDetailPage>();
             builder.Services.AddTransient<EnteQRCodePage>();
             builder.Services.AddTransient<EnteStatistichePage>();
-            //builder.Services.AddTransient<EnteProfilePage>();
+            builder.Services.AddTransient<EnteProfilePage>();
 
             //Studente Views
             builder.Services.AddTransient<StudentRegistrationPage>();
@@ -203,6 +211,8 @@ namespace PUC
             builder.Services.AddTransient<StudentInformativaPage>();
             builder.Services.AddTransient<StudentHomePage>();
             builder.Services.AddTransient<StudentAttivitàDetailPage>();
+            builder.Services.AddTransient<StudentEventiPage>();
+            builder.Services.AddTransient<StudentEventDetailPage>(); 
             builder.Services.AddTransient<StudentOffertaDetailPopup>();
             builder.Services.AddTransient<StudentBusinessMapPage>();
             builder.Services.AddTransient<StudentMapsPage>();

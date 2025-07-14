@@ -2,7 +2,6 @@
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Maui.Storage;
 using PUC.CustomResult;
-using PUC.MVVM.AppShells;
 using PUC.MVVM.Models;
 using PUC.MVVM.Services;
 using PUC.MVVM.Utilities;
@@ -119,7 +118,20 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                             break;
 
                         case "ENTE":
-                            await navigation.NavigateToPage<EnteAppShell>();
+
+                            objRisposta = await dataPool.LoadEnte();
+
+                            if (objRisposta.Esito)
+                            {
+                                dataPool.Ente.MainMenuPage = "EnteHome";
+                                await navigation.NavigateToPage<EnteMainMenuPage>();
+                            }
+                            else
+                            {
+                                Utente.Password = string.Empty;
+                                throw new Exception(objRisposta.Errore.Messaggio);
+                            }
+
                             break;
 
                         case "STUDENTE":
@@ -143,13 +155,18 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                 else
                 {
                     Utente.Password = string.Empty;
+
+                    IsPwdHidden = true;
+                    PwdEyeSlash = true;
+                    PwdEye = false;
+
                     throw new Exception(objRisposta.Errore.Messaggio);
                 }
             }
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore LoginViewModel - Login: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"LoginVM - Login: {ex.Message}");
                 return;
             }
         }
@@ -197,7 +214,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore LoginViewModel - Login: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"LoginVM - Login: {ex.Message}");
                 return;
             }
         }

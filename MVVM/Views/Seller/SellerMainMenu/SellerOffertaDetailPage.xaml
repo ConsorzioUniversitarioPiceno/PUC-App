@@ -366,11 +366,11 @@
                          HorizontalOptions="Fill" VerticalOptions="Center"/>
 
                 <Button Grid.Row="13"
-                        Command="{Binding Modify_Offerta_Command}"
+                        Command="{Binding ModifyOfferta_Command}"
                         Text="Modifica Offerta" TextColor="White"
                         FontAttributes="Bold"
                         FontSize="Small"
-                        BackgroundColor="#001f3d"
+                        BackgroundColor="#1A2A48"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
                         CornerRadius="20"

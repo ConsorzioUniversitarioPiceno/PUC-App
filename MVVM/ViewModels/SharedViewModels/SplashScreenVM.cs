@@ -64,6 +64,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                             switch (Utente.TipoAccount)
                             {
                                 case "ESERCENTE":
+
                                     objRisposta = await dataPool.LoadAttività();
 
                                     if (objRisposta.Esito)
@@ -86,11 +87,31 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                                     break;
 
                                 case "ENTE":
-                                    //objRisposta = await dataPool.InitMenuEnte(Utente);
-                                    await navigation.NavigateToPage<EnteHomePage>();
+
+                                    objRisposta = await dataPool.LoadEnte();
+
+                                    if (objRisposta.Esito)
+                                    {
+                                        dataPool.Ente.MainMenuPage = "EnteHome";
+                                        await navigation.NavigateToPage<EnteMainMenuPage>();
+                                    }
+                                    else
+                                    {
+                                        await pucPopupService.ShowAlertAsync("Attenzione", "Sessione scaduta");
+
+                                        await SecureStorage.SetAsync("pucTipoAccount", string.Empty);
+                                        await SecureStorage.SetAsync("pucAuthToken", string.Empty);
+                                        await SecureStorage.SetAsync("pucRefreshToken", string.Empty);
+                                        await SecureStorage.SetAsync("pucFCMToken", string.Empty);
+                                        await SecureStorage.SetAsync("pucUsername", string.Empty);
+
+                                        await navigation.NavigateToPage<LoginPage>();
+                                    }
+
                                     break;
 
                                 case "STUDENTE":
+
                                     objRisposta = await dataPool.LoadStudente();
 
                                     if (objRisposta.Esito)

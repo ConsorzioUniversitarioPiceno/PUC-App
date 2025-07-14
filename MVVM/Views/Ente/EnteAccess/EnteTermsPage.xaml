@@ -1,70 +1,79 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.EnteViewModels"
+             x:DataType="viewmodels:EnteSignUpVM"
              x:Class="PUC.MVVM.Views.Ente.EnteAccess.EnteTermsPage"
-             Title="EnteTermsPage">
+             Title="EnteTermsPage"
+             BackgroundColor="#F9F9F9"
+             NavigationPage.HasNavigationBar="False">
 
 
-    <Grid RowDefinitions="auto, auto, auto, auto, auto" RowSpacing="25"
-          Padding="20,40,20,20" VerticalOptions="StartAndExpand">
+    <Grid RowDefinitions="auto, auto, *, auto, auto" RowSpacing="20"
+          Padding="20">
+
+        <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
+                        FontFamily="FontAwesomeSolid"
+                        TextColor="Black"
+                        FontSize="30"
+                        HorizontalOptions="Start" VerticalOptions="Start" 
+                        Grid.Row="0">
+
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding GoBack_Command}"/>
+            </Label.GestureRecognizers>
+
+        </Label>
 
         <Image Source="logo.png" 
-                HeightRequest="100" 
+                HeightRequest="80" 
                 HorizontalOptions="Center" 
                 Grid.Row="0"/>
 
         <Label  Text="Termini e Condizioni"
-                FontSize="24"
+                FontSize="Large"
                 FontAttributes="Bold"
                 HorizontalTextAlignment="Center"
                 TextColor="Black" 
                 Grid.Row="1"/>
 
-        <ScrollView Grid.Row="2" >
+        <Border Stroke="Transparent" MinimumHeightRequest="280" MinimumWidthRequest="200" 
+                VerticalOptions="Fill" HorizontalOptions="Fill" 
+                Grid.Row="2">
 
-            <Grid RowDefinitions="auto, auto" RowSpacing="20">
+            <WebView  Source="{Binding Ente.Regolamento.Valore}"/>
 
-                <Label Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi."
-                        FontSize="14"
-                        TextColor="Gray"
-                        HorizontalOptions="Center" 
-                        Grid.Row="0"/>
+        </Border>
 
-                <Label Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat."
-                        FontSize="14"
-                        TextColor="Gray"
-                        HorizontalOptions="Center" 
-                        Grid.Row="1"/>
-
-            </Grid>
-
-        </ScrollView>
-
-        <Grid ColumnDefinitions="Auto, *" VerticalOptions="Start" Padding="10"
+        <Grid RowDefinitions="auto" 
+              ColumnDefinitions="Auto, *" ColumnSpacing="10" 
               Grid.Row="3">
 
             <CheckBox IsChecked="{Binding IsTermsAccepted}" 
+                      InputTransparent="True"
+                      VerticalOptions="Center"
                       Color="#BBAA80" Scale="1.5" 
-                      VerticalOptions="Center" Grid.Column="0" />
+                      Grid.Row="0" Grid.Column="0"/>
 
-            <Label Text="Accetto i termini condizioni e regolamento"
-                    Grid.Column="1"
-                    FontSize="14"
-                    TextColor="Black"
-                    VerticalTextAlignment="Center"
-                    HorizontalOptions="Start" />
+            <Label  Text="Accetto i Termini e Condizioni del regolamento" TextColor="Black"
+                    FontSize="Small"
+                    VerticalOptions="End" VerticalTextAlignment="Center"
+                    Grid.Row="0" Grid.Column="1"/>
+
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding ActivateTermsButtonCommand}" />
+            </Grid.GestureRecognizers>
+
         </Grid>
 
-        <Button Text="REGISTRATI"
-                Command="{Binding}"
-                FontSize="16"
-                FontAttributes="Bold"
-                BackgroundColor="#BBAA80"
-                TextColor="White"
-                CornerRadius="25"
-                HeightRequest="50"
+        <Button Text="Continua" TextColor="White" BackgroundColor="#BBAA80"
+                Command="{Binding GoToInformativa_Command}"
+                IsEnabled="{Binding IsTermsAccepted}"
+                Opacity="{Binding TermsBtnOpacity}"
+                FontSize="Small" FontAttributes="Bold"
+                WidthRequest="150" CornerRadius="20"
                 HorizontalOptions="Center"
-                WidthRequest="200" 
                 Grid.Row="4"/>
 
     </Grid>

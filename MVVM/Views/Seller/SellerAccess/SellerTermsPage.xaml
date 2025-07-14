@@ -9,8 +9,8 @@
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto, auto, 80*, 10*, 10*" RowSpacing="20"
-          Padding="20">
+    <Grid RowDefinitions="auto, auto, *, auto, auto" RowSpacing="15"
+          Padding="10">
 
         <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
                         FontFamily="FontAwesomeSolid"
@@ -37,7 +37,7 @@
                 TextColor="Black" 
                 Grid.Row="1"/>
 
-        <Border Stroke="Transparent" MinimumHeightRequest="1000" MinimumWidthRequest="200" 
+        <Border Stroke="Transparent" MinimumHeightRequest="280" MinimumWidthRequest="200" 
                 VerticalOptions="Fill" HorizontalOptions="Fill" 
                 Grid.Row="2">
 
@@ -45,19 +45,18 @@
                 
         </Border>
 
-        <Grid RowDefinitions="auto" 
-              ColumnDefinitions="Auto, *" ColumnSpacing="10" 
+        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="15" 
               Grid.Row="3">
 
-            <CheckBox IsChecked="{Binding IsTermsAccepted}" 
+            <CheckBox IsChecked="{Binding IsTermsAccepted}" Color="#1A2A48" Scale="1.5" 
                       InputTransparent="True"
-                      Color="#001f3d" Scale="1.5" 
-                      Grid.Row="0" Grid.Column="0"/>
+                      VerticalOptions="Center"
+                      Grid.Column="0"/>
 
             <Label  Text="Accetto i Termini e Condizioni del regolamento" TextColor="Black"
                     FontSize="Small"
-                    VerticalOptions="End" Margin="0,0,0,5"
-                    Grid.Row="0" Grid.Column="1"/>
+                    VerticalOptions="Center" 
+                    Grid.Column="1"/>
 
             <Grid.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding ActivateTermsButtonCommand}" />
@@ -65,17 +64,13 @@
             
         </Grid>
 
-        <Button Text="Continua"
-                Command="{Binding GoTo_Informativa_Command}"
+        <Button Text="Continua" TextColor="White" BackgroundColor="#1A2A48"
+                Command="{Binding GoToInformativa_Command}"
                 IsEnabled="{Binding IsTermsAccepted}"
                 Opacity="{Binding TermsBtnOpacity}"
-                FontSize="Small"
-                FontAttributes="Bold"
-                BackgroundColor="#001f3d"
-                TextColor="White"
-                CornerRadius="20"
+                FontSize="Small" FontAttributes="Bold"
                 HorizontalOptions="Center"
-                WidthRequest="150" 
+                WidthRequest="150" CornerRadius="20"
                 Grid.Row="4"/>
 
     </Grid>

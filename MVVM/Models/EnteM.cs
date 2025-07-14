@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Newtonsoft.Json;
 using PUC.CustomResult;
 using System.Collections.ObjectModel;
 
@@ -6,24 +7,39 @@ namespace PUC.MVVM.Models
 {
     public partial class EnteM : ObservableObject
     {
+        [ObservableProperty]
+        private string _mainMenuPage;
 
         [ObservableProperty]
-        private Guid _idEnte;
+        private string _idEnte;
 
         [ObservableProperty]
+        private string _username;
+
+        [ObservableProperty]
+        private string _password;
+
+        [ObservableProperty]
+        private string? _statoCandidatura;
+
+        [ObservableProperty]
+        [JsonProperty("codiceFiscale")]
         private string? _codiceFiscale;
 
         [ObservableProperty]
-        private string? _nomeEnte;
+        [JsonProperty("nome")]
+        private string? _nome;
 
         [ObservableProperty]
+        [JsonProperty("indirizzo")]
+        private string? _indirizzo;
+
+        [ObservableProperty]
+        [JsonProperty("numeroTelefono")]
         private string? _telefono;
 
         [ObservableProperty]
         private string? _email;
-
-        [ObservableProperty]
-        private string? _indirizzo;
 
         [ObservableProperty]
         private string? _provincia;
@@ -33,9 +49,6 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         private string? _descrizione;
-
-        [ObservableProperty]
-        private string? _statoCandidatura;
 
         [ObservableProperty]
         private string? _sitoWeb;
@@ -59,10 +72,28 @@ namespace PUC.MVVM.Models
         private int? _rating;
 
         [ObservableProperty]
+        private RegolamentoM _regolamento;
+
+        [ObservableProperty]
+        private InformativaM _informativa;
+
+        [ObservableProperty]
         private ObservableCollection<string>? _pathFoto;
 
         [ObservableProperty]
+        private EventoM? _selectedEvento;
+
+        [ObservableProperty]
+        private EventoM? _newEvento;
+
+        [ObservableProperty]
         private ObservableCollection<EventoM>? _eventiList;
+
+        [ObservableProperty]
+        private NotificaM? _selectedNotifica;
+
+        [ObservableProperty]
+        private NotificaM? _newNotifica;
 
         [ObservableProperty]
         private ObservableCollection<NotificaM>? _notificheList;
@@ -71,12 +102,4 @@ namespace PUC.MVVM.Models
         private ObservableCollection<StatisticaM>? _statisticheList;
 
     }
-
-    public class AddettoApiResult
-    {
-        public bool Esito { get; set; }
-        public EnteM RisultatoEnte { get; set; }
-        public Errore Errore { get; set; }
-    }
-
 }

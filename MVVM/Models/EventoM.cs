@@ -1,75 +1,113 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Newtonsoft.Json;
 using System.Collections.ObjectModel;
 
 namespace PUC.MVVM.Models
 {
     public partial class EventoM : ObservableObject
     {
+        [ObservableProperty]
+        [JsonProperty("id")]
+        private string? _idEvento;
 
         [ObservableProperty]
+        [JsonProperty("prenotato")]
+        private bool _isBooked;
+
+        [ObservableProperty]
+        [JsonProperty("titolo")]
         private string? _titolo;
 
         [ObservableProperty]
+        [JsonProperty("descrizione")]
         private string? _descrizione;
 
         [ObservableProperty]
+        private bool _isSingleDay;
+
+        [ObservableProperty]
+        private bool _isMultiDay;
+
+        [ObservableProperty]
+        [JsonProperty("dataInizio")]
         private DateTime _data;
 
         [ObservableProperty]
+        [JsonProperty("orarioInizio")]
         private TimeSpan _orario;
 
         [ObservableProperty]
+        [JsonProperty("dataFine")]
+        private DateTime? _dataFine;
+
+        [ObservableProperty]
+        [JsonProperty("luogo")]
         private string? _location;
 
         [ObservableProperty]
-        private ObservableCollection<string>? _pathFoto;
+        [JsonProperty("immagineBase64")]
+        private string? _immagineBase64;
 
         [ObservableProperty]
-        private bool? _hasLimitedSeats;
+        private MediaM? _foto;
 
         [ObservableProperty]
-        private int _totalSeats;
+        private bool _hasLimitedSeats;
 
         [ObservableProperty]
-        private int _bookedSeats;
+        [JsonProperty("numeroPosti")]
+        private string? _totalSeats;
 
         [ObservableProperty]
-        private int _availableSeats;
+        private string? _bookedSeats;
 
         [ObservableProperty]
-        private TipoEvento _tipo;
+        private string? _availableSeats;
 
         [ObservableProperty]
-        private bool? _isFree;
+        [JsonProperty("omaggio")]
+        private bool _isOmaggio;
 
         [ObservableProperty]
-        private decimal? _prezzo;
+        [JsonProperty("paid")]
+        private bool _isPaid;
 
         [ObservableProperty]
-        private TipoScontoEvento _tipoSconto;
+        [JsonProperty("costoEvento")]
+        private string? _prezzoEvento;
 
         [ObservableProperty]
-        private decimal? _percentualeSconto;
+        private bool _isPercentage;
 
         [ObservableProperty]
-        private decimal? _scontoEuro;
+        private bool _isEuro;
 
-        //public bool InviaNotifica { get; set; }
+        [ObservableProperty]
+        [JsonProperty("scontoX100")]
+        private string? _scontoPercentuale;
 
-    }
+        [ObservableProperty]
+        [JsonProperty("scontoValore")]
+        private string? _scontoEuro;
 
-    public enum TipoEvento
-    {
-        Nessuno,
-        Gratuito,
-        APagamento
-    }
+        [ObservableProperty]
+        [JsonProperty("inviaNotifica")]
+        private bool _sendNotifica;
+        public string? DescrizioneSintetica
+        {
+            get
+            {
+                if (IsOmaggio)
+                    return "Omaggio";
+                else if (!string.IsNullOrEmpty(ScontoEuro))
+                    return $"Sconto di €{ScontoEuro}";
+                else if (!string.IsNullOrEmpty(ScontoPercentuale))
+                    return $"Sconto del {ScontoPercentuale}%";
+                else
+                    return string.Empty;
+            }
+        }
 
-    public enum TipoScontoEvento
-    {
-        Nessuno,
-        ScontoPercentuale,
-        ScontoEuro
     }
 
 }

@@ -13,14 +13,14 @@ namespace PUC.MVVM.Services
         Uri Endpoint { get; set; }
         UtenteM Utente { get; set; }
         SellerM Seller { get; set; }
-        AttivitàM Attività { get; set; }
-        OffertaM Offerta { get; set; }
         EnteM Ente { get; set; }
         StudenteM Studente { get; set; }
 
         #region Shared Methods
 
         void ClearData();
+        Task<Risposta> GetUrlRegolamento(string tipoAccount);
+        Task<Risposta> GetUrlInformativa(string tipoAccount);
         Task<Risposta> Login(UtenteM utente);
         Task<Risposta> RefreshToken(string refreshToken);
         Task<Risposta> Logout();
@@ -35,8 +35,6 @@ namespace PUC.MVVM.Services
         Task<Risposta> LoadCategories(bool isSignUp);
         Task<Risposta> LoadPromoter();
         Task<Risposta> CercaEsercente(string partitaIva);
-        Task<Risposta> GetUrlRegolamento(string tipoAccount);
-        Task<Risposta> GetUrlInformativa(string tipoAccount);
         Task<Risposta> RegistraEsercente();
         Task<Risposta> CheckAttivazioneEsercente();
         #endregion
@@ -62,17 +60,40 @@ namespace PUC.MVVM.Services
         #endregion
 
         #region SellerNotifiche
+
+        Task<Risposta> LoadNotifiche(int page, int size, string chiave);
+        Task<Risposta> AddNotifica();
+        Task<Risposta> ModifyNotifica();
+        Task<Risposta> DeleteNotifica(NotificaM deletableNotifica);
+
         #endregion
 
         #region SellerQrCode
 
-        Task<Risposta> VerifyQrCode(string scannedQrCode);
+        Task<Risposta> VerifyQrCodeSeller(string scannedQrCode);
 
         #endregion
 
         #endregion
 
         #region Ente Methods
+
+        Task<Risposta> CercaEnte(string codiceFiscale);
+        Task<Risposta> InviaCandidatura();
+        Task<Risposta> LoadEnte();
+        Task<Risposta> ModifyEnte();
+
+        #region EnteEventi
+
+        Task<Risposta> LoadEventi(int page, int size, string chiave, string sort);
+        Task<Risposta> AddEvento();
+        Task<Risposta> GetDetailEvento();
+        Task<Risposta> ModifyEvento();
+        Task<Risposta> DeleteEvento(EventoM deletableEvento);
+
+        #endregion
+
+        Task<Risposta> VerifyQrCodeEnte(string scannedQrCode);
 
         #endregion
 
@@ -88,6 +109,9 @@ namespace PUC.MVVM.Services
         Task<Risposta> GetDetailAttivitàStud();
         Task<Risposta> GetFotoAttivitàStud();
         Task<Risposta> ChangeLikeStatusAttività(bool oldStatus);
+        Task<Risposta> LoadEventoStud(int page, int size, string chiave);
+        Task<Risposta> PrenotaEvento();
+        Task<Risposta> CancellaPrenotazione();
         Task<Risposta> GetTokenJWT();
         Task<Risposta> LoadCorsiDiStudio();
         Task<Risposta> LoadPreferenze();

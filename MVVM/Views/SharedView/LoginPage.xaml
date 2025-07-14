@@ -134,20 +134,20 @@
                             Grid.Row="6"/>
 
                 <Label Text="Registrati" TextColor="Black" TextDecorations="Underline"
-                        FontSize="Small"  FontAttributes="Bold"
-                        HorizontalOptions="Center" VerticalOptions="Center"
-                        Grid.Row="7">
+                       FontSize="Medium"  FontAttributes="Bold"
+                       HorizontalOptions="Center" VerticalOptions="Center"
+                       Grid.Row="7">
 
                     <Label.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding Crea_Account_Command}" />
                     </Label.GestureRecognizers>
                 </Label>
 
-                <Label   Text="Password dimenticata?" TextColor="Black" TextDecorations="Underline" 
-                            FontAttributes="Bold" FontSize="Small"
-                            HorizontalOptions="Center" VerticalOptions="Center"
-                            HorizontalTextAlignment="Center"
-                            Grid.Row="8">
+                <Label  Text="Password dimenticata?" TextColor="Black" TextDecorations="Underline" 
+                        FontAttributes="Bold" FontSize="Medium"
+                        HorizontalOptions="Center" VerticalOptions="Center"
+                        HorizontalTextAlignment="Center"
+                        Grid.Row="8">
 
                     <Label.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding Show_RecuperaPWD_Command}" />

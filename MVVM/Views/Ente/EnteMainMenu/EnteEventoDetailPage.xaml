@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PUC.MVVM.Views.Ente.EnteMainMenu.EnteEventoDetailPage"
+             xmlns:icons="clr-namespace:PUC.CustomResult"  
+             xmlns:page="clr-namespace:PUC.MVVM.Views.Ente.EnteMainMenu"
+             xmlns:models="clr-namespace:PUC.MVVM.Models"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.EnteViewModels"
+             x:DataType="viewmodels:EnteMainMenuVM"
+             Title="EnteEventoDetailPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
+
+
+    <Grid  RowDefinitions="auto,*" RowSpacing="10">
+
+        <Border  BackgroundColor="#BBAA80" Stroke="#BBAA80"
+                 VerticalOptions="Start"
+                 Margin="-2"
+                 Grid.Row="0">
+
+            <Grid  ColumnDefinitions=" 10*, 80*, 10*"
+                   ColumnSpacing="10"
+                   Margin="20,10,20,10">
+
+                <Label Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
+                       FontFamily="FontAwesomeSolid"
+                       TextColor="White"
+                       FontSize="30"
+                       VerticalOptions="Center" 
+                       Grid.Column="0">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBack_ToMainMenu_Command}"
+                                                CommandParameter="EnteEventi"/>
+                    </Label.GestureRecognizers>
+
+
+                </Label>
+
+                <Label FontSize ="Medium"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Margin="10" 
+                       Grid.Column="1">
+
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="MODIFICA " TextColor="White" FontAttributes="Bold" />
+                            <Span Text="EVENTO" TextColor="White" FontAttributes="Bold" />
+                        </FormattedString>
+                    </Label.FormattedText>
+
+                </Label>
+
+            </Grid>
+
+        </Border>
+
+        <ScrollView Grid.Row="1">
+
+            <Grid RowDefinitions="auto, auto, auto, auto, auto, auto, auto, auto, auto,
+                                  auto, auto, auto, auto, auto, auto, auto, auto, auto" RowSpacing="20"
+                  Margin="0,0,0,50">
+
+
+                <Grid Grid.Row="1" 
+                      ColumnDefinitions="auto, *" 
+                      Margin="20,0,20,0">
+
+                    <Image Source="add_evento_icon.png" 
+                           WidthRequest="80" Aspect="AspectFit"
+                           Grid.Column="0"/>
+
+                    <Label Text="Modifica i dati dell'evento" TextColor="Black"
+                           FontSize="Medium" FontAttributes="Bold"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           Grid.Column="1"/>
+
+                </Grid>
+
+                <BoxView Grid.Row="2"
+                         HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill" VerticalOptions="Center"/>
+
+                <Grid Grid.Row="3"
+                      RowDefinitions="auto,auto"
+                      Margin="20,0,20,0">
+
+                    <Label Text="Titolo" TextColor="Black" 
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border BackgroundColor="White" Stroke="Black"
+                            Grid.Row="1">
+
+                        <Entry Text="{Binding Ente.SelectedEvento.Titolo}" TextColor="Black"
+                               FontSize="Small" FontAttributes="Bold" 
+                               Margin="10,0,0,0"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </Grid>
+
+                <BoxView Grid.Row="4"
+                         HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill" VerticalOptions="Center"/>
+
+                <Grid Grid.Row="5"
+                      RowDefinitions="auto,auto"
+                      Margin="20,0,20,0">
+
+                    <Label Text="Location" TextColor="Black" 
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border BackgroundColor="White" Stroke="Black"
+                            Grid.Row="1">
+
+                        <Entry Text="{Binding Ente.SelectedEvento.Location}" TextColor="Black"
+                               FontSize="Small" FontAttributes="Bold"
+                               Margin="10,0,0,0"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </Grid>
+
+                <BoxView Grid.Row="6"
+                         HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill" VerticalOptions="Center"/>
+
+                <Grid Grid.Row="7"
+                      RowDefinitions="auto,auto"
+                      Margin="20,0,20,0">
+
+                    <Label Text="Descrizione" TextColor="Black" 
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border BackgroundColor="White" Stroke="Black"
+                            Grid.Row="1">
+
+                        <Editor Text="{Binding Ente.SelectedEvento.Descrizione}" TextColor="Black"
+                                FontSize="Medium" FontAttributes="Bold"
+                                AutoSize="TextChanges" MinimumHeightRequest="100" 
+                                Margin="10,0,0,0"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </Grid>
+
+                <BoxView Grid.Row="8"
+                         HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill" VerticalOptions="Center"/>
+
+                <Grid Grid.Row="9"
+                      RowDefinitions="auto,auto"
+                      Margin="20,0,20,0">
+
+                    <RadioButton Content="  Giorno Singolo" TextColor="Black" 
+                                 FontSize="Small" FontAttributes="Bold"
+                                 InputTransparent="True"
+                                 IsChecked="{Binding Ente.SelectedEvento.IsSingleDay}"
+                                 Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
+
+                    <Grid Grid.Row="1"
+                          RowDefinitions="auto,auto"
+                          ColumnDefinitions="auto, *"
+                          IsVisible="{Binding Ente.SelectedEvento.IsSingleDay}"
+                          IsEnabled="{Binding Ente.SelectedEvento.IsSingleDay}">
+
+                        <Label Text="Data" TextColor="Black"
+                               FontSize="Small" FontAttributes="Bold" 
+                               VerticalOptions="Center"
+                               Grid.Row="0" Grid.Column="0"/>
+
+                        <DatePicker  Date="{Binding Ente.SelectedEvento.Data}" Format="dd-MM-yyyy" TextColor="#BBAA80"
+                                     FontSize="Medium" FontAttributes="Bold"
+                                     HorizontalOptions="Center" VerticalOptions="Center" 
+                                     Grid.Row="0" Grid.Column="1"/>
+
+                        <Label Text="Orario" TextColor="Black"
+                               FontSize="Small" FontAttributes="Bold" 
+                               VerticalOptions="Center"
+                               Grid.Row="1" Grid.Column="0"/>
+
+                        <TimePicker  Time="{Binding Ente.SelectedEvento.Orario}" TextColor="#BBAA80"
+                                     FontSize="Medium" FontAttributes="Bold"
+                                     HorizontalOptions="Center" VerticalOptions="Center" 
+                                     Grid.Row="1" Grid.Column="1"/>
+
+                    </Grid>
+
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SingleDay_Command}" CommandParameter="Modify"/>
+                    </Grid.GestureRecognizers>
+
+                </Grid>
+
+                <BoxView Grid.Row="10"
+                         HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill" VerticalOptions="Center"/>
+
+                <Grid Grid.Row="11"
+                      RowDefinitions="auto,auto"
+                      Margin="20,0,20,0">
+
+                    <RadioButton Content="  Multi-Giorno" TextColor="Black" 
+                                 FontSize="Small" FontAttributes="Bold"
+                                 InputTransparent="True"
+                                 IsChecked="{Binding Ente.SelectedEvento.IsMultiDay}"
+                                 Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
+
+                    <Grid Grid.Row="1"
+                          RowDefinitions="auto,auto"
+                          ColumnDefinitions="auto, *"
+                          IsVisible="{Binding Ente.SelectedEvento.IsMultiDay}"
+                          IsEnabled="{Binding Ente.SelectedEvento.IsMultiDay}">
+
+                        <Label Text="DataInizio" TextColor="Black"
+                               FontSize="Small" FontAttributes="Bold" 
+                               VerticalOptions="Center"
+                               Grid.Row="0" Grid.Column="0"/>
+
+                        <DatePicker  Date="{Binding Ente.SelectedEvento.Data}" Format="dd-MM-yyyy" TextColor="#BBAA80"
+                                     FontSize="Small" FontAttributes="Bold"
+                                     HorizontalOptions="Center" VerticalOptions="Center" 
+                                     Grid.Row="0" Grid.Column="1"/>
+
+                        <Label Text="DataFine" TextColor="Black"
+                               FontSize="Small" FontAttributes="Bold" 
+                               VerticalOptions="Center"
+                               Grid.Row="1" Grid.Column="0"/>
+
+                        <DatePicker  Date="{Binding Ente.SelectedEvento.DataFine}" Format="dd-MM-yyyy" TextColor="#BBAA80"
+                                     FontSize="Small" FontAttributes="Bold"
+                                     HorizontalOptions="Center" VerticalOptions="Center" 
+                                     Grid.Row="1" Grid.Column="1"/>
+
+                    </Grid>
+
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding MultiDay_Command}" CommandParameter="Modify"/>
+                    </Grid.GestureRecognizers>
+
+                </Grid>
+
+                <BoxView Grid.Row="12"
+                         HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill" VerticalOptions="Center"/>
+
+                <Grid Grid.Row="13"
+                      RowDefinitions="auto, auto" RowSpacing="10"
+                      ColumnDefinitions="auto,auto" ColumnSpacing="10"
+                      MaximumHeightRequest="120"
+                      Margin="20,0,20,0" >
+
+                    <Label Text="Upload Immagine" TextColor="Black"
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
+
+                    <Image  Source="add_photo_icon.png"
+                            HeightRequest="100" Aspect="AspectFit"
+                            HorizontalOptions="Start" VerticalOptions="Center"
+                            Grid.Row="1" Grid.Column="0">
+
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding UploadFoto_Command}" CommandParameter="Modify"/>
+                        </Image.GestureRecognizers>
+
+                    </Image>
+
+                    <Image Source="{Binding Ente.SelectedEvento.Foto.ImageFile}"
+                            HeightRequest="100" Aspect="AspectFit"
+                            HorizontalOptions="Start"
+                            Grid.Row="1" Grid.Column="1"/>
+
+                </Grid>
+
+                <BoxView Grid.Row="14" HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill" VerticalOptions="Center" />
+
+                <Grid Grid.Row="15"
+                      ColumnDefinitions="auto,*, auto"
+                      Margin="20,0,20,0">
+
+                    <CheckBox IsChecked="{Binding Ente.SelectedEvento.HasLimitedSeats}" Color="#BBAA80"
+                              Scale="1.5"
+                              VerticalOptions="Center"
+                              InputTransparent="True"
+                              Grid.Column="0"/>
+
+                    <Label Text=" Posti Limitati" TextColor="Black"
+                           FontSize="Small" FontAttributes="Bold" 
+                           VerticalOptions="Center"
+                           Grid.Column="1"/>
+
+                    <Border BackgroundColor="LightGray" Stroke="LightGray"
+                            VerticalOptions="Center"
+                            Padding="20,0,20,0"
+                            Grid.Column="2">
+
+                        <Entry  Text="{Binding Ente.SelectedEvento.TotalSeats}" TextColor="White"
+                                Keyboard="Numeric" 
+                                IsEnabled="{Binding Ente.SelectedEvento.HasLimitedSeats}"
+                                FontSize ="Small" FontAttributes="Bold"
+                                HorizontalOptions="Center"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding LimitedSeats_Command}" CommandParameter="Modify" />
+                    </Grid.GestureRecognizers>
+
+                </Grid>
+                
+                <BoxView Grid.Row="16" HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill" VerticalOptions="Center" />
+
+                <Button Grid.Row="17"
+                        Command="{Binding ModifyEvento_Command}"
+                        Text="Modifica Evento"
+                        FontAttributes="Bold"
+                        FontSize="Medium"
+                        BackgroundColor="#BBAA80"
+                        HorizontalOptions="Center" VerticalOptions="Center"
+                        WidthRequest="250" CornerRadius="20"/>
+
+            </Grid>
+
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

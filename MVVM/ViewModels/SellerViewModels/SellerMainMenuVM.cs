@@ -37,6 +37,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [ObservableProperty]
         private bool _isQrCodeProcessing = false;
 
+
         #region IconColor
 
         [ObservableProperty]
@@ -62,7 +63,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         #endregion
 
-        #region Property e variabili specifiche offerte
+        #region OfferteProp
 
         [ObservableProperty]
         private string? _chiaveOfferta = string.Empty;
@@ -73,11 +74,30 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [ObservableProperty]
         private int _currentOffertePage = 0;
         [ObservableProperty]
-        private int _pageSize = SettingsM.PageSizeOfferteList;
+        private int _pageSizeOfferte = SettingsM.PageSizeOfferteList;
         [ObservableProperty]
         private bool _isOfferteLoading;
         [ObservableProperty]
-        private bool _hasMoreItems = true;
+        private bool _hasMoreOfferte = true;
+        [ObservableProperty]
+        private bool _zeroOfferteTrovate = true;
+
+        #endregion
+
+        #region NotificheProp
+
+        [ObservableProperty]
+        private string? _chiaveNotifica = string.Empty;
+        [ObservableProperty]
+        private string? _chiaveNotificaOld;
+        [ObservableProperty]
+        private int _currentNotifichePage = 0;
+        [ObservableProperty]
+        private int _pageSizeNotifiche = SettingsM.PageSizeOfferteList;
+        [ObservableProperty]
+        private bool _isNotificheLoading;
+        [ObservableProperty]
+        private bool _hasMoreNotifiche = true;
 
         #endregion
 
@@ -136,6 +156,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         CurrentOffertePage = 0;
                         ChiaveOfferta = string.Empty;
                         ChiaveOffertaOld = null;
+                        HasMoreOfferte = true;
+                        Seller.SelectedAttività.OfferteList = new ObservableCollection<OffertaM>();
+
                         objRisposta = await LoadOfferte_();
 
                         if (!objRisposta.Esito)
@@ -153,6 +176,20 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         break;
 
                     case "SellerNotifiche":
+
+                        Seller.SelectedAttività.NewNotifica = new NotificaM();
+                        CurrentNotifichePage = 0;
+                        ChiaveNotifica = string.Empty;
+                        ChiaveNotificaOld = null;
+                        HasMoreNotifiche = true;
+                        Seller.SelectedAttività.NotificheList = new ObservableCollection<NotificaM>();
+
+                        objRisposta = await LoadNotifiche_();
+
+                        if (!objRisposta.Esito)
+                        {
+                            throw new Exception(objRisposta.Errore.Messaggio);
+                        }
 
                         NotificheIconColor = "#1A2A48";
                         CurrentPage = navigation.GetPageAsync<SellerNotifichePage>();
@@ -214,48 +251,44 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         #region Homepage
 
-        [RelayCommand] public async Task GoTo_Profile_() { await navigation.NavigateToPage<SellerProfilePage>(); }
+        [RelayCommand] public async Task GoToProfile_() { await navigation.NavigateToPage<SellerProfilePage>(); }
         [RelayCommand] public async Task GoTo_ListaAttività_() { await navigation.NavigateToPage<SellerListaAttivitàPage>(); }
         [RelayCommand] public async Task GoTo_GestioneAttività_() { await navigation.NavigateToPage<SellerAttivitàPage>(); }
 
         #endregion
 
-        #region OffertePages
+        #region Offerte
 
         [RelayCommand]
-        public void ResetChiave_()
+        public async Task ResetChiave_()
         {
             ChiaveOfferta = string.Empty;
+            await LoadOfferte_();
         }
 
         [RelayCommand]
         public async Task<Risposta> LoadOfferte_()
         {
-            if (ChiaveOffertaOld == null || ChiaveOfferta.Trim() != ChiaveOffertaOld.Trim())
-            {
-                CurrentOffertePage = 0;
-                HasMoreItems = true;
-                ChiaveOffertaOld = ChiaveOfferta;
-                if (Seller.SelectedAttività.OfferteList != null && Seller.SelectedAttività.OfferteList.Any())
-                {
-                    Seller.SelectedAttività.OfferteList.Clear();
-                }
-                else
-                {
-                    Seller.SelectedAttività.OfferteList = new ObservableCollection<OffertaM>();
-                }
-            }
-
-            if (IsOfferteLoading || !HasMoreItems) return new Risposta();
-
-            IsOfferteLoading = true;
-
             Risposta objRisposta = new Risposta();
             try
             {
+                IsLoading = true;
+
+                if (ChiaveOffertaOld == null || ChiaveOfferta.Trim() != ChiaveOffertaOld.Trim())
+                {
+                    CurrentOffertePage = 0;
+                    HasMoreOfferte = true;
+                    ChiaveOffertaOld = ChiaveOfferta;
+                    Seller.SelectedAttività.OfferteList = new ObservableCollection<OffertaM>();
+                }
+
+                if (IsOfferteLoading || !HasMoreOfferte) return new Risposta();
+
+                IsOfferteLoading = true;
+
                 if (string.IsNullOrEmpty(ChiaveOfferta))
                 {
-                    objRisposta = await dataPool.LoadOfferte(CurrentOffertePage, PageSize, false, "", "dataScadenza");
+                    objRisposta = await dataPool.LoadOfferte(CurrentOffertePage, PageSizeOfferte, false, "", "dataScadenza");
                 }
                 else
                 {
@@ -267,16 +300,16 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         return objRisposta;
                     }
 
-                    objRisposta = await dataPool.LoadOfferte(CurrentOffertePage, PageSize, true, ChiaveOfferta, "dataCreazione,desc");
+                    objRisposta = await dataPool.LoadOfferte(CurrentOffertePage, PageSizeOfferte, true, ChiaveOfferta, "dataCreazione,desc");
                 }
 
                 if (objRisposta.Esito)
                 {
                     var loadedItems = objRisposta.Risultato as ObservableCollection<OffertaM>;
 
-                    if (loadedItems == null || loadedItems.Count < PageSize)
+                    if (loadedItems == null || loadedItems.Count < PageSizeOfferte)
                     {
-                        HasMoreItems = false;
+                        HasMoreOfferte = false;
                     }
                     else
                     {
@@ -284,6 +317,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     }
 
                     Seller.SelectedAttività.OfferteList = dataPool.Seller.SelectedAttività.OfferteList;
+
+                    ZeroOfferteTrovate = Seller.SelectedAttività.OfferteList == null || !Seller.SelectedAttività.OfferteList.Any();
                 }
                 else
                 {
@@ -304,7 +339,11 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
             }
 
-            finally { IsOfferteLoading = false; }
+            finally
+            {
+                IsOfferteLoading = false;
+                IsLoading = false;
+            }
 
             return objRisposta;
         }
@@ -332,8 +371,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                 Seller.SelectedAttività.NewOfferta.DataInizio = DateTime.Today;
                 Seller.SelectedAttività.NewOfferta.DataFine = DateTime.Today.AddDays(SettingsM.DefaultDurationOfferte);
-                //Seller.SelectedAttività.NewOfferta.DataFine = DateTime.Today.AddDays(dataPool.Settings.DefaultDurationOfferte);
-                //Seller.SelectedAttività.NewOfferta.DataFine = DateTime.Today.AddDays(30);
             }
         }
 
@@ -505,11 +542,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         [RelayCommand]
-        public async Task<Risposta> Add_Offerta_()
+        public async Task<Risposta> AddOfferta_()
         {
             Risposta objRisposta = new Risposta();
             try
             {
+                IsLoading = true;
                 if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.NewOfferta.Titolo))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci un nome per l'offerta");
@@ -614,7 +652,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     Seller.SelectedAttività.NewOfferta.DataFine = null;
                 }
 
-                await navigation.NavigateToModalPage(new SellerSpinnerPage());
 
                 dataPool.Seller.SelectedAttività.NewOfferta = Seller.SelectedAttività.NewOfferta;
 
@@ -622,20 +659,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                 if (objRisposta.Esito)
                 {
-
-                    CurrentOffertePage = 0;
-                    HasMoreItems = true;
-                    ChiaveOffertaOld = ChiaveOfferta;
-                    if (Seller.SelectedAttività.OfferteList != null)
-                    {
-                        Seller.SelectedAttività.OfferteList.Clear();
-                    }
-                    else
-                    {
-                        Seller.SelectedAttività.OfferteList = new ObservableCollection<OffertaM>();
-                    }
-
-                    await navigation.GoBackFromModal();
 
                     dataPool.Seller.MainMenuPage = "SellerOfferte";
                     await navigation.NavigateToPage<SellerMainMenuPage>();
@@ -649,7 +672,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             catch (Exception ex)
             {
-                await navigation.GoBackFromModal();
 
                 if (objRisposta.Errore.Numero == "401")
                 {
@@ -662,15 +684,18 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Add_Offerta: {ex.Message}");
                 }
             }
+            finally { IsLoading = false; }
+
             return objRisposta;
         }
 
         [RelayCommand]
-        public async Task<Risposta> Modify_Offerta_()
+        public async Task<Risposta> ModifyOfferta_()
         {
             Risposta objRisposta = new Risposta();
             try
             {
+                IsLoading = true;
                 if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.SelectedOfferta.Titolo))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci un nome per l'offerta");
@@ -765,7 +790,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     Seller.SelectedAttività.SelectedOfferta.DataFine = null;
                 }
 
-                await navigation.NavigateToModalPage(new SellerSpinnerPage());
 
                 dataPool.Seller.SelectedAttività.SelectedOfferta = Seller.SelectedAttività.SelectedOfferta;
 
@@ -773,7 +797,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                 if (objRisposta.Esito)
                 {
-                    await navigation.GoBackFromModal();
 
                     dataPool.Seller.MainMenuPage = "SellerOfferte";
                     await navigation.NavigateToPage<SellerMainMenuPage>();
@@ -788,7 +811,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             catch (Exception ex)
             {
-                await navigation.GoBackFromModal();
 
                 if (objRisposta.Errore.Numero == "401")
                 {
@@ -801,15 +823,24 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Modify_Offerta: {ex.Message}");
                 }
             }
+
+            finally { IsLoading = false; }
             return objRisposta;
         }
 
         [RelayCommand]
-        public async Task<Risposta> Delete_Offerta_(OffertaM deletableOfferta)
+        public async Task<Risposta> DeleteOfferta_(OffertaM deletableOfferta)
         {
             Risposta objRisposta = new Risposta();
             try
             {
+
+                if (Seller.SelectedAttività.OfferteList.Count <= 1)
+                {
+                    await pucPopupService.ShowAlertAsync("Attenzione", "Non puoi eliminare l'offerta.");
+                    return objRisposta;
+                }
+
                 // Mostra un alert per chiedere conferma
                 bool confirmDelete = await pucPopupService.ShowConfirmationAsync("Conferma", "Sei sicuro di voler procedere con l'eliminazione? L'operazione non è recuperabile.", "Sì", "No");
 
@@ -823,7 +854,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 if (objRisposta.Esito)
                 {
                     CurrentOffertePage = 0;
-                    HasMoreItems = true;
+                    HasMoreOfferte = true;
                     ChiaveOfferta = string.Empty;
                     ChiaveOffertaOld = null;
                     Seller.SelectedAttività.OfferteList.Clear();
@@ -876,7 +907,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 IsQrCodeProcessing = true;
                 IsQrCodeDetecting = false;
 
-                objRisposta = await dataPool.VerifyQrCode(scannedQrCode);
+                objRisposta = await dataPool.VerifyQrCodeSeller(scannedQrCode);
 
                 MainThread.BeginInvokeOnMainThread(async () =>
                 {
@@ -884,7 +915,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     {
                         await pucPopupService.ShowAlertAsync("Successo", $"QrCode valido.");
                     }
-                    else if(!objRisposta.Esito && objRisposta.Errore.Numero == "101")
+                    else if(!objRisposta.Esito && objRisposta.Errore.Numero == "100")
                     {
                         await pucPopupService.ShowAlertAsync("Errore", $"QrCode già validato.");
                     }
@@ -892,6 +923,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     {
                         await pucPopupService.ShowAlertAsync("Errore", $"QrCode non valido.");
                     }
+
+                    await Navigate("SellerHome");
 
                     await Task.Delay(1000);
                     IsQrCodeDetecting = true;
@@ -918,6 +951,305 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 });
             }
 
+            return objRisposta;
+        }
+
+        #endregion
+
+        #region Notifiche
+
+        [RelayCommand]
+        public async Task ResetChiaveNotifiche_()
+        {
+            ChiaveNotifica = string.Empty;
+            await LoadNotifiche_();
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> LoadNotifiche_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                IsLoading = true;
+
+                if (ChiaveNotificaOld == null || ChiaveNotifica.Trim() != ChiaveNotificaOld.Trim())
+                {
+                    CurrentNotifichePage = 0;
+                    HasMoreNotifiche = true;
+                    ChiaveNotificaOld = ChiaveNotifica;
+                    Seller.SelectedAttività.NotificheList = new ObservableCollection<NotificaM>();
+                }
+
+                if (IsNotificheLoading || !HasMoreNotifiche) return new Risposta();
+
+                IsNotificheLoading = true;
+
+                if (string.IsNullOrEmpty(ChiaveNotifica))
+                {
+                    objRisposta = await dataPool.LoadNotifiche(CurrentNotifichePage, PageSizeNotifiche, "");
+                }
+                else
+                {
+                    ChiaveNotifica = ChiaveNotifica.Trim();
+
+                    if (ChiaveNotifica.Length < 4)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "La chiave di ricerca deve contenere almeno 4 caratteri.");
+                        return objRisposta;
+                    }
+
+                    objRisposta = await dataPool.LoadNotifiche(CurrentNotifichePage, PageSizeNotifiche, ChiaveNotifica);
+                }
+
+                if (objRisposta.Esito)
+                {
+                    var loadedItems = objRisposta.Risultato as ObservableCollection<NotificaM>;
+
+                    if (loadedItems == null || loadedItems.Count < PageSizeNotifiche)
+                    {
+                        HasMoreNotifiche = false;
+                    }
+                    else
+                    {
+                        CurrentNotifichePage++;
+                    }
+
+                    Seller.SelectedAttività.NotificheList = dataPool.Seller.SelectedAttività.NotificheList;
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+            }
+            catch (Exception ex)
+            {
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - LoadNotifiche_: {ex.Message}");
+                }
+            }
+
+            finally
+            {
+                IsNotificheLoading = false;
+                IsLoading = false;
+            }
+
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public async Task GoTo_AddNotifica_() { await navigation.NavigateToPage<SellerAddNotificaPage>(); }
+
+        public void InitilizeAddNotifica()
+        {
+            Seller.SelectedAttività.NewNotifica.DataInvio = DateOnly.FromDateTime(DateTime.Now.AddDays(1));
+            Seller.SelectedAttività.NewNotifica.OraInvio = new TimeOnly(12, 0);
+        }
+
+        [RelayCommand]
+        public async Task SelectNotifica_(NotificaM selectedNotifica)
+        {
+            try
+            {
+                dataPool.Seller.SelectedAttività.SelectedNotifica = Seller.SelectedAttività.SelectedNotifica = selectedNotifica;
+
+                await navigation.NavigateToPage<SellerNotificaDetailPage>();
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - SelectNotifica_: {ex.Message}");
+            }
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> AddNotifica_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                IsLoading = true;
+
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.NewNotifica.Titolo))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci un nome per la notifica");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.NewNotifica.Descrizione))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci una descrizione per la notifica");
+                    return objRisposta;
+                }
+
+                var giornoSettimana = Seller.SelectedAttività.NewNotifica.DataInvio.DayOfWeek;
+                var oraNotifica = Seller.SelectedAttività.NewNotifica.OraInvio;
+
+                // Controllo restrizioni giorno e orario
+                bool orarioValido = giornoSettimana switch
+                {
+                    DayOfWeek.Monday or DayOfWeek.Tuesday or DayOfWeek.Wednesday or DayOfWeek.Thursday or DayOfWeek.Friday =>
+                        (oraNotifica >= new TimeOnly(8, 0) && oraNotifica <= new TimeOnly(13, 0)) ||
+                        (oraNotifica >= new TimeOnly(15, 0) && oraNotifica <= new TimeOnly(21, 0)),
+
+                    DayOfWeek.Saturday =>
+                        (oraNotifica >= new TimeOnly(10, 0) && oraNotifica <= new TimeOnly(13, 0)) ||
+                        (oraNotifica >= new TimeOnly(16, 0) && oraNotifica <= new TimeOnly(19, 0)),
+
+                    _ => false // Domenica non ammessa
+                };
+
+                if (!orarioValido)
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Orario o giorno non valido per inviare notifiche.");
+                    return objRisposta;
+                }
+
+                dataPool.Seller.SelectedAttività.NewNotifica = Seller.SelectedAttività.NewNotifica;
+
+                objRisposta = await dataPool.AddNotifica();
+
+                if (objRisposta.Esito)
+                {
+                    dataPool.Seller.MainMenuPage = "SellerNotifiche";
+                    await navigation.NavigateToPage<SellerMainMenuPage>();
+
+                    await pucPopupService.ShowAlertAsync("Successo", "Notifica aggiunta con successo");
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+            }
+            catch (Exception ex)
+            {
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await navigation.NavigateToPage<LoginPage>();
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - AddNotifica: {ex.Message}");
+                }
+            }
+            finally { IsLoading = false; }
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> ModifyNotifica_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                IsLoading = true;
+
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.SelectedNotifica.Titolo))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci un nome per la notifica");
+                    return objRisposta;
+                }
+
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.SelectedNotifica.Descrizione))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci una descrizione per la notifica");
+                    return objRisposta;
+                }
+
+                dataPool.Seller.SelectedAttività.SelectedNotifica = Seller.SelectedAttività.SelectedNotifica;
+
+                objRisposta = await dataPool.ModifyNotifica();
+
+                if (objRisposta.Esito)
+                {
+
+                    dataPool.Seller.MainMenuPage = "SellerNotifiche";
+                    await navigation.NavigateToPage<SellerMainMenuPage>();
+
+                    await pucPopupService.ShowAlertAsync("Successo", "Notifica modificata con successo");
+
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+            }
+            catch (Exception ex)
+            {
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await navigation.NavigateToPage<LoginPage>();
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - ModifyNotifica_: {ex.Message}");
+                }
+            }
+            finally { IsLoading = false; }
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> DeleteNotifica_(NotificaM deletableNotifica)
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                //bool confirmDelete = await pucPopupService.ShowConfirmationAsync("Conferma", "Sei sicuro di voler procedere con l'eliminazione? L'operazione non è recuperabile.", "Sì", "No");
+
+                //if (!confirmDelete)
+                //{
+                //    return objRisposta;
+                //}
+
+                objRisposta = await dataPool.DeleteNotifica(deletableNotifica);
+
+                if (objRisposta.Esito)
+                {
+                    Seller.SelectedAttività.NewNotifica = new NotificaM();
+                    CurrentNotifichePage = 0;
+                    ChiaveNotifica = string.Empty;
+                    ChiaveNotificaOld = null;
+                    HasMoreNotifiche = true;
+                    Seller.SelectedAttività.NotificheList = new ObservableCollection<NotificaM>();
+
+                    objRisposta = await LoadNotifiche_();
+
+                    if (!objRisposta.Esito)
+                    {
+                        throw new Exception(objRisposta.Errore.Messaggio);
+                    }
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - DeleteNotifica_ : {ex.Message}");
+                }
+            }
             return objRisposta;
         }
 

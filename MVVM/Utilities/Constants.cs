@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PUC.MVVM.Views.Student.StudentMainMenu;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,7 +11,6 @@ namespace PUC.MVVM.Utilities
     {
         public static readonly string AppVersion = "1.2";
         public static readonly string KeyApiPlace = "AIzaSyCrULENBekp9r3DEjF1Os3KCF-4gYcpCoY";
-
 
 #if DEBUG
 
