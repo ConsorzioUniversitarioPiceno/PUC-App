@@ -11,6 +11,10 @@ namespace PUC.MVVM.Models
         private string? _idEvento;
 
         [ObservableProperty]
+        [JsonProperty("prenotato")]
+        private bool _isBooked;
+
+        [ObservableProperty]
         [JsonProperty("titolo")]
         private string? _titolo;
 

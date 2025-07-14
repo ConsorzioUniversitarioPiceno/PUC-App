@@ -263,6 +263,11 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                     case "StudentEventi":
 
+                        HasMoreEventi = true;
+                        CurrentEventoPage = 0;
+                        ChiaveEvento = string.Empty;
+                        Studente.ChiaveEventoOld = null;
+
                         objRisposta = await LoadEventiStud_();
                         if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
 

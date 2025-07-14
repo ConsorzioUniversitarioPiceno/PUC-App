@@ -30,7 +30,7 @@
                     <Label.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type page:EnteMainMenuPage}},
                                                         Path=BindingContext.NavigateCommand}"
-                                              CommandParameter="EnteEventi"/>
+                                              CommandParameter="EnteHome"/>
                     </Label.GestureRecognizers>
 
                 </Label>
