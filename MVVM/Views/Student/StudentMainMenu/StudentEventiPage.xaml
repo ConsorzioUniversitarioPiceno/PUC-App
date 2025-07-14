@@ -199,6 +199,12 @@
                 </CollectionView.ItemTemplate>
 
             </CollectionView>
+            
+            <Label Text="Nessuna Evento trovato." TextColor="Black"
+                       FontSize="Small"
+                       HorizontalOptions="Center" HorizontalTextAlignment="Center" VerticalOptions="Center"
+                       IsVisible="{Binding ZeroEventiTrovati}"
+                       Grid.Row="1"/>
 
         </Grid>
 

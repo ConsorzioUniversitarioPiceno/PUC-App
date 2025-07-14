@@ -10,7 +10,7 @@
              NavigationPage.HasNavigationBar="False">
 
 
-    <Grid RowDefinitions="auto, auto, 80*, 10*, 10*" RowSpacing="20"
+    <Grid RowDefinitions="auto, auto, *, auto, auto" RowSpacing="20"
           Padding="20">
 
         <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
@@ -38,7 +38,7 @@
                 TextColor="Black" 
                 Grid.Row="1"/>
 
-        <Border Stroke="Transparent" MinimumHeightRequest="1000" MinimumWidthRequest="200" 
+        <Border Stroke="Transparent" MinimumHeightRequest="280" MinimumWidthRequest="200" 
                 VerticalOptions="Fill" HorizontalOptions="Fill" 
                 Grid.Row="2">
 
@@ -52,12 +52,13 @@
 
             <CheckBox IsChecked="{Binding IsTermsAccepted}" 
                       InputTransparent="True"
+                      VerticalOptions="Center"
                       Color="#BBAA80" Scale="1.5" 
                       Grid.Row="0" Grid.Column="0"/>
 
             <Label  Text="Accetto i Termini e Condizioni del regolamento" TextColor="Black"
                     FontSize="Small"
-                    VerticalOptions="End" Margin="0,0,0,5"
+                    VerticalOptions="End" VerticalTextAlignment="Center"
                     Grid.Row="0" Grid.Column="1"/>
 
             <Grid.GestureRecognizers>

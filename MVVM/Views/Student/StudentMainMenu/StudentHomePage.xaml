@@ -105,7 +105,7 @@
 
                         </Label>
 
-                        <Label Text="min 4 char" TextColor="Black"
+                        <Label Text="min 4 car" TextColor="Black"
                                FontSize="Micro"
                                HorizontalOptions="End" VerticalOptions="End"
                                Grid.Row="1" Grid.Column="2"/>
@@ -347,7 +347,7 @@
             </CollectionView>
 
             <Label Text="Nessun Punto Vendita trovato per questa categoria." TextColor="Black"
-                   FontFamily="FontAwesomeSolid" FontSize="Small"
+                   FontSize="Small"
                    HorizontalOptions="Center" HorizontalTextAlignment="Center" VerticalOptions="Center"
                    IsVisible="{Binding ZeroInsegneTrovate}"
                    Grid.Row="1"/>

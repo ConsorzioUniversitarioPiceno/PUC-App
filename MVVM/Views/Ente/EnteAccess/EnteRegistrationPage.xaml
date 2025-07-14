@@ -12,7 +12,7 @@
     <ScrollView>
 
         <Grid RowDefinitions=" auto, auto, auto" RowSpacing="15"
-              Padding="20,0,20,0">
+              Padding="20,20,20,0">
 
             <Grid Grid.Row="0"
                   RowDefinitions="auto, auto" RowSpacing="20">
@@ -77,7 +77,7 @@
 
             <Grid Grid.Row="2" 
                   IsVisible="{Binding NoApplicationFound}"
-                  RowDefinitions=" auto, auto, auto, auto, auto" RowSpacing="15">
+                  RowDefinitions=" auto, auto, auto, auto, auto, auto" RowSpacing="15">
 
                 <Label Text="Nessun ente risulta candidato con il Codice Fiscale inserito." TextColor="Gray"
                        FontSize="Small"
@@ -113,6 +113,28 @@
                 <Grid RowDefinitions="auto, auto" RowSpacing="1"
                       Grid.Row="3">
 
+                    <Label Text="Telefono" TextColor="Black"
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border Stroke="Black"
+                            Grid.Row="1">
+
+                        <Entry Text="{Binding Ente.Telefono}" TextColor="Black"
+                                FontSize="Small" FontAttributes="Bold"  Keyboard="Telephone"
+                                HorizontalOptions="Fill" VerticalOptions="Center"
+                                Margin="20,0,20,0"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                    </Border>
+
+                </Grid>
+
+                <Grid RowDefinitions="auto, auto" RowSpacing="1"
+                      Grid.Row="4">
+
                     <Label Text="Descrizione" TextColor="Black"
                            FontSize="Small" FontAttributes="Bold"
                            Grid.Row="0"/>
@@ -133,7 +155,7 @@
                     </Border>
 
                 </Grid>
-
+                
                 <Button Command="{Binding GoToRegolamento_Command}"
                         Text="CONTINUA" TextColor="White"
                         FontSize="Medium" FontAttributes="Bold"
@@ -141,7 +163,7 @@
                         HorizontalOptions="Fill" VerticalOptions="Center"
                         WidthRequest="200" CornerRadius="20"
                         Margin="0,30,0,0" 
-                        Grid.Row="4"/>
+                        Grid.Row="5"/>
 
             </Grid>
 

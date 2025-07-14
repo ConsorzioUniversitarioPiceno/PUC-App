@@ -1359,6 +1359,22 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
             {
                 IsLoading = true;
 
+                //var telefono = Ente.Telefono?.Trim();
+
+                //const string telefonoPattern = @"^(?:\+?39|0039)?\s*(?:0\d{2,4}|3\d{2})(?:[\s.\-]?\d){5,8}$";
+
+                //if (string.IsNullOrWhiteSpace(telefono))
+                //{
+                //    await pucPopupService.ShowAlertAsync("Errore", "Il numero di telefono è obbligatorio.");
+                //    return objRisposta;
+                //}
+
+                //if (!Regex.IsMatch(telefono, telefonoPattern))
+                //{
+                //    await pucPopupService.ShowAlertAsync("Errore", "Numero di telefono non valido.");
+                //    return objRisposta;
+                //}
+
                 if (string.IsNullOrWhiteSpace(Pwd1) || string.IsNullOrWhiteSpace(Pwd2))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci entrambe le password");

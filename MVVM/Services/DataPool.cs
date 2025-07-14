@@ -2456,7 +2456,7 @@ namespace PUC.MVVM.Services
                             else
                             {
                                 objRisposta.Esito = false;
-                                objRisposta.Errore = new Errore("GetDetailAttività", "1.0", "Errore nella deserializzazione dell'attività.");
+                                objRisposta.Errore = new Errore("GetDetailEvento", "1.0", "Errore nella deserializzazione dell'attività.");
                             }
                         }
                     }
@@ -2465,7 +2465,7 @@ namespace PUC.MVVM.Services
                 {
                     // Gestione delle eccezioni
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("GetDetailAttività", "1.0", ex.Message);
+                    objRisposta.Errore = new Errore("GetDetailEvento", "1.0", ex.Message);
                 }
 
                 return objRisposta;
@@ -3625,6 +3625,16 @@ namespace PUC.MVVM.Services
                                             Base64String = evento.ImmagineBase64,
                                             ImageFile = Base64Converter.ConvertBase64ToImageSource(evento.ImmagineBase64)
                                         };
+
+                                        if(evento.DataFine == null)
+                                        {
+                                            evento.Orario = new TimeSpan(evento.Data.Hour, evento.Data.Minute, 0);
+                                            evento.Data = evento.Data.Date;
+                                        }
+                                        else
+                                        {
+                                            //evento.Orario = null;
+                                        }
                                     }
 
                                     Studente.EventsList = nuoviEventi;

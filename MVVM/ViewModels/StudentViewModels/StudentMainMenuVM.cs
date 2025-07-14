@@ -898,7 +898,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             }
             else
             {
-                PwdButtonTxt = "Modifica Password";
+                PwdButtonTxt = "Cambia Password";
             }
         }
 

@@ -8,6 +8,7 @@ using PUC.MVVM.Views.Seller.SellerMainMenu;
 using PUC.MVVM.Views.SharedView;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.Text.RegularExpressions;
 
 
 namespace PUC.MVVM.ViewModels.SellerViewModels
@@ -233,6 +234,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 if (deletableAttività == Seller.SelectedAttività)
                 {
                     await pucPopupService.ShowAlertAsync("Attenzione", "Non puoi eliminare il punto vendita attivo.");
+                    return objRisposta;
+                }
+
+                if (Seller.AttivitàList.Count <= 1)
+                {
+                    await pucPopupService.ShowAlertAsync("Attenzione", "Non puoi eliminare il punto vendita .");
                     return objRisposta;
                 }
 
@@ -596,6 +603,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
             try
             {
+                var numeroTelPattern = @"^(?:\+?39|0039)?\s*(?:0\d{2,4}|3\d{2})(?:[\s.\-]?\d){5,8}$";
+
+                var emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+
+                const string IndirizzoSoftPattern = @"^(?=.*\d)(?=.*[A-Za-zÀ-ÖØ-öø-ÿ]).{5,100}$";
+
                 if (string.IsNullOrWhiteSpace(Seller.NewAttività.NomeInsegna))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci il nome dell'Attività");
@@ -620,6 +633,15 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     return objRisposta;
                 }
 
+                var indirizzo = Seller.NewAttività.Indirizzo?.Trim();
+
+                if (!Regex.IsMatch(indirizzo, IndirizzoSoftPattern))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Indirizzo non valido: deve contenere almeno una lettera, "
+                                                          + "almeno un numero e avere 5-100 caratteri.");
+                    return objRisposta;
+                }
+
                 if (string.IsNullOrWhiteSpace(Seller.NewAttività.Descrizione))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci una descrizione per l'Attività");
@@ -635,6 +657,74 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Scegli una categoria per l'Attività");
                     return objRisposta;
+                }
+
+                const string UrlPattern = @"^(?:https?://)?[\w-]+(\.[\w-]+)+(/[^\s]*)?$";
+
+                if (!string.IsNullOrWhiteSpace(Seller.NewAttività.Facebook))
+                {
+                    var fb = Seller.NewAttività.Facebook.Trim();
+
+                    if (!Regex.IsMatch(fb, UrlPattern))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "URL Facebook non valido.");
+                        return objRisposta;
+                    }
+                }
+
+                if (!string.IsNullOrWhiteSpace(Seller.NewAttività.Instagram))
+                {
+                    var ig = Seller.NewAttività.Instagram.Trim();
+
+                    if (!Regex.IsMatch(ig, UrlPattern))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "URL Instagram non valido.");
+                        return objRisposta;
+                    }
+                }
+
+                if (!string.IsNullOrWhiteSpace(Seller.NewAttività.SitoWeb))
+                {
+                    var sito = Seller.NewAttività.SitoWeb.Trim();
+
+                    if (!Regex.IsMatch(sito, UrlPattern))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "URL del sito web non valido.");
+                        return objRisposta;
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(Seller.NewAttività.Telefono))
+                {
+                    var telefono = Seller.NewAttività.Telefono.Trim();
+
+                    if (!Regex.IsMatch(telefono, numeroTelPattern))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Numero di telefono non valido.");
+                        return objRisposta;
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(Seller.NewAttività.WhatsApp))
+                {
+                    var whatsapp = Seller.NewAttività.WhatsApp.Trim();
+
+                    if (!Regex.IsMatch(whatsapp, numeroTelPattern))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Numero WhatsApp non valido.");
+                        return objRisposta;
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(Seller.NewAttività.Email))
+                {
+                    var email = Seller.NewAttività.Email.Trim();
+
+                    if (!Regex.IsMatch(email, emailPattern))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "E-mail non valida.");
+                        return objRisposta;
+                    }
                 }
 
                 await navigation.NavigateToModalPage(new SellerSpinnerPage());
@@ -938,7 +1028,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 string path = photo.FullPath;
 
                 FileInfo infoMedia = new FileInfo(path);
-                if (infoMedia.Length > 5 * 1024 * 1024)  
+                if (infoMedia.Length > 5 * 1024 * 1024)
                 {
                     // Ridimensiona e comprimi
                     string optimizedPath = await ImageOptimizer.OptimizeAsync(
@@ -1032,15 +1122,15 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
+                var numeroTelPattern = @"^(?:\+?39|0039)?\s*(?:0\d{2,4}|3\d{2})(?:[\s.\-]?\d){5,8}$";
+
+                var emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+
+                const string IndirizzoSoftPattern = @"^(?=.*\d)(?=.*[A-Za-zÀ-ÖØ-öø-ÿ]).{5,100}$";
+
                 if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.NomeInsegna))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci il nome dell'Attività");
-                    return objRisposta;
-                }
-
-                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.Indirizzo))
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci l'indirizzo l'Attività");
                     return objRisposta;
                 }
 
@@ -1056,10 +1146,93 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     return objRisposta;
                 }
 
+                if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.Indirizzo))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci l'indirizzo l'Attività");
+                    return objRisposta;
+                }
+
+                var indirizzo = Seller.SelectedAttività.Indirizzo?.Trim();
+
+                if (!Regex.IsMatch(indirizzo, IndirizzoSoftPattern))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Indirizzo non valido: deve contenere almeno una lettera, "
+                                                          + "almeno un numero e avere 5-100 caratteri.");
+                    return objRisposta;
+                }
+
                 if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.Descrizione))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci una descrizione per l'Attività");
                     return objRisposta;
+                }
+
+                const string UrlPattern = @"^(?:https?://)?[\w-]+(\.[\w-]+)+(/[^\s]*)?$";
+
+                if (!string.IsNullOrWhiteSpace(Seller.SelectedAttività.Facebook))
+                {
+                    var fb = Seller.SelectedAttività.Facebook.Trim();
+
+                    if (!Regex.IsMatch(fb, UrlPattern))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "URL Facebook non valido.");
+                        return objRisposta;
+                    }
+                }
+
+                if (!string.IsNullOrWhiteSpace(Seller.SelectedAttività.Instagram))
+                {
+                    var ig = Seller.SelectedAttività.Instagram.Trim();
+
+                    if (!Regex.IsMatch(ig, UrlPattern))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "URL Instagram non valido.");
+                        return objRisposta;
+                    }
+                }
+
+                if (!string.IsNullOrWhiteSpace(Seller.SelectedAttività.SitoWeb))
+                {
+                    var sito = Seller.SelectedAttività.SitoWeb.Trim();
+
+                    if (!Regex.IsMatch(sito, UrlPattern))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "URL del sito web non valido.");
+                        return objRisposta;
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(Seller.SelectedAttività.Telefono))
+                {
+                    var telefono = Seller.SelectedAttività.Telefono.Trim();
+
+                    if (!Regex.IsMatch(telefono, numeroTelPattern))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Numero di telefono non valido.");
+                        return objRisposta;
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(Seller.SelectedAttività.WhatsApp))
+                {
+                    var whatsapp = Seller.SelectedAttività.WhatsApp.Trim();
+
+                    if (!Regex.IsMatch(whatsapp, numeroTelPattern))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Numero WhatsApp non valido.");
+                        return objRisposta;
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(Seller.SelectedAttività.Email))
+                {
+                    var email = Seller.SelectedAttività.Email.Trim();
+
+                    if (!Regex.IsMatch(email, emailPattern))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "E-mail non valida.");
+                        return objRisposta;
+                    }
                 }
 
                 await navigation.NavigateToModalPage(new SellerSpinnerPage());

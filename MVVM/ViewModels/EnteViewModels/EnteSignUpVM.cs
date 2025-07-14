@@ -201,21 +201,25 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
             Risposta objRisposta = new Risposta();
             try
             {
-                if (string.IsNullOrWhiteSpace(Ente.Nome))
+                var telefono = Ente.Telefono?.Trim();
+
+                const string telefonoPattern = @"^(?:\+?39|0039)?\s*(?:0\d{2,4}|3\d{2})(?:[\s.\-]?\d){5,8}$";
+
+                if (string.IsNullOrWhiteSpace(telefono))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci il Nome dell'Ente");
+                    await pucPopupService.ShowAlertAsync("Errore", "Il numero di telefono è obbligatorio.");
+                    return;
+                }
+
+                if (!Regex.IsMatch(telefono, telefonoPattern))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Numero di telefono non valido.");
                     return;
                 }
 
                 if (string.IsNullOrWhiteSpace(Ente.Descrizione))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci una descrizione per l'Ente");
-                    return;
-                }
-
-                if (string.IsNullOrWhiteSpace(Ente.CodiceFiscale))
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci un Codice Fiscale per l'Ente");
                     return;
                 }
 

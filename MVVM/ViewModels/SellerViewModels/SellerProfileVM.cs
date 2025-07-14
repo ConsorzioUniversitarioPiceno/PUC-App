@@ -32,7 +32,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         private bool _isPwdVisible;
 
         [ObservableProperty]
-        private string _pwdButtonTxt = "Modifica Password";
+        private string _pwdButtonTxt = "Cambia Password";
 
         [ObservableProperty]
         private string _pwd1;
@@ -99,7 +99,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             else
             {
-                PwdButtonTxt = "Modifica Password";
+                PwdButtonTxt = "Cambia Password";
             }
         }
 

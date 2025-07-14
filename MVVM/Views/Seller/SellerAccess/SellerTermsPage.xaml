@@ -37,7 +37,7 @@
                 TextColor="Black" 
                 Grid.Row="1"/>
 
-        <Border Stroke="Transparent" MinimumHeightRequest="400" MinimumWidthRequest="200" 
+        <Border Stroke="Transparent" MinimumHeightRequest="280" MinimumWidthRequest="200" 
                 VerticalOptions="Fill" HorizontalOptions="Fill" 
                 Grid.Row="2">
 

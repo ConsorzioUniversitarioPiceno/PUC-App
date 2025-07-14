@@ -32,10 +32,10 @@
 
                 </Label>
 
-                <Label   Text="GESTIONE PUNTI VENDITA " TextColor="White"
+                <Label   Text="GESTISCI I PUNTI VENDITA" TextColor="White"
                          FontSize ="Small" FontAttributes="Bold"
                          HorizontalOptions="Center" VerticalOptions="Center"
-                         Margin="5" 
+                         Margin="0,10,0,10" 
                          Grid.Column="1"/>
 
             </Grid>
@@ -48,11 +48,6 @@
 
             <Image Source="store_blue_icon.png" 
                    Grid.Row="0" Grid.RowSpan="2" Grid.Column="0"/>
-
-
-            <Label Text="Gestisci i Punti Vendita" TextColor="#1A2A48"
-                   FontSize="Medium" FontAttributes="Bold"
-                   Grid.Row="0" Grid.Column="1"/>
 
             <Label Text="Scegli il punto vendita da gestire nell'app" TextColor="#1A2A48"
                    FontSize="Small"

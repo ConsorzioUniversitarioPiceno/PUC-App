@@ -9,7 +9,7 @@
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto, auto, 80*, 10*, 10*" RowSpacing="20"
+    <Grid RowDefinitions="auto, auto, 80*, auto, auto" RowSpacing="20"
           Padding="20">
 
         <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
@@ -50,7 +50,7 @@
                 TextColor="Black" 
                 Grid.Row="1"/>
 
-        <Border Stroke="Transparent" MinimumHeightRequest="1000" MinimumWidthRequest="200" 
+        <Border Stroke="Transparent" MaximumHeightRequest="280" MinimumWidthRequest="200" 
                 VerticalOptions="Fill" HorizontalOptions="Fill" 
                 Grid.Row="2">
 
@@ -58,19 +58,19 @@
 
         </Border>
 
-        <Grid RowDefinitions="auto" 
-              ColumnDefinitions="Auto, *" ColumnSpacing="10" 
+        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="10" 
               Grid.Row="3">
 
             <CheckBox IsChecked="{Binding IsInformativaAccepted}" 
                       InputTransparent="True"
                       Color="#1A2A48" Scale="1.5"
-                      Grid.Row="0" Grid.Column="0" />
+                      VerticalOptions="Start"
+                      Grid.Column="0" />
 
             <Label Text="Letto ed Approvato"  TextColor="Black"
                     FontSize="Small"
-                    VerticalOptions="End" Margin="0,0,0,5"
-                    Grid.Row="0" Grid.Column="1"/>
+                    VerticalOptions="End"
+                    Grid.Column="1"/>
 
             <Grid.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding ActivateInformativaButtonCommand}" />

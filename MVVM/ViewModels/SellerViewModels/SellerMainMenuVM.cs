@@ -79,6 +79,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         private bool _isOfferteLoading;
         [ObservableProperty]
         private bool _hasMoreOfferte = true;
+        [ObservableProperty]
+        private bool _zeroOfferteTrovate = true;
 
         #endregion
 
@@ -315,6 +317,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     }
 
                     Seller.SelectedAttività.OfferteList = dataPool.Seller.SelectedAttività.OfferteList;
+
+                    ZeroOfferteTrovate = Seller.SelectedAttività.OfferteList == null || !Seller.SelectedAttività.OfferteList.Any();
                 }
                 else
                 {
@@ -830,6 +834,13 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
+
+                if (Seller.SelectedAttività.OfferteList.Count <= 1)
+                {
+                    await pucPopupService.ShowAlertAsync("Attenzione", "Non puoi eliminare l'offerta.");
+                    return objRisposta;
+                }
+
                 // Mostra un alert per chiedere conferma
                 bool confirmDelete = await pucPopupService.ShowConfirmationAsync("Conferma", "Sei sicuro di voler procedere con l'eliminazione? L'operazione non è recuperabile.", "Sì", "No");
 
@@ -904,7 +915,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     {
                         await pucPopupService.ShowAlertAsync("Successo", $"QrCode valido.");
                     }
-                    else if(!objRisposta.Esito && objRisposta.Errore.Numero == "101")
+                    else if(!objRisposta.Esito && objRisposta.Errore.Numero == "100")
                     {
                         await pucPopupService.ShowAlertAsync("Errore", $"QrCode già validato.");
                     }
@@ -912,6 +923,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     {
                         await pucPopupService.ShowAlertAsync("Errore", $"QrCode non valido.");
                     }
+
+                    await Navigate("SellerHome");
 
                     await Task.Delay(1000);
                     IsQrCodeDetecting = true;

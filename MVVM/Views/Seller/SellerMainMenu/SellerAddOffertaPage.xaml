@@ -21,7 +21,7 @@
 
             <Grid  ColumnDefinitions=" 15*, 70*, 15*"
                    ColumnSpacing="10"
-                   Margin="20,10,20,10">
+                   Margin="10">
 
                 <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
                         FontFamily="FontAwesomeSolid"
@@ -41,7 +41,7 @@
                         FontAttributes="Bold" FontSize ="Small"
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
-                        Margin="10" 
+                        Margin="0,10,0,10" 
                         Grid.Column="1"/>
 
             </Grid>
@@ -252,22 +252,24 @@
 
                 <Grid Grid.Row="9"
                       ColumnDefinitions="auto, *, auto"
+                      RowDefinitions="auto,auto"
                       Margin="10,0,20,0">
 
                     <RadioButton IsChecked="{Binding Seller.SelectedAttività.NewOfferta.IsPercentage}" 
                                  InputTransparent="True" TextColor="#1A2A48" 
                                  FontSize="Small" FontAttributes="Bold" 
-                                 Grid.Column="0"/>
+                                 Grid.Column="0" Grid.Row="0" Grid.RowSpan="2"/>
 
                     <Label  Text="Percentuale di Sconto" TextColor="#1A2A48" 
                             FontSize="Small" FontAttributes="Bold"
-                            HorizontalOptions="Start" VerticalOptions="Center" Margin="0,0,0,2"
+                            HorizontalOptions="Start" VerticalOptions="Center"
+                            Grid.Row="0" Grid.RowSpan="2"
                             Grid.Column="1"/>
 
-                    <Label  Text="max: 99%" TextColor="#1A2A48" 
+                    <Label  Text="(5-99)" TextColor="#1A2A48" 
                             FontSize="Micro" FontAttributes="Bold"
-                            HorizontalOptions="Start" VerticalOptions="End"
-                            Grid.Column="1"/>
+                            HorizontalOptions="Center" VerticalOptions="End"
+                            Grid.Row="1" Grid.Column="2"/>
 
                     <Border IsEnabled="{Binding Seller.SelectedAttività.NewOfferta.IsPercentage}"
                             BackgroundColor="{Binding PercentageBgColor}"
@@ -318,11 +320,11 @@
                                  FontSize="Small" FontAttributes="Bold"
                                  Grid.Column="0"/>
 
-                    <Label  Text="Valore di Sconto in Euro" TextColor="#1A2A48" 
+                    <Label  Text="Sconto in Euro" TextColor="#1A2A48" 
                             FontSize="Small" FontAttributes="Bold"
-                            HorizontalOptions="Start" VerticalOptions="Center" Margin="0,0,0,2"
+                            HorizontalOptions="Start" VerticalOptions="Start" Margin="0,0,0,2"
                             Grid.Column="1"/>
-
+                    
                     <Label  Text="max: 999,99€" TextColor="#1A2A48" 
                             FontSize="Micro" FontAttributes="Bold"
                             HorizontalOptions="Start" VerticalOptions="End"
