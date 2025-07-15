@@ -2356,7 +2356,7 @@ namespace PUC.MVVM.Services
                         scontoX100 = Ente.NewEvento.IsPercentage && !string.IsNullOrWhiteSpace(Ente.NewEvento.ScontoPercentuale) ? Ente.NewEvento.ScontoPercentuale : null,
                         numeroPosti = Ente.NewEvento.HasLimitedSeats ? Ente.NewEvento.TotalSeats : null,
                         inviaNotifica = Ente.NewEvento.SendNotifica,
-                        dataInizio = Ente.NewEvento.IsSingleDay ? Ente.NewEvento.Data.Date.Add(Ente.NewEvento.Orario).ToString("yyyy-MM-dd'T'HH:mm")
+                        dataInizio = Ente.NewEvento.IsSingleDay ? Ente.NewEvento.Data.Date.Add(Ente.NewEvento.Orario ?? TimeSpan.Zero).ToString("yyyy-MM-dd'T'HH:mm")
                                    : Ente.NewEvento.Data.ToString("yyyy-MM-dd'T'00:00"),
                         dataFine = Ente.NewEvento.IsSingleDay ? null : Ente.NewEvento.DataFine?.Date.ToString("yyyy-MM-dd'T'00:00:00"),
                     };
@@ -2523,8 +2523,8 @@ namespace PUC.MVVM.Services
                         scontoX100 = Ente.NewEvento.IsPercentage && !string.IsNullOrWhiteSpace(Ente.NewEvento.ScontoPercentuale) ? Ente.NewEvento.ScontoPercentuale : "",
                         numeroPosti = Ente.NewEvento.HasLimitedSeats ? Ente.NewEvento.TotalSeats : "0",
                         inviaNotifica = Ente.NewEvento.SendNotifica,
-                        dataInizio = Ente.NewEvento.IsSingleDay ? Ente.NewEvento.Data.ToString("yyyy-MM-dd'T'00:00:00")
-                                   : Ente.NewEvento.Data.Date.Add(Ente.NewEvento.Orario).ToString("yyyy-MM-dd'T'HH:mm:ss"),
+                        dataInizio = Ente.NewEvento.IsSingleDay ? Ente.NewEvento.Data.Date.Add(Ente.NewEvento.Orario ?? TimeSpan.Zero).ToString("yyyy-MM-dd'T'HH:mm")
+                                   : Ente.NewEvento.Data.ToString("yyyy-MM-dd'T'00:00"),
                         dataFine = Ente.NewEvento.IsSingleDay ? null : Ente.NewEvento.DataFine?.Date.ToString("yyyy-MM-dd'T'00:00:00"),
                     };
 
@@ -3620,20 +3620,30 @@ namespace PUC.MVVM.Services
                                 {
                                     foreach (var evento in nuoviEventi)
                                     {
-                                        evento.Foto = new MediaM
+                                        if (!string.IsNullOrEmpty(evento.ImmagineBase64))
                                         {
-                                            Base64String = evento.ImmagineBase64,
-                                            ImageFile = Base64Converter.ConvertBase64ToImageSource(evento.ImmagineBase64)
-                                        };
+                                            evento.Foto = new MediaM
+                                            {
+                                                Base64String = evento.ImmagineBase64,
+                                                ImageFile = Base64Converter.ConvertBase64ToImageSource(evento.ImmagineBase64)
+                                            };
+                                        }
+                                        else
+                                        {
+                                            evento.Foto = new MediaM
+                                            {
+                                                ImageFile = ImageSource.FromFile("nologo_image.png")
+                                            };
+                                        }
 
-                                        if(evento.DataFine == null)
+                                        if (evento.DataFine == null)
                                         {
                                             evento.Orario = new TimeSpan(evento.Data.Hour, evento.Data.Minute, 0);
                                             evento.Data = evento.Data.Date;
                                         }
                                         else
                                         {
-                                            //evento.Orario = null;
+                                            evento.Orario = null;
                                         }
                                     }
 

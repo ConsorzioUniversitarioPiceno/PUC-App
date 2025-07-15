@@ -34,7 +34,7 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         [JsonProperty("orarioInizio")]
-        private TimeSpan _orario;
+        private TimeSpan? _orario;
 
         [ObservableProperty]
         [JsonProperty("dataFine")]

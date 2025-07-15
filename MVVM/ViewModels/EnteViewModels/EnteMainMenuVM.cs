@@ -732,54 +732,6 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                     return objRisposta;
                 }
 
-                //if (!Ente.NewEvento.IsPercentage && !Ente.NewEvento.IsPaid)
-                //{
-                //    await pucPopupService.ShowAlertAsync("Errore", "Seleziona un tipo di evento (Omaggio/ A Pagamento)");
-                //    return objRisposta;
-                //}
-                //if (Ente.NewEvento.IsPercentage)
-                //{
-                //    if (string.IsNullOrWhiteSpace(Ente.NewEvento.ScontoPercentuale))
-                //    {
-                //        await pucPopupService.ShowAlertAsync("Errore", "Inserisci un valore % o modifica il tipo di offerta");
-                //        return objRisposta;
-                //    }
-                //    else if (!System.Text.RegularExpressions.Regex.IsMatch(Ente.NewEvento.ScontoPercentuale, @"^\d{1,2}$"))
-                //    {
-                //        await pucPopupService.ShowAlertAsync("Errore", "Formato valore percentuale non valido.");
-                //        return objRisposta;
-                //    }
-                //    else if (int.Parse(Ente.NewEvento.ScontoPercentuale) < 5)
-                //    {
-                //        await pucPopupService.ShowAlertAsync("Errore", "Lo sconto percentuale non può essere inferiore a 5%");
-                //        return objRisposta;
-                //    }
-                //}
-
-                //if (Ente.NewEvento.IsEuro)
-                //{
-                //    if (string.IsNullOrWhiteSpace(Ente.NewEvento.ScontoEuro))
-                //    {
-                //        await pucPopupService.ShowAlertAsync("Errore", "Inserisci un valore in Euro o modifica il tipo di offerta");
-                //        return objRisposta;
-                //    }
-                //    else
-                //    {
-                //        Ente.NewEvento.ScontoEuro = Ente.NewEvento.ScontoEuro.Replace(',', '.');
-
-                //        if (!System.Text.RegularExpressions.Regex.IsMatch(Ente.NewEvento.ScontoEuro, @"^\d{1,3}([.]\d{1,2})?$"))
-                //        {
-                //            await pucPopupService.ShowAlertAsync("Errore", "Formato valore in euro non valido");
-                //            return objRisposta;
-                //        }
-                //        else if (double.Parse(Ente.NewEvento.ScontoEuro) < 0.50)
-                //        {
-                //            await pucPopupService.ShowAlertAsync("Errore", "Lo sconto non può essere inferiore a 0.50 euro");
-                //            return objRisposta;
-                //        }
-                //    }
-                //}
-
                 dataPool.Ente.NewEvento = Ente.NewEvento;
 
                 objRisposta = await dataPool.AddEvento();
