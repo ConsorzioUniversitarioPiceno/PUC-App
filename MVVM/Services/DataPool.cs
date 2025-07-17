@@ -1233,6 +1233,8 @@ namespace PUC.MVVM.Services
                         citta = Seller.NewAttività.Città,
                         cap = Seller.NewAttività.Cap,
                         indirizzo = Seller.NewAttività.Indirizzo,
+                        latitudine = Seller.NewAttività.Latitudine,
+                        longitudine = Seller.NewAttività.Longitudine,
                         logo = Seller.NewAttività.Logo != null ? new
                         {
                             immagine = Seller.NewAttività.Logo.Base64String,
@@ -1327,6 +1329,8 @@ namespace PUC.MVVM.Services
                         instagram = Seller.SelectedAttività.Instagram,
                         citta = Seller.SelectedAttività.Città,
                         indirizzo = Seller.SelectedAttività.Indirizzo,
+                        latitudine = Seller.SelectedAttività.Latitudine,
+                        longitudine = Seller.SelectedAttività.Longitudine,
                         logo = Seller.SelectedAttività.Logo != null ? new
                         {
                             immagine = Seller.SelectedAttività.Logo.Base64String,
@@ -2158,8 +2162,8 @@ namespace PUC.MVVM.Services
 
                     var jsonData = JObject.Parse(objRisposta.Text)?["data"]?.ToString();
                     if (!string.IsNullOrWhiteSpace(jsonData)) Ente = JsonConvert.DeserializeObject<EnteM>(jsonData);
-                    Ente.StatoCandidatura = JObject.Parse(objRisposta.Text)?["esito"]?.ToString() ?? string.Empty;
                     Ente.CodiceFiscale = codiceFiscale;
+                    Ente.StatoCandidatura = JObject.Parse(objRisposta.Text)?["esito"]?.ToString() ?? string.Empty;
 
                     return objRisposta;
                 }
@@ -2184,7 +2188,8 @@ namespace PUC.MVVM.Services
                     codiceFiscale = Ente.CodiceFiscale,
                     nome = Ente.Nome,
                     descrizione = Ente.Descrizione,
-                    indirizzo = Ente.Indirizzo
+                    indirizzo = Ente.Indirizzo,
+                    telefono = Ente.Telefono,
                 };
 
                 // URL dell'endpoint
@@ -2348,6 +2353,8 @@ namespace PUC.MVVM.Services
                     {
                         immagine = Ente.NewEvento.Foto != null ? Ente.NewEvento.Foto.Base64String : null,
                         luogo = Ente.NewEvento.Location,
+                        latitudine = Ente.NewEvento.Latitudine,
+                        longitudine = Ente.NewEvento.Longitudine,
                         descrizione = Ente.NewEvento.Descrizione,
                         titolo = Ente.NewEvento.Titolo,
                         costoEvento = string.IsNullOrEmpty(Ente.NewEvento.PrezzoEvento) ? null : Ente.NewEvento.PrezzoEvento,
@@ -2513,19 +2520,21 @@ namespace PUC.MVVM.Services
                 {
                     var requestBody = new
                     {
-                        immagine = Ente.NewEvento.Foto != null ? Ente.NewEvento.Foto.Base64String : null,
-                        luogo = Ente.NewEvento.Location,
-                        descrizione = Ente.NewEvento.Descrizione,
-                        titolo = Ente.NewEvento.Titolo,
-                        costoEvento = string.IsNullOrEmpty(Ente.NewEvento.PrezzoEvento) ? null : Ente.NewEvento.PrezzoEvento,
-                        omaggio = Ente.NewEvento.IsOmaggio,
-                        scontoValore = Ente.NewEvento.IsEuro && !string.IsNullOrWhiteSpace(Ente.NewEvento.ScontoEuro) ? Ente.NewEvento.ScontoEuro : "",
-                        scontoX100 = Ente.NewEvento.IsPercentage && !string.IsNullOrWhiteSpace(Ente.NewEvento.ScontoPercentuale) ? Ente.NewEvento.ScontoPercentuale : "",
-                        numeroPosti = Ente.NewEvento.HasLimitedSeats ? Ente.NewEvento.TotalSeats : "0",
-                        inviaNotifica = Ente.NewEvento.SendNotifica,
-                        dataInizio = Ente.NewEvento.IsSingleDay ? Ente.NewEvento.Data.Date.Add(Ente.NewEvento.Orario ?? TimeSpan.Zero).ToString("yyyy-MM-dd'T'HH:mm")
-                                   : Ente.NewEvento.Data.ToString("yyyy-MM-dd'T'00:00"),
-                        dataFine = Ente.NewEvento.IsSingleDay ? null : Ente.NewEvento.DataFine?.Date.ToString("yyyy-MM-dd'T'00:00:00"),
+                        immagine = Ente.SelectedEvento.Foto != null ? Ente.SelectedEvento.Foto.Base64String : null,
+                        luogo = Ente.SelectedEvento.Location,
+                        latitudine = Ente.SelectedEvento.Latitudine,
+                        longitudine = Ente.SelectedEvento.Longitudine,
+                        descrizione = Ente.SelectedEvento.Descrizione,
+                        titolo = Ente.SelectedEvento.Titolo,
+                        costoEvento = string.IsNullOrEmpty(Ente.SelectedEvento.PrezzoEvento) ? null : Ente.SelectedEvento.PrezzoEvento,
+                        omaggio = Ente.SelectedEvento.IsOmaggio,
+                        scontoValore = Ente.SelectedEvento.IsEuro && !string.IsNullOrWhiteSpace(Ente.SelectedEvento.ScontoEuro) ? Ente.SelectedEvento.ScontoEuro : "",
+                        scontoX100 = Ente.SelectedEvento.IsPercentage && !string.IsNullOrWhiteSpace(Ente.SelectedEvento.ScontoPercentuale) ? Ente.SelectedEvento.ScontoPercentuale : "",
+                        numeroPosti = Ente.SelectedEvento.HasLimitedSeats ? Ente.SelectedEvento.TotalSeats : "0",
+                        inviaNotifica = Ente.SelectedEvento.SendNotifica,
+                        dataInizio = Ente.SelectedEvento.IsSingleDay ? Ente.SelectedEvento.Data.Date.Add(Ente.SelectedEvento.Orario ?? TimeSpan.Zero).ToString("yyyy-MM-dd'T'HH:mm")
+                                   : Ente.SelectedEvento.Data.ToString("yyyy-MM-dd'T'00:00"),
+                        dataFine = Ente.SelectedEvento.IsSingleDay ? null : Ente.SelectedEvento.DataFine?.Date.ToString("yyyy-MM-dd'T'00:00:00"),
                     };
 
                     string url = $"{Constants.BaseUrl}/api/ente/modifica-evento/{Ente.SelectedEvento.IdEvento}";

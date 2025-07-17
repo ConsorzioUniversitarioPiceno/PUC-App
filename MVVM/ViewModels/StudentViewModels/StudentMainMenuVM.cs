@@ -91,6 +91,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [ObservableProperty]
         private bool _isPhoneIconVisible;
         [ObservableProperty]
+        private bool _isWhatsappIconVisible;
+        [ObservableProperty]
         private bool _isInstagramIconVisible;
         [ObservableProperty]
         private bool _isFacebookIconVisible;
@@ -100,6 +102,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         private bool _isWebSiteVisible;
         [ObservableProperty]
         private bool _isPhoneVisible;
+        [ObservableProperty]
+        private bool _isWhatsappVisible;
         [ObservableProperty]
         private bool _isInstagramVisible;
         [ObservableProperty]
@@ -307,13 +311,13 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                         objRisposta = await dataPool.LoadPreferenze();
                         if (!objRisposta.Esito) { throw new Exception(objRisposta.Errore.Messaggio); }
-                       
+
                         objRisposta = await dataPool.LoadStudente();
                         if (!objRisposta.Esito) { throw new Exception(objRisposta.Errore.Messaggio); }
 
                         Studente = dataPool.Studente;
 
-                        if (Studente.CorsoDiLaurea != null && Studente.CorsoDiLaurea.NomeCorso == "ALTRO" ) { IsAltroSelected = true; }
+                        if (Studente.CorsoDiLaurea != null && Studente.CorsoDiLaurea.NomeCorso == "ALTRO") { IsAltroSelected = true; }
 
 
                         if (Studente.Privacy)
@@ -456,7 +460,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         {
             Risposta objRisposta = new Risposta();
             try
-            { 
+            {
                 IsFotoListLoading = true;
 
                 objRisposta = await LoadDetailAttività();
@@ -473,13 +477,14 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                 if (Studente.SelectedAttività is null)
                 {
-                    SetIconVisibility(false, false, false, false);
+                    SetIconVisibility(false, false, false, false, false);
                     ChangeSocialVisibility_("");
                     return objRisposta;
                 }
 
                 IsWebSiteIconVisible = !string.IsNullOrEmpty(Studente.SelectedAttività.SitoWeb);
                 IsPhoneIconVisible = !string.IsNullOrEmpty(Studente.SelectedAttività.Telefono);
+                IsWhatsappIconVisible = !string.IsNullOrEmpty(Studente.SelectedAttività.WhatsApp);
                 IsInstagramIconVisible = !string.IsNullOrEmpty(Studente.SelectedAttività.Instagram);
                 IsFacebookIconVisible = !string.IsNullOrEmpty(Studente.SelectedAttività.Facebook);
 
@@ -488,6 +493,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     ChangeSocialVisibility_("WebSite");
                 else if (IsPhoneIconVisible)
                     ChangeSocialVisibility_("Phone");
+                else if (IsWhatsappIconVisible)
+                    ChangeSocialVisibility_("Whatsapp");
                 else if (IsInstagramIconVisible)
                     ChangeSocialVisibility_("Instagram");
                 else if (IsFacebookIconVisible)
@@ -589,46 +596,13 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             return objRisposta;
         }
 
-        private void SetIconVisibility(bool website, bool phone, bool instagram, bool facebook)
+        private void SetIconVisibility(bool website, bool phone, bool whatsapp, bool instagram, bool facebook)
         {
             IsWebSiteIconVisible = website;
             IsPhoneIconVisible = phone;
+            IsWhatsappIconVisible = whatsapp;
             IsInstagramIconVisible = instagram;
             IsFacebookIconVisible = facebook;
-        }
-
-        [RelayCommand]
-        public void ChangeSocialVisibility_(string social)
-        {
-            IsAnySocialVisible = true;
-
-            IsWebSiteVisible = false;
-            IsPhoneVisible = false;
-            IsInstagramVisible = false;
-            IsFacebookVisible = false;
-
-            switch (social)
-            {
-                case "WebSite":
-                    IsWebSiteVisible = true;
-                    break;
-
-                case "Phone":
-                    IsPhoneVisible = true;
-                    break;
-
-                case "Instagram":
-                    IsInstagramVisible = true;
-                    break;
-
-                case "Facebook":
-                    IsFacebookVisible = true;
-                    break;
-
-                case "":
-                    IsAnySocialVisible = false;
-                    break;
-            }
         }
 
         [RelayCommand]
@@ -671,6 +645,93 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             }
 
             return objRisposta;
+        }
+
+        [RelayCommand]
+        public void ChangeSocialVisibility_(string social)
+        {
+            IsAnySocialVisible = true;
+
+            IsWebSiteVisible = false;
+            IsPhoneVisible = false;
+            IsWhatsappVisible = false;
+            IsInstagramVisible = false;
+            IsFacebookVisible = false;
+
+            switch (social)
+            {
+                case "WebSite":
+                    IsWebSiteVisible = true;
+                    break;
+
+                case "Phone":
+                    IsPhoneVisible = true;
+                    break;
+
+                case "Whatsapp":
+                    IsWhatsappVisible = true;
+                    break;
+
+                case "Instagram":
+                    IsInstagramVisible = true;
+                    break;
+
+                case "Facebook":
+                    IsFacebookVisible = true;
+                    break;
+
+                case "":
+                    IsAnySocialVisible = false;
+                    break;
+            }
+        }
+
+        [RelayCommand]
+        private async Task ApriLinkAsync(string social)
+        {
+            string? url = social switch
+            {
+                "WebSite" => Studente.SelectedAttività?.SitoWeb,
+                "Instagram" => Studente.SelectedAttività?.Instagram,
+                "Facebook" => Studente.SelectedAttività?.Facebook,
+                _ => null
+            };
+
+            if (string.IsNullOrWhiteSpace(url)) return;
+
+            // se l’utente ha scritto “instagram.com/…”, aggiungiamo lo schema
+            if (!url.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+                url = $"https://{url}";
+
+            await Launcher.Default.OpenAsync(new Uri(url));
+        }
+
+        [RelayCommand]
+        private async Task Chiama_(string? numero)
+        {
+            if (string.IsNullOrWhiteSpace(numero)) return;
+
+            PhoneDialer.Default.Open(numero);
+
+            if (PhoneDialer.Default.IsSupported)
+                PhoneDialer.Default.Open(numero);
+            else
+                await pucPopupService.ShowAlertAsync( "Chiamata non disponibile", "Questo dispositivo non supporta l’apertura del dialer.");
+        }
+
+        [RelayCommand]
+        private async Task ChatWhatsappAsync(string? numero)
+        {
+            if (string.IsNullOrWhiteSpace(numero)) return;
+
+            // WhatsApp richiede il numero in formato internazionale, senza +
+            numero = numero.Replace("+", "").Replace(" ", "");
+            var uri = new Uri($"https://wa.me/{numero}");
+
+            if (await Launcher.Default.CanOpenAsync(uri))
+                await Launcher.Default.OpenAsync(uri);
+            else
+                await pucPopupService.ShowAlertAsync("WhatsApp mancante", "Sul dispositivo non è installato WhatsApp.");
         }
 
         #endregion

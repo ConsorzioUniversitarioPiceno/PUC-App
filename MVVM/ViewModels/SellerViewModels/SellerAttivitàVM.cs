@@ -40,18 +40,46 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [ObservableProperty]
         private string _categoriaSelezionata;
 
+        [ObservableProperty]
+        private bool _isLoading;
+
         #endregion
 
-        #region Place Autocomplete Properties
+        #region Place Autocomplete AddPage
 
-        //[ObservableProperty]
-        //private string _addressSearchText = "";
+        [ObservableProperty]
+        private string _addressSearchAPText = "";
 
-        //[ObservableProperty]
-        //private List<PlacePrediction> _addressSuggestions = new();
+        [ObservableProperty]
+        private List<PlacePrediction> _addressSuggestionsAP = new();
 
-        //[ObservableProperty]
-        //private bool _isAddressSuggestionsVisible = false;
+        [ObservableProperty]
+        private bool _isAddressSuggestionsAPVisible = false;
+
+        [ObservableProperty]
+        private bool _canSearchAPAddress;
+
+        [ObservableProperty]
+        private bool _xMarkAPVisible;
+
+        #endregion
+
+        #region Place Autocomplete ModifyPage
+
+        [ObservableProperty]
+        private string _addressSearchMPText = "";
+
+        [ObservableProperty]
+        private List<PlacePrediction> _addressSuggestionsMP = new();
+
+        [ObservableProperty]
+        private bool _isAddressSuggestionsMPVisible = false;
+
+        [ObservableProperty]
+        private bool _canSearchMPAddress;
+
+        [ObservableProperty]
+        private bool _xMarkMPVisible;
 
         #endregion
 
@@ -65,6 +93,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Seller = dataPool.Seller;
 
             CanGetDetails = true;
+            CanSearchAPAddress = true;
+            CanSearchMPAddress = true;
         }
 
         [RelayCommand]
@@ -109,86 +139,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 return objRisposta;
             }
         }
-
-        //#region Place Autocomplete
-
-        //[RelayCommand]
-        //private async Task SearchAddressesAsync()
-        //{
-        //    if (string.IsNullOrWhiteSpace(AddressSearchText) || AddressSearchText.Length < 3)
-        //    {
-        //        AddressSuggestions.Clear();
-        //        IsAddressSuggestionsVisible = false;
-        //        return;
-        //    }
-
-        //    try
-        //    {
-        //        var suggestions = await placesService.GetPlacePredictionsAsync(AddressSearchText);
-        //        AddressSuggestions = suggestions;
-        //        IsAddressSuggestionsVisible = suggestions.Any();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        await pucPopupService.ShowAlertAsync("Errore ricerca indirizzi:", ex.Message);
-
-        //    }
-        //}
-
-        //[RelayCommand]
-        //private async Task SelectAddressAsync(PlacePrediction selectedPrediction)
-        //{
-        //    if (selectedPrediction == null) return;
-
-        //    try
-        //    {
-        //        // Ottieni dettagli completi dell'indirizzo
-        //        var placeDetails = await placesService.GetPlaceDetailsAsync(selectedPrediction.PlaceId);
-
-        //        if (placeDetails != null)
-        //        {
-        //            // Aggiorna l'indirizzo nell'oggetto
-        //            Seller.SelectedAttività.Indirizzo = placeDetails.FormattedAddress;
-
-
-
-        //            // Aggiorna il testo di ricerca
-        //            AddressSearchText = placeDetails.FormattedAddress;
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        await pucPopupService.ShowAlertAsync("Errore selezione indirizzo:", ex.Message);
-        //    }
-        //    finally
-        //    {
-        //        // Nascondi i suggerimenti
-        //        IsAddressSuggestionsVisible = false;
-        //        AddressSuggestions.Clear();
-        //    }
-        //}
-
-        //partial void OnAddressSearchTextChanged(string value)
-        //{
-        //    // Trigger della ricerca con debounce
-        //    Task.Run(async () =>
-        //    {
-        //        await Task.Delay(300); // Attendi 300ms prima di cercare
-        //        if (AddressSearchText == value) // Controlla se il testo è ancora lo stesso
-        //        {
-        //            await SearchAddressesAsync();
-        //        }
-        //    });
-        //}
-
-        //[RelayCommand]
-        //private void HideSuggestions()
-        //{
-        //    IsAddressSuggestionsVisible = false;
-        //    AddressSuggestions.Clear();
-        //}
-
-        //#endregion
 
 
         #region ListaAttività
@@ -288,8 +238,113 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         #endregion
 
-
         #region AddAttività
+
+        #region Place Autocomplete AddPage
+
+        partial void OnAddressSearchAPTextChanged(string value)
+        {
+             Task.Run(async () =>
+             {
+                if (!CanSearchAPAddress) return;
+
+                if (value.Length > 0) XMarkAPVisible = true;
+                else XMarkAPVisible = false;
+
+                await Task.Delay(300); 
+                if (AddressSearchAPText == value) 
+                {
+                    await SearchAPAddressesAsync();
+                }
+             });
+        }
+
+        [RelayCommand]
+        public void ResetChiaveAP_()
+        {
+            AddressSearchAPText = string.Empty;
+        }
+
+        [RelayCommand]
+        private void HideSuggestionsAP()
+        {
+            IsAddressSuggestionsAPVisible = false;
+            AddressSuggestionsAP.Clear();
+        }
+
+        [RelayCommand]
+        private async Task SearchAPAddressesAsync()
+        {
+
+            if (string.IsNullOrWhiteSpace(AddressSearchAPText) || AddressSearchAPText.Length < 3)
+            {
+                AddressSuggestionsAP.Clear();
+                IsAddressSuggestionsAPVisible = false;
+                return;
+            }
+
+            try
+            {
+                var suggestions = await placesService.GetPlacePredictionsAsync("Ascoli Piceno," + AddressSearchAPText);
+                AddressSuggestionsAP = suggestions;
+                IsAddressSuggestionsAPVisible = suggestions.Any();
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Errore ricerca indirizzi:", ex.Message);
+
+            }
+        }
+
+        [RelayCommand]
+        private async Task SelectAddressAPAsync(PlacePrediction selectedPrediction)
+        {
+            if (selectedPrediction == null) return;
+
+            try
+            {
+                CanSearchAPAddress = false;
+                // Ottieni dettagli completi dell'indirizzo
+                var placeDetails = await placesService.GetPlaceDetailsAsync(selectedPrediction.PlaceId);
+
+                if (placeDetails != null)
+                {
+                    PlaceDetails details = placeDetails;
+
+                    Seller.NewAttività.Indirizzo = $"{GetAPComponent(placeDetails.AddressComponents, "route")} {GetAPComponent(placeDetails.AddressComponents, "street_number")}";
+                    Seller.NewAttività.Città = GetAPComponent(placeDetails.AddressComponents, "locality") ??
+                                                    GetAPComponent(placeDetails.AddressComponents, "administrative_area_level_3") ??
+                                                    GetAPComponent(placeDetails.AddressComponents, "administrative_area_level_2");
+
+                    Seller.NewAttività.Cap = GetAPComponent(placeDetails.AddressComponents, "postal_code");
+
+                    Seller.NewAttività.Latitudine = details.Geometry.Location.Lat;
+                    Seller.NewAttività.Longitudine = details.Geometry.Location.Lng;
+
+                    // Aggiorna il testo di ricerca
+                    AddressSearchAPText = placeDetails.FormattedAddress;
+                }
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Errore selezione indirizzo:", ex.Message);
+            }
+            finally
+            {
+                IsAddressSuggestionsAPVisible = false;
+                AddressSuggestionsAP.Clear();
+                CanSearchAPAddress = true;
+            }
+        }
+
+        private string GetAPComponent(List<AddressComponent> components, string type)
+        {
+            return components
+                .FirstOrDefault(c => c.Types.Contains(type))
+                ?.LongName;
+        }
+
+        #endregion
 
         public void Reset_NewAttività()
         {
@@ -311,6 +366,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Seller.NewAttività = dataPool.Seller.NewAttività;
 
             CategoriaSelezionata = "Scegli una categoria";
+            AddressSearchAPText = string.Empty;
         }
         public void UpdateCategoriaSelezionata(bool IsAdd)
         {
@@ -603,6 +659,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
             try
             {
+                IsLoading = true;
+
                 var numeroTelPattern = @"^(?:\+?39|0039)?\s*(?:0\d{2,4}|3\d{2})(?:[\s.\-]?\d){5,8}$";
 
                 var emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
@@ -617,28 +675,19 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                 if (string.IsNullOrWhiteSpace(Seller.NewAttività.Città))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci la città in cui è situata l'Attività");
+                    await pucPopupService.ShowAlertAsync("Errore", "Città non specificata. Si prega di scegliere un indirizzo comprensivo di tutti i dati richiesti.");
                     return objRisposta;
                 }
 
                 if (string.IsNullOrWhiteSpace(Seller.NewAttività.Cap))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci il Cap della città in cui è situata l'Attività");
+                    await pucPopupService.ShowAlertAsync("Errore", "CAP non specificato. Si prega di scegliere un indirizzo comprensivo di tutti i dati richiesti.");
                     return objRisposta;
                 }
 
                 if (string.IsNullOrWhiteSpace(Seller.NewAttività.Indirizzo))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci l'indirizzo l'Attività");
-                    return objRisposta;
-                }
-
-                var indirizzo = Seller.NewAttività.Indirizzo?.Trim();
-
-                if (!Regex.IsMatch(indirizzo, IndirizzoSoftPattern))
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "Indirizzo non valido: deve contenere almeno una lettera, "
-                                                          + "almeno un numero e avere 5-100 caratteri.");
+                    await pucPopupService.ShowAlertAsync("Errore", "Indirizzo non specificato. Si prega di scegliere un indirizzo comprensivo di tutti i dati richiesti.");
                     return objRisposta;
                 }
 
@@ -727,8 +776,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     }
                 }
 
-                await navigation.NavigateToModalPage(new SellerSpinnerPage());
-
                 dataPool.Seller.NewAttività = Seller.NewAttività;
 
                 objRisposta = await dataPool.AddAttività();
@@ -747,7 +794,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     throw new Exception(objRisposta.Errore.Messaggio);
                 }
 
-                await navigation.GoBackFromModal();
                 await GoBack_();
                 await pucPopupService.ShowAlertAsync("Successo", "Punto Vendita aggiunto con successo");
             }
@@ -764,13 +810,121 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - AddAttività: {ex.Message}");
                 }
             }
+            finally { IsLoading = false; }
+
             return objRisposta;
         }
 
         #endregion
 
-
         #region ModifyAttività
+
+        #region Place Autocomplete AddPage
+
+        partial void OnAddressSearchMPTextChanged(string value)
+        {
+            // Trigger della ricerca con debounce
+            Task.Run(async () =>
+            {
+                if (!CanSearchMPAddress) return;
+
+                if (value.Length > 0) XMarkMPVisible = true;
+                else XMarkMPVisible = false;
+
+                await Task.Delay(300); // Attendi 300ms prima di cercare
+                if (AddressSearchMPText == value) // Controlla se il testo è ancora lo stesso
+                {
+                    await SearchMPAddressesAsync();
+                }
+            });
+        }
+
+        [RelayCommand]
+        public void ResetChiaveMP_()
+        {
+            AddressSearchMPText = string.Empty;
+        }
+
+        [RelayCommand]
+        private void HideSuggestionsMP()
+        {
+            IsAddressSuggestionsMPVisible = false;
+            AddressSuggestionsMP.Clear();
+        }
+
+        [RelayCommand]
+        private async Task SearchMPAddressesAsync()
+        {
+
+            if (string.IsNullOrWhiteSpace(AddressSearchMPText) || AddressSearchMPText.Length < 3)
+            {
+                AddressSuggestionsMP.Clear();
+                IsAddressSuggestionsMPVisible = false;
+                return;
+            }
+
+            try
+            {
+                var suggestions = await placesService.GetPlacePredictionsAsync("Ascoli Piceno," + AddressSearchMPText);
+                AddressSuggestionsMP = suggestions;
+                IsAddressSuggestionsMPVisible = suggestions.Any();
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Errore ricerca indirizzi:", ex.Message);
+
+            }
+        }
+
+        [RelayCommand]
+        private async Task SelectAddressMPAsync(PlacePrediction selectedPrediction)
+        {
+            if (selectedPrediction == null) return;
+
+            try
+            {
+                CanSearchMPAddress = false;
+                // Ottieni dettagli completi dell'indirizzo
+                var placeDetails = await placesService.GetPlaceDetailsAsync(selectedPrediction.PlaceId);
+
+                if (placeDetails != null)
+                {
+                    PlaceDetails details = placeDetails;
+
+                    Seller.SelectedAttività.Indirizzo = $"{GetComponent(placeDetails.AddressComponents, "route")} {GetComponent(placeDetails.AddressComponents, "street_number")}";
+                    Seller.SelectedAttività.Città = GetComponent(placeDetails.AddressComponents, "locality") ??
+                                                    GetComponent(placeDetails.AddressComponents, "administrative_area_level_3") ??
+                                                    GetComponent(placeDetails.AddressComponents, "administrative_area_level_2");
+
+                    Seller.SelectedAttività.Cap = GetComponent(placeDetails.AddressComponents, "postal_code");
+
+                    Seller.SelectedAttività.Latitudine = details.Geometry.Location.Lat;
+                    Seller.SelectedAttività.Longitudine = details.Geometry.Location.Lng;
+
+                    // Aggiorna il testo di ricerca
+                    AddressSearchMPText = placeDetails.FormattedAddress;
+                }
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Errore selezione indirizzo:", ex.Message);
+            }
+            finally
+            {
+                IsAddressSuggestionsMPVisible = false;
+                AddressSuggestionsMP.Clear();
+                CanSearchMPAddress = true;
+            }
+        }
+
+        private string GetComponent(List<AddressComponent> components, string type)
+        {
+            return components
+                .FirstOrDefault(c => c.Types.Contains(type))
+                ?.LongName;
+        }
+
+        #endregion
 
         public async Task<Risposta> Get_Detail_Attività()
         {
@@ -1122,6 +1276,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
+
+                IsLoading = true;
+
                 var numeroTelPattern = @"^(?:\+?39|0039)?\s*(?:0\d{2,4}|3\d{2})(?:[\s.\-]?\d){5,8}$";
 
                 var emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
@@ -1136,28 +1293,19 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                 if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.Città))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci la città in cui è situata l'Attività");
+                    await pucPopupService.ShowAlertAsync("Errore", "Città non specificata. Si prega di scegliere un indirizzo comprensivo di tutti i dati richiesti.");
                     return objRisposta;
                 }
 
                 if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.Cap))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci il Cap della città in cui è situata l'Attività");
+                    await pucPopupService.ShowAlertAsync("Errore", "CAP non specificato. Si prega di scegliere un indirizzo comprensivo di tutti i dati richiesti.");
                     return objRisposta;
                 }
 
                 if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.Indirizzo))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci l'indirizzo l'Attività");
-                    return objRisposta;
-                }
-
-                var indirizzo = Seller.SelectedAttività.Indirizzo?.Trim();
-
-                if (!Regex.IsMatch(indirizzo, IndirizzoSoftPattern))
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "Indirizzo non valido: deve contenere almeno una lettera, "
-                                                          + "almeno un numero e avere 5-100 caratteri.");
+                    await pucPopupService.ShowAlertAsync("Errore", "Indirizzo non specificato. Si prega di scegliere un indirizzo comprensivo di tutti i dati richiesti.");
                     return objRisposta;
                 }
 
@@ -1235,8 +1383,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     }
                 }
 
-                await navigation.NavigateToModalPage(new SellerSpinnerPage());
-
                 dataPool.Seller.SelectedAttività = Seller.SelectedAttività;
 
                 objRisposta = await dataPool.ModifyAttività();
@@ -1257,7 +1403,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
 
                 await GoBack_();
-                await navigation.GoBackFromModal();
                 await pucPopupService.ShowAlertAsync("Successo", "Punto Vendita modificato con successo");
             }
             catch (Exception ex)
@@ -1273,6 +1418,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - ConfermaModificheAttività: {ex.Message}");
                 }
             }
+
             return objRisposta;
         }
 

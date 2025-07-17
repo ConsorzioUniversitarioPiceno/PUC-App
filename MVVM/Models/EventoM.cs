@@ -45,6 +45,14 @@ namespace PUC.MVVM.Models
         private string? _location;
 
         [ObservableProperty]
+        [JsonProperty("latitudine")]
+        private double? _latitudine;
+
+        [ObservableProperty]
+        [JsonProperty("longitudine")]
+        private double? _longitudine;
+
+        [ObservableProperty]
         [JsonProperty("immagineBase64")]
         private string? _immagineBase64;
 

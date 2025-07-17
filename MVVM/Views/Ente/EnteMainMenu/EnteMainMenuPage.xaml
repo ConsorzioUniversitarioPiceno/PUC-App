@@ -14,7 +14,7 @@
         <ContentView Content="{Binding CurrentPage}" Grid.Row="0" />
 
         <ActivityIndicator Grid.Row="0" 
-                           IsRunning="{Binding IsLoading}" Color="#BBAA80"
+                           IsRunning="{Binding IsLoading}" Color="Black"
                            Scale="2"
                            HorizontalOptions="Center" VerticalOptions="Center"/>
 

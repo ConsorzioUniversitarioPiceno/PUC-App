@@ -152,6 +152,13 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                     case "SellerOfferte":
 
+                        if (string.IsNullOrEmpty(Seller.SelectedAttività.Indirizzo)) 
+                        {
+                            await pucPopupService.ShowAlertAsync("Attenzione", "Per accedere alle offerte, compila prima i dati della tua attività nella sezione 'Gestione Attività'.");
+
+                            await Navigate("SellerHome");
+                        }
+
                         Seller.SelectedAttività.NewOfferta = new OffertaM();
                         CurrentOffertePage = 0;
                         ChiaveOfferta = string.Empty;

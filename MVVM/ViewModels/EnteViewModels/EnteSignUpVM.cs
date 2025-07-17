@@ -34,6 +34,12 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
         private bool _noApplicationFound;
 
         [ObservableProperty]
+        private bool _noEnteFound;
+
+        [ObservableProperty]
+        private bool _noAddressFound;
+
+        [ObservableProperty]
         private bool _isTermsAccepted;
 
         [ObservableProperty]
@@ -47,7 +53,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
         #endregion
 
-        public EnteSignUpVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService) 
+        public EnteSignUpVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
             navigation = cNavigation;
             dataPool = cDataPool;
@@ -57,6 +63,8 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
             ApplicationFound = true;
             NoApplicationFound = false;
+            NoEnteFound = false;
+            NoAddressFound = false;
         }
 
         [RelayCommand] public async Task GoBack_() { await navigation.GoBack(); }
@@ -137,17 +145,20 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                 {
                     Ente = dataPool.Ente;
 
-                    ApplicationFound = true;
+                    ApplicationFound = false;
                     NoApplicationFound = false;
+                    NoEnteFound = false;
+                    NoAddressFound = false;
 
                     switch (Ente.StatoCandidatura)
                     {
                         case "0":
 
-                            await navigation.GoBackFromModal();
-
-                            ApplicationFound = false;
                             NoApplicationFound = true;
+
+                            if(string.IsNullOrEmpty(Ente.Indirizzo)) NoAddressFound = true;
+
+                            await navigation.GoBackFromModal();
 
                             break;
 
@@ -172,6 +183,14 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                             await navigation.GoBackFromModal();
                             await navigation.ShowPopupAsync<CandidaturaRifiutata>();
                             await navigation.NavigateToPage<LoginPage>();
+
+                            break;
+
+                        case "4":
+
+                            NoEnteFound = true;
+
+                            await navigation.GoBackFromModal();
 
                             break;
 
@@ -201,7 +220,38 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
             Risposta objRisposta = new Risposta();
             try
             {
-                var telefono = Ente.Telefono?.Trim();
+                string patternCF = @"^\d{11}$";
+
+                if (string.IsNullOrEmpty(Ente.CodiceFiscale))
+                {
+                    await pucPopupService.ShowAlertAsync("Attenzione", "Inserire il Codice Fiscale");
+                    return ;
+                }
+                else if (!Regex.IsMatch(Ente.CodiceFiscale, patternCF))
+                {
+                    await pucPopupService.ShowAlertAsync("Attenzione", "Formato Codice Fiscale non valido");
+                    return ;
+                }
+
+                if (string.IsNullOrWhiteSpace(Ente.Nome))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci una Denominazione per l'Ente");
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(Ente.Indirizzo))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci un indirizzo per l'Ente");
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(Ente.Descrizione))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci una descrizione per l'Ente");
+                    return;
+                }
+
+                string telefono = Ente.Telefono?.Trim();
 
                 const string telefonoPattern = @"^(?:\+?39|0039)?\s*(?:0\d{2,4}|3\d{2})(?:[\s.\-]?\d){5,8}$";
 
@@ -217,15 +267,11 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                     return;
                 }
 
-                if (string.IsNullOrWhiteSpace(Ente.Descrizione))
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci una descrizione per l'Ente");
-                    return;
-                }
-
                 dataPool.Ente.CodiceFiscale = Ente.CodiceFiscale;
                 dataPool.Ente.Nome = Ente.Nome;
                 dataPool.Ente.Descrizione = Ente.Descrizione;
+                dataPool.Ente.Indirizzo = Ente.Indirizzo;
+                dataPool.Ente.Telefono = Ente.Telefono;
 
                 await navigation.NavigateToPage<EnteTermsPage>();
             }

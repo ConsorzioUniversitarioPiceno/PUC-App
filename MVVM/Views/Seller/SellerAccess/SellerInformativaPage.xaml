@@ -13,24 +13,11 @@
           Padding="20">
 
         <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
-                        FontFamily="FontAwesomeSolid"
-                        TextColor="#1A2A48"
-                        FontSize="25"
-                        HorizontalOptions="Start" VerticalOptions="Start" 
-                        Grid.Row="0">
-
-            <Label.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding GoBack_Command}"/>
-            </Label.GestureRecognizers>
-
-        </Label>
-
-        <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
-                        FontFamily="FontAwesomeSolid"
-                        TextColor="Black"
-                        FontSize="30"
-                        HorizontalOptions="Start" VerticalOptions="Start" 
-                        Grid.Row="0">
+                FontFamily="FontAwesomeSolid"
+                TextColor="Black"
+                FontSize="30"
+                HorizontalOptions="Start" VerticalOptions="Start" 
+                Grid.Row="0">
 
             <Label.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding GoBack_Command}"/>

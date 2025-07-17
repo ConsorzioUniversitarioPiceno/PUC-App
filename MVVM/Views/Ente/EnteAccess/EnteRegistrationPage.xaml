@@ -75,9 +75,9 @@
 
             </Grid>
 
-            <Grid Grid.Row="2" 
+            <Grid Grid.Row="1" 
                   IsVisible="{Binding NoApplicationFound}"
-                  RowDefinitions=" auto, auto, auto, auto, auto, auto" RowSpacing="15">
+                  RowDefinitions=" auto, auto, auto, auto, auto, auto, auto" RowSpacing="15">
 
                 <Label Text="Nessun ente risulta candidato con il Codice Fiscale inserito." TextColor="Gray"
                        FontSize="Small"
@@ -92,7 +92,7 @@
                 <Grid RowDefinitions="auto, *" RowSpacing="1"
                       Grid.Row="2">
 
-                    <Label Text="Nome Ente" TextColor="Black"
+                    <Label Text="Denominazione Ente" TextColor="Black"
                            FontSize="Small" FontAttributes="Bold"
                            Grid.Row="0"/>
 
@@ -102,6 +102,29 @@
                         <Label Text="{Binding Ente.Nome}" TextColor="Black"
                                FontSize="Small" FontAttributes="Bold" 
                                Margin="20,10,20,10"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                    </Border>
+
+                </Grid>
+
+                <Grid RowDefinitions="auto, *" RowSpacing="1"
+                      Grid.Row="2">
+
+                    <Label Text="Indirizzo Ente" TextColor="Black"
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border Stroke="Black"
+                            Grid.Row="1">
+
+                        <Entry Text="{Binding Ente.Indirizzo}" TextColor="Black"
+                               Placeholder="Indirizzo dell'ente" PlaceholderColor="#AAAAAA"
+                               FontSize="Small" FontAttributes="Bold"
+                               IsVisible="{Binding NoAddressFound}"
+                               Margin="20,0,20,0"/>
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
@@ -164,6 +187,141 @@
                         WidthRequest="200" CornerRadius="20"
                         Margin="0,30,0,0" 
                         Grid.Row="5"/>
+
+            </Grid>
+
+            <Grid Grid.Row="1" 
+                  IsVisible="{Binding NoEnteFound}"
+                  RowDefinitions=" auto, auto, auto, auto, auto, auto, auto, auto" RowSpacing="15">
+
+                <Label Text="Nessun ente risulta candidato con il Codice Fiscale inserito." TextColor="Gray"
+                       FontSize="Small"
+                       HorizontalOptions="Center" HorizontalTextAlignment="Center" VerticalOptions="Center"
+                       Grid.Row="0"/>
+
+                <Label  Text="Procedi alla Candidatura" TextColor="Black"
+                        FontSize="Medium" FontAttributes="Bold"
+                        HorizontalOptions="Center" VerticalOptions="Center"
+                        Margin="0,0,0,10" Grid.Row="1"/>
+
+                <Grid RowDefinitions="auto, *" RowSpacing="1"
+                      Grid.Row="2">
+
+                    <Label Text="Codice Fiscale" TextColor="Black"
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border Stroke="Black"
+                            Grid.Row="1">
+
+                        <Entry Text="{Binding Ente.CodiceFiscale}" TextColor="Black"
+                               FontSize="Small" FontAttributes="Bold" 
+                               Margin="20,0,20,0"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                    </Border>
+
+                </Grid>
+
+                <Grid RowDefinitions="auto, *" RowSpacing="1"
+                      Grid.Row="3">
+
+                    <Label Text="Denominazione Ente" TextColor="Black"
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border Stroke="Black"
+                            Grid.Row="1">
+
+                        <Entry Text="{Binding Ente.Nome}" TextColor="Black"
+                               FontSize="Small" FontAttributes="Bold" 
+                               Margin="20,0,20,0"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                    </Border>
+
+                </Grid>
+
+                <Grid RowDefinitions="auto, auto" RowSpacing="1"
+                      Grid.Row="4">
+
+                    <Label Text="Telefono" TextColor="Black"
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border Stroke="Black"
+                            Grid.Row="1">
+
+                        <Entry Text="{Binding Ente.Telefono}" TextColor="Black"
+                                FontSize="Small" FontAttributes="Bold"  Keyboard="Telephone"
+                                HorizontalOptions="Fill" VerticalOptions="Center"
+                                Margin="20,0,20,0"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                    </Border>
+
+                </Grid>
+
+                <Grid RowDefinitions="auto, auto" RowSpacing="1"
+                      Grid.Row="5">
+
+                    <Label Text="Indirizzo" TextColor="Black"
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border Stroke="Black"
+                            Grid.Row="1">
+
+                        <Entry Text="{Binding Ente.Indirizzo}" TextColor="Black"
+                                FontSize="Small" FontAttributes="Bold"  Keyboard="Telephone"
+                                HorizontalOptions="Fill" VerticalOptions="Center"
+                                Margin="20,0,20,0"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                    </Border>
+
+                </Grid>
+
+                <Grid RowDefinitions="auto, auto" RowSpacing="1"
+                      Grid.Row="6">
+
+                    <Label Text="Descrizione" TextColor="Black"
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border Stroke="Black"
+                            Grid.Row="1">
+
+                        <Editor Text="{Binding Ente.Descrizione}" TextColor="Black"
+                                FontSize="Small" FontAttributes="Bold" AutoSize="TextChanges"
+                                Placeholder="Breve descrizione dell'attività svolta" PlaceholderColor="#AAAAAA"
+                                HorizontalOptions="Fill" VerticalOptions="Center"
+                                MinimumHeightRequest="100"
+                                Margin="20,0,20,0"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                    </Border>
+
+                </Grid>
+
+                <Button Command="{Binding GoToRegolamento_Command}"
+                        Text="CONTINUA" TextColor="White"
+                        FontSize="Medium" FontAttributes="Bold"
+                        BackgroundColor="#C9BC9C" 
+                        HorizontalOptions="Fill" VerticalOptions="Center"
+                        WidthRequest="200" CornerRadius="20"
+                        Margin="0,30,0,0" 
+                        Grid.Row="7"/>
 
             </Grid>
 

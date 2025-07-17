@@ -58,8 +58,9 @@
         
         <ScrollView Grid.Row="1">
 
-            <Grid RowDefinitions="auto, auto, auto, auto, auto, auto, auto, auto, auto, auto,
-                                  auto, auto, auto, auto, auto, auto, auto, auto, auto, auto" RowSpacing="10"
+            <Grid RowDefinitions="auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto,
+                                  auto, auto, auto, auto, auto, auto, auto, auto, auto, auto" 
+                  RowSpacing="10"
                   Margin="0,0,0,50">
 
 
@@ -120,6 +121,98 @@
                          HorizontalOptions="Fill" VerticalOptions="Center"/>
 
                 <Grid Grid.Row="5"
+                      RowDefinitions="auto,*,auto"
+                      Margin="20,0,20,0">
+
+                    <Label Text="Cerca Location" TextColor="Black" 
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border BackgroundColor="White"
+            		        Stroke="Black"
+                            Margin="0,5,0,0"
+                            Grid.Row="1">
+
+                        <Grid RowDefinitions="auto, auto" RowSpacing="5" 
+                              ColumnDefinitions="auto,*,auto" 
+                              Margin="10,0,10,0">
+
+                            <Label Text="Ascoli Piceno, " TextColor="Black"
+                                   FontSize="Small" FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   Grid.Row="0" Grid.Column="0" />
+
+                            <Entry Text="{Binding LocationSearchAPText, Mode=TwoWay}" TextColor="Black"
+                                   Keyboard="Text"
+                                   FontSize="Small" FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   Grid.Row="0" Grid.Column="1" />
+
+                            <Label  x:Name="xMark" Text="{x:Static icons:IconFontSolid.Xmark}" TextColor="Black"
+                                    IsVisible="{Binding XMarkAPVisible}"
+                                    FontSize="Medium" FontFamily="FontAwesomeSolid" 
+                                    HorizontalOptions="Center" VerticalOptions="Center"
+                                    Margin="10,0,0,0"
+                                    Grid.Row="0" Grid.Column="2">
+
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ResetChiaveAP_Command}" />
+                                </Label.GestureRecognizers>
+
+                            </Label>
+
+                            <CollectionView ItemsSource="{Binding LocationSuggestionsAP}"
+                                            IsVisible="{Binding IsLocationSuggestionsAPVisible}"
+                                            BackgroundColor="White"
+                                            MaximumHeightRequest="200"
+                                            Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+                                            Margin="10,0,10,0">
+
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="models:PlacePrediction">
+
+                                        <Grid Padding="10" BackgroundColor="White">
+
+                                            <Grid.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:EnteMainMenuVM}}, Path=SelectLocationAPCommand}" 
+                                                                      CommandParameter="{Binding .}" />
+                                            </Grid.GestureRecognizers>
+
+                                            <Grid RowDefinitions="auto, auto" RowSpacing="5">
+
+                                                <Label Text="{Binding StructuredFormatting.MainText}" TextColor="Black"
+                                                       FontSize="Small" FontAttributes="Bold"
+                                                       Grid.Row="0"/>
+
+                                                <Label Text="{Binding StructuredFormatting.SecondaryText}" TextColor="#666666"
+                                                       FontSize="Small"
+                                                       Grid.Row="1"/>
+                                            </Grid>
+
+                                            <BoxView HeightRequest="0.5"
+                                                     BackgroundColor="Black"
+                                                     Opacity="0.3"
+                                                     HorizontalOptions="Fill"  VerticalOptions="End" 
+                                                     Margin="0,5,0,0"/>
+
+                                        </Grid>
+
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+
+                            </CollectionView>
+
+                        </Grid>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </Grid>
+                
+                <Grid Grid.Row="6"
                       RowDefinitions="auto,auto"
                       Margin="20,0,20,0">
 
@@ -128,9 +221,10 @@
                            Grid.Row="0"/>
 
                     <Border BackgroundColor="White" Stroke="Black"
+                            MinimumHeightRequest="40" 
                             Grid.Row="1">
 
-                        <Entry Text="{Binding Ente.NewEvento.Location}" TextColor="Black"
+                        <Label Text="{Binding Ente.NewEvento.Location}" TextColor="Black"
                                FontSize="Small" FontAttributes="Bold"
                                Margin="10,0,0,0"/>
 
@@ -142,13 +236,13 @@
 
                 </Grid>
 
-                <BoxView Grid.Row="6"
+                <BoxView Grid.Row="7"
                          HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
                          HorizontalOptions="Fill" VerticalOptions="Center"/>
 
-                <Grid Grid.Row="7"
+                <Grid Grid.Row="8"
                       RowDefinitions="auto,auto"
                       Margin="20,0,20,0">
 
@@ -160,7 +254,7 @@
                             Grid.Row="1">
 
                         <Editor Text="{Binding Ente.NewEvento.Descrizione}" TextColor="Black"
-                                FontSize="Medium" FontAttributes="Bold"
+                                FontSize="Small" FontAttributes="Bold"
                                 AutoSize="TextChanges" MinimumHeightRequest="100"
                                 Margin="10,0,0,0"/>
 
@@ -172,13 +266,13 @@
 
                 </Grid>
 
-                <BoxView Grid.Row="8"
+                <BoxView Grid.Row="9"
                          HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
                          HorizontalOptions="Fill" VerticalOptions="Center"/>
 
-                <Grid Grid.Row="9"
+                <Grid Grid.Row="10"
                       RowDefinitions="auto,auto"
                       Margin="20,0,20,0">
 
@@ -222,13 +316,13 @@
 
                 </Grid>
 
-                <BoxView Grid.Row="10"
+                <BoxView Grid.Row="11"
                          HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
                          HorizontalOptions="Fill" VerticalOptions="Center"/>
 
-                <Grid Grid.Row="11"
+                <Grid Grid.Row="12"
                       RowDefinitions="auto,auto"
                       Margin="20,0,20,0">
 
@@ -272,13 +366,13 @@
 
                 </Grid>
 
-                <BoxView Grid.Row="12"
+                <BoxView Grid.Row="13"
                          HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
                          HorizontalOptions="Fill" VerticalOptions="Center"/>
 
-                <Grid Grid.Row="13"
+                <Grid Grid.Row="14"
                       RowDefinitions="auto, auto" RowSpacing="10"
                       ColumnDefinitions="auto,auto" ColumnSpacing="20"
                       Margin="20,0,20,0" >
@@ -305,19 +399,20 @@
 
                 </Grid>
 
-                <BoxView Grid.Row="14" HeightRequest="0.5"
+                <BoxView Grid.Row="15" HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
                          HorizontalOptions="Fill" VerticalOptions="Center" />
 
-                <Grid Grid.Row="15"
-                      ColumnDefinitions="auto,*, auto"
+                <Grid Grid.Row="16"
+                      ColumnDefinitions="auto,*, auto" ColumnSpacing="10"
                       Margin="20,0,20,0">
 
                     <CheckBox IsChecked="{Binding Ente.NewEvento.HasLimitedSeats}" Color="#BBAA80"
                               Scale="1.5"
-                              VerticalOptions="Center"
+                              VerticalOptions="Start"
                               InputTransparent="True"
+                              Margin="0,-10,0,0"
                               Grid.Column="0"/>
 
                     <Label Text=" Posti Limitati" TextColor="Black"
@@ -347,12 +442,12 @@
 
                 </Grid>
 
-                <BoxView Grid.Row="16" HeightRequest="0.5"
+                <BoxView Grid.Row="17" HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
                          HorizontalOptions="Fill" VerticalOptions="Center" />
 
-                <Grid Grid.Row="17"
+                <Grid Grid.Row="18"
                       ColumnDefinitions="auto,*"
                       IsVisible="False"
                       Margin="10,0,20,0">
@@ -369,13 +464,13 @@
 
                 </Grid>
 
-                <BoxView Grid.Row="18" HeightRequest="0.5"
+                <BoxView Grid.Row="19" HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
                          HorizontalOptions="Fill" VerticalOptions="Center" 
                          IsVisible="False"/>
 
-                <Button Grid.Row="19"
+                <Button Grid.Row="20"
                         Command="{Binding AddEvento_Command}"
                         Text="Aggiungi Evento" TextColor="White"
                         FontAttributes="Bold" FontSize="Medium"

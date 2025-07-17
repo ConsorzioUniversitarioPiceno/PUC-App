@@ -17,7 +17,7 @@
                 BackgroundColor="#E65C00"
                 Margin="-2">
 
-            <Grid ColumnDefinitions=" 10*, 80*, 10*"
+            <Grid ColumnDefinitions=" 10*, 10*, 10*"
                   ColumnSpacing="10"
                   Margin="20,10,20,10">
 
@@ -43,10 +43,10 @@
 
         </Border>
 
-        <ScrollView VerticalScrollBarVisibility="Never" >
+        <ScrollView VerticalScrollBarVisibility="Never" Grid.Row="1">
 
-            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto"
-                  RowSpacing="5">
+            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,
+                                  auto,auto,auto,auto,auto,auto,auto" RowSpacing="5">
 
                 <Image Source="{Binding Studente.SelectedEvento.Foto.ImageFile}"
                        MaximumHeightRequest="200" Aspect="AspectFit"
@@ -153,81 +153,6 @@
                             Grid.Row="1" Grid.Column="1"/>
 
                 </Grid>
-
-                <BoxView IsVisible="{Binding IsOfferteWSListVisible}"
-                         HeightRequest="0.5"
-                         BackgroundColor="Black"
-                         Opacity="0.3"
-                         HorizontalOptions="Fill"
-                         VerticalOptions="Center"
-                         Margin="0,10,0,10"
-                         Grid.Row="4"/>
-
-                <CollectionView ItemsSource="{Binding Studente.SelectedEvento.OfferteWSList}"
-                                IsVisible="{Binding IsOfferteWSListVisible}"
-                                HorizontalOptions="Fill" MaximumHeightRequest="130"
-                                HorizontalScrollBarVisibility="Always"
-                                Grid.Row="5">
-
-                    <CollectionView.ItemsLayout>
-                        <LinearItemsLayout Orientation="Horizontal" ItemSpacing="5"/>
-                    </CollectionView.ItemsLayout>
-
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate x:DataType="models:OffertaM">
-
-                            <Border BackgroundColor="ForestGreen" Stroke="Transparent"
-                                    WidthRequest="350" HeightRequest="100" Padding="0,5,10,10"
-                                    Grid.Row="5">
-
-                                <Grid RowDefinitions="auto,auto, *" 
-                                      ColumnDefinitions="auto, *" ColumnSpacing="10"
-                                      HorizontalOptions="Start" VerticalOptions="Center" 
-                                      Margin="5">
-
-                                    <Image Source="sconto_bianco.png" 
-                                           Aspect="AspectFit" WidthRequest="50"
-                                           HorizontalOptions="Start"
-                                           Grid.Row="0" Grid.RowSpan="3"
-                                           Grid.Column="0"/>
-
-                                    <Label Text="{Binding Titolo}" TextColor="White" 
-                                           FontSize="Medium" FontAttributes="Bold"
-                                           MaximumWidthRequest="270" LineBreakMode="TailTruncation"
-                                           HorizontalOptions="Start" VerticalOptions="Start" 
-                                           Grid.Row="0" Grid.Column="1"/>
-
-                                    <Label Text="{Binding DataFine, StringFormat= '(Scad. {0:dd/MM/yyyy})'}" TextColor="White"
-                                           FontSize="10"
-                                           MaximumWidthRequest="270" LineBreakMode="TailTruncation"
-                                           HorizontalOptions="Start" VerticalOptions="Center"
-                                           Margin="0,-2,0,0"
-                                           Grid.Row="1" Grid.Column="1"/>
-
-                                    <Label Text="{Binding Descrizione}" TextColor="White" FontSize="Small"
-                                           MaximumWidthRequest="270" LineBreakMode="TailTruncation" MaxLines="2"
-                                           HorizontalOptions="Start" VerticalOptions="Center" Margin="0,5,0,0"
-                                           Grid.Row="2" Grid.Column="1"/>
-
-                                </Grid>
-
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="10" />
-                                </Border.StrokeShape>
-
-                                <Border.GestureRecognizers>
-                                    <TapGestureRecognizer 
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}}, Path=OffertaTapped_Command}" 
-                                    CommandParameter="{Binding .}" />
-                                </Border.GestureRecognizers>
-
-                            </Border>
-
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
-
-                </CollectionView>
-
 
                 <BoxView HeightRequest="0.5"
                          BackgroundColor="Black"
