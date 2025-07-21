@@ -16,13 +16,13 @@
                  Grid.Row="0">
 
             <Grid  ColumnDefinitions=" auto, *, auto, auto" ColumnSpacing="10"
-                   RowDefinitions="auto,auto"
+                   RowDefinitions="auto,auto,auto"
                    Margin="10,15,10,15">
 
                 <Image Source="user_icon.png"
-                       WidthRequest="60" Aspect="AspectFit"
+                       WidthRequest="50" Aspect="AspectFit"
                        VerticalOptions="Center"
-                       Grid.Row="0" Grid.RowSpan="2" Grid.Column="0">
+                       Grid.Row="0" Grid.RowSpan="3" Grid.Column="0">
 
                     <Image.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding GoToProfile_Command}"/>
@@ -43,19 +43,31 @@
                 </Label>
 
                 <Label  FontSize ="Small"
-                        HorizontalOptions="Start" VerticalOptions="Start"
-                        Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Margin="0,-5,0,0">
+                        HorizontalOptions="Start" VerticalOptions="Start" LineBreakMode="TailTruncation"
+                        Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" >
 
                     <Label.FormattedText>
                         <FormattedString>
                             <Span Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="White" FontFamily="FontAwesomeSolid"/>
                             <Span Text="{Binding Seller.SelectedAttività.Città, StringFormat= ' {0}'}" TextColor="#E65C00" FontAttributes="Bold" />
-                            <Span Text=" &#10;   " TextColor="White" />
-                            <Span Text="{Binding Seller.SelectedAttività.NomeInsegna}" TextColor="White" />
                         </FormattedString>
                     </Label.FormattedText>
 
+                    <Label.Triggers> 
+                        <DataTrigger TargetType="Label" Binding="{Binding Seller.SelectedAttività.Città}" Value="{x:Null}">
+                            <Setter Property="IsVisible" Value="False" />
+                        </DataTrigger> 
+                        <DataTrigger TargetType="Label" Binding="{Binding Seller.SelectedAttività.Città}" Value="">
+                            <Setter Property="IsVisible" Value="False" />
+                        </DataTrigger>
+                    </Label.Triggers>
+
                 </Label>
+
+                <Label  Text="{Binding Seller.SelectedAttività.NomeInsegna, StringFormat= '    {0}'}" TextColor="White"
+                        FontSize ="Small" FontAttributes="Bold"
+                        HorizontalOptions="Start" VerticalOptions="Start" LineBreakMode="TailTruncation"
+                        Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3"/>
 
                 <Image Source="store_icon.png"
                        WidthRequest="40" 

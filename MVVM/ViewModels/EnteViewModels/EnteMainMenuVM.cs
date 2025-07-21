@@ -972,6 +972,12 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                     return objRisposta;
                 }
 
+                if (Ente.NewEvento.DataFine <= Ente.NewEvento.Data)
+                {
+                    await pucPopupService.ShowAlertAsync( "Errore", "La data di fine deve essere successiva alla data di inizio." );
+                    return objRisposta;
+                }
+
                 dataPool.Ente.NewEvento = Ente.NewEvento;
 
                 objRisposta = await dataPool.AddEvento();
@@ -1042,6 +1048,12 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                 else if (Ente.SelectedEvento.Data > DateTime.Today.AddDays(90))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "La data di inizio è troppo lontana");
+                    return objRisposta;
+                }
+
+                if (Ente.SelectedEvento.DataFine <= Ente.SelectedEvento.Data && Ente.SelectedEvento.IsMultiDay)
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "La data di fine deve essere successiva alla data di inizio.");
                     return objRisposta;
                 }
 

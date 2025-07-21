@@ -248,7 +248,7 @@
                     </Border>
 
                     <Button Grid.Row="2"
-                            Text="Modifica Password" TextColor="White"
+                            Text="Conferma Modifiche" TextColor="White"
                             FontAttributes="Bold" FontSize="Small"
                             BackgroundColor="#BBAA80"
                             HorizontalOptions="Center" VerticalOptions="Center"

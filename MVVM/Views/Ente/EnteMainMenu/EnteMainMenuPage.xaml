@@ -34,7 +34,7 @@
 
                     <Label Text="{ x:Static icons:IconFontSolid.House }" TextColor="{Binding HomeIconColor}"
                            FontFamily="FontAwesomeSolid"
-                           FontSize="Large"
+                           FontSize="Medium"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
                            Grid.Row="0"/>
@@ -63,7 +63,7 @@
 
                     <Label Text="{ x:Static icons:IconFontSolid.CalendarDay }" TextColor="{Binding EventiIconColor}"
                            FontFamily="FontAwesomeSolid"
-                           FontSize="Large"
+                           FontSize="Medium"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
                            Grid.Row="0"/>
@@ -100,7 +100,7 @@
 
                         <Label Text="{ x:Static icons:IconFontSolid.Qrcode }" TextColor="White"
                                FontFamily="FontAwesomeSolid"
-                               FontSize="36"
+                               FontSize="35"
                                HorizontalOptions="Center"
                                VerticalOptions="Center"/>
 
@@ -136,7 +136,7 @@
 
                     <Label Text="{ x:Static icons:IconFontSolid.Bullhorn }" TextColor="{Binding NotificheIconColor}"
                            FontFamily="FontAwesomeSolid"
-                           FontSize="Large"
+                           FontSize="Medium"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
                            Grid.Row="0"/>
@@ -166,7 +166,7 @@
 
                     <Label Text="{ x:Static icons:IconFontSolid.ChartSimple }" TextColor="{Binding StatisticheIconColor}"
                            FontFamily="FontAwesomeSolid"
-                           FontSize="Large"
+                           FontSize="Medium"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
                            Grid.Row="0"/>

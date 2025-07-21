@@ -279,7 +279,7 @@
                             Grid.Row="1">
 
                         <Entry Text="{Binding Ente.Indirizzo}" TextColor="Black"
-                                FontSize="Small" FontAttributes="Bold"  Keyboard="Telephone"
+                                FontSize="Small" FontAttributes="Bold" 
                                 HorizontalOptions="Fill" VerticalOptions="Center"
                                 Margin="20,0,20,0"/>
 

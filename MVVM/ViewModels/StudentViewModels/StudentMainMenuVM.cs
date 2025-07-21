@@ -815,27 +815,18 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             await navigation.NavigateToPage<StudentEventDetailPage>();
         }
 
-        public async Task<Risposta> InitEventoDetailPage()
+        public void InitEventoDetailPage()
         {
-            Risposta objRisposta = new Risposta();
-            IsLoading = true;
-            try
+            if (Studente.SelectedEvento.Orario == null)
             {
-                //objRisposta = await dataPool.GetDetailEvento();
-
-                //if (!objRisposta.Esito)
-                //{
-                //    throw new Exception(objRisposta.Errore.Messaggio);
-                //}
+                Studente.SelectedEvento.IsSingleDay = false;
+                Studente.SelectedEvento.IsMultiDay = true;
             }
-            catch (Exception ex)
+            else if (Studente.SelectedEvento.DataFine == null)
             {
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudenteMainMenuVM - InitilizeEventoDetailPage: {ex.Message}");
+                Studente.SelectedEvento.IsSingleDay = true;
+                Studente.SelectedEvento.IsMultiDay = false;
             }
-            finally { IsLoading = false; }
-
-            return objRisposta;
         }
 
         #endregion

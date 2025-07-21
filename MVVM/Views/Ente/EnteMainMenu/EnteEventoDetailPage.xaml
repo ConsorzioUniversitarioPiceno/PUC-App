@@ -406,7 +406,6 @@
                               Scale="1.5"
                               VerticalOptions="Start"
                               InputTransparent="True"
-                              Margin="0,-10,0,0"
                               Grid.Column="0"/>
 
                     <Label Text=" Posti Limitati" TextColor="Black"

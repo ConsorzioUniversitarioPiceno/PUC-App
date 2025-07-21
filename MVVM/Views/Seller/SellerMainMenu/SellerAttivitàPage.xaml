@@ -99,7 +99,7 @@
 
                     <Border BackgroundColor="White"
             		        Stroke="#1A2A48"
-                            Margin="0,5,0,0"
+                            Margin="0,5,0,0" 
                             Grid.Row="1">
 
                         <Grid RowDefinitions="auto, auto" RowSpacing="5" 
@@ -190,7 +190,7 @@
 
                     <Border BackgroundColor="White"
             		        Stroke="Black"
-                            Margin="0,5,0,0"
+                            Margin="0,5,0,0" MinimumHeightRequest="40"
                             Grid.Row="1">
 
                         <Label Text="{Binding Seller.SelectedAttività.Indirizzo, Mode=TwoWay}" TextColor="#1A2A48"
@@ -213,7 +213,7 @@
 
                     <Border BackgroundColor="White"
             		        Stroke="Black"
-                            Margin="0,5,0,0"
+                            Margin="0,5,0,0" MinimumHeightRequest="40"
                             Grid.Row="1">
 
                         <Label Text="{Binding Seller.SelectedAttività.Città, Mode=TwoWay}" TextColor="#1A2A48"
@@ -236,7 +236,7 @@
 
                     <Border BackgroundColor="White"
             		        Stroke="Black"
-                            Margin="0,5,0,0"
+                            Margin="0,5,0,0" MinimumHeightRequest="40"
                             Grid.Row="1">
 
                         <Label Text="{Binding Seller.SelectedAttività.Cap, Mode=TwoWay}" TextColor="#1A2A48"

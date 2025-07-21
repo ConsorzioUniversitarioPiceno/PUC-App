@@ -152,11 +152,10 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                     case "SellerOfferte":
 
-                        if (string.IsNullOrEmpty(Seller.SelectedAttività.Indirizzo)) 
+                        if (string.IsNullOrEmpty(Seller.SelectedAttività.Indirizzo))
                         {
                             await pucPopupService.ShowAlertAsync("Attenzione", "Per accedere alle offerte, compila prima i dati della tua attività nella sezione 'Gestione Attività'.");
-
-                            await Navigate("SellerHome");
+                            return objRisposta;
                         }
 
                         Seller.SelectedAttività.NewOfferta = new OffertaM();
@@ -208,13 +207,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         CurrentPage = navigation.GetPageAsync<SellerStatistichePage>();
                         break;
                 }
-
-                IsLoading = false;
-
             }
             catch (Exception ex)
             {
-                IsLoading = false;
 
                 if (objRisposta.Errore.Numero == "401")
                 {
@@ -227,6 +222,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - Navigate: {ex.Message}");
                 }
             }
+            finally { IsLoading = false; }
             return objRisposta;
         }
 
@@ -922,7 +918,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     {
                         await pucPopupService.ShowAlertAsync("Successo", $"QrCode valido.");
                     }
-                    else if(!objRisposta.Esito && objRisposta.Errore.Numero == "100")
+                    else if (!objRisposta.Esito && objRisposta.Errore.Numero == "100")
                     {
                         await pucPopupService.ShowAlertAsync("Errore", $"QrCode già validato.");
                     }

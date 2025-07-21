@@ -147,6 +147,8 @@
 
 		<PackageReference Include="Plugin.Firebase.CloudMessaging" Version="3.1.2" />
 
+		<PackageReference Include="Xamarin.MediaGallery" Version="3.0.0-preview" />
+
 		<PackageReference Include="ZXing.Net.Maui.Controls" Version="0.4.0" />
 		
 	</ItemGroup>

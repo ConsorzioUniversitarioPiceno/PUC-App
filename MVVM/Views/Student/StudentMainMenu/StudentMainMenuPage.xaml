@@ -36,7 +36,7 @@
 
                     <Label Text="{ x:Static icons:IconFontSolid.House }" TextColor="{Binding HomeIconColor}"
                            FontFamily="FontAwesomeSolid"
-                           FontSize="Large"
+                           FontSize="Medium"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
                            Grid.Row="0"/>
@@ -59,13 +59,14 @@
                     Stroke="Transparent"
                     Padding="0"
                     HorizontalOptions="Center"
-                    VerticalOptions="Center">
+                    VerticalOptions="Center"
+                    IsVisible="False">
 
                 <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
 
                     <Label Text="{ x:Static icons:IconFontSolid.CalendarDays }" TextColor="{Binding EventiIconColor}"
                            FontFamily="FontAwesomeSolid"
-                           FontSize="Large"
+                           FontSize="Medium"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
                            Grid.Row="0"/>
@@ -102,7 +103,7 @@
 
                         <Label Text="{ x:Static icons:IconFontSolid.Qrcode }" TextColor="White"
                                FontFamily="FontAwesomeSolid"
-                               FontSize="36"
+                               FontSize="35"
                                HorizontalOptions="Center"
                                VerticalOptions="Center"/>
 
@@ -138,7 +139,7 @@
 
                     <Label Text="{ x:Static icons:IconFontSolid.Map }" TextColor="{Binding MapsIconColor}"
                            FontFamily="FontAwesomeSolid"
-                           FontSize="Large"
+                           FontSize="Medium"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
                            Grid.Row="0"/>
@@ -166,7 +167,7 @@
 
                     <Label Text="{ x:Static icons:IconFontSolid.User }" TextColor="{Binding ProfileIconColor}"
                            FontFamily="FontAwesomeSolid"
-                           FontSize="Large"
+                           FontSize="Medium"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"
                            Grid.Row="0"/>

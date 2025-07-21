@@ -142,10 +142,9 @@
 
             <CollectionView Grid.Row="0" 
                             ItemsSource="{Binding Studente.CategorieList}"
-                            HeightRequest="40"
-                            MaximumHeightRequest="60"
-                            HorizontalOptions="Fill"
-                            HorizontalScrollBarVisibility="Never">
+                            HeightRequest="50"
+                            MaximumHeightRequest="70"
+                            HorizontalOptions="Fill" VerticalOptions="Center">
 
                 <CollectionView.ItemsLayout>
                     <LinearItemsLayout Orientation="Horizontal" ItemSpacing="20"/>
@@ -239,7 +238,7 @@
                                 Margin="10,0,10,20">
 
                             <Grid RowDefinitions="*,auto,*"
-                                    ColumnDefinitions="*,auto,*"
+                                  ColumnDefinitions="*,auto,*"
                                     Padding="5">
 
                                 <Image Source="{Binding Logo.ImageFile}" Aspect="AspectFit" 
@@ -254,17 +253,18 @@
                                             Grid.Column="0" Grid.ColumnSpan="3"
                                             Grid.Row="1"/>
 
-                                <Grid  RowDefinitions="auto, auto, auto"
+                                <Grid  RowDefinitions="25*, 25*, 50*"
                                         VerticalOptions="Center"
-                                        Margin="0,5,0,5"
+                                        Padding="5"
                                         Grid.Row="2" Grid.Column="0">
 
                                     <Label  Text="{Binding NomeInsegna}" TextColor="Black"
-                                            FontSize="Medium" FontAttributes="Bold"
+                                            FontSize="Medium" FontAttributes="Bold" 
                                             HorizontalOptions="Center" 
+                                            LineBreakMode="TailTruncation"
                                             Grid.Row="0"/>
 
-                                    <Label  FontSize ="Small"
+                                    <Label  FontSize ="Small" LineBreakMode="TailTruncation"
                                             HorizontalOptions="Center" HorizontalTextAlignment="Center"
                                             Grid.Row="1">
 
@@ -272,7 +272,7 @@
                                             <FormattedString>
                                                 <Span Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="#E65C00" FontFamily="FontAwesomeSolid" />
                                                 <Span Text="  " />
-                                                <Span Text="{Binding Città}" TextColor="Grey"/>
+                                                <Span Text="{Binding Città}" TextColor="Grey" />
                                             </FormattedString>
                                         </Label.FormattedText>
 
@@ -304,27 +304,26 @@
                                             Margin="5"
                                             Grid.Column="1" Grid.Row="2"/>
 
-                                <Grid RowDefinitions="auto,auto,auto" RowSpacing="5"
-                                        VerticalOptions="Center"
-                                        Margin="10"
-                                        Grid.Row="2" Grid.Column="2">
+                                <Grid RowDefinitions="50*,25*,25*" RowSpacing="5"
+                                      VerticalOptions="Center"
+                                      Margin="10"
+                                      Grid.Row="2" Grid.Column="2">
 
                                     <Image Source="sconto_arancio.png"
                                             WidthRequest="40" Aspect="AspectFit"
                                             Grid.Row="0"/>
 
-                                    <Label HorizontalOptions="Center" HorizontalTextAlignment="Center"
-                                            VerticalOptions="Center"
-                                            Grid.Row="1">
+                                    <Label Text="{Binding SelectedOfferta.DescrizioneSintetica}" TextColor="Black"
+                                           FontSize="Medium" FontAttributes="Bold" LineBreakMode="TailTruncation"
+                                           HorizontalOptions="Center" HorizontalTextAlignment="Center"
+                                           VerticalOptions="Center"
+                                           Grid.Row="1"/>
 
-                                        <Label.FormattedText>
-                                            <FormattedString>
-                                                <Span Text="{Binding SelectedOfferta.DescrizioneSintetica}" TextColor="Black" FontAttributes="Bold" FontSize="Medium"/>
-                                                <Span Text="&#10;" />
-                                                <Span Text="{Binding SelectedOfferta.Titolo}" TextColor="Gray" FontAttributes="Bold" FontSize="Small"/>
-                                            </FormattedString>
-                                        </Label.FormattedText>
-                                    </Label>
+                                    <Label Text="{Binding SelectedOfferta.Titolo}" TextColor="Gray"
+                                           FontSize="Small" FontAttributes="Bold" LineBreakMode="TailTruncation"
+                                           HorizontalOptions="Center" HorizontalTextAlignment="Center"
+                                           VerticalOptions="Center"
+                                           Grid.Row="2"/>
 
                                 </Grid>
 

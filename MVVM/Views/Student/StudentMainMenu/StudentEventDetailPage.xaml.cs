@@ -10,15 +10,15 @@ public partial class StudentEventDetailPage : ContentPage
         BindingContext = viewModel;
     }
 
-    //protected async override void OnAppearing()
-    //{
-    //    base.OnAppearing();
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
 
-    //    if (BindingContext is StudentMainMenuVM viewModel)
-    //    {
-    //        await viewModel.InitEventDetailPage();
-    //    }
-    //}
+        if (BindingContext is StudentMainMenuVM viewModel)
+        {
+           viewModel.InitEventoDetailPage();
+        }
+    }
 
     protected override bool OnBackButtonPressed()
     {
