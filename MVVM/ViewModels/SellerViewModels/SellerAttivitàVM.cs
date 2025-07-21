@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using NativeMedia;
 using PUC.CustomResult;
 using PUC.MVVM.Models;
 using PUC.MVVM.Services;
@@ -40,18 +41,46 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [ObservableProperty]
         private string _categoriaSelezionata;
 
+        [ObservableProperty]
+        private bool _isLoading;
+
         #endregion
 
-        #region Place Autocomplete Properties
+        #region Place Autocomplete AddPage
 
-        //[ObservableProperty]
-        //private string _addressSearchText = "";
+        [ObservableProperty]
+        private string _addressSearchAPText = "";
 
-        //[ObservableProperty]
-        //private List<PlacePrediction> _addressSuggestions = new();
+        [ObservableProperty]
+        private List<PlacePrediction> _addressSuggestionsAP = new();
 
-        //[ObservableProperty]
-        //private bool _isAddressSuggestionsVisible = false;
+        [ObservableProperty]
+        private bool _isAddressSuggestionsAPVisible = false;
+
+        [ObservableProperty]
+        private bool _canSearchAPAddress;
+
+        [ObservableProperty]
+        private bool _xMarkAPVisible;
+
+        #endregion
+
+        #region Place Autocomplete ModifyPage
+
+        [ObservableProperty]
+        private string _addressSearchMPText = "";
+
+        [ObservableProperty]
+        private List<PlacePrediction> _addressSuggestionsMP = new();
+
+        [ObservableProperty]
+        private bool _isAddressSuggestionsMPVisible = false;
+
+        [ObservableProperty]
+        private bool _canSearchMPAddress;
+
+        [ObservableProperty]
+        private bool _xMarkMPVisible;
 
         #endregion
 
@@ -65,6 +94,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Seller = dataPool.Seller;
 
             CanGetDetails = true;
+            CanSearchAPAddress = true;
+            CanSearchMPAddress = true;
         }
 
         [RelayCommand]
@@ -109,86 +140,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 return objRisposta;
             }
         }
-
-        //#region Place Autocomplete
-
-        //[RelayCommand]
-        //private async Task SearchAddressesAsync()
-        //{
-        //    if (string.IsNullOrWhiteSpace(AddressSearchText) || AddressSearchText.Length < 3)
-        //    {
-        //        AddressSuggestions.Clear();
-        //        IsAddressSuggestionsVisible = false;
-        //        return;
-        //    }
-
-        //    try
-        //    {
-        //        var suggestions = await placesService.GetPlacePredictionsAsync(AddressSearchText);
-        //        AddressSuggestions = suggestions;
-        //        IsAddressSuggestionsVisible = suggestions.Any();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        await pucPopupService.ShowAlertAsync("Errore ricerca indirizzi:", ex.Message);
-
-        //    }
-        //}
-
-        //[RelayCommand]
-        //private async Task SelectAddressAsync(PlacePrediction selectedPrediction)
-        //{
-        //    if (selectedPrediction == null) return;
-
-        //    try
-        //    {
-        //        // Ottieni dettagli completi dell'indirizzo
-        //        var placeDetails = await placesService.GetPlaceDetailsAsync(selectedPrediction.PlaceId);
-
-        //        if (placeDetails != null)
-        //        {
-        //            // Aggiorna l'indirizzo nell'oggetto
-        //            Seller.SelectedAttività.Indirizzo = placeDetails.FormattedAddress;
-
-
-
-        //            // Aggiorna il testo di ricerca
-        //            AddressSearchText = placeDetails.FormattedAddress;
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        await pucPopupService.ShowAlertAsync("Errore selezione indirizzo:", ex.Message);
-        //    }
-        //    finally
-        //    {
-        //        // Nascondi i suggerimenti
-        //        IsAddressSuggestionsVisible = false;
-        //        AddressSuggestions.Clear();
-        //    }
-        //}
-
-        //partial void OnAddressSearchTextChanged(string value)
-        //{
-        //    // Trigger della ricerca con debounce
-        //    Task.Run(async () =>
-        //    {
-        //        await Task.Delay(300); // Attendi 300ms prima di cercare
-        //        if (AddressSearchText == value) // Controlla se il testo è ancora lo stesso
-        //        {
-        //            await SearchAddressesAsync();
-        //        }
-        //    });
-        //}
-
-        //[RelayCommand]
-        //private void HideSuggestions()
-        //{
-        //    IsAddressSuggestionsVisible = false;
-        //    AddressSuggestions.Clear();
-        //}
-
-        //#endregion
 
 
         #region ListaAttività
@@ -288,8 +239,113 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         #endregion
 
-
         #region AddAttività
+
+        #region Place Autocomplete AddPage
+
+        partial void OnAddressSearchAPTextChanged(string value)
+        {
+            Task.Run(async () =>
+            {
+                if (!CanSearchAPAddress) return;
+
+                if (value.Length > 0) XMarkAPVisible = true;
+                else XMarkAPVisible = false;
+
+                await Task.Delay(300);
+                if (AddressSearchAPText == value)
+                {
+                    await SearchAPAddressesAsync();
+                }
+            });
+        }
+
+        [RelayCommand]
+        public void ResetChiaveAP_()
+        {
+            AddressSearchAPText = string.Empty;
+        }
+
+        [RelayCommand]
+        private void HideSuggestionsAP()
+        {
+            IsAddressSuggestionsAPVisible = false;
+            AddressSuggestionsAP.Clear();
+        }
+
+        [RelayCommand]
+        private async Task SearchAPAddressesAsync()
+        {
+
+            if (string.IsNullOrWhiteSpace(AddressSearchAPText) || AddressSearchAPText.Length < 3)
+            {
+                AddressSuggestionsAP.Clear();
+                IsAddressSuggestionsAPVisible = false;
+                return;
+            }
+
+            try
+            {
+                var suggestions = await placesService.GetPlacePredictionsAsync("Ascoli Piceno," + AddressSearchAPText);
+                AddressSuggestionsAP = suggestions;
+                IsAddressSuggestionsAPVisible = suggestions.Any();
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Errore ricerca indirizzi:", ex.Message);
+
+            }
+        }
+
+        [RelayCommand]
+        private async Task SelectAddressAPAsync(PlacePrediction selectedPrediction)
+        {
+            if (selectedPrediction == null) return;
+
+            try
+            {
+                CanSearchAPAddress = false;
+                // Ottieni dettagli completi dell'indirizzo
+                var placeDetails = await placesService.GetPlaceDetailsAsync(selectedPrediction.PlaceId);
+
+                if (placeDetails != null)
+                {
+                    PlaceDetails details = placeDetails;
+
+                    Seller.NewAttività.Indirizzo = $"{GetAPComponent(placeDetails.AddressComponents, "route")} {GetAPComponent(placeDetails.AddressComponents, "street_number")}";
+                    Seller.NewAttività.Città = GetAPComponent(placeDetails.AddressComponents, "locality") ??
+                                                    GetAPComponent(placeDetails.AddressComponents, "administrative_area_level_3") ??
+                                                    GetAPComponent(placeDetails.AddressComponents, "administrative_area_level_2");
+
+                    Seller.NewAttività.Cap = GetAPComponent(placeDetails.AddressComponents, "postal_code");
+
+                    Seller.NewAttività.Latitudine = details.Geometry.Location.Lat;
+                    Seller.NewAttività.Longitudine = details.Geometry.Location.Lng;
+
+                    // Aggiorna il testo di ricerca
+                    AddressSearchAPText = placeDetails.FormattedAddress;
+                }
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Errore selezione indirizzo:", ex.Message);
+            }
+            finally
+            {
+                IsAddressSuggestionsAPVisible = false;
+                AddressSuggestionsAP.Clear();
+                CanSearchAPAddress = true;
+            }
+        }
+
+        private string GetAPComponent(List<AddressComponent> components, string type)
+        {
+            return components
+                .FirstOrDefault(c => c.Types.Contains(type))
+                ?.LongName;
+        }
+
+        #endregion
 
         public void Reset_NewAttività()
         {
@@ -311,6 +367,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Seller.NewAttività = dataPool.Seller.NewAttività;
 
             CategoriaSelezionata = "Scegli una categoria";
+            AddressSearchAPText = string.Empty;
         }
         public void UpdateCategoriaSelezionata(bool IsAdd)
         {
@@ -398,118 +455,161 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         }
                     }
 
-                    // Mostra un popup per scegliere la fonte della foto
-                    string action = await Application.Current.Windows[0].Page.DisplayActionSheet(
-                        "Seleziona metodo", "Annulla", null, "Fotocamera", "Galleria");
+                    //// Mostra un popup per scegliere la fonte della foto
+                    //string action = await Application.Current.Windows[0].Page.DisplayActionSheet(
+                    //    "Seleziona metodo", "Annulla", null, "Fotocamera", "Galleria");
 
-                    if (action == "Fotocamera")
+                    //if (action == "Fotocamera")
+                    //{
+
+                    //    if (!MediaPicker.Default.IsCaptureSupported)
+                    //    {
+                    //        await pucPopupService.ShowAlertAsync("Errore", "La fotocamera non è supportata su questo dispositivo.");
+                    //        objRisposta.Esito = false;
+                    //        return objRisposta;
+                    //    }
+
+                    //    // Richiedi i permessi necessari per la fotocamera
+                    //    var status = await Permissions.RequestAsync<Permissions.Camera>();
+                    //    if (status != PermissionStatus.Granted)
+                    //    {
+                    //        await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi della fotocamera per scattare foto.");
+                    //        objRisposta.Esito = false;
+                    //        return objRisposta;
+                    //    }
+
+                    //    var boh = Seller.NewAttività.FotoList;
+
+                    //    // Scatta una foto con la fotocamera
+                    //    var photo = await MediaPicker.Default.CapturePhotoAsync();
+
+                    //    if (photo == null)
+                    //    {
+                    //        objRisposta.Esito = false;
+                    //        await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto scattata");
+                    //        return objRisposta;
+                    //    }
+
+                    //    var boh1 = Seller.NewAttività.FotoList;
+
+                    //    var cacheDir = FileSystem.CacheDirectory;
+                    //    var tempPath = Path.Combine(cacheDir, $"{DateTime.Now:yyyyMMdd_HHmmss}_orig.jpg");
+                    //    using (var src = await photo.OpenReadAsync())
+                    //    using (var dst = File.OpenWrite(tempPath))
+                    //    {
+                    //        await src.CopyToAsync(dst);
+                    //        await dst.FlushAsync();
+                    //    }
+
+
+                    //    var boh2 = Seller.NewAttività.FotoList;
+
+                    //    var initialResult = new FileResult(tempPath)
+                    //    {
+                    //        FileName = Path.GetFileName(tempPath)
+                    //    };
+
+                    //    var boh3 = Seller.NewAttività.FotoList;
+                    //    await AggiungiNuovaFoto(initialResult);
+
+                    //    objRisposta.Esito = true;
+                    //}
+                    //else if (action == "Galleria")
+                    //{
+                    //    var request = new MediaPickRequest(fotoRimaste, MediaFileType.Image)
+                    //    {
+                    //        Title = "Seleziona foto"
+                    //    };
+
+                    //    var pickResult = await MediaGallery.PickAsync(request);
+                    //    var files = pickResult?.Files?.ToArray();
+
+                    //    if (files is null || files.Length == 0)
+                    //    {
+                    //        objRisposta.Esito = false;
+                    //        await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto selezionata");
+                    //        return objRisposta;
+                    //    }
+
+                    //    int fotoAggiunte = 0;
+                    //    foreach (var file in files)
+                    //    {
+                    //        var tempPath = Path.Combine(FileSystem.CacheDirectory,
+                    //                                    $"{DateTime.Now:yyyyMMdd_HHmmss}{file.Extension}");
+
+                    //        using (var src = await file.OpenReadAsync())
+                    //        using (var dst = File.OpenWrite(tempPath))
+                    //        {
+                    //            await src.CopyToAsync(dst);
+                    //            await dst.FlushAsync();
+                    //        }
+
+                    //        await AggiungiNuovaFoto(new FileResult(tempPath) { FileName = Path.GetFileName(tempPath) });
+                    //        fotoAggiunte++;
+                    //        file.Dispose();
+                    //    }
+
+                    //    objRisposta.Esito = true;
+
+                    //    // Avvisa se l’utente aveva selezionato più file di quelli aggiunti
+                    //    if (files.Length > fotoRimaste)
+                    //    {
+                    //        await pucPopupService.ShowAlertAsync("Attenzione",
+                    //            $"Sono state caricate {fotoAggiunte} foto su {files.Length} selezionate. " +
+                    //            "È stato raggiunto il limite massimo di 5 foto.");
+                    //    }
+
+                    //}
+                    //else
+                    //{
+                    //    // L'utente ha annullato la selezione
+                    //    objRisposta.Esito = false;
+                    //}
+
+                    //per ora solo galleria
+                    var request = new MediaPickRequest(fotoRimaste, MediaFileType.Image)
                     {
-                        if (!MediaPicker.Default.IsCaptureSupported)
-                        {
-                            await pucPopupService.ShowAlertAsync("Errore", "La fotocamera non è supportata su questo dispositivo.");
-                            objRisposta.Esito = false;
-                            return objRisposta;
-                        }
+                        Title = "Seleziona foto"
+                    };
 
-                        // Richiedi i permessi necessari per la fotocamera
-                        var status = await Permissions.RequestAsync<Permissions.Camera>();
-                        if (status != PermissionStatus.Granted)
-                        {
-                            await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi della fotocamera per scattare foto.");
-                            objRisposta.Esito = false;
-                            return objRisposta;
-                        }
+                    var pickResult = await MediaGallery.PickAsync(request);
+                    var files = pickResult?.Files?.ToArray();
 
-                        // Scatta una foto con la fotocamera
-                        var photo = await MediaPicker.Default.CapturePhotoAsync();
+                    if (files is null || files.Length == 0)
+                    {
+                        objRisposta.Esito = false;
+                        await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto selezionata");
+                        return objRisposta;
+                    }
 
-                        if (photo == null)
-                        {
-                            objRisposta.Esito = false;
-                            await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto scattata");
-                            return objRisposta;
-                        }
+                    int fotoAggiunte = 0;
+                    foreach (var file in files)
+                    {
+                        var tempPath = Path.Combine(FileSystem.CacheDirectory,
+                                                    $"{DateTime.Now:yyyyMMdd_HHmmss}.{file.Extension}");
 
-                        var cacheDir = FileSystem.CacheDirectory;
-                        var tempPath = Path.Combine(cacheDir, $"{DateTime.Now:yyyyMMdd_HHmmss}_orig.jpg");
-                        using (var src = await photo.OpenReadAsync())
+                        using (var src = await file.OpenReadAsync())
                         using (var dst = File.OpenWrite(tempPath))
                         {
                             await src.CopyToAsync(dst);
                             await dst.FlushAsync();
                         }
 
-                        var initialResult = new FileResult(tempPath)
-                        {
-                            FileName = Path.GetFileName(tempPath)
-                        };
-
-                        await AggiungiNuovaFoto(initialResult);
-
-                        objRisposta.Esito = true;
+                        await AggiungiNuovaFoto(new FileResult(tempPath) { FileName = Path.GetFileName(tempPath) });
+                        fotoAggiunte++;
+                        file.Dispose();
                     }
-                    else if (action == "Galleria")
+
+                    objRisposta.Esito = true;
+
+                    // Avvisa se l’utente aveva selezionato più file di quelli aggiunti
+                    if (files.Length > fotoRimaste)
                     {
-                        // Richiedi i permessi necessari per l'accesso alle foto
-                        var status = await Permissions.RequestAsync<Permissions.Photos>();
-                        if (status != PermissionStatus.Granted)
-                        {
-                            await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi per accedere alle foto.");
-                            objRisposta.Esito = false;
-                            return objRisposta;
-                        }
-
-                        // Usa FilePicker per selezionare più immagini
-                        var filePickerOptions = new PickOptions
-                        {
-                            PickerTitle = "Seleziona foto",
-                            FileTypes = FilePickerFileType.Images
-                        };
-
-                        var results = await FilePicker.Default.PickMultipleAsync(filePickerOptions);
-
-                        // Converti i risultati in una lista per accedere facilmente al conteggio e iterare
-                        var filesList = results?.ToList();
-
-                        if (filesList != null && filesList.Any())
-                        {
-                            int fotoAggiunte = 0;
-                            int totalFiles = filesList.Count;
-
-                            // Aggiungi solo le foto che rientrano nel limite
-                            foreach (var result in filesList)
-                            {
-                                if (fotoAggiunte >= fotoRimaste)
-                                {
-                                    break;
-                                }
-
-                                // Usa il metodo AggiungiNuovaFoto esistente
-                                await AggiungiNuovaFoto(result);
-                                fotoAggiunte++;
-                            }
-
-                            objRisposta.Esito = true;
-
-                            // Messaggio diverso se alcune foto sono state scartate
-                            if (totalFiles > fotoRimaste)
-                            {
-                                await pucPopupService.ShowAlertAsync("Attenzione",
-                                    $"Sono state caricate {fotoAggiunte} foto su {totalFiles} selezionate. " +
-                                    "È stato raggiunto il limite massimo di 5 foto.");
-                            }
-                        }
-                        else
-                        {
-                            objRisposta.Esito = false;
-                            await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto selezionata");
-                        }
+                        await pucPopupService.ShowAlertAsync("Attenzione",
+                            $"Sono state caricate {fotoAggiunte} foto su {files.Length} selezionate. " +
+                            "È stato raggiunto il limite massimo di 5 foto.");
                     }
-                    else
-                    {
-                        // L'utente ha annullato la selezione
-                        objRisposta.Esito = false;
-                    }
+
                 }
             }
             catch (Exception ex)
@@ -522,6 +622,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
             async Task AggiungiNuovaFoto(FileResult photo)
             {
+
+                var boh4 = Seller.NewAttività.FotoList;
                 string path = photo.FullPath;
 
                 FileInfo infoMedia = new FileInfo(path);
@@ -603,11 +705,11 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
             try
             {
+                IsLoading = true;
+
                 var numeroTelPattern = @"^(?:\+?39|0039)?\s*(?:0\d{2,4}|3\d{2})(?:[\s.\-]?\d){5,8}$";
 
                 var emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
-
-                const string IndirizzoSoftPattern = @"^(?=.*\d)(?=.*[A-Za-zÀ-ÖØ-öø-ÿ]).{5,100}$";
 
                 if (string.IsNullOrWhiteSpace(Seller.NewAttività.NomeInsegna))
                 {
@@ -617,28 +719,19 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                 if (string.IsNullOrWhiteSpace(Seller.NewAttività.Città))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci la città in cui è situata l'Attività");
+                    await pucPopupService.ShowAlertAsync("Errore", "Città non specificata. Si prega di scegliere un indirizzo comprensivo di tutti i dati richiesti.");
                     return objRisposta;
                 }
 
                 if (string.IsNullOrWhiteSpace(Seller.NewAttività.Cap))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci il Cap della città in cui è situata l'Attività");
+                    await pucPopupService.ShowAlertAsync("Errore", "CAP non specificato. Si prega di scegliere un indirizzo comprensivo di tutti i dati richiesti.");
                     return objRisposta;
                 }
 
                 if (string.IsNullOrWhiteSpace(Seller.NewAttività.Indirizzo))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci l'indirizzo l'Attività");
-                    return objRisposta;
-                }
-
-                var indirizzo = Seller.NewAttività.Indirizzo?.Trim();
-
-                if (!Regex.IsMatch(indirizzo, IndirizzoSoftPattern))
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "Indirizzo non valido: deve contenere almeno una lettera, "
-                                                          + "almeno un numero e avere 5-100 caratteri.");
+                    await pucPopupService.ShowAlertAsync("Errore", "Indirizzo non specificato. Si prega di scegliere un indirizzo comprensivo di tutti i dati richiesti.");
                     return objRisposta;
                 }
 
@@ -727,8 +820,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     }
                 }
 
-                await navigation.NavigateToModalPage(new SellerSpinnerPage());
-
                 dataPool.Seller.NewAttività = Seller.NewAttività;
 
                 objRisposta = await dataPool.AddAttività();
@@ -747,7 +838,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     throw new Exception(objRisposta.Errore.Messaggio);
                 }
 
-                await navigation.GoBackFromModal();
                 await GoBack_();
                 await pucPopupService.ShowAlertAsync("Successo", "Punto Vendita aggiunto con successo");
             }
@@ -764,13 +854,121 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - AddAttività: {ex.Message}");
                 }
             }
+            finally { IsLoading = false; }
+
             return objRisposta;
         }
 
         #endregion
 
-
         #region ModifyAttività
+
+        #region Place Autocomplete AddPage
+
+        partial void OnAddressSearchMPTextChanged(string value)
+        {
+            // Trigger della ricerca con debounce
+            Task.Run(async () =>
+            {
+                if (!CanSearchMPAddress) return;
+
+                if (value.Length > 0) XMarkMPVisible = true;
+                else XMarkMPVisible = false;
+
+                await Task.Delay(300); // Attendi 300ms prima di cercare
+                if (AddressSearchMPText == value) // Controlla se il testo è ancora lo stesso
+                {
+                    await SearchMPAddressesAsync();
+                }
+            });
+        }
+
+        [RelayCommand]
+        public void ResetChiaveMP_()
+        {
+            AddressSearchMPText = string.Empty;
+        }
+
+        [RelayCommand]
+        private void HideSuggestionsMP()
+        {
+            IsAddressSuggestionsMPVisible = false;
+            AddressSuggestionsMP.Clear();
+        }
+
+        [RelayCommand]
+        private async Task SearchMPAddressesAsync()
+        {
+
+            if (string.IsNullOrWhiteSpace(AddressSearchMPText) || AddressSearchMPText.Length < 3)
+            {
+                AddressSuggestionsMP.Clear();
+                IsAddressSuggestionsMPVisible = false;
+                return;
+            }
+
+            try
+            {
+                var suggestions = await placesService.GetPlacePredictionsAsync("Ascoli Piceno," + AddressSearchMPText);
+                AddressSuggestionsMP = suggestions;
+                IsAddressSuggestionsMPVisible = suggestions.Any();
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Errore ricerca indirizzi:", ex.Message);
+
+            }
+        }
+
+        [RelayCommand]
+        private async Task SelectAddressMPAsync(PlacePrediction selectedPrediction)
+        {
+            if (selectedPrediction == null) return;
+
+            try
+            {
+                CanSearchMPAddress = false;
+                // Ottieni dettagli completi dell'indirizzo
+                var placeDetails = await placesService.GetPlaceDetailsAsync(selectedPrediction.PlaceId);
+
+                if (placeDetails != null)
+                {
+                    PlaceDetails details = placeDetails;
+
+                    Seller.SelectedAttività.Indirizzo = $"{GetComponent(placeDetails.AddressComponents, "route")} {GetComponent(placeDetails.AddressComponents, "street_number")}";
+                    Seller.SelectedAttività.Città = GetComponent(placeDetails.AddressComponents, "locality") ??
+                                                    GetComponent(placeDetails.AddressComponents, "administrative_area_level_3") ??
+                                                    GetComponent(placeDetails.AddressComponents, "administrative_area_level_2");
+
+                    Seller.SelectedAttività.Cap = GetComponent(placeDetails.AddressComponents, "postal_code");
+
+                    Seller.SelectedAttività.Latitudine = details.Geometry.Location.Lat;
+                    Seller.SelectedAttività.Longitudine = details.Geometry.Location.Lng;
+
+                    // Aggiorna il testo di ricerca
+                    AddressSearchMPText = placeDetails.FormattedAddress;
+                }
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Errore selezione indirizzo:", ex.Message);
+            }
+            finally
+            {
+                IsAddressSuggestionsMPVisible = false;
+                AddressSuggestionsMP.Clear();
+                CanSearchMPAddress = true;
+            }
+        }
+
+        private string GetComponent(List<AddressComponent> components, string type)
+        {
+            return components
+                .FirstOrDefault(c => c.Types.Contains(type))
+                ?.LongName;
+        }
+
+        #endregion
 
         public async Task<Risposta> Get_Detail_Attività()
         {
@@ -902,116 +1100,148 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         }
                     }
 
-                    // Mostra un popup per scegliere la fonte della foto
-                    string action = await Application.Current.Windows[0].Page.DisplayActionSheet(
-                        "Seleziona metodo", "Annulla", null, "Fotocamera", "Galleria");
+                    //// Mostra un popup per scegliere la fonte della foto
+                    //string action = await Application.Current.Windows[0].Page.DisplayActionSheet(
+                    //    "Seleziona metodo", "Annulla", null, "Fotocamera", "Galleria");
 
-                    if (action == "Fotocamera")
+                    //if (action == "Fotocamera")
+                    //{
+                    //    if (!MediaPicker.Default.IsCaptureSupported)
+                    //    {
+                    //        await pucPopupService.ShowAlertAsync("Errore", "La fotocamera non è supportata su questo dispositivo.");
+                    //        objRisposta.Esito = false;
+                    //        return objRisposta;
+                    //    }
+
+                    //    // Richiedi i permessi necessari per la fotocamera
+                    //    var status = await Permissions.RequestAsync<Permissions.Camera>();
+                    //    if (status != PermissionStatus.Granted)
+                    //    {
+                    //        await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi della fotocamera per scattare foto.");
+                    //        objRisposta.Esito = false;
+                    //        return objRisposta;
+                    //    }
+
+                    //    // Scatta una foto con la fotocamera
+                    //    var photo = await MediaPicker.Default.CapturePhotoAsync();
+                    //    if (photo == null)
+                    //    {
+                    //        objRisposta.Esito = false;
+                    //        await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto scattata");
+                    //        return objRisposta;
+                    //    }
+
+                    //    var cacheDir = FileSystem.CacheDirectory;
+                    //    var tempPath = Path.Combine(cacheDir, $"{DateTime.Now:yyyyMMdd_HHmmss}_orig.jpg");
+                    //    using (var src = await photo.OpenReadAsync())
+                    //    using (var dst = File.OpenWrite(tempPath))
+                    //    {
+                    //        await src.CopyToAsync(dst);
+                    //        await dst.FlushAsync();
+                    //    }
+
+                    //    var initialResult = new FileResult(tempPath)
+                    //    {
+                    //        FileName = Path.GetFileName(tempPath)
+                    //    };
+
+                    //    await AggiungiNuovaFoto(initialResult);
+
+                    //    objRisposta.Esito = true;
+                    //}
+                    //else if (action == "Galleria")
+                    //{
+                    //    var request = new MediaPickRequest(fotoRimaste, MediaFileType.Image)
+                    //    {
+                    //        Title = "Seleziona foto"
+                    //    };
+
+                    //    var pickResult = await MediaGallery.PickAsync(request);
+                    //    var files = pickResult?.Files?.ToArray();
+
+                    //    if (files is null || files.Length == 0)
+                    //    {
+                    //        objRisposta.Esito = false;
+                    //        await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto selezionata");
+                    //        return objRisposta;
+                    //    }
+
+                    //    int fotoAggiunte = 0;
+                    //    foreach (var file in files)
+                    //    {
+                    //        var tempPath = Path.Combine(FileSystem.CacheDirectory,
+                    //                                    $"{DateTime.Now:yyyyMMdd_HHmmss}{file.Extension}");
+
+                    //        using (var src = await file.OpenReadAsync())
+                    //        using (var dst = File.OpenWrite(tempPath))
+                    //        {
+                    //            await src.CopyToAsync(dst);
+                    //            await dst.FlushAsync();
+                    //        }
+
+                    //        await AggiungiNuovaFoto(new FileResult(tempPath) { FileName = Path.GetFileName(tempPath) });
+                    //        fotoAggiunte++;
+                    //        file.Dispose();
+                    //    }
+
+                    //    objRisposta.Esito = true;
+
+                    //    // Avvisa se l’utente aveva selezionato più file di quelli aggiunti
+                    //    if (files.Length > fotoRimaste)
+                    //    {
+                    //        await pucPopupService.ShowAlertAsync("Attenzione",
+                    //            $"Sono state caricate {fotoAggiunte} foto su {files.Length} selezionate. " +
+                    //            "È stato raggiunto il limite massimo di 5 foto.");
+                    //    }
+                    //}
+                    //else
+                    //{
+                    //    // L'utente ha annullato la selezione
+                    //    objRisposta.Esito = false;
+                    //}
+
+                    //per ora solo galleria
+                    var request = new MediaPickRequest(fotoRimaste, MediaFileType.Image)
                     {
-                        if (!MediaPicker.Default.IsCaptureSupported)
-                        {
-                            await pucPopupService.ShowAlertAsync("Errore", "La fotocamera non è supportata su questo dispositivo.");
-                            objRisposta.Esito = false;
-                            return objRisposta;
-                        }
+                        Title = "Seleziona foto"
+                    };
 
-                        // Richiedi i permessi necessari per la fotocamera
-                        var status = await Permissions.RequestAsync<Permissions.Camera>();
-                        if (status != PermissionStatus.Granted)
-                        {
-                            await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi della fotocamera per scattare foto.");
-                            objRisposta.Esito = false;
-                            return objRisposta;
-                        }
+                    var pickResult = await MediaGallery.PickAsync(request);
+                    var files = pickResult?.Files?.ToArray();
 
-                        // Scatta una foto con la fotocamera
-                        var photo = await MediaPicker.Default.CapturePhotoAsync();
-                        if (photo == null)
-                        {
-                            objRisposta.Esito = false;
-                            await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto scattata");
-                            return objRisposta;
-                        }
+                    if (files is null || files.Length == 0)
+                    {
+                        objRisposta.Esito = false;
+                        await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto selezionata");
+                        return objRisposta;
+                    }
 
-                        var cacheDir = FileSystem.CacheDirectory;
-                        var tempPath = Path.Combine(cacheDir, $"{DateTime.Now:yyyyMMdd_HHmmss}_orig.jpg");
-                        using (var src = await photo.OpenReadAsync())
+                    int fotoAggiunte = 0;
+                    foreach (var file in files)
+                    {
+                        var tempPath = Path.Combine(FileSystem.CacheDirectory,
+                                                    $"{DateTime.Now:yyyyMMdd_HHmmss}.{file.Extension}");
+
+                        using (var src = await file.OpenReadAsync())
                         using (var dst = File.OpenWrite(tempPath))
                         {
                             await src.CopyToAsync(dst);
                             await dst.FlushAsync();
                         }
 
-                        var initialResult = new FileResult(tempPath)
-                        {
-                            FileName = Path.GetFileName(tempPath)
-                        };
-
-                        await AggiungiNuovaFoto(initialResult);
-
-                        objRisposta.Esito = true;
+                        await AggiungiNuovaFoto(new FileResult(tempPath) { FileName = Path.GetFileName(tempPath) });
+                        fotoAggiunte++;
+                        file.Dispose();
                     }
-                    else if (action == "Galleria")
+
+                    objRisposta.Esito = true;
+
+                    // Avvisa se l’utente aveva selezionato più file di quelli aggiunti
+                    if (files.Length > fotoRimaste)
                     {
-                        // Richiedi i permessi necessari per l'accesso alle foto
-                        var status = await Permissions.RequestAsync<Permissions.Photos>();
-                        if (status != PermissionStatus.Granted)
-                        {
-                            await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi per accedere alle foto.");
-                            objRisposta.Esito = false;
-                            return objRisposta;
-                        }
-
-                        // Usa FilePicker per selezionare più immagini
-                        var filePickerOptions = new PickOptions
-                        {
-                            PickerTitle = "Seleziona foto",
-                            FileTypes = FilePickerFileType.Images
-                        };
-
-                        var results = await FilePicker.Default.PickMultipleAsync(filePickerOptions);
-
-                        // Converti i risultati in una lista per accedere facilmente al conteggio e iterare
-                        var filesList = results?.ToList();
-
-                        if (filesList != null && filesList.Any())
-                        {
-                            int fotoAggiunte = 0;
-                            int totalFiles = filesList.Count;
-
-                            // Aggiungi solo le foto che rientrano nel limite
-                            foreach (var result in filesList)
-                            {
-                                if (fotoAggiunte >= fotoRimaste)
-                                {
-                                    break;
-                                }
-
-                                // Usa il metodo AggiungiNuovaFoto esistente
-                                await AggiungiNuovaFoto(result);
-                                fotoAggiunte++;
-                            }
-
-                            objRisposta.Esito = true;
-
-                            // Messaggio diverso se alcune foto sono state scartate
-                            if (totalFiles > fotoRimaste)
-                            {
-                                await pucPopupService.ShowAlertAsync("Attenzione",
-                                    $"Sono state caricate {fotoAggiunte} foto su {totalFiles} selezionate. " +
-                                    "È stato raggiunto il limite massimo di 5 foto.");
-                            }
-                        }
-                        else
-                        {
-                            objRisposta.Esito = false;
-                            await pucPopupService.ShowAlertAsync("Errore", "Nessuna foto selezionata");
-                        }
-                    }
-                    else
-                    {
-                        // L'utente ha annullato la selezione
-                        objRisposta.Esito = false;
+                        await pucPopupService.ShowAlertAsync("Attenzione",
+                            $"Sono state caricate {fotoAggiunte} foto su {files.Length} selezionate. " +
+                            "È stato raggiunto il limite massimo di 5 foto.");
                     }
                 }
             }
@@ -1122,11 +1352,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
+
+                IsLoading = true;
+
                 var numeroTelPattern = @"^(?:\+?39|0039)?\s*(?:0\d{2,4}|3\d{2})(?:[\s.\-]?\d){5,8}$";
 
                 var emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
-
-                const string IndirizzoSoftPattern = @"^(?=.*\d)(?=.*[A-Za-zÀ-ÖØ-öø-ÿ]).{5,100}$";
 
                 if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.NomeInsegna))
                 {
@@ -1136,28 +1367,19 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                 if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.Città))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci la città in cui è situata l'Attività");
+                    await pucPopupService.ShowAlertAsync("Errore", "Città non specificata. Si prega di scegliere un indirizzo comprensivo di tutti i dati richiesti.");
                     return objRisposta;
                 }
 
                 if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.Cap))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci il Cap della città in cui è situata l'Attività");
+                    await pucPopupService.ShowAlertAsync("Errore", "CAP non specificato. Si prega di scegliere un indirizzo comprensivo di tutti i dati richiesti.");
                     return objRisposta;
                 }
 
                 if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.Indirizzo))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci l'indirizzo l'Attività");
-                    return objRisposta;
-                }
-
-                var indirizzo = Seller.SelectedAttività.Indirizzo?.Trim();
-
-                if (!Regex.IsMatch(indirizzo, IndirizzoSoftPattern))
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "Indirizzo non valido: deve contenere almeno una lettera, "
-                                                          + "almeno un numero e avere 5-100 caratteri.");
+                    await pucPopupService.ShowAlertAsync("Errore", "Indirizzo non specificato. Si prega di scegliere un indirizzo comprensivo di tutti i dati richiesti.");
                     return objRisposta;
                 }
 
@@ -1235,8 +1457,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     }
                 }
 
-                await navigation.NavigateToModalPage(new SellerSpinnerPage());
-
                 dataPool.Seller.SelectedAttività = Seller.SelectedAttività;
 
                 objRisposta = await dataPool.ModifyAttività();
@@ -1249,15 +1469,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         throw new Exception(objRisposta.Errore.Messaggio);
                     }
                     dataPool.Seller.MainMenuPage = "SellerHome";
-
                 }
                 else
                 {
                     throw new Exception(objRisposta.Errore.Messaggio);
                 }
-
                 await GoBack_();
-                await navigation.GoBackFromModal();
                 await pucPopupService.ShowAlertAsync("Successo", "Punto Vendita modificato con successo");
             }
             catch (Exception ex)
@@ -1273,6 +1490,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - ConfermaModificheAttività: {ex.Message}");
                 }
             }
+            finally { IsLoading = false; }
+
             return objRisposta;
         }
 

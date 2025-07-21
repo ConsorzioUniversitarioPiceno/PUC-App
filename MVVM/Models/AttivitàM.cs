@@ -74,11 +74,11 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         [JsonProperty("latitudine")]
-        private string? _latitudine;
+        private double? _latitudine;
 
         [ObservableProperty]
         [JsonProperty("longitudine")]
-        private string? _longitudine;
+        private double? _longitudine;
 
         [ObservableProperty]
         [JsonProperty("categoria")]

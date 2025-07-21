@@ -29,6 +29,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         private bool _isPIVANotUsed;
 
         [ObservableProperty]
+        private bool _isLoading;
+
+        [ObservableProperty]
         private bool _isPIVAUsed;
 
         [ObservableProperty]
@@ -247,7 +250,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     return objRisposta;
                 }
 
-                await navigation.NavigateToPage(new LoadingPage());
+                IsLoading = true;
 
                 objRisposta = await dataPool.CercaEsercente(Seller.PartitaIva);
 
@@ -280,12 +283,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         IsSearchPIVAVisible = false;
                         IsPIVAUsed = true;
                     }
-
-                    await navigation.GoBack();
                 }
                 else
                 {
-                    await navigation.GoBack();
                     throw new Exception(objRisposta.Errore.Messaggio);
                 }
 
@@ -297,6 +297,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 await pucPopupService.ShowAlertAsync("Errore", $"Errore SellerSignUpVM - CercaInfoEsercente: {ex.Message}");
                 return objRisposta;
             }
+            finally { IsLoading = false; }
         }
 
         [RelayCommand]

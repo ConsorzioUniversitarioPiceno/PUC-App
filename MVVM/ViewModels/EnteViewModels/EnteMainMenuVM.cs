@@ -20,6 +20,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
         private readonly IDataPool dataPool;
         private readonly INavigationService navigation;
         private readonly IPucPopupService pucPopupService;
+        private readonly IPlacesService placesService;
 
         [ObservableProperty]
         private ContentView _currentPage;
@@ -77,6 +78,45 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
         [ObservableProperty]
         private string _prezzoBgColor = "#D3D3D3";
 
+
+        #region Place Autocomplete AddPage
+
+        [ObservableProperty]
+        private string _locationSearchAPText = "";
+
+        [ObservableProperty]
+        private List<PlacePrediction> _locationSuggestionsAP = new();
+
+        [ObservableProperty]
+        private bool _isLocationSuggestionsAPVisible = false;
+
+        [ObservableProperty]
+        private bool _canSearchAPLocation;
+
+        [ObservableProperty]
+        private bool _xMarkAPVisible;
+
+        #endregion
+
+        #region Place Autocomplete ModifyPage
+
+        [ObservableProperty]
+        private string _locationSearchMPText = "";
+
+        [ObservableProperty]
+        private List<PlacePrediction> _locationSuggestionsMP = new();
+
+        [ObservableProperty]
+        private bool _isLocationSuggestionsMPVisible = false;
+
+        [ObservableProperty]
+        private bool _canSearchMPLocation;
+
+        [ObservableProperty]
+        private bool _xMarkMPVisible;
+
+        #endregion
+
         #endregion
 
         #region NotificheProp
@@ -125,13 +165,18 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
         #endregion
 
 
-        public EnteMainMenuVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
+
+        public EnteMainMenuVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService, IPlacesService cPlacesService)
         {
             dataPool = cDataPool;
             navigation = cNavigation;
             pucPopupService = cPucPopupService;
+            placesService = cPlacesService;
 
             Ente = dataPool.Ente;
+
+            CanSearchAPLocation = true;
+            CanSearchMPLocation = true;
         }
 
         [RelayCommand] public async Task GoBack_() { await navigation.GoBack(); }
@@ -248,6 +293,8 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
         #region Eventi
 
+        #region ListaEventi
+
         [RelayCommand]
         public async Task ResetChiave_()
         {
@@ -337,11 +384,6 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
         [RelayCommand]
         public async Task GoTo_AddEvento_() { await navigation.NavigateToPage<EnteAddEventoPage>(); }
 
-        public void InitilizeAddEvento()
-        {
-            Ente.NewEvento = new();
-        }
-
         [RelayCommand]
         public async Task SelectEvento_(EventoM selectedEvento)
         {
@@ -349,6 +391,15 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
             dataPool.Ente.SelectedEvento = Ente.SelectedEvento = selectedEvento;
 
             await navigation.NavigateToPage<EnteEventoDetailPage>();
+        }
+
+        #endregion
+
+        #region Add/ModEvento
+
+        public void InitilizeAddEvento()
+        {
+            Ente.NewEvento = new();
         }
 
         public async Task<Risposta> InitilizeModEvento()
@@ -375,6 +426,8 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                         Ente.SelectedEvento.IsSingleDay = false;
                         Ente.SelectedEvento.IsMultiDay = true;
                     }
+
+                    if (int.TryParse(Ente.SelectedEvento.TotalSeats, out int valore) && valore > 0) Ente.SelectedEvento.HasLimitedSeats = true;
                 }
                 else
                 {
@@ -390,6 +443,193 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
             return objRisposta;
         }
+
+        #region Place Autocomplete AddPage
+
+        partial void OnLocationSearchAPTextChanged(string value)
+        {
+            Task.Run(async () =>
+            {
+                if (!CanSearchAPLocation) return;
+
+                if (value.Length > 0) XMarkAPVisible = true;
+                else XMarkAPVisible = false;
+
+                await Task.Delay(300);
+                if (LocationSearchAPText == value)
+                {
+                    await SearchAPLocationAsync();
+                }
+            });
+        }
+
+        [RelayCommand]
+        public void ResetChiaveAP_()
+        {
+            LocationSearchAPText = string.Empty;
+        }
+
+        [RelayCommand]
+        private void HideSuggestionsAP()
+        {
+            IsLocationSuggestionsAPVisible = false;
+            LocationSuggestionsAP.Clear();
+        }
+
+        [RelayCommand]
+        private async Task SearchAPLocationAsync()
+        {
+
+            if (string.IsNullOrWhiteSpace(LocationSearchAPText) || LocationSearchAPText.Length < 3)
+            {
+                LocationSuggestionsAP.Clear();
+                IsLocationSuggestionsAPVisible = false;
+                return;
+            }
+
+            try
+            {
+                var suggestions = await placesService.GetPlacePredictionsAsync("Ascoli Piceno," + LocationSearchAPText);
+                LocationSuggestionsAP = suggestions;
+                IsLocationSuggestionsAPVisible = suggestions.Any();
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Errore ricerca indirizzi:", ex.Message);
+
+            }
+        }
+
+        [RelayCommand]
+        private async Task SelectLocationAPAsync(PlacePrediction selectedPrediction)
+        {
+            if (selectedPrediction == null) return;
+
+            try
+            {
+                CanSearchAPLocation = false;
+                // Ottieni dettagli completi dell'indirizzo
+                var placeDetails = await placesService.GetPlaceDetailsAsync(selectedPrediction.PlaceId);
+
+                if (placeDetails != null)
+                {
+                    PlaceDetails details = placeDetails;
+
+                    LocationSearchAPText = details.FormattedAddress;
+
+                    Ente.NewEvento.Location = details.FormattedAddress;
+                    Ente.NewEvento.Latitudine = details.Geometry.Location.Lat;
+                    Ente.NewEvento.Longitudine = details.Geometry.Location.Lng;
+
+
+                }
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Errore selezione location:", ex.Message);
+            }
+            finally
+            {
+                IsLocationSuggestionsAPVisible = false;
+                LocationSuggestionsAP.Clear();
+                CanSearchAPLocation = true;
+            }
+        }
+
+        #endregion
+
+        #region Place Autocomplete AddPage
+
+        partial void OnLocationSearchMPTextChanged(string value)
+        {
+            // Trigger della ricerca con debounce
+            Task.Run(async () =>
+            {
+                if (!CanSearchMPLocation) return;
+
+                if (value.Length > 0) XMarkMPVisible = true;
+                else XMarkMPVisible = false;
+
+                await Task.Delay(300); // Attendi 300ms prima di cercare
+                if (LocationSearchMPText == value) // Controlla se il testo è ancora lo stesso
+                {
+                    await SearchMPLocationAsync();
+                }
+            });
+        }
+
+        [RelayCommand]
+        public void ResetChiaveMP_()
+        {
+            LocationSearchMPText = string.Empty;
+        }
+
+        [RelayCommand]
+        private void HideSuggestionsMP()
+        {
+            IsLocationSuggestionsMPVisible = false;
+            LocationSuggestionsMP.Clear();
+        }
+
+        [RelayCommand]
+        private async Task SearchMPLocationAsync()
+        {
+
+            if (string.IsNullOrWhiteSpace(LocationSearchMPText) || LocationSearchMPText.Length < 3)
+            {
+                LocationSuggestionsMP.Clear();
+                IsLocationSuggestionsMPVisible = false;
+                return;
+            }
+
+            try
+            {
+                var suggestions = await placesService.GetPlacePredictionsAsync("Ascoli Piceno," + LocationSearchMPText);
+                LocationSuggestionsMP = suggestions;
+                IsLocationSuggestionsMPVisible = suggestions.Any();
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Errore ricerca indirizzi:", ex.Message);
+
+            }
+        }
+
+        [RelayCommand]
+        private async Task SelectLocationMPAsync(PlacePrediction selectedPrediction)
+        {
+            if (selectedPrediction == null) return;
+
+            try
+            {
+                CanSearchMPLocation = false;
+                // Ottieni dettagli completi dell'indirizzo
+                var placeDetails = await placesService.GetPlaceDetailsAsync(selectedPrediction.PlaceId);
+
+                if (placeDetails != null)
+                {
+                    PlaceDetails details = placeDetails;
+
+                    LocationSearchMPText = details.FormattedAddress;
+
+                    Ente.SelectedEvento.Location = details.FormattedAddress;
+                    Ente.SelectedEvento.Latitudine = details.Geometry.Location.Lat;
+                    Ente.SelectedEvento.Longitudine = details.Geometry.Location.Lng;
+                }
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Errore selezione location:", ex.Message);
+            }
+            finally
+            {
+                IsLocationSuggestionsMPVisible = false;
+                LocationSuggestionsMP.Clear();
+                CanSearchMPLocation = true;
+            }
+        }
+
+        #endregion
 
         [RelayCommand]
         public void SingleDay_(string placeHolder)
@@ -732,53 +972,11 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                     return objRisposta;
                 }
 
-                //if (!Ente.NewEvento.IsPercentage && !Ente.NewEvento.IsPaid)
-                //{
-                //    await pucPopupService.ShowAlertAsync("Errore", "Seleziona un tipo di evento (Omaggio/ A Pagamento)");
-                //    return objRisposta;
-                //}
-                //if (Ente.NewEvento.IsPercentage)
-                //{
-                //    if (string.IsNullOrWhiteSpace(Ente.NewEvento.ScontoPercentuale))
-                //    {
-                //        await pucPopupService.ShowAlertAsync("Errore", "Inserisci un valore % o modifica il tipo di offerta");
-                //        return objRisposta;
-                //    }
-                //    else if (!System.Text.RegularExpressions.Regex.IsMatch(Ente.NewEvento.ScontoPercentuale, @"^\d{1,2}$"))
-                //    {
-                //        await pucPopupService.ShowAlertAsync("Errore", "Formato valore percentuale non valido.");
-                //        return objRisposta;
-                //    }
-                //    else if (int.Parse(Ente.NewEvento.ScontoPercentuale) < 5)
-                //    {
-                //        await pucPopupService.ShowAlertAsync("Errore", "Lo sconto percentuale non può essere inferiore a 5%");
-                //        return objRisposta;
-                //    }
-                //}
-
-                //if (Ente.NewEvento.IsEuro)
-                //{
-                //    if (string.IsNullOrWhiteSpace(Ente.NewEvento.ScontoEuro))
-                //    {
-                //        await pucPopupService.ShowAlertAsync("Errore", "Inserisci un valore in Euro o modifica il tipo di offerta");
-                //        return objRisposta;
-                //    }
-                //    else
-                //    {
-                //        Ente.NewEvento.ScontoEuro = Ente.NewEvento.ScontoEuro.Replace(',', '.');
-
-                //        if (!System.Text.RegularExpressions.Regex.IsMatch(Ente.NewEvento.ScontoEuro, @"^\d{1,3}([.]\d{1,2})?$"))
-                //        {
-                //            await pucPopupService.ShowAlertAsync("Errore", "Formato valore in euro non valido");
-                //            return objRisposta;
-                //        }
-                //        else if (double.Parse(Ente.NewEvento.ScontoEuro) < 0.50)
-                //        {
-                //            await pucPopupService.ShowAlertAsync("Errore", "Lo sconto non può essere inferiore a 0.50 euro");
-                //            return objRisposta;
-                //        }
-                //    }
-                //}
+                if (Ente.NewEvento.DataFine <= Ente.NewEvento.Data)
+                {
+                    await pucPopupService.ShowAlertAsync( "Errore", "La data di fine deve essere successiva alla data di inizio." );
+                    return objRisposta;
+                }
 
                 dataPool.Ente.NewEvento = Ente.NewEvento;
 
@@ -850,6 +1048,12 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                 else if (Ente.SelectedEvento.Data > DateTime.Today.AddDays(90))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "La data di inizio è troppo lontana");
+                    return objRisposta;
+                }
+
+                if (Ente.SelectedEvento.DataFine <= Ente.SelectedEvento.Data && Ente.SelectedEvento.IsMultiDay)
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "La data di fine deve essere successiva alla data di inizio.");
                     return objRisposta;
                 }
 
@@ -942,6 +1146,8 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
             }
             return objRisposta;
         }
+
+        #endregion
 
         #endregion
 
@@ -1359,21 +1565,21 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
             {
                 IsLoading = true;
 
-                //var telefono = Ente.Telefono?.Trim();
+                var telefono = Ente.Telefono?.Trim();
 
-                //const string telefonoPattern = @"^(?:\+?39|0039)?\s*(?:0\d{2,4}|3\d{2})(?:[\s.\-]?\d){5,8}$";
+                const string telefonoPattern = @"^(?:\+?39|0039)?\s*(?:0\d{2,4}|3\d{2})(?:[\s.\-]?\d){5,8}$";
 
-                //if (string.IsNullOrWhiteSpace(telefono))
-                //{
-                //    await pucPopupService.ShowAlertAsync("Errore", "Il numero di telefono è obbligatorio.");
-                //    return objRisposta;
-                //}
+                if (string.IsNullOrWhiteSpace(telefono))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Il numero di telefono è obbligatorio.");
+                    return objRisposta;
+                }
 
-                //if (!Regex.IsMatch(telefono, telefonoPattern))
-                //{
-                //    await pucPopupService.ShowAlertAsync("Errore", "Numero di telefono non valido.");
-                //    return objRisposta;
-                //}
+                if (!Regex.IsMatch(telefono, telefonoPattern))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Numero di telefono non valido.");
+                    return objRisposta;
+                }
 
                 if (string.IsNullOrWhiteSpace(Pwd1) || string.IsNullOrWhiteSpace(Pwd2))
                 {
@@ -1416,7 +1622,8 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                     PwdEyeSlash2 = true;
                     PwdEye2 = false;
 
-                    await pucPopupService.ShowAlertAsync("Successo", "Password aggiornata con successo");
+                    objRisposta = await LoadEnte_();
+                    if(!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
                 }
                 else
                 {

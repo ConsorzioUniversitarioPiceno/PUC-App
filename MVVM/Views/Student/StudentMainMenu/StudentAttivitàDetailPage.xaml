@@ -274,7 +274,7 @@
                             IsVisible="{Binding IsAnySocialVisible}"
                             Grid.Row="10">
 
-                    <Grid ColumnDefinitions="auto,auto,auto,auto,auto,auto,auto,auto" ColumnSpacing="10">
+                    <Grid ColumnDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto" ColumnSpacing="10">
 
                         <Label Text="{x:Static icons:IconFontSolid.Globe}" TextColor="#E65C00"
                                 FontFamily="FontAwesomeSolid" FontSize="25"
@@ -292,7 +292,13 @@
                                 FontSize="Small" FontAttributes="Bold" 
                                 HorizontalOptions="Center" VerticalOptions="Center"
                                 IsVisible="{Binding IsWebSiteVisible}"
-                                Grid.Column="1"/>
+                                Grid.Column="1">
+                            
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ApriLinkCommand}" CommandParameter="WebSite" />
+                            </Label.GestureRecognizers>
+                            
+                        </Label>
 
                         <Label  Text="{x:Static icons:IconFontSolid.Phone}" TextColor="#E65C00" 
                                 FontFamily="FontAwesomeSolid" FontSize="25" 
@@ -310,12 +316,42 @@
                                 FontSize="Small" FontAttributes="Bold" 
                                 HorizontalOptions="Center" VerticalOptions="Center"
                                 IsVisible="{Binding IsPhoneVisible}"
-                                Grid.Column="3" Margin="0,0,10,0"/>
+                                Grid.Column="3" Margin="0,0,10,0">
+                            
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Chiama_Command}" CommandParameter="{Binding Studente.SelectedAttività.Telefono}" />
+                            </Label.GestureRecognizers>
+                            
+                        </Label>
+
+                        <Label  Text="{x:Static icons:IconFontBrands.Whatsapp}" TextColor="#E65C00"
+                                IsVisible="{Binding IsWhatsappIconVisible}"
+                                FontFamily="FontAwesomeBrands" FontSize="25" 
+                                Grid.Column="4" Margin="0,0,10,0">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ChangeSocialVisibility_Command}"
+                                CommandParameter="Whatsapp"/>
+                            </Label.GestureRecognizers>
+
+                        </Label>
+
+                        <Label  Text="{Binding Studente.SelectedAttività.WhatsApp}" TextColor="Black"
+                                FontSize="Small" FontAttributes="Bold" 
+                                HorizontalOptions="Center" VerticalOptions="Center"
+                                IsVisible="{Binding IsWhatsappVisible}"
+                                Grid.Column="5">
+                            
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ChatWhatsappCommand}" CommandParameter="{Binding Studente.SelectedAttività.WhatsApp}" />
+                            </Label.GestureRecognizers>
+                            
+                        </Label>
 
                         <Label  Text="{x:Static icons:IconFontBrands.SquareInstagram}" TextColor="#E65C00"
                                 IsVisible="{Binding IsInstagramIconVisible}"
                                 FontFamily="FontAwesomeBrands" FontSize="25" 
-                                Grid.Column="4" Margin="0,0,10,0">
+                                Grid.Column="6" Margin="0,0,10,0">
 
                             <Label.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding ChangeSocialVisibility_Command}"
@@ -328,12 +364,18 @@
                                 FontSize="Small" FontAttributes="Bold" 
                                 HorizontalOptions="Center" VerticalOptions="Center"
                                 IsVisible="{Binding IsInstagramVisible}"
-                                Grid.Column="5"/>
+                                Grid.Column="7">
+                            
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ApriLinkCommand}" CommandParameter="Instagram" />
+                            </Label.GestureRecognizers>
+                            
+                        </Label>
 
                         <Label  Text="{x:Static icons:IconFontBrands.SquareFacebook}" TextColor="#E65C00"
                                 FontFamily="FontAwesomeBrands" FontSize="25" 
                                 IsVisible="{Binding IsFacebookIconVisible}"
-                                Grid.Column="6">
+                                Grid.Column="8">
 
                             <Label.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding ChangeSocialVisibility_Command}"
@@ -346,7 +388,13 @@
                                 FontSize="Small" FontAttributes="Bold" 
                                 HorizontalOptions="Center" VerticalOptions="Center"
                                 IsVisible="{Binding IsFacebookVisible}"
-                                Grid.Column="7" Margin="0,0,10,0"/>
+                                Grid.Column="9" Margin="0,0,10,0">
+                            
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ApriLinkCommand}" CommandParameter="Facebook" />
+                            </Label.GestureRecognizers>
+                            
+                        </Label>
                     </Grid>
                     
                 </ScrollView>

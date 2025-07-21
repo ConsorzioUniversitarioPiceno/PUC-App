@@ -86,8 +86,7 @@
                 <Label Text="min 4 car" TextColor="Black"
                        FontSize="Micro"
                        HorizontalOptions="End" VerticalOptions="End"
-                       Grid.Column="0" Grid.ColumnSpan="3"
-                       Margin="5"/>
+                       Grid.Column="0" Grid.ColumnSpan="3"/>
 
             </Grid>
 

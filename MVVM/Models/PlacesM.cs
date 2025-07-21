@@ -40,7 +40,22 @@ namespace PUC.MVVM.Models
     {
         [JsonPropertyName("formatted_address")]
         public string FormattedAddress { get; set; }
+
+        [JsonPropertyName("address_components")]
+        public List<AddressComponent> AddressComponents { get; set; }
+
         public Geometry Geometry { get; set; }
+    }
+
+    public class AddressComponent
+    {
+        [JsonPropertyName("long_name")]
+        public string LongName { get; set; }
+
+        [JsonPropertyName("short_name")]
+        public string ShortName { get; set; }
+
+        public List<string> Types { get; set; }
     }
 
     public class Geometry

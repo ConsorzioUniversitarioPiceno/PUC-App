@@ -258,6 +258,7 @@
                     <RadioButton IsChecked="{Binding Seller.SelectedAttività.NewOfferta.IsPercentage}" 
                                  InputTransparent="True" TextColor="#1A2A48" 
                                  FontSize="Small" FontAttributes="Bold" 
+                                 HorizontalOptions="Start" VerticalOptions="Center"
                                  Grid.Column="0" Grid.Row="0" Grid.RowSpan="2"/>
 
                     <Label  Text="Percentuale di Sconto" TextColor="#1A2A48" 

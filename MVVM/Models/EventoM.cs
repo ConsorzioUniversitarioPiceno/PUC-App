@@ -34,7 +34,7 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         [JsonProperty("orarioInizio")]
-        private TimeSpan _orario;
+        private TimeSpan? _orario;
 
         [ObservableProperty]
         [JsonProperty("dataFine")]
@@ -43,6 +43,14 @@ namespace PUC.MVVM.Models
         [ObservableProperty]
         [JsonProperty("luogo")]
         private string? _location;
+
+        [ObservableProperty]
+        [JsonProperty("latitudine")]
+        private double? _latitudine;
+
+        [ObservableProperty]
+        [JsonProperty("longitudine")]
+        private double? _longitudine;
 
         [ObservableProperty]
         [JsonProperty("immagineBase64")]

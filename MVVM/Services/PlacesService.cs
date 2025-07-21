@@ -46,7 +46,7 @@ namespace PUC.MVVM.Services
         {
             try
             {
-                var url = $"{BaseUrl}/details/json?place_id={placeId}&fields=formatted_address,geometry&language=it&key={apiKey}";
+                var url = $"{BaseUrl}/details/json?place_id={placeId}&fields=formatted_address,address_components,geometry&language=it&key={apiKey}";
 
                 var response = await _httpClient.GetAsync(url);
                 var json = await response.Content.ReadAsStringAsync();

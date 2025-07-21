@@ -61,9 +61,8 @@
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
 
-                        <Entry Text="{Binding Seller.PartitaIva}"
-                               TextColor="Black"
-                               Keyboard="Numeric"
+                        <Entry Text="{Binding Seller.PartitaIva}" TextColor="Black"
+                               Keyboard="Numeric" MaxLength="11"
                                Placeholder="Inserisci la Partita IVA"
                                FontSize="Medium"
                                HorizontalOptions="Fill" VerticalOptions="Center"
@@ -804,6 +803,13 @@
                         Grid.Row="6"/>
 
             </Grid>
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"
+                           Scale="2"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           Color="#1A2A48"
+                           Grid.Row="0" Grid.RowSpan="2"/>
 
         </Grid>
 

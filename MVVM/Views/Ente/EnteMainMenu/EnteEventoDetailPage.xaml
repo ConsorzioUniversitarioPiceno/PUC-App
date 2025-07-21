@@ -63,8 +63,7 @@
                                   auto, auto, auto, auto, auto, auto, auto, auto, auto" RowSpacing="20"
                   Margin="0,0,0,50">
 
-
-                <Grid Grid.Row="1" 
+                <Grid Grid.Row="0" 
                       ColumnDefinitions="auto, *" 
                       Margin="20,0,20,0">
 
@@ -79,13 +78,13 @@
 
                 </Grid>
 
-                <BoxView Grid.Row="2"
+                <BoxView Grid.Row="1"
                          HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
                          HorizontalOptions="Fill" VerticalOptions="Center"/>
 
-                <Grid Grid.Row="3"
+                <Grid Grid.Row="2"
                       RowDefinitions="auto,auto"
                       Margin="20,0,20,0">
 
@@ -108,11 +107,103 @@
 
                 </Grid>
 
-                <BoxView Grid.Row="4"
+                <BoxView Grid.Row="3"
                          HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
                          HorizontalOptions="Fill" VerticalOptions="Center"/>
+
+                <Grid Grid.Row="4"
+                      RowDefinitions="auto,*,auto"
+                      Margin="20,0,20,0">
+
+                    <Label Text="Cerca Location" TextColor="Black" 
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border BackgroundColor="White"
+            		        Stroke="Black"
+                            Margin="0,5,0,0"
+                            Grid.Row="1">
+
+                        <Grid RowDefinitions="auto, auto" RowSpacing="5" 
+                              ColumnDefinitions="auto,*,auto" 
+                              Margin="10,0,10,0">
+
+                            <Label Text="Ascoli Piceno, " TextColor="Black"
+                                   FontSize="Small" FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   Grid.Row="0" Grid.Column="0" />
+
+                            <Entry Text="{Binding LocationSearchMPText, Mode=TwoWay}" TextColor="Black"
+                                   Keyboard="Text"
+                                   FontSize="Small" FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   Grid.Row="0" Grid.Column="1" />
+
+                            <Label  x:Name="xMark" Text="{x:Static icons:IconFontSolid.Xmark}" TextColor="Black"
+                                    IsVisible="{Binding XMarkMPVisible}"
+                                    FontSize="Medium" FontFamily="FontAwesomeSolid" 
+                                    HorizontalOptions="Center" VerticalOptions="Center"
+                                    Margin="10,0,0,0"
+                                    Grid.Row="0" Grid.Column="2">
+
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ResetChiaveMP_Command}" />
+                                </Label.GestureRecognizers>
+
+                            </Label>
+
+                            <CollectionView ItemsSource="{Binding LocationSuggestionsMP}"
+                                            IsVisible="{Binding IsLocationSuggestionsMPVisible}"
+                                            BackgroundColor="White"
+                                            MaximumHeightRequest="200"
+                                            Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+                                            Margin="10,0,10,0">
+
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="models:PlacePrediction">
+
+                                        <Grid Padding="10" BackgroundColor="White">
+
+                                            <Grid.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:EnteMainMenuVM}}, Path=SelectLocationMPCommand}" 
+                                                                      CommandParameter="{Binding .}" />
+                                            </Grid.GestureRecognizers>
+
+                                            <Grid RowDefinitions="auto, auto" RowSpacing="5">
+
+                                                <Label Text="{Binding StructuredFormatting.MainText}" TextColor="Black"
+                                                       FontSize="Small" FontAttributes="Bold"
+                                                       Grid.Row="0"/>
+
+                                                <Label Text="{Binding StructuredFormatting.SecondaryText}" TextColor="#666666"
+                                                       FontSize="Small"
+                                                       Grid.Row="1"/>
+                                            </Grid>
+
+                                            <BoxView HeightRequest="0.5"
+                                                     BackgroundColor="Black"
+                                                     Opacity="0.3"
+                                                     HorizontalOptions="Fill"  VerticalOptions="End" 
+                                                     Margin="0,5,0,0"/>
+
+                                        </Grid>
+
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+
+                            </CollectionView>
+
+                        </Grid>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </Grid>
 
                 <Grid Grid.Row="5"
                       RowDefinitions="auto,auto"
@@ -123,6 +214,7 @@
                            Grid.Row="0"/>
 
                     <Border BackgroundColor="White" Stroke="Black"
+                            MinimumHeightRequest="40" 
                             Grid.Row="1">
 
                         <Entry Text="{Binding Ente.SelectedEvento.Location}" TextColor="Black"
@@ -155,7 +247,7 @@
                             Grid.Row="1">
 
                         <Editor Text="{Binding Ente.SelectedEvento.Descrizione}" TextColor="Black"
-                                FontSize="Medium" FontAttributes="Bold"
+                                FontSize="Small" FontAttributes="Bold"
                                 AutoSize="TextChanges" MinimumHeightRequest="100" 
                                 Margin="10,0,0,0"/>
 
@@ -307,12 +399,12 @@
                          HorizontalOptions="Fill" VerticalOptions="Center" />
 
                 <Grid Grid.Row="15"
-                      ColumnDefinitions="auto,*, auto"
+                      ColumnDefinitions="auto,*, auto" ColumnSpacing="10"
                       Margin="20,0,20,0">
 
                     <CheckBox IsChecked="{Binding Ente.SelectedEvento.HasLimitedSeats}" Color="#BBAA80"
                               Scale="1.5"
-                              VerticalOptions="Center"
+                              VerticalOptions="Start"
                               InputTransparent="True"
                               Grid.Column="0"/>
 
