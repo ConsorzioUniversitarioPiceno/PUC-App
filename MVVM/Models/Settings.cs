@@ -1,14 +1,15 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Newtonsoft.Json;
+using PUC.CustomResult;
+using PUC.MVVM.Utilities;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
-using System.Net.Http;
-using PUC.CustomResult;
 using Constants = PUC.MVVM.Utilities.Constants;
-using PUC.MVVM.Utilities;
 
 namespace PUC.MVVM.Models
 {
@@ -26,6 +27,12 @@ namespace PUC.MVVM.Models
         public static int OtpTimer { get; set; } = 0;
         public static int MaxOtpRequest { get; set; } = 0;
         public static string CupContatti { get; set; } = string.Empty;
+
+        public static double AggiornamentoSogliaMetri;
+        public static double DefaultRadius;
+
+        public static float ZoomMin;
+        public static float ZoomMax;
 
         public static async Task GetSettings()
         {
@@ -88,6 +95,19 @@ namespace PUC.MVVM.Models
                                 case "CUP_CONTATTI":
                                     CupContatti = string.IsNullOrEmpty(s) ? string.Empty : s;
                                     break;
+                                case "AGGIORNAMENTO_SOGLIA_METRI":
+                                    AggiornamentoSogliaMetri = string.IsNullOrEmpty(s) ? 500 : int.Parse(s);
+                                    break;
+                                case "DEFAULT_RADIUS":
+                                    DefaultRadius = string.IsNullOrEmpty(s) ? 1000 : int.Parse(s);
+                                    break;
+                                case "ZOOM_MIN":
+                                    ZoomMin = string.IsNullOrEmpty(s) ? 14f : float.Parse(s, CultureInfo.InvariantCulture);
+                                    break;
+                                case "ZOOM_MAX":
+                                    ZoomMax = string.IsNullOrEmpty(s) ? 18f : float.Parse(s, CultureInfo.InvariantCulture);
+                                    break;
+
                             }
                         }
                     }

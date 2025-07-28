@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Maui.GoogleMaps;
 using Newtonsoft.Json;
 using PUC.CustomResult;
 using System;
@@ -88,7 +89,6 @@ namespace PUC.MVVM.Models
         [JsonProperty("altro")]
         private string? _altroCorsoDiLaurea;
 
-
         [ObservableProperty]
         private ObservableCollection<CorsoDiLaureaM>? _corsiDiLaureaList;
 
@@ -133,6 +133,9 @@ namespace PUC.MVVM.Models
         [ObservableProperty]
         private ObservableCollection<EventoM>? _bookedEvents;
 
+        [ObservableProperty]
+        private ObservableCollection<Pin>? _pinsList;
+
 
 
         [ObservableProperty]
@@ -152,5 +155,19 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         private string? _chiaveEventoOld;
+
+        [ObservableProperty]
+        [JsonProperty("latitudine")]
+        private string? _latitudine;
+
+        [ObservableProperty]
+        [JsonProperty("longitudine")]
+        private string? _longitudine;
+
+        [ObservableProperty]
+        private Position _posizione;
+
+        [ObservableProperty]
+        private CameraUpdate _posizioneCamera;
     }
 }

@@ -1,21 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Microsoft.VisualBasic;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Plugin.Firebase.CloudMessaging;
 using PUC.CustomResult;
 using PUC.MVVM.Models;
-using CommunityToolkit.Mvvm.ComponentModel;
 using PUC.MVVM.Utilities;
-using Newtonsoft.Json;
+using PUC.MVVM.Views.Student.StudentAccess;
+using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using Plugin.Firebase.CloudMessaging;
+using System.Globalization;
+using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
-using Microsoft.VisualBasic;
+using System.Text;
+using System.Threading.Tasks;
 using Constants = PUC.MVVM.Utilities.Constants;
-using Newtonsoft.Json.Linq;
-using PUC.MVVM.Views.Student.StudentAccess;
 
 
 
@@ -2814,6 +2815,7 @@ namespace PUC.MVVM.Services
                     var requestBody = new
                     {
                         password = Ente.Password,
+                        telefono = Ente.Telefono
                     };
 
                     string url = $"{Constants.BaseUrl}/api/ente/modifica-ente";
@@ -3671,11 +3673,31 @@ namespace PUC.MVVM.Services
 
                                 foreach (var evento in nuoviEventi)
                                 {
-                                   evento.Foto = new MediaM
-                                   {
-                                       Base64String = evento.ImmagineBase64,
-                                       ImageFile = Base64Converter.ConvertBase64ToImageSource(evento.ImmagineBase64)
-                                   };
+                                    if (!string.IsNullOrEmpty(evento.ImmagineBase64))
+                                    {
+                                        evento.Foto = new MediaM
+                                        {
+                                            Base64String = evento.ImmagineBase64,
+                                            ImageFile = Base64Converter.ConvertBase64ToImageSource(evento.ImmagineBase64)
+                                        };
+                                    }
+                                    else
+                                    {
+                                        evento.Foto = new MediaM
+                                        {
+                                            ImageFile = ImageSource.FromFile("nologo_image.png")
+                                        };
+                                    }
+
+                                    if (evento.DataFine == null)
+                                    {
+                                        evento.Orario = new TimeSpan(evento.Data.Hour, evento.Data.Minute, 0);
+                                        evento.Data = evento.Data.Date;
+                                    }
+                                    else
+                                    {
+                                        evento.Orario = null;
+                                    }
 
                                     Studente.EventsList.Add(evento);
                                 }
@@ -3743,6 +3765,8 @@ namespace PUC.MVVM.Services
                         // Invio della richiesta POST
                         HttpResponseMessage response = await client.PostAsync(url, null);
                         objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito) Studente.SelectedEvento.IsBooked = true;
                     }
                 }
                 catch (Exception ex)
@@ -3804,6 +3828,8 @@ namespace PUC.MVVM.Services
                         // Invio della richiesta POST
                         HttpResponseMessage response = await client.DeleteAsync(url);
                         objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito) Studente.SelectedEvento.IsBooked = false;
                     }
                 }
                 catch (Exception ex)
@@ -3877,6 +3903,110 @@ namespace PUC.MVVM.Services
                     // Gestione delle eccezioni
                     objRisposta.Esito = false;
                     objRisposta.Errore = new Errore("GetDetailAttivitàStud", "", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> LoadAttivitàFromPosition(string latitude, string longitude, double radius)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("LoadAttivitàFromPosition", "", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+
+                    if (!double.TryParse(latitude.Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out double lat))
+                        throw new ArgumentException("Latitudine non valida");
+
+                    if (!double.TryParse(longitude.Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out double lng))
+                        throw new ArgumentException("Longitudine non valida");
+
+                    string url = $"{Constants.BaseUrl}/api/studente/elabora-posizione" +
+                                 $"?latitudine={lat.ToString(CultureInfo.InvariantCulture)}" +
+                                 $"&longitudine={lng.ToString(CultureInfo.InvariantCulture)}" +
+                                 $"&raggio={radius.ToString(CultureInfo.InvariantCulture)}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            var tempAttivitàList = JsonConvert.DeserializeObject<ObservableCollection<AttivitàM>>(objRisposta.Text);
+
+                            if (tempAttivitàList != null)
+                            {
+                                foreach (var attività in tempAttivitàList)
+                                {
+                                    if (!string.IsNullOrEmpty(attività.ImmagineBase64))
+                                    {
+                                        attività.Logo = new MediaM
+                                        {
+                                            Base64String = attività.ImmagineBase64,
+                                            ImageFile = Base64Converter.ConvertBase64ToImageSource(attività.ImmagineBase64)
+                                        };
+                                    }
+                                    else
+                                    {
+                                        attività.Logo = new MediaM
+                                        {
+                                            ImageFile = ImageSource.FromFile("nologo_image.png")
+                                        };
+                                    }
+                                }
+
+                                Studente.AttivitàList = tempAttivitàList;
+                            }
+                            else
+                            {
+                                objRisposta.Esito = false;
+                                objRisposta.Errore = new Errore("LoadAttivitàFromPosition", "1.0", "Errore nella deserializzazione delle attività.");
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("LoadAttivitàFromPosition", "", ex.Message);
                 }
 
                 return objRisposta;

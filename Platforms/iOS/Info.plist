@@ -35,6 +35,9 @@
 		<key>NSPhotoLibraryUsageDescription</key>
 		<string>Consenti l'accesso alla libreria foto per selezionare immagini della tua attività commerciale da utilizzare nella pagina profilo.</string>
 
+		<key>NSLocationWhenInUseUsageDescription</key>
+		<string>Consenti l’accesso alla posizione per mostrare l'attività sulla mappa.</string>
+
 		<key>XSAppIconAssets</key>
 		<string>Assets.xcassets/puc_icon.appiconset</string>
 	

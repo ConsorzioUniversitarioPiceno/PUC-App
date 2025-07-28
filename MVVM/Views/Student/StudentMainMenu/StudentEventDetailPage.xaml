@@ -163,7 +163,97 @@
                         TextColor="Black" FontSize="Medium"
                         Grid.Row="7"/>
 
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill"
+                         VerticalOptions="Center"
+                         Margin="0,10,0,10"
+                         Grid.Row="8"/>
 
+                <Grid RowDefinitions="auto,auto" RowSpacing="5"
+                      ColumnDefinitions="auto,*,auto" ColumnSpacing="5"
+                      Grid.Row="9">
+
+                    <Label Text="{ x:Static icons:IconFontSolid.UserGroup }" TextColor="#E65C00" 
+                           FontFamily="FontAwesomeSolid" FontSize="Large" 
+                           VerticalOptions="Center" 
+                           Grid.Row="0" Grid.RowSpan="2" Grid.Column="0"/>
+
+                    <Label Text="Posti Limitati" TextColor="Black" 
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0" Grid.Column="1"/>
+
+                    <Label Text="Posti Rimanenti" TextColor="#AAAAAA" 
+                           FontSize="Small"
+                           Grid.Row="1" Grid.Column="1"/>
+
+                    <Label TextColor="#AAAAAA"
+                           FontSize="Small" FontAttributes="Italic"
+                           Grid.Row="1" Grid.Column="2">
+
+                        <Label.FormattedText>
+                            <FormattedString>
+
+                                <Span Text="{Binding Studente.SelectedEvento.AvailableSeats}"/>
+                                <Span Text="/"/>
+                                <Span Text="{Binding Studente.SelectedEvento.TotalSeats}"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+
+                    </Label>
+
+                </Grid>
+
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill"
+                         VerticalOptions="Center"
+                         Margin="0,10,0,10"
+                         Grid.Row="10"/>
+
+                <Button Grid.Row="11"
+                        Text="PRENOTA" TextColor="White" BackgroundColor="#E65C00"
+                        FontSize="Small" FontAttributes="Bold"
+                        WidthRequest="200" CornerRadius="20"
+                        HorizontalOptions="Center" VerticalOptions="Center"
+                        IsVisible="{Binding IsNotBooked}"
+                        Command="{Binding PrenotaEvento_Command}"/>
+
+                <Grid Grid.Row="11" 
+                      RowDefinitions="auto,auto" RowSpacing="20"
+                      IsVisible="{Binding Studente.SelectedEvento.IsBooked}">
+
+                    <Grid Grid.Row="0"
+                          RowDefinitions="auto,auto" RowSpacing="5">
+
+                        <Border BackgroundColor="Red"
+                                StrokeShape="Ellipse"
+                                HeightRequest="50" WidthRequest="50"
+                                HorizontalOptions="Center" VerticalOptions="Center"
+                                Grid.Row="0">
+
+                            <Label  Text="{ x:Static icons:IconFontSolid.CalendarXmark }" TextColor="White"
+                                    FontFamily="FontAwesomeSolid"
+                                    FontSize="Large" FontAttributes="Bold"
+                                    HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                        </Border>
+
+                        <Label Text="Cancella Prenotazione" TextColor="Black" 
+                               FontSize="Micro" 
+                               Grid.Row="1"/>
+
+                    </Grid>
+                    
+                    <Button Grid.Row="1"
+                            Text="EVENTO PRENOTATO" TextColor="White" BackgroundColor="Green"
+                            FontSize="Small" FontAttributes="Bold"
+                            WidthRequest="250" CornerRadius="20"
+                            HorizontalOptions="Fill" VerticalOptions="Center"/>
+                    
+                </Grid>
 
             </Grid>
 
