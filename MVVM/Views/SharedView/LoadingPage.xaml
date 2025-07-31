@@ -7,7 +7,7 @@
              BackgroundColor="White">
     <Grid>
 
-        <WebView Source="html\html_gif_logo.html"
+        <WebView Source="html/html_gif_logo.html"
                  HeightRequest="200" WidthRequest="200"/>
 
     </Grid>

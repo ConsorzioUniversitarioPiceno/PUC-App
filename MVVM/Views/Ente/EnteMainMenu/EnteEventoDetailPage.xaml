@@ -130,16 +130,16 @@
                               ColumnDefinitions="auto,*,auto" 
                               Margin="10,0,10,0">
 
-                            <Label Text="Ascoli Piceno, " TextColor="Black"
+                            <Label Text="AP, " TextColor="Black"
                                    FontSize="Small" FontAttributes="Bold"
                                    VerticalOptions="Center"
                                    Grid.Row="0" Grid.Column="0" />
 
-                            <Entry Text="{Binding LocationSearchMPText, Mode=TwoWay}" TextColor="Black"
-                                   Keyboard="Text"
-                                   FontSize="Small" FontAttributes="Bold"
-                                   VerticalOptions="Center"
-                                   Grid.Row="0" Grid.Column="1" />
+                            <Editor Text="{Binding LocationSearchMPText, Mode=TwoWay}" TextColor="Black"
+                                    Keyboard="Text" AutoSize="TextChanges"
+                                    FontSize="Small" FontAttributes="Bold"
+                                    VerticalOptions="Center"
+                                    Grid.Row="0" Grid.Column="1" />
 
                             <Label  x:Name="xMark" Text="{x:Static icons:IconFontSolid.Xmark}" TextColor="Black"
                                     IsVisible="{Binding XMarkMPVisible}"

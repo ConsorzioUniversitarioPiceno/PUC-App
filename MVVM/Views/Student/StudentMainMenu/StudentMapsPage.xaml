@@ -12,12 +12,12 @@
              BackgroundColor="#F9F9F9">
 
     <Grid>
-
-        <maps:Map ItemsSource ="{Binding Studente.PinsList }"
+        
+        <maps:Map x:Name="GoogleMapView"
                   MapType="Street"
                   MyLocationEnabled="True"
                   VerticalOptions="Fill" HorizontalOptions="Fill"
-                  CameraIdled="Map_CameraIdled" 
+                  CameraIdled="Map_CameraIdled"
                   InitialCameraUpdate="{Binding Studente.PosizioneCamera}"/>
 
     </Grid>

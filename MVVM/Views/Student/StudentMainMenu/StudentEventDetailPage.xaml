@@ -83,7 +83,7 @@
 
                     </Label>
 
-                    <Label VerticalOptions="Center" HorizontalTextAlignment="Center"
+                    <!--<Label VerticalOptions="Center" HorizontalTextAlignment="Center"
                            Grid.Row="0" Grid.RowSpan="2" Grid.Column="1">
 
                         <Label.FormattedText>
@@ -95,11 +95,7 @@
                             </FormattedString>
                         </Label.FormattedText>
 
-                    </Label>
-
-                    <Grid.GestureRecognizers>
-                        <TapGestureRecognizer  />
-                    </Grid.GestureRecognizers>
+                    </Label>-->
 
                 </Grid>
 
@@ -172,7 +168,8 @@
                          Grid.Row="8"/>
 
                 <Grid RowDefinitions="auto,auto" RowSpacing="5"
-                      ColumnDefinitions="auto,*,auto" ColumnSpacing="5"
+                      ColumnDefinitions="auto,*,auto" ColumnSpacing="10"
+                      IsVisible="{Binding Studente.SelectedEvento.HasLimitedSeats}"
                       Grid.Row="9">
 
                     <Label Text="{ x:Static icons:IconFontSolid.UserGroup }" TextColor="#E65C00" 
@@ -184,7 +181,7 @@
                            FontSize="Small" FontAttributes="Bold"
                            Grid.Row="0" Grid.Column="1"/>
 
-                    <Label Text="Posti Rimanenti" TextColor="#AAAAAA" 
+                    <Label Text="Posti Occupati" TextColor="#AAAAAA" 
                            FontSize="Small"
                            Grid.Row="1" Grid.Column="1"/>
 
@@ -195,7 +192,7 @@
                         <Label.FormattedText>
                             <FormattedString>
 
-                                <Span Text="{Binding Studente.SelectedEvento.AvailableSeats}"/>
+                                <Span Text="{Binding Studente.SelectedEvento.BookedSeats}"/>
                                 <Span Text="/"/>
                                 <Span Text="{Binding Studente.SelectedEvento.TotalSeats}"/>
                             </FormattedString>
@@ -211,13 +208,15 @@
                          HorizontalOptions="Fill"
                          VerticalOptions="Center"
                          Margin="0,10,0,10"
+                         IsVisible="{Binding Studente.SelectedEvento.HasLimitedSeats}"
                          Grid.Row="10"/>
 
                 <Button Grid.Row="11"
-                        Text="PRENOTA" TextColor="White" BackgroundColor="#E65C00"
+                        Text="{Binding PrenotaBtnTxt}" TextColor="White" BackgroundColor="{Binding PrenotaBtnColor}"
                         FontSize="Small" FontAttributes="Bold"
                         WidthRequest="200" CornerRadius="20"
                         HorizontalOptions="Center" VerticalOptions="Center"
+                        IsEnabled="{Binding IsNotSoldOut}"
                         IsVisible="{Binding IsNotBooked}"
                         Command="{Binding PrenotaEvento_Command}"/>
 
@@ -243,8 +242,13 @@
 
                         <Label Text="Cancella Prenotazione" TextColor="Black" 
                                FontSize="Micro" 
+                               HorizontalOptions="Center" VerticalOptions="Center"
                                Grid.Row="1"/>
 
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding DisdiciEvento_Command}" />
+                        </Grid.GestureRecognizers>
+                        
                     </Grid>
                     
                     <Button Grid.Row="1"

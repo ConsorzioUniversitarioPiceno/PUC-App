@@ -66,7 +66,7 @@ namespace PUC.MVVM.Utilities
 
                 case System.Net.HttpStatusCode.Conflict:
                     objRisposta.Esito = false;
-                    objRisposta.Errore = new Errore("HandleResponse", "409", "Non è possibile completare la registrazione. Email già registrata.");
+                    objRisposta.Errore = new Errore("HandleResponse", "409", "Non è possibile completare la richiesta.");
                     break;
 
                 default:

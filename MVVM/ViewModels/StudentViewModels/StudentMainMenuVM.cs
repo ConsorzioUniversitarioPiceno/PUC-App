@@ -1,7 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Maui.GoogleMaps;
-//using static QRCoder.PayloadGenerator;
 using Microsoft.Maui.Devices.Sensors;
 using PUC.CustomResult;
 using PUC.MVVM.Models;
@@ -132,6 +131,14 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         private bool _hasMoreEventi;
         [ObservableProperty]
         private bool _isNotBooked;
+
+        [ObservableProperty]
+        private string? _prenotaBtnTxt;
+        [ObservableProperty]
+        private bool _isNotSoldOut;
+        [ObservableProperty]
+        private string? _prenotaBtnColor;
+
 
         #endregion
 
@@ -307,6 +314,9 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                         if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
 
                         objRisposta = await LoadAttivitàInMaps(Studente.Latitudine, Studente.Longitudine, SettingsM.DefaultRadius);
+                        if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
+
+                        objRisposta = await LoadEventiInMaps(Studente.Latitudine, Studente.Longitudine, SettingsM.DefaultRadius);
                         if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
 
                         BuildPins();
@@ -729,7 +739,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             if (PhoneDialer.Default.IsSupported)
                 PhoneDialer.Default.Open(numero);
             else
-                await pucPopupService.ShowAlertAsync( "Chiamata non disponibile", "Questo dispositivo non supporta l’apertura del dialer.");
+                await pucPopupService.ShowAlertAsync("Chiamata non disponibile", "Questo dispositivo non supporta l’apertura del dialer.");
         }
 
         [RelayCommand]
@@ -842,6 +852,32 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             }
 
             IsNotBooked = !Studente.SelectedEvento.IsBooked;
+
+            if (!string.IsNullOrEmpty(Studente.SelectedEvento.TotalSeats) && int.Parse(Studente.SelectedEvento.TotalSeats) > 0) Studente.SelectedEvento.HasLimitedSeats = true;
+            else Studente.SelectedEvento.HasLimitedSeats = false;
+
+            if (!Studente.SelectedEvento.HasLimitedSeats)
+            {
+                PrenotaBtnTxt = "Partecipa";
+                PrenotaBtnColor = "#E65C00";
+                IsNotSoldOut = true;
+            }
+            else
+            {
+                PrenotaBtnTxt = "Prenota";
+
+                if (!string.IsNullOrEmpty(Studente.SelectedEvento.BookedSeats) && int.Parse(Studente.SelectedEvento.TotalSeats) == int.Parse(Studente.SelectedEvento.BookedSeats))
+                {
+                    PrenotaBtnColor = "#AAAAAA";
+                    IsNotSoldOut = false;
+                }
+                else
+                {
+                    PrenotaBtnColor = "#E65C00";
+                    IsNotSoldOut = true;
+                }
+
+            }
         }
 
         [RelayCommand]
@@ -856,12 +892,16 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 Studente.SelectedEvento.IsBooked = true;
                 IsNotBooked = false;
 
-                await pucPopupService.ShowAlertAsync("Prenotazione effettuata", "La prenotazione dell'evento è stata effettuata con successo.");
+                await pucPopupService.ShowAlertAsync("Prenotazione effettuata", "La prenotazione all'evento è stata effettuata con successo.");
             }
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
                 await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - PrenotaEvento: {ex.Message}");
+            }
+            finally
+            {
+                await GoBack_ToMainMenu_("StudentEventi");
             }
 
             return objRisposta;
@@ -873,6 +913,13 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             Risposta objRisposta = new Risposta();
             try
             {
+                bool confirmDelete = await pucPopupService.ShowConfirmationAsync("Conferma", "Sei sicuro di voler procedere con l'eliminazione della prenotazione?", "Sì", "No");
+
+                if (!confirmDelete)
+                {
+                    return objRisposta;
+                }
+
                 objRisposta = await dataPool.CancellaPrenotazione();
                 if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
 
@@ -885,6 +932,10 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             {
                 objRisposta.Esito = false;
                 await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - DisdiciEvento: {ex.Message}");
+            }
+            finally
+            {
+                await GoBack_ToMainMenu_("StudentEventi");
             }
 
             return objRisposta;
@@ -1049,7 +1100,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             Risposta objRisposta = new Risposta();
             try
             {
-               objRisposta = await dataPool.LoadAttivitàFromPosition(lat, lon, raggio);
+                objRisposta = await dataPool.LoadAttivitàFromPosition(lat, lon, raggio);
                 if (objRisposta.Esito)
                 {
                     Studente.AttivitàList = dataPool.Studente.AttivitàList;
@@ -1062,7 +1113,31 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - LoadAttivitàFromPosition: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - LoadAttivitàInMaps: {ex.Message}");
+            }
+
+            return objRisposta;
+        }
+
+        public async Task<Risposta> LoadEventiInMaps(string lat, string lon, double raggio)
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                objRisposta = await dataPool.LoadEventiFromPosition(lat, lon, raggio);
+                if (objRisposta.Esito)
+                {
+                    Studente.EventsList = dataPool.Studente.EventsList;
+                }
+                else
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - LoadEventiInMaps: {ex.Message}");
             }
 
             return objRisposta;
@@ -1070,50 +1145,44 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
         public void BuildPins()
         {
-            Studente.PinsList = new ObservableCollection<Pin>();
-
-            if (Studente.AttivitàList is null) return;
+            if (Studente.PinsList == null)
+                Studente.PinsList = new ObservableCollection<Pin>();
+            else
+                Studente.PinsList.Clear();
 
             foreach (var a in Studente.AttivitàList)
             {
                 if (a.Latitudine is null || a.Longitudine is null) continue;
 
-                BitmapDescriptor? customIcon = null;
-
-                if (!string.IsNullOrEmpty(a.Logo?.Base64String))
-                {
-                    try
-                    {
-                        byte[] imageBytes = Convert.FromBase64String(a.Logo.Base64String);
-                        Stream imageStream = new MemoryStream(imageBytes);
-                        customIcon = BitmapDescriptorFactory.FromStream(imageStream);
-                    }
-                    catch
-                    {
-                        customIcon = BitmapDescriptorFactory.FromBundle("nologo_image.png");
-                    }
-                }
-
-                // Se non c'è un logo valido, usa immagine di fallback dal bundle
-                if (customIcon == null)
-                {
-                    customIcon = BitmapDescriptorFactory.FromBundle("nologo_image.png");
-                }
-
-                // Creazione del pin
                 var pin = new Pin
                 {
                     Type = PinType.Place,
                     Tag = a.IdInsegna,
                     Label = a.NomeInsegna,
                     Address = a.Descrizione,
-                    Icon = customIcon,
-                    Position = new Position(a.Latitudine!.Value, a.Longitudine!.Value)
+                    Position = new Position(a.Latitudine!.Value, a.Longitudine!.Value),
+                    Icon = BitmapDescriptorFactory.DefaultMarker(Colors.Red)
                 };
 
                 Studente.PinsList.Add(pin);
             }
 
+            foreach (var a in Studente.EventsList)
+            {
+                if (a.Latitudine is null || a.Longitudine is null) continue;
+
+                var pin = new Pin
+                {
+                    Type = PinType.Place,
+                    Tag = a.IdEvento,
+                    Label = a.Titolo,
+                    Address = a.Descrizione,
+                    Position = new Position(a.Latitudine!.Value, a.Longitudine!.Value),
+                    Icon = BitmapDescriptorFactory.DefaultMarker(Colors.Blue)
+                };
+
+                Studente.PinsList.Add(pin);
+            }
         }
 
         public async Task<Risposta> CameraMoved(string newLat, string newLon)
@@ -1129,9 +1198,12 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 if (distanza > SettingsM.AggiornamentoSogliaMetri)
                 {
                     Studente.Latitudine = newLat;
-                     Studente.Longitudine = newLon;
+                    Studente.Longitudine = newLon;
 
                     objRisposta = await LoadAttivitàInMaps(Studente.Latitudine, Studente.Longitudine, SettingsM.DefaultRadius);
+                    if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
+
+                    objRisposta = await LoadEventiInMaps(Studente.Latitudine, Studente.Longitudine, SettingsM.DefaultRadius);
                     if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
 
                     BuildPins();
@@ -1153,10 +1225,10 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 !double.TryParse(lat2Str, out double lat2) ||
                 !double.TryParse(lon2Str, out double lon2))
             {
-                return 0; 
+                return 0;
             }
 
-            const double R = 6371000; 
+            const double R = 6371000;
 
             var dLat = (lat2 - lat1) * Math.PI / 180;
             var dLon = (lon2 - lon1) * Math.PI / 180;
@@ -1390,9 +1462,13 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 objRisposta.Esito = false;
                 await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - ModifyProfile: {ex.Message}");
             }
+            finally
+            {
+                IsLoading = false;
+            }
 
-            IsLoading = false;
             return objRisposta;
+
         }
 
         [RelayCommand]

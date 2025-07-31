@@ -67,7 +67,14 @@ namespace PUC.MVVM.Models
         private string? _totalSeats;
 
         [ObservableProperty]
+        [JsonProperty("occupati")]
         private string? _bookedSeats;
+
+        [ObservableProperty]
+        private string _seatsStatus;
+
+        [ObservableProperty]
+        private string _seatsStatusColor;
 
         [ObservableProperty]
         private string? _availableSeats;

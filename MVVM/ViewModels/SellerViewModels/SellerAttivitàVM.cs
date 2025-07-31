@@ -27,6 +27,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [ObservableProperty]
         private bool _isSpinnerActive;
 
+        [ObservableProperty]
+        private bool _isIndirizzoSelected;
+
         #region Categories Properties
 
         [ObservableProperty]
@@ -324,6 +327,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                     // Aggiorna il testo di ricerca
                     AddressSearchAPText = placeDetails.FormattedAddress;
+
+                    IsIndirizzoSelected = true;
                 }
             }
             catch (Exception ex)
@@ -368,7 +373,10 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
             CategoriaSelezionata = "Scegli una categoria";
             AddressSearchAPText = string.Empty;
+
+            IsIndirizzoSelected = false;
         }
+
         public void UpdateCategoriaSelezionata(bool IsAdd)
         {
             if (IsAdd)
@@ -393,6 +401,16 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
+                var status = await Permissions.RequestAsync<Permissions.Photos>();
+                if (status != PermissionStatus.Granted)
+                {
+                    bool openSettings = await pucPopupService.ShowConfirmationAsync("Permessi", "È necessario concedere i permessi per inserire delle foto. Vuoi aprire le Impostazioni e modificarlo?");
+                    if (openSettings) AppInfo.ShowSettingsUI();
+
+                    objRisposta.Esito = false;
+                    return objRisposta;
+                }
+
                 bool isLogo = !string.IsNullOrEmpty(isLogoParam);
 
                 // Gestione separata per logo e foto
@@ -407,14 +425,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                             objRisposta.Esito = false;
                             return objRisposta;
                         }
-                    }
-
-                    var status = await Permissions.RequestAsync<Permissions.Photos>();
-                    if (status != PermissionStatus.Granted)
-                    {
-                        await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi per accedere alle foto.");
-                        objRisposta.Esito = false;
-                        return objRisposta;
                     }
 
                     var photo = await MediaPicker.Default.PickPhotoAsync();
@@ -947,6 +957,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                     // Aggiorna il testo di ricerca
                     AddressSearchMPText = placeDetails.FormattedAddress;
+
+                    IsIndirizzoSelected = true;
                 }
             }
             catch (Exception ex)
@@ -969,6 +981,25 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         #endregion
+
+        public async Task InitAttivitàPage()
+        {
+            try
+            {
+                if (!IsSpinnerActive && CanGetDetails) { await Get_Detail_Attività(); }
+
+                CanGetDetails = true;
+
+                await Load_Categories();
+
+                if (!string.IsNullOrWhiteSpace(Seller.SelectedAttività.Indirizzo)) IsIndirizzoSelected = true;
+                else IsIndirizzoSelected = false;
+            }
+            catch (Exception ex)
+            {
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - InitAttivitàPage: {ex.Message}");
+            }
+        }
 
         public async Task<Risposta> Get_Detail_Attività()
         {
@@ -1038,6 +1069,16 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
             try
             {
+                var status = await Permissions.RequestAsync<Permissions.Photos>();
+                if (status != PermissionStatus.Granted)
+                {
+                    bool openSettings = await pucPopupService.ShowConfirmationAsync("Permessi", "È necessario concedere i permessi per inserire delle foto. Vuoi aprire le Impostazioni e modificarlo?");
+                    if (openSettings) AppInfo.ShowSettingsUI();
+
+                    objRisposta.Esito = false;
+                    return objRisposta;
+                }
+
                 bool isLogo = !string.IsNullOrEmpty(isLogoParam);
 
                 // Gestione separata per logo e foto
@@ -1052,14 +1093,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                             objRisposta.Esito = false;
                             return objRisposta;
                         }
-                    }
-
-                    var status = await Permissions.RequestAsync<Permissions.Photos>();
-                    if (status != PermissionStatus.Granted)
-                    {
-                        await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi per accedere alle foto.");
-                        objRisposta.Esito = false;
-                        return objRisposta;
                     }
 
                     var photo = await MediaPicker.Default.PickPhotoAsync();

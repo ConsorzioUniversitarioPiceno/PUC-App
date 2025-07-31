@@ -118,6 +118,7 @@ namespace PUC.MVVM.Services
         Task<Risposta> CancellaPrenotazione();
         Task<Risposta> GetTokenJWT();
         Task<Risposta> LoadAttivitàFromPosition(string latitude, string longitude, double radius);
+        Task<Risposta> LoadEventiFromPosition(string latitude, string longitude, double radius);
         Task<Risposta> LoadCorsiDiStudio();
         Task<Risposta> LoadPreferenze();
         Task<Risposta> ChangePreferenzaStatus(CategorieM preferenza);

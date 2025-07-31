@@ -722,7 +722,9 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                         var status = await Permissions.RequestAsync<Permissions.Photos>();
                         if (status != PermissionStatus.Granted)
                         {
-                            await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi per accedere alle foto.");
+                            bool openSettings = await pucPopupService.ShowConfirmationAsync("Permessi", "È necessario concedere i permessi per inserire delle foto. Vuoi aprire le Impostazioni e modificarlo?");
+                            if (openSettings) AppInfo.ShowSettingsUI();
+
                             objRisposta.Esito = false;
                             return objRisposta;
                         }
@@ -763,13 +765,15 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                             }
                         }
 
-                        var status2 = await Permissions.RequestAsync<Permissions.Photos>();
-                        if (status2 != PermissionStatus.Granted)
-                        {
-                            await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi per accedere alle foto.");
-                            objRisposta.Esito = false;
-                            return objRisposta;
-                        }
+                var status2 = await Permissions.RequestAsync<Permissions.Photos>();
+                if (status2 != PermissionStatus.Granted)
+                {
+                    bool openSettings = await pucPopupService.ShowConfirmationAsync("Permessi", "È necessario concedere i permessi per inserire delle foto. Vuoi aprire le Impostazioni e modificarlo?");
+                    if (openSettings) AppInfo.ShowSettingsUI();
+
+                    objRisposta.Esito = false;
+                    return objRisposta;
+                }
 
                         var photo2 = await MediaPicker.Default.PickPhotoAsync();
                         if (photo2 != null)

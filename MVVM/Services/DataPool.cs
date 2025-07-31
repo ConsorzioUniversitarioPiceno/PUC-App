@@ -34,12 +34,6 @@ namespace PUC.MVVM.Services
         [ObservableProperty]
         private SellerM _seller;
 
-        //[ObservableProperty]
-        //private AttivitàM _attività;
-
-        //[ObservableProperty]
-        //private OffertaM _offerta;
-
         [ObservableProperty]
         private EnteM _ente;
 
@@ -670,6 +664,10 @@ namespace PUC.MVVM.Services
                             objRisposta.Esito = false;
                             objRisposta.Errore = new Errore("CercaEsercente by P.IVA", "1.0", "Errore nella deserializzazione del venditore.");
                         }
+                    }
+                    else if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Numero == "409")
+                    {
+                        objRisposta.Errore.Messaggio = "P.IVA non trovata.";
                     }
 
                     return objRisposta;
@@ -1330,6 +1328,7 @@ namespace PUC.MVVM.Services
                         instagram = Seller.SelectedAttività.Instagram,
                         citta = Seller.SelectedAttività.Città,
                         indirizzo = Seller.SelectedAttività.Indirizzo,
+                        cap = Seller.SelectedAttività.Cap,
                         latitudine = Seller.SelectedAttività.Latitudine,
                         longitudine = Seller.SelectedAttività.Longitudine,
                         logo = Seller.SelectedAttività.Logo != null ? new
@@ -3058,6 +3057,7 @@ namespace PUC.MVVM.Services
             }
 
         }
+
         public async Task<Risposta> LoadCategorieStudente()
         {
             Risposta objRisposta = new Risposta();
@@ -3656,6 +3656,21 @@ namespace PUC.MVVM.Services
                                         {
                                             evento.Orario = null;
                                         }
+
+                                        if (!string.IsNullOrEmpty(evento.TotalSeats) && int.Parse(evento.TotalSeats) > 0)
+                                        {
+                                            if(!string.IsNullOrEmpty(evento.BookedSeats) && int.Parse(evento.TotalSeats) == int.Parse(evento.BookedSeats))
+                                            {
+                                                evento.SeatsStatus = "Sold Out";
+                                                evento.SeatsStatusColor = "Red";
+                                            }
+                                            else
+                                            {
+                                                evento.SeatsStatus = "Posti Limitati";
+                                                evento.SeatsStatusColor = "Green";
+                                            }
+                                        }
+
                                     }
 
                                     Studente.EventsList = nuoviEventi;
@@ -3767,6 +3782,10 @@ namespace PUC.MVVM.Services
                         objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
 
                         if (objRisposta.Esito) Studente.SelectedEvento.IsBooked = true;
+                        else if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Numero == "400")
+                        {
+                            objRisposta.Errore.Messaggio = "Evento al completo: non è più possibile effettuare la prenotazione.";
+                        }
                     }
                 }
                 catch (Exception ex)
@@ -4007,6 +4026,110 @@ namespace PUC.MVVM.Services
                     // Gestione delle eccezioni
                     objRisposta.Esito = false;
                     objRisposta.Errore = new Errore("LoadAttivitàFromPosition", "", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> LoadEventiFromPosition(string latitude, string longitude, double radius)
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("LoadEventoFromPosition", "", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+
+                    if (!double.TryParse(latitude.Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out double lat))
+                        throw new ArgumentException("Latitudine non valida");
+
+                    if (!double.TryParse(longitude.Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out double lng))
+                        throw new ArgumentException("Longitudine non valida");
+
+                    string url = $"{Constants.BaseUrl}/api/studente/elabora-posizione-eventi" +
+                                 $"?longitudine={lng.ToString(CultureInfo.InvariantCulture)}" +
+                                 $"&latitudine={lat.ToString(CultureInfo.InvariantCulture)}" +
+                                 $"&raggio={radius.ToString(CultureInfo.InvariantCulture)}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            var tempEventiList = JsonConvert.DeserializeObject<ObservableCollection<EventoM>>(objRisposta.Text);
+
+                            if (tempEventiList != null)
+                            {
+                                //foreach (var evento in tempEventiList)
+                                //{
+                                //    if (!string.IsNullOrEmpty(evento.ImmagineBase64))
+                                //    {
+                                //        evento.Foto = new MediaM
+                                //        {
+                                //            Base64String = evento.ImmagineBase64,
+                                //            ImageFile = Base64Converter.ConvertBase64ToImageSource(evento.ImmagineBase64)
+                                //        };
+                                //    }
+                                //    else
+                                //    {
+                                //        evento.Foto = new MediaM
+                                //        {
+                                //            ImageFile = ImageSource.FromFile("nologo_image.png")
+                                //        };
+                                //    }
+                                //}
+
+                                Studente.EventsList = tempEventiList;
+                            }
+                            else
+                            {
+                                objRisposta.Esito = false;
+                                objRisposta.Errore = new Errore("LoadEventoFromPosition", "", "Errore nella deserializzazione degli eventi.");
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("LoadEventoFromPosition", "", ex.Message);
                 }
 
                 return objRisposta;
