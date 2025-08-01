@@ -1626,6 +1626,8 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
                     objRisposta = await LoadEnte_();
                     if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
+
+                    await pucPopupService.ShowAlertAsync("Successo", "Profilo modificato con successo.");
                 }
                 else
                 {
