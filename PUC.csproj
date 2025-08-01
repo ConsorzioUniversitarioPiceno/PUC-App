@@ -140,6 +140,10 @@
 
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
 
+		<PackageReference Include="Onion.Maui.GoogleMaps" Version="6.2.0" />
+
+		<PackageReference Include="Onion.Maui.GoogleMaps.Clustering" Version="6.2.0" />
+
 		<PackageReference Include="QRCoder" Version="1.6.0" />
 
 		<PackageReference Include="SkiaSharp.Views.Maui.Controls" Version="3.119.0" />

@@ -156,6 +156,13 @@
 
             </Grid>
 
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"
+                           Scale="2"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           Color="#E65C00"
+                           Grid.Row="1"/>
+
             <Image  Source="cup_logo_orizzontale.png"
                     MaximumHeightRequest="70" Aspect="AspectFit"
                     HorizontalOptions="Center" VerticalOptions="Start"

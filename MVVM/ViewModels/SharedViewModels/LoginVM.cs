@@ -29,6 +29,9 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
         private UtenteM _utente;
 
         [ObservableProperty]
+        private bool _isLoading;
+
+        [ObservableProperty]
         private bool _isPwdHidden = true;
 
         [ObservableProperty]
@@ -75,6 +78,7 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
             Risposta objRisposta = new Risposta();
             try
             {
+                IsLoading = true;
 
                 if (string.IsNullOrWhiteSpace(Utente.Username) || string.IsNullOrWhiteSpace(Utente.Password))
                 {
@@ -168,6 +172,10 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
                 objRisposta.Esito = false;
                 await pucPopupService.ShowAlertAsync("Eccezione", $"LoginVM - Login: {ex.Message}");
                 return;
+            }
+            finally
+            {
+                IsLoading = false;
             }
         }
 

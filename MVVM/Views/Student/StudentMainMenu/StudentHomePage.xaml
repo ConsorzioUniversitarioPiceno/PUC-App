@@ -135,7 +135,7 @@
             </Border.StrokeShape>
 
         </Border>
-
+        
         <Grid Grid.Row="2"
               RowDefinitions="auto, *" RowSpacing="5" 
               Margin="20,10,20,0">
@@ -254,18 +254,18 @@
                                             Grid.Row="1"/>
 
                                 <Grid  RowDefinitions="25*, 25*, 50*"
-                                        VerticalOptions="Center"
-                                        Padding="5"
-                                        Grid.Row="2" Grid.Column="0">
+                                       VerticalOptions="Center"
+                                       Padding="5"
+                                       Grid.Row="2" Grid.Column="0">
 
                                     <Label  Text="{Binding NomeInsegna}" TextColor="Black"
                                             FontSize="Medium" FontAttributes="Bold" 
-                                            HorizontalOptions="Center" 
+                                            HorizontalOptions="Fill" HorizontalTextAlignment="Center" 
                                             LineBreakMode="TailTruncation"
                                             Grid.Row="0"/>
 
                                     <Label  FontSize ="Small" LineBreakMode="TailTruncation"
-                                            HorizontalOptions="Center" HorizontalTextAlignment="Center"
+                                            HorizontalOptions="Fill" HorizontalTextAlignment="Center"
                                             Grid.Row="1">
 
                                         <Label.FormattedText>
@@ -293,8 +293,6 @@
 
                                     </Border>
 
-
-
                                 </Grid>
 
                                 <BoxView  WidthRequest="1"
@@ -304,7 +302,7 @@
                                             Margin="5"
                                             Grid.Column="1" Grid.Row="2"/>
 
-                                <Grid RowDefinitions="50*,25*,25*" RowSpacing="5"
+                                <Grid RowDefinitions="40*,30*,30*" RowSpacing="5"
                                       VerticalOptions="Center"
                                       Margin="10"
                                       Grid.Row="2" Grid.Column="2">

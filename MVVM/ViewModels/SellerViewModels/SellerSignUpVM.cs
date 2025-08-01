@@ -78,7 +78,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         [ObservableProperty]
         private bool _pecIsNotNull;
-        
+
         #endregion
 
         public SellerSignUpVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
@@ -99,8 +99,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [RelayCommand] public async Task GoBack_() { await navigation.GoBack(); }
 
         [RelayCommand]
-        public void ShowPwd1() 
-        { 
+        public void ShowPwd1()
+        {
             IsPwd1Hidden = !IsPwd1Hidden;
 
             if (IsPwd1Hidden)
@@ -116,8 +116,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         [RelayCommand]
-        public void ShowPwd2() 
-        { 
+        public void ShowPwd2()
+        {
             IsPwd2Hidden = !IsPwd2Hidden;
 
             if (IsPwd2Hidden)
@@ -264,7 +264,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         IsSearchPIVAVisible = false;
                         IsPIVANotUsed = true;
 
-                        if (string.IsNullOrEmpty(Seller.Username)|| Seller.Username == "null")
+                        if (string.IsNullOrEmpty(Seller.Username) || Seller.Username.Equals("null", StringComparison.OrdinalIgnoreCase))
                         {
                             Seller.Username = string.Empty;
 
@@ -273,8 +273,23 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         }
                         else
                         {
-                            PecIsNotNull = true;
-                            PecIsNull = false;
+                            Seller.Username = Seller.Username.Trim();
+
+                            bool pecValida = Regex.IsMatch(Seller.Username, @"^[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}$", RegexOptions.IgnoreCase);
+
+                            if (!pecValida)
+                            {
+                                PecIsNotNull = false;
+                                PecIsNull = true;
+
+                                await pucPopupService.ShowAlertAsync("Attenzione", "Formato PEC non corretto. Inserire PEC valida");
+                            }
+                            else
+                            {
+                                // PEC valida
+                                PecIsNotNull = true;
+                                PecIsNull = false;
+                            }
                         }
 
                     }
@@ -309,6 +324,11 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 if (string.IsNullOrWhiteSpace(Seller.Username))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci la PEC");
+                    return;
+                }
+                else if (!Regex.IsMatch(Seller.Username, @"^[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}$", RegexOptions.IgnoreCase))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "PEC non valida");
                     return;
                 }
 

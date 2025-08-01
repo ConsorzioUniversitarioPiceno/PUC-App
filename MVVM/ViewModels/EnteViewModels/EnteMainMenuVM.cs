@@ -414,7 +414,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                 {
                     Ente.SelectedEvento = dataPool.Ente.SelectedEvento;
 
-                    if(Ente.SelectedEvento.DataFine == null)
+                    if (Ente.SelectedEvento.DataFine == null)
                     {
 
                         Ente.SelectedEvento.IsSingleDay = true;
@@ -722,7 +722,9 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                         var status = await Permissions.RequestAsync<Permissions.Photos>();
                         if (status != PermissionStatus.Granted)
                         {
-                            await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi per accedere alle foto.");
+                            bool openSettings = await pucPopupService.ShowConfirmationAsync("Permessi", "È necessario concedere i permessi per inserire delle foto. Vuoi aprire le Impostazioni e modificarlo?");
+                            if (openSettings) AppInfo.ShowSettingsUI();
+
                             objRisposta.Esito = false;
                             return objRisposta;
                         }
@@ -763,13 +765,15 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                             }
                         }
 
-                        var status2 = await Permissions.RequestAsync<Permissions.Photos>();
-                        if (status2 != PermissionStatus.Granted)
-                        {
-                            await pucPopupService.ShowAlertAsync("Permessi", "È necessario concedere i permessi per accedere alle foto.");
-                            objRisposta.Esito = false;
-                            return objRisposta;
-                        }
+                var status2 = await Permissions.RequestAsync<Permissions.Photos>();
+                if (status2 != PermissionStatus.Granted)
+                {
+                    bool openSettings = await pucPopupService.ShowConfirmationAsync("Permessi", "È necessario concedere i permessi per inserire delle foto. Vuoi aprire le Impostazioni e modificarlo?");
+                    if (openSettings) AppInfo.ShowSettingsUI();
+
+                    objRisposta.Esito = false;
+                    return objRisposta;
+                }
 
                         var photo2 = await MediaPicker.Default.PickPhotoAsync();
                         if (photo2 != null)
@@ -974,7 +978,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
                 if (Ente.NewEvento.DataFine <= Ente.NewEvento.Data)
                 {
-                    await pucPopupService.ShowAlertAsync( "Errore", "La data di fine deve essere successiva alla data di inizio." );
+                    await pucPopupService.ShowAlertAsync("Errore", "La data di fine deve essere successiva alla data di inizio.");
                     return objRisposta;
                 }
 
@@ -1581,32 +1585,30 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                     return objRisposta;
                 }
 
-                if (string.IsNullOrWhiteSpace(Pwd1) || string.IsNullOrWhiteSpace(Pwd2))
+                if (!string.IsNullOrWhiteSpace(Pwd1) || !string.IsNullOrWhiteSpace(Pwd2))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci entrambe le password");
-                    return objRisposta;
+                    string password = Pwd1.Trim();
+                    string confirmPassword = Pwd2.Trim();
+
+                    // Verifica se la password soddisfa i criteri di sicurezza
+                    string pattern = @"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#\$%\^&\*])(?=.{8,})";
+
+                    if (!Regex.IsMatch(password, pattern))
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "La password deve contenere almeno 8 caratteri, inclusi una lettera maiuscola, una minuscola, un numero e un carattere speciale.");
+                        return objRisposta;
+                    }
+
+                    // Verifica se le password corrispondono
+                    if (password != confirmPassword)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "Le password non corrispondono.");
+                        return objRisposta;
+                    }
+
+                    dataPool.Ente.Password = password;
+
                 }
-
-                string password = Pwd1.Trim();
-                string confirmPassword = Pwd2.Trim();
-
-                // Verifica se la password soddisfa i criteri di sicurezza
-                string pattern = @"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#\$%\^&\*])(?=.{8,})";
-
-                if (!Regex.IsMatch(password, pattern))
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "La password deve contenere almeno 8 caratteri, inclusi una lettera maiuscola, una minuscola, un numero e un carattere speciale.");
-                    return objRisposta;
-                }
-
-                // Verifica se le password corrispondono
-                if (password != confirmPassword)
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "Le password non corrispondono.");
-                    return objRisposta;
-                }
-
-                dataPool.Ente.Password = password;
 
                 objRisposta = await dataPool.ModifyEnte();
 
@@ -1623,7 +1625,9 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                     PwdEye2 = false;
 
                     objRisposta = await LoadEnte_();
-                    if(!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
+                    if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
+
+                    await pucPopupService.ShowAlertAsync("Successo", "Profilo modificato con successo.");
                 }
                 else
                 {
@@ -1632,7 +1636,6 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
             }
             catch (Exception ex)
             {
-
                 if (objRisposta.Errore.Numero == "401")
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
@@ -1659,7 +1662,6 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
                 if (objRisposta.Esito)
                 {
-
                     await SecureStorage.SetAsync("pucTipoAccount", string.Empty);
                     await SecureStorage.SetAsync("pucAuthToken", string.Empty);
                     await SecureStorage.SetAsync("pucRefreshToken", string.Empty);

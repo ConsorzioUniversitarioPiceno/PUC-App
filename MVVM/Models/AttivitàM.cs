@@ -88,6 +88,10 @@ namespace PUC.MVVM.Models
         private ObservableCollection<CategorieM>? _categorie;
 
         [ObservableProperty]
+        [JsonProperty("immagine")]
+        private string? _immagineBase64;
+
+        [ObservableProperty]
         private MediaM? _logo;
 
         [ObservableProperty]

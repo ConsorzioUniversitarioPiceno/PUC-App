@@ -78,8 +78,12 @@ namespace PUC.MVVM.Services
 
         #region Ente Methods
 
+        #region Ente SignUp
         Task<Risposta> CercaEnte(string codiceFiscale);
         Task<Risposta> InviaCandidatura();
+
+        #endregion
+
         Task<Risposta> LoadEnte();
         Task<Risposta> ModifyEnte();
 
@@ -113,6 +117,8 @@ namespace PUC.MVVM.Services
         Task<Risposta> PrenotaEvento();
         Task<Risposta> CancellaPrenotazione();
         Task<Risposta> GetTokenJWT();
+        Task<Risposta> LoadAttivitàFromPosition(string latitude, string longitude, double radius);
+        Task<Risposta> LoadEventiFromPosition(string latitude, string longitude, double radius);
         Task<Risposta> LoadCorsiDiStudio();
         Task<Risposta> LoadPreferenze();
         Task<Risposta> ChangePreferenzaStatus(CategorieM preferenza);

@@ -19,12 +19,18 @@ using Plugin.Firebase.CloudMessaging;
 using Microsoft.Maui.LifecycleEvents;
 using ZXing.Net.Maui;
 using ZXing.Net.Maui.Controls;
+using Maui.GoogleMaps.Hosting;
+using PUC.MVVM.Utilities;
+using Maui.GoogleMaps.Clustering.Hosting;
+
+
+
 
 
 #if IOS
-    using UIKit;
-    using Foundation;
-    using Plugin.Firebase.Core.Platforms.iOS;
+using UIKit;
+using Foundation;
+using Plugin.Firebase.Core.Platforms.iOS;
 #elif ANDROID
 using Microsoft.Maui.Controls.Compatibility.Platform.Android;
     using Plugin.Firebase.Core.Platforms.Android;
@@ -71,8 +77,8 @@ namespace PUC
                 handler.PlatformView.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Colors.Transparent.ToAndroid());
 #elif IOS
                 handler.PlatformView.BackgroundColor = UIKit.UIColor.Clear;
-                handler.PlatformView.Layer.BorderWidth = 0; 
-                handler.PlatformView.Layer.BorderColor = UIKit.UIColor.Clear.CGColor;  
+                handler.PlatformView.Layer.BorderWidth = 0;
+                handler.PlatformView.Layer.BorderColor = UIKit.UIColor.Clear.CGColor;
 #endif
             });
 
@@ -118,6 +124,13 @@ namespace PUC
                     fonts.AddFont("fa-regular-400.ttf", "FontAwesomeRegular");
                     fonts.AddFont("fa-solid-900.ttf", "FontAwesomeSolid");
                 });
+
+#if ANDROID
+            builder.UseGoogleMaps();
+#elif IOS
+            builder.UseGoogleMaps(Constants.MapsSdkIOS);
+#endif
+
 
 #if DEBUG
             builder.Logging.AddDebug();
@@ -173,9 +186,9 @@ namespace PUC
             builder.Services.AddTransient<SellerHomePage>();
             builder.Services.AddTransient<SellerProfilePage>();
             builder.Services.AddTransient<StudentInformativaProfilePage>();
-            builder.Services.AddTransient<SellerListaAttivitàPage>(); 
+            builder.Services.AddTransient<SellerListaAttivitàPage>();
             builder.Services.AddTransient<SellerAddAttivitàPage>();
-            builder.Services.AddTransient<SellerOffertePage>(); 
+            builder.Services.AddTransient<SellerOffertePage>();
             builder.Services.AddTransient<SellerAddOffertaPage>();
             builder.Services.AddTransient<SellerOffertaDetailPage>();
             builder.Services.AddTransient<SellerNotifichePage>();
@@ -212,7 +225,7 @@ namespace PUC
             builder.Services.AddTransient<StudentHomePage>();
             builder.Services.AddTransient<StudentAttivitàDetailPage>();
             builder.Services.AddTransient<StudentEventiPage>();
-            builder.Services.AddTransient<StudentEventDetailPage>(); 
+            builder.Services.AddTransient<StudentEventDetailPage>();
             builder.Services.AddTransient<StudentOffertaDetailPopup>();
             builder.Services.AddTransient<StudentBusinessMapPage>();
             builder.Services.AddTransient<StudentMapsPage>();

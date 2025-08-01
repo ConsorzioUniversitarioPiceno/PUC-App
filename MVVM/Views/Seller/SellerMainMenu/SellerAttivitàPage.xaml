@@ -46,13 +46,13 @@
         <ScrollView Grid.Row="1"
                     Margin="20,20,20,0">
 
-            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,
-                                  auto,auto,auto,auto,auto,auto,auto,auto,auto" RowSpacing="20">
+            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,
+                                  auto,auto,auto,auto,auto,auto,auto,auto" RowSpacing="20">
 
-                <Grid   Grid.Row="0"
-                        RowDefinitions="auto,auto"
-                        ColumnDefinitions="auto, *" ColumnSpacing="20"
-                        Margin="0,0,0,20">
+                <Grid Grid.Row="0"
+                      RowDefinitions="auto,auto"
+                      ColumnDefinitions="auto, *" ColumnSpacing="20"
+                      Margin="0,0,0,20">
 
                     <Image  Source="store_blue_pencil_icon.png" 
                             WidthRequest="80" Aspect="AspectFit"
@@ -106,16 +106,16 @@
                               ColumnDefinitions="auto,*,auto" 
                               Margin="10,0,10,0">
 
-                            <Label Text="Ascoli Piceno, " TextColor="#1A2A48"
+                            <Label Text="AP, " TextColor="#1A2A48"
                                    FontSize="Small" FontAttributes="Bold"
                                    VerticalOptions="Center"
                                    Grid.Row="0" Grid.Column="0" />
 
-                            <Entry Text="{Binding AddressSearchMPText, Mode=TwoWay}" TextColor="#1A2A48"
-                                   Keyboard="Text"
-                                   FontSize="Small" FontAttributes="Bold"
-                                   VerticalOptions="Center"
-                                   Grid.Row="0" Grid.Column="1" />
+                            <Editor Text="{Binding AddressSearchMPText, Mode=TwoWay}" TextColor="#1A2A48"
+                                    Keyboard="Text" AutoSize="TextChanges"
+                                    FontSize="Small" FontAttributes="Bold"
+                                    VerticalOptions="Center"
+                                    Grid.Row="0" Grid.Column="1" />
 
                             <Label  x:Name="xMark" Text="{x:Static icons:IconFontSolid.Xmark}" TextColor="#1A2A48"
                                     IsVisible="{Binding XMarkMPVisible}"
@@ -182,97 +182,104 @@
                 </Grid>
 
                 <Grid Grid.Row="3"
-                      RowDefinitions="auto,auto">
+                      RowDefinitions="auto,auto,auto,auto" RowSpacing="15"
+                      IsVisible="{Binding IsIndirizzoSelected}">
 
-                    <Label Text="Indirizzo" TextColor="#1A2A48" 
-                           FontSize="Small" FontAttributes="Bold"
-                           Grid.Row="0"/>
+                    <Grid Grid.Row="0"
+                          RowDefinitions="auto,auto">
 
-                    <Border BackgroundColor="White"
-            		        Stroke="Black"
-                            Margin="0,5,0,0" MinimumHeightRequest="40"
-                            Grid.Row="1">
+                        <Label Text="Indirizzo" TextColor="#1A2A48" 
+                               FontSize="Small" FontAttributes="Bold"
+                               Grid.Row="0"/>
 
-                        <Label Text="{Binding Seller.SelectedAttività.Indirizzo, Mode=TwoWay}" TextColor="#1A2A48"
-                               FontSize="Small" Margin="10"/>
+                        <Border BackgroundColor="White"
+            		            Stroke="Black"
+                                Margin="0,5,0,0" MinimumHeightRequest="40"
+                                Grid.Row="1">
 
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="10" />
-                        </Border.StrokeShape>
+                            <Label Text="{Binding Seller.SelectedAttività.Indirizzo, Mode=TwoWay}" TextColor="#1A2A48"
+                                   FontSize="Small" Margin="10"/>
 
-                    </Border>
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+
+                        </Border>
+
+                    </Grid>
+
+                    <Grid Grid.Row="1"
+                          RowDefinitions="auto,auto">
+
+                        <Label Text="Città" TextColor="#1A2A48" 
+                               FontSize="Small" FontAttributes="Bold"
+                               Grid.Row="0"/>
+
+                        <Border BackgroundColor="White"
+            		            Stroke="Black"
+                                Margin="0,5,0,0" MinimumHeightRequest="40"
+                                Grid.Row="1">
+
+                            <Label Text="{Binding Seller.SelectedAttività.Città, Mode=TwoWay}" TextColor="#1A2A48"
+                                   FontSize="Small" Margin="10"/>
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+
+                        </Border>
+
+                    </Grid>
+
+                    <Grid Grid.Row="2"
+                          RowDefinitions="auto,auto">
+
+                        <Label Text="Cap" TextColor="#1A2A48" 
+                               FontSize="Small" FontAttributes="Bold"
+                               Grid.Row="0"/>
+
+                        <Border BackgroundColor="White"
+            		            Stroke="Black"
+                                Margin="0,5,0,0" MinimumHeightRequest="40"
+                                Grid.Row="1">
+
+                            <Label Text="{Binding Seller.SelectedAttività.Cap, Mode=TwoWay}" TextColor="#1A2A48"
+                                   FontSize="Small" Margin="10"/>
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+
+                        </Border>
+
+                    </Grid>
+
+                    <Grid Grid.Row="3"
+                          RowDefinitions="auto,auto">
+
+                        <Label Text="Provincia" TextColor="#1A2A48" 
+                               FontSize="Small" FontAttributes="Bold"
+                               Grid.Row="0"/>
+
+                        <Border BackgroundColor="White"
+            		            Stroke="Black"
+                                Margin="0,5,0,0"
+                                Grid.Row="1">
+
+                            <Label Text="AP" TextColor="#AAAAAA"
+                                   FontSize="Small" Margin="10"/>
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+
+                        </Border>
+
+                    </Grid>
+
 
                 </Grid>
 
                 <Grid Grid.Row="4"
-                      RowDefinitions="auto,auto">
-
-                    <Label Text="Città" TextColor="#1A2A48" 
-                           FontSize="Small" FontAttributes="Bold"
-                           Grid.Row="0"/>
-
-                    <Border BackgroundColor="White"
-            		        Stroke="Black"
-                            Margin="0,5,0,0" MinimumHeightRequest="40"
-                            Grid.Row="1">
-
-                        <Label Text="{Binding Seller.SelectedAttività.Città, Mode=TwoWay}" TextColor="#1A2A48"
-                               FontSize="Small" Margin="10"/>
-
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="10" />
-                        </Border.StrokeShape>
-
-                    </Border>
-
-                </Grid>
-
-                <Grid Grid.Row="5"
-                      RowDefinitions="auto,auto">
-
-                    <Label Text="Cap" TextColor="#1A2A48" 
-                           FontSize="Small" FontAttributes="Bold"
-                           Grid.Row="0"/>
-
-                    <Border BackgroundColor="White"
-            		        Stroke="Black"
-                            Margin="0,5,0,0" MinimumHeightRequest="40"
-                            Grid.Row="1">
-
-                        <Label Text="{Binding Seller.SelectedAttività.Cap, Mode=TwoWay}" TextColor="#1A2A48"
-                               FontSize="Small" Margin="10"/>
-
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="10" />
-                        </Border.StrokeShape>
-
-                    </Border>
-
-                </Grid>
-
-                <Grid Grid.Row="6"
-                      RowDefinitions="auto,auto">
-
-                    <Label Text="Provincia" TextColor="#1A2A48" 
-                           FontSize="Small" FontAttributes="Bold"
-                           Grid.Row="0"/>
-
-                    <Border BackgroundColor="White"
-            		        Stroke="Black"
-                            Margin="0,5,0,0"
-                            Grid.Row="1">
-
-                        <Label Text="AP" TextColor="#AAAAAA"
-                               FontSize="Small" Margin="10"/>
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="10" />
-                        </Border.StrokeShape>
-
-                    </Border>
-
-                </Grid>
-
-                <Grid Grid.Row="7"
                       RowDefinitions="auto,auto">
 
                     <Label Text="Descrizione*" TextColor="#1A2A48" 
@@ -298,7 +305,7 @@
 
                 </Grid>
 
-                <Grid Grid.Row="8"
+                <Grid Grid.Row="5"
                       RowDefinitions="auto,auto">
 
                     <Label Text="Categoria" TextColor="#1A2A48" 
@@ -328,14 +335,14 @@
 
                 </Grid>
 
-                <Grid Grid.Row="9"
+                <Grid Grid.Row="6"
                       RowDefinitions="auto, auto" RowSpacing="5"
                       ColumnDefinitions="auto, *" ColumnSpacing="10"
                       MaximumHeightRequest="120"
                       Margin="0,0,0,20">
 
                     <Label  Text="Logo" TextColor="#1A2A48"
-                            FontSize="Small" FontAttributes="Bold"
+                            FontSize="Small" 
                             Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
 
                     <Image  Source="add_photo_icon.png"
@@ -356,23 +363,22 @@
 
                 </Grid>
 
-                <Grid Grid.Row="10"
+                <Grid Grid.Row="7"
                       RowDefinitions="auto, *" RowSpacing="5"
                       ColumnDefinitions="auto, *" ColumnSpacing="10"
                       MaximumHeightRequest="120">
 
-                    <Grid  Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
-                           ColumnDefinitions="auto, auto" ColumnSpacing="10">
+                    <Label  Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
 
-                        <Label  Text="Foto" TextColor="#1A2A48"
-                                FontSize="Small" FontAttributes="Bold"
-                                Grid.Row="0" Grid.Column="0"/>
-                    
-                        <Label  Text="(max 5)" TextColor="#1A2A48"
-                                FontSize="Micro"
-                                Grid.Column="1"/>
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Foto" TextColor="#1A2A48" FontSize="Small" />
+                                <Span Text=" " />
+                                <Span Text="(max 5)" TextColor="#1A2A48" FontSize="Micro" />
+                            </FormattedString>
+                        </Label.FormattedText>
 
-                    </Grid>
+                    </Label>
 
                     <Image  Source="add_photo_icon.png"
                             HeightRequest="100" Aspect="AspectFit"
@@ -430,7 +436,7 @@
 
                 </Grid>
 
-                <Grid Grid.Row="11"
+                <Grid Grid.Row="8"
                       RowDefinitions="auto,auto">
 
                     <Label Text="Facebook" TextColor="#1A2A48" 
@@ -454,7 +460,7 @@
 
                 </Grid>
 
-                <Grid Grid.Row="12"
+                <Grid Grid.Row="9"
                       RowDefinitions="auto,auto">
 
                     <Label Text="Instagram" TextColor="#1A2A48" 
@@ -478,7 +484,7 @@
 
                 </Grid>
 
-                <Grid Grid.Row="13"
+                <Grid Grid.Row="10"
                       RowDefinitions="auto,auto">
 
                     <Label Text="Sito Web" TextColor="#1A2A48" 
@@ -502,7 +508,7 @@
 
                 </Grid>
 
-                <Grid Grid.Row="14"
+                <Grid Grid.Row="11"
                       RowDefinitions="auto,auto">
 
                     <Label Text="WhatsApp" TextColor="#1A2A48" 
@@ -527,7 +533,7 @@
 
                 </Grid>
 
-                <Grid Grid.Row="15"
+                <Grid Grid.Row="12"
                       RowDefinitions="auto,auto">
 
                     <Label Text="Telefono" TextColor="#1A2A48" 
@@ -552,7 +558,7 @@
 
                 </Grid>
 
-                <Grid Grid.Row="16"
+                <Grid Grid.Row="13"
                       RowDefinitions="auto,auto">
 
                     <Label Text="Email" TextColor="#1A2A48" 
@@ -576,7 +582,7 @@
 
                 </Grid>
 
-                <!--<Image  Grid.Row="15"
+                <!--<Image  Grid.Row="14"
                         Source="visualizza_preview_seller.png"
                         WidthRequest="150" Aspect="AspectFit"
                         HorizontalOptions="Center"
@@ -588,7 +594,7 @@
                     
                 </Image>-->
 
-                <Button Grid.Row="17"
+                <Button Grid.Row="15"
                         Command="{Binding ConfermaModificheAttività_Command}"
                         Text="Conferma" TextColor="White"
                         FontAttributes="Bold"

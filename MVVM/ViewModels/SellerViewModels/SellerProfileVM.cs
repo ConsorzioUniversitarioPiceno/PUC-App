@@ -24,7 +24,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         private UtenteM _utente;
 
         [ObservableProperty]
-        private bool _isSpinnerActive;
+        private bool _isLoading;
 
         #region PWD
 
@@ -142,8 +142,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
-                IsSpinnerActive = true;
-                await navigation.NavigateToModalPage(new SellerSpinnerPage());
+                IsLoading = true;
 
                 objRisposta = await dataPool.LoadSeller();
 
@@ -158,7 +157,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             catch (Exception ex)
             {
-                await navigation.GoBackFromModal();
 
                 if (objRisposta.Errore.Numero == "401")
                 {
@@ -172,9 +170,10 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     await GoBack_();
                 }
             }
-
-            await navigation.GoBackFromModal();
-            IsSpinnerActive = false;
+            finally
+            {
+                IsLoading = false;
+            }
 
             return objRisposta;
         }
@@ -185,7 +184,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
-                IsSpinnerActive = true;
+                IsLoading = true;
 
                 if (IsPwdVisible)
                 {
@@ -242,8 +241,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     return objRisposta;
                 }
 
-                await navigation.NavigateToModalPage(new SellerSpinnerPage());
-
                 dataPool.Seller.Città = Seller.Città;
                 dataPool.Seller.Indirizzo = Seller.Indirizzo;
                 dataPool.Seller.Provincia = Seller.Provincia;
@@ -257,8 +254,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                     dataPool.Seller.MainMenuPage = "SellerHome";
 
-                    await navigation.GoBackFromModal();
-
                     await navigation.NavigateToPage<SellerMainMenuPage>();
                 }
                 else
@@ -268,7 +263,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             }
             catch (Exception ex)
             {
-                await navigation.GoBackFromModal();
 
                 if (objRisposta.Errore.Numero == "401")
                 {
@@ -281,8 +275,11 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerProfileVM - ModifyProfile: {ex.Message}");
                 }
             }
+            finally
+            {
+                IsLoading = false;
+            }
 
-            IsSpinnerActive = false;
             return objRisposta;
         }
 
@@ -292,6 +289,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             Risposta objRisposta = new Risposta();
             try
             {
+                IsLoading = true;
+
                 objRisposta = await dataPool.Logout();
 
                 if (objRisposta.Esito)
@@ -326,6 +325,10 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 }
                 return objRisposta;
             }
+            finally
+            {
+                               IsLoading = false;
+            }
         }
 
         [RelayCommand]
@@ -340,6 +343,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 {
                     return objRisposta;
                 }
+
+                IsLoading = true;
 
                 objRisposta = await dataPool.DeleteAccount();
 
@@ -374,6 +379,10 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerProfileVM - DeleteAccount: {ex.Message}");
                 }
                 return objRisposta;
+            }
+            finally
+            {
+                IsLoading = false;
             }
         }
     }

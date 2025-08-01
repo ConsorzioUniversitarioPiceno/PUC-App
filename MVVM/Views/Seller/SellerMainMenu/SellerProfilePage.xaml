@@ -411,6 +411,13 @@
 
         </ScrollView>
 
+        <ActivityIndicator IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"
+                           Scale="2"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           Color="#1A2A48"
+                           Grid.Row="1"/>
+
     </Grid>
 
 </ContentPage>

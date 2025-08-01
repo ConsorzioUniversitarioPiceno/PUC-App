@@ -2,14 +2,25 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult" 
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:page="clr-namespace:PUC.MVVM.Views.Seller.SellerMainMenu"
+             xmlns:maps="clr-namespace:Maui.GoogleMaps;assembly=Maui.GoogleMaps"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.StudentViewModels"
              x:DataType="viewmodels:StudentMainMenuVM"
              x:Class="PUC.MVVM.Views.Student.StudentMainMenu.StudentMapsPage"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
+    <Grid>
+        
+        <maps:Map x:Name="GoogleMapView"
+                  MapType="Street"
+                  MyLocationEnabled="True"
+                  VerticalOptions="Fill" HorizontalOptions="Fill"
+                  CameraIdled="Map_CameraIdled"
+                  InitialCameraUpdate="{Binding Studente.PosizioneCamera}"/>
 
+    </Grid>
 
 
 </ContentView>

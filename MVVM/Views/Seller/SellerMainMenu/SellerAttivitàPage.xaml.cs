@@ -16,11 +16,7 @@ public partial class SellerAttivitàPage : ContentPage
 
         if (BindingContext is SellerAttivitàVM viewModel)
         {
-            if (!viewModel.IsSpinnerActive && viewModel.CanGetDetails) {  await viewModel.Get_Detail_Attività(); }
-
-            viewModel.CanGetDetails = true;
-           
-            await viewModel.Load_Categories();
+            await viewModel.InitAttivitàPage();
         }
     }
     private void Picker_SelectedIndexChanged(object sender, EventArgs e)

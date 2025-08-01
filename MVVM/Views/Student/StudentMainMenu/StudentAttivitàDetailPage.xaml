@@ -104,7 +104,7 @@
                                 <Span Text="{x:Static icons:IconFontRegular.Map}" TextColor="#E65C00"
                                       FontFamily="FontAwesomeRegular" FontSize="30"/>
                                 <Span Text="&#10;"/>
-                                <Span Text=" Apri in Maps " TextColor="Black" FontSize="Small"/>
+                                <Span Text=" Apri in Maps " TextColor="Black" FontSize="Micro"/>
                             </FormattedString>
                         </Label.FormattedText>
 
@@ -193,7 +193,7 @@
                         <DataTemplate x:DataType="models:OffertaM">
 
                             <Border BackgroundColor="ForestGreen" Stroke="Transparent"
-                                    WidthRequest="350" HeightRequest="100" Padding="0,5,10,10"
+                                    WidthRequest="300" HeightRequest="100" Padding="0,5,10,10"
                                     Grid.Row="5">
 
                                 <Grid RowDefinitions="auto,auto, *" 
@@ -422,7 +422,7 @@
                         <DataTemplate x:DataType="models:OffertaM">
 
                             <Border BackgroundColor="#E65C00" Stroke="Transparent"
-                                    WidthRequest="350" HeightRequest="100" Padding="10,5,10,10"
+                                    WidthRequest="300" HeightRequest="100" Padding="10,5,10,10"
                                     Grid.Row="5">
 
                                 <Grid RowDefinitions="auto, *" 
