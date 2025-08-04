@@ -793,7 +793,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                 objRisposta = await dataPool.LoadEventoStud(CurrentEventoPage, PageSizeEventi, ChiaveEvento);
 
-
                 if (objRisposta.Esito)
                 {
                     var loadedItems = objRisposta.Risultato as ObservableCollection<EventoM>;
