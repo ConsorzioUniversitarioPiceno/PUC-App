@@ -142,6 +142,9 @@ namespace PUC.MVVM.Models
         private int _timeLeft;
 
         [ObservableProperty]
+        private bool _zeroEventiTrovati;
+
+        [ObservableProperty]
         private bool _isPrivacyAccepted;
 
         [ObservableProperty]

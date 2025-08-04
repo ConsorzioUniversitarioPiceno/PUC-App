@@ -212,14 +212,14 @@
 
             </CollectionView>
 
+            <Label Text="Nessun Evento trovato." TextColor="Black"
+                   FontSize="Medium"
+                   HorizontalOptions="Center" HorizontalTextAlignment="Center" VerticalOptions="Center"
+                   IsVisible="{Binding  Studente.ZeroEventiTrovati}"
+                   Grid.Row="1"/>
+
         </Grid>
 
-        <Label Text="Nessun Evento trovato." TextColor="Black"
-               FontSize="Medium"
-               HorizontalOptions="Center" HorizontalTextAlignment="Center" VerticalOptions="Center"
-               IsVisible="{Binding ZeroEventiTrovati}"
-               Grid.Row="1"/>
-        
     </Grid>
 
 </ContentView>
