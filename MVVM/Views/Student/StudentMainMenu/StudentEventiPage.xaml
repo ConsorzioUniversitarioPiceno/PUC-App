@@ -121,8 +121,7 @@
                             RemainingItemsThreshold="5"
                             RemainingItemsThresholdReached="OnRemainingItemsThresholdReached"
                             VerticalOptions="Fill"
-                            Grid.Row="1"
->
+                            Grid.Row="1">
 
                 <CollectionView.ItemsLayout>
                     <LinearItemsLayout Orientation="Vertical" ItemSpacing="15"/>
@@ -212,13 +211,13 @@
 
             </CollectionView>
 
-        </Grid>
+            <Label Text="Nessun Evento trovato." TextColor="Black"
+                   FontSize="Medium"
+                   HorizontalOptions="Center" HorizontalTextAlignment="Center" VerticalOptions="Center"
+                   IsVisible="{Binding  Studente.ZeroEventiTrovati}"
+                   Grid.Row="1"/>
 
-        <Label Text="Nessun Evento trovato." TextColor="Black"
-               FontSize="Medium"
-               HorizontalOptions="Center" HorizontalTextAlignment="Center" VerticalOptions="Center"
-               IsVisible="{Binding ZeroEventiTrovati}"
-               Grid.Row="1"/>
+        </Grid>
 
     </Grid>
 

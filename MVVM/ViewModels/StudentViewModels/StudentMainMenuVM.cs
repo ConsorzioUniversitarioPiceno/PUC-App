@@ -116,8 +116,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         #region Eventi
 
         [ObservableProperty]
-        private bool _zeroEventiTrovati = false;
-        [ObservableProperty]
         private string? _chiaveEvento = string.Empty;
         //[ObservableProperty]
         //private string? _chiaveAttivitàOld;
@@ -809,7 +807,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                     Studente.EventsList = dataPool.Studente.EventsList;
 
-                    ZeroEventiTrovati = Studente.EventsList == null || !Studente.EventsList.Any();
+                    Studente.ZeroEventiTrovati = Studente.EventsList == null || !Studente.EventsList.Any();
                 }
                 else
                 {

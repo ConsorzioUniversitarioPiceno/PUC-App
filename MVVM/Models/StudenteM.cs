@@ -145,6 +145,9 @@ namespace PUC.MVVM.Models
         private bool _isPrivacyAccepted;
 
         [ObservableProperty]
+        private bool _zeroEventiTrovati;
+
+        [ObservableProperty]
         private bool _yesRadioButton = false;
 
         [ObservableProperty]
