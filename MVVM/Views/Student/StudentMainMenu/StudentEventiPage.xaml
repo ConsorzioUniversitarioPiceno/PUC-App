@@ -113,7 +113,7 @@
 
         </Border>-->
 
-        <Grid Grid.Row="2"
+        <Grid Grid.Row="1"
               RowDefinitions="*" RowSpacing="5">
 
             <CollectionView ItemsSource="{Binding Studente.EventsList}" 
@@ -212,13 +212,13 @@
 
             </CollectionView>
 
-
         </Grid>
 
         <Label Text="Nessun Evento trovato." TextColor="Black"
                FontSize="Medium"
                HorizontalOptions="Center" HorizontalTextAlignment="Center" VerticalOptions="Center"
-               Grid.Row="2"/>
+               IsVisible="{Binding ZeroEventiTrovati}"
+               Grid.Row="1"/>
         
     </Grid>
 
