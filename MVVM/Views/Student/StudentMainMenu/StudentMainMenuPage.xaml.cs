@@ -9,6 +9,7 @@ public partial class StudentMainMenuPage : ContentPage
 		InitializeComponent();
         BindingContext = viewModel;
     }
+
     protected async override void OnAppearing()
     {
         base.OnAppearing();

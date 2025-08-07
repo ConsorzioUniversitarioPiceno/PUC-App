@@ -33,7 +33,7 @@ using Foundation;
 using Plugin.Firebase.Core.Platforms.iOS;
 #elif ANDROID
 using Microsoft.Maui.Controls.Compatibility.Platform.Android;
-    using Plugin.Firebase.Core.Platforms.Android;
+using Plugin.Firebase.Core.Platforms.Android;
 #endif
 
 namespace PUC
@@ -243,16 +243,16 @@ namespace PUC
         {
             builder.ConfigureLifecycleEvents(events =>
             {
-#if ANDROID
-                events.AddAndroid(android => android.OnCreate((activity, _) =>
-                    CrossFirebase.Initialize(activity)));
-#elif IOS
+#if IOS
                 events.AddiOS(iOS => iOS.WillFinishLaunching((_, __) =>
                 {
                     CrossFirebase.Initialize();
                     FirebaseCloudMessagingImplementation.Initialize();
                     return false;
                 }));
+#elif ANDROID
+                events.AddAndroid(android => android.OnCreate((activity, _) =>
+                    CrossFirebase.Initialize(activity)));
 #endif
             });
 

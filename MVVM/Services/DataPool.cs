@@ -1895,7 +1895,15 @@ namespace PUC.MVVM.Services
                             var nuoveNotifiche = JsonConvert.DeserializeObject<ObservableCollection<NotificaM>>(contentArray);
                             objRisposta.Risultato = nuoveNotifiche;
 
-                            // Se prima pagina, inizializza la lista (se necessario)
+                            foreach (var n in nuoveNotifiche)
+                            {
+                                if (DateTime.TryParse(n.DataOraInvioRaw, out var dt))
+                                {
+                                    n.DataInvio = dt.Date;          
+                                    n.OraInvio = dt.TimeOfDay;     
+                                }
+                            }
+
                             if (page == 0)
                             {
                                 Seller.SelectedAttività.NotificheList = nuoveNotifiche ?? new ObservableCollection<NotificaM>();

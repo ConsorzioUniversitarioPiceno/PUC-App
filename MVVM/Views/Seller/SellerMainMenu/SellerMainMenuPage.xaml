@@ -123,7 +123,6 @@
             </Border>
 
             <Border Grid.Column="3"
-                    IsVisible="False"
                     BackgroundColor="Transparent" Stroke="Transparent"
                     HorizontalOptions="Center" VerticalOptions="Center">
 

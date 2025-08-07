@@ -402,7 +402,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
             Ente.NewEvento = new();
         }
 
-        public async Task<Risposta> InitilizeModEvento()
+        public async Task<Risposta> InitializeModEvento()
         {
             Risposta objRisposta = new Risposta();
             IsLoading = true;
@@ -1294,7 +1294,6 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                     await pucPopupService.ShowAlertAsync("Eccezione", $"Errore EnteMainMenuVM - LoadNotifiche_: {ex.Message}");
                 }
             }
-
             finally
             {
                 IsNotificheLoading = false;
@@ -1309,8 +1308,8 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
         public void InitilizeAddNotifica()
         {
-            Ente.NewNotifica.DataInvio = DateOnly.FromDateTime(DateTime.Now.AddDays(1));
-            Ente.NewNotifica.OraInvio = new TimeOnly(12, 0);
+            //Ente.NewNotifica.DataInvio = DateOnly.FromDateTime(DateTime.Now.AddDays(1));
+            //Ente.NewNotifica.OraInvio = new TimeOnly(12, 0);
         }
 
         [RelayCommand]

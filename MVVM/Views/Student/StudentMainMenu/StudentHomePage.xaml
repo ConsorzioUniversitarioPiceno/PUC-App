@@ -138,7 +138,7 @@
         
         <Grid Grid.Row="2"
               RowDefinitions="auto, *" RowSpacing="5" 
-              Margin="20,10,20,0">
+              Margin="10,10,10,0">
 
             <CollectionView Grid.Row="0" 
                             ItemsSource="{Binding Studente.CategorieList}"
@@ -234,8 +234,8 @@
                     <DataTemplate x:DataType="models:AttivitàM">
 
                         <Border Stroke="Black"
-                                MaximumWidthRequest="350" HeightRequest="250" 
-                                Margin="10,0,10,20">
+                                MaximumWidthRequest="500" HeightRequest="250" 
+                                Margin="0,0,0,20">
 
                             <Grid RowDefinitions="*,auto,*"
                                   ColumnDefinitions="*,auto,*"

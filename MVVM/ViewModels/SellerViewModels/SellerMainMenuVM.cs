@@ -1053,8 +1053,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         public void InitilizeAddNotifica()
         {
-            Seller.SelectedAttività.NewNotifica.DataInvio = DateOnly.FromDateTime(DateTime.Now.AddDays(1));
-            Seller.SelectedAttività.NewNotifica.OraInvio = new TimeOnly(12, 0);
+            //Seller.SelectedAttività.NewNotifica.DataInvio = DateOnly.FromDateTime(DateTime.Now.AddDays(1));
+            //Seller.SelectedAttività.NewNotifica.OraInvio = new TimeOnly(12, 0);
         }
 
         [RelayCommand]
@@ -1095,25 +1095,25 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 var giornoSettimana = Seller.SelectedAttività.NewNotifica.DataInvio.DayOfWeek;
                 var oraNotifica = Seller.SelectedAttività.NewNotifica.OraInvio;
 
-                // Controllo restrizioni giorno e orario
-                bool orarioValido = giornoSettimana switch
-                {
-                    DayOfWeek.Monday or DayOfWeek.Tuesday or DayOfWeek.Wednesday or DayOfWeek.Thursday or DayOfWeek.Friday =>
-                        (oraNotifica >= new TimeOnly(8, 0) && oraNotifica <= new TimeOnly(13, 0)) ||
-                        (oraNotifica >= new TimeOnly(15, 0) && oraNotifica <= new TimeOnly(21, 0)),
+                //// Controllo restrizioni giorno e orario
+                //bool orarioValido = giornoSettimana switch
+                //{
+                //    DayOfWeek.Monday or DayOfWeek.Tuesday or DayOfWeek.Wednesday or DayOfWeek.Thursday or DayOfWeek.Friday =>
+                //        (oraNotifica >= new TimeOnly(8, 0) && oraNotifica <= new TimeOnly(13, 0)) ||
+                //        (oraNotifica >= new TimeOnly(15, 0) && oraNotifica <= new TimeOnly(21, 0)),
 
-                    DayOfWeek.Saturday =>
-                        (oraNotifica >= new TimeOnly(10, 0) && oraNotifica <= new TimeOnly(13, 0)) ||
-                        (oraNotifica >= new TimeOnly(16, 0) && oraNotifica <= new TimeOnly(19, 0)),
+                //    DayOfWeek.Saturday =>
+                //        (oraNotifica >= new TimeOnly(10, 0) && oraNotifica <= new TimeOnly(13, 0)) ||
+                //        (oraNotifica >= new TimeOnly(16, 0) && oraNotifica <= new TimeOnly(19, 0)),
 
-                    _ => false // Domenica non ammessa
-                };
+                //    _ => false // Domenica non ammessa
+                //};
 
-                if (!orarioValido)
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "Orario o giorno non valido per inviare notifiche.");
-                    return objRisposta;
-                }
+                //if (!orarioValido)
+                //{
+                //    await pucPopupService.ShowAlertAsync("Errore", "Orario o giorno non valido per inviare notifiche.");
+                //    return objRisposta;
+                //}
 
                 dataPool.Seller.SelectedAttività.NewNotifica = Seller.SelectedAttività.NewNotifica;
 

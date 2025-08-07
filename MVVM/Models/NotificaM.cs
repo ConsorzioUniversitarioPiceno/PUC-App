@@ -18,44 +18,13 @@ namespace PUC.MVVM.Models
         private string? _descrizione;
 
         [JsonProperty("dataOraInvio")]
-        private DateTime DataOraInvio
-        {
-            set
-            {
-                DataInvio = DateOnly.FromDateTime(value);
-                OraInvio = TimeOnly.FromDateTime(value);
-            }
-        }
-
-        [JsonIgnore]
-        public DateTime DataInvioBindable
-        {
-            get => DataInvio.ToDateTime(TimeOnly.MinValue);
-            set => DataInvio = DateOnly.FromDateTime(value);
-        }
-
-        [JsonIgnore]
-        public TimeSpan OraInvioBindable
-        {
-            get => OraInvio.ToTimeSpan();
-            set => OraInvio = TimeOnly.FromTimeSpan(value);
-        }
+        public string? DataOraInvioRaw { get; set; }
 
         [ObservableProperty]
-        private DateOnly _dataInvio;
-
-        partial void OnDataInvioChanged(DateOnly value)
-        {
-            OnPropertyChanged(nameof(DataInvioBindable));
-        }
+        private DateTime _dataInvio;
 
         [ObservableProperty]
-        private TimeOnly _oraInvio;
-
-        partial void OnOraInvioChanged(TimeOnly value)
-        {
-            OnPropertyChanged(nameof(OraInvioBindable));
-        }
+        private TimeSpan _oraInvio;
     }
 
 }
