@@ -102,7 +102,7 @@
                 Grid.Row="1">
 
             <Image Source="logo.png" 
-                   WidthRequest="100" Aspect="AspectFit"
+                   WidthRequest="80" Aspect="AspectFit"
                    Grid.Row="0"/>
 
             <Label Text="I tuoi strumenti" TextColor="#1A2A48"
@@ -112,8 +112,8 @@
         </Grid>
 
         <Grid RowDefinitions="*,*" RowSpacing="10"
-              ColumnDefinitions="*,*" ColumnSpacing="10"
-              Margin="10,0,10,20"
+              ColumnDefinitions="*,*" 
+              Margin="10,0,10,30"
               Grid.Row="2">
 
             <Image Source="gestione_offerte_esercente.png"
@@ -129,7 +129,6 @@
 
             <Image Source="invia_notifica_esercente.png"
                    HorizontalOptions="Fill" Aspect="AspectFit"
-                   IsVisible="False"
                    Grid.Row="1" Grid.Column="0">
 
                 <Image.GestureRecognizers>

@@ -161,7 +161,7 @@
                            VerticalOptions="Center"
                            Grid.Column="0"/>
 
-                    <DatePicker  Date="{Binding Seller.SelectedAttività.NewNotifica.DataInvioBindable}" TextColor="#1A2A48"
+                    <DatePicker  Date="{Binding Seller.SelectedAttività.NewNotifica.DataInvio}" TextColor="#1A2A48"
                                  FontSize="Medium" FontAttributes="Bold"
                                  HorizontalOptions="Center" VerticalOptions="Center" 
                                  Grid.Column="1"/>
@@ -183,7 +183,7 @@
                            VerticalOptions="Center"
                            Grid.Column="0"/>
 
-                    <TimePicker  Time="{Binding Seller.SelectedAttività.NewNotifica.OraInvioBindable}" TextColor="#1A2A48"
+                    <TimePicker  Time="{Binding Seller.SelectedAttività.NewNotifica.OraInvio}" TextColor="#1A2A48"
                                  FontSize="Medium" FontAttributes="Bold"
                                  HorizontalOptions="Center" VerticalOptions="Center" 
                                  Grid.Column="1"/>

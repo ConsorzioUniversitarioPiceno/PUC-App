@@ -99,6 +99,15 @@ namespace PUC.MVVM.Services
 
         Task<Risposta> VerifyQrCodeEnte(string scannedQrCode);
 
+        #region EnteNotifiche
+
+        Task<Risposta> LoadNotificheEnte(int page, int size, string chiave);
+        Task<Risposta> AddNotificaEnte();
+        Task<Risposta> ModifyNotificaEnte();
+        Task<Risposta> DeleteNotificaEnte(NotificaM deletableNotifica);
+
+        #endregion
+
         #endregion
 
         #region Student Methods

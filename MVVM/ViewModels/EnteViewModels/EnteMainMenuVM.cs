@@ -1246,7 +1246,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
                 if (string.IsNullOrEmpty(ChiaveNotifica))
                 {
-                    objRisposta = await dataPool.LoadNotifiche(CurrentNotifichePage, PageSizeNotifiche, "");
+                    objRisposta = await dataPool.LoadNotificheEnte(CurrentNotifichePage, PageSizeNotifiche, "");
                 }
                 else
                 {
@@ -1258,7 +1258,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                         return objRisposta;
                     }
 
-                    objRisposta = await dataPool.LoadNotifiche(CurrentNotifichePage, PageSizeNotifiche, ChiaveNotifica);
+                    objRisposta = await dataPool.LoadNotificheEnte(CurrentNotifichePage, PageSizeNotifiche, ChiaveNotifica);
                 }
 
                 if (objRisposta.Esito)
@@ -1308,8 +1308,8 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
         public void InitilizeAddNotifica()
         {
-            //Ente.NewNotifica.DataInvio = DateOnly.FromDateTime(DateTime.Now.AddDays(1));
-            //Ente.NewNotifica.OraInvio = new TimeOnly(12, 0);
+            Ente.NewNotifica.DataInvio = DateTime.Today.AddDays(1);
+            Ente.NewNotifica.OraInvio = new TimeSpan(12, 0, 0);
         }
 
         [RelayCommand]
@@ -1347,9 +1347,23 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                     return objRisposta;
                 }
 
+                DateTime data = Ente.NewNotifica.DataInvio.Date;
+                TimeSpan ora = Ente.NewNotifica.OraInvio;
+
+                if (!DateValidator.IsSendTimeAllowed(data, ora))
+                {
+                    await pucPopupService.ShowAlertAsync(
+                        "Orario non valido",
+                        "Le notifiche possono essere inviate solo nei seguenti intervalli:\n" +
+                        "• Lun-Ven: 08:00-13:00 / 15:00-21:00\n" +
+                        "• Sabato: 10:00-13:00 / 16:00-19:00\n" +
+                        "• Domenica: non consentite");
+                    return objRisposta;
+                }
+
                 dataPool.Ente.NewNotifica = Ente.NewNotifica;
 
-                objRisposta = await dataPool.AddNotifica();
+                objRisposta = await dataPool.AddNotificaEnte();
 
                 if (objRisposta.Esito)
                 {
@@ -1401,9 +1415,23 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                     return objRisposta;
                 }
 
+                DateTime data = Ente.SelectedNotifica.DataInvio.Date;
+                TimeSpan ora = Ente.SelectedNotifica.OraInvio;
+
+                if (!DateValidator.IsSendTimeAllowed(data, ora))
+                {
+                    await pucPopupService.ShowAlertAsync(
+                        "Orario non valido",
+                        "Le notifiche possono essere inviate solo nei seguenti intervalli:\n" +
+                        "• Lun-Ven: 08:00-13:00 / 15:00-21:00\n" +
+                        "• Sabato: 10:00-13:00 / 16:00-19:00\n" +
+                        "• Domenica: non consentite");
+                    return objRisposta;
+                }
+
                 dataPool.Ente.SelectedNotifica = Ente.SelectedNotifica;
 
-                objRisposta = await dataPool.ModifyNotifica();
+                objRisposta = await dataPool.ModifyNotificaEnte();
 
                 if (objRisposta.Esito)
                 {
@@ -1442,7 +1470,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
             Risposta objRisposta = new Risposta();
             try
             {
-                objRisposta = await dataPool.DeleteNotifica(deletableNotifica);
+                objRisposta = await dataPool.DeleteNotificaEnte(deletableNotifica);
 
                 if (objRisposta.Esito)
                 {

@@ -12,7 +12,7 @@
 
     <Grid RowDefinitions="auto, auto, auto, *, auto" RowSpacing="0">
 
-        <Border BackgroundColor="#1A2A48" 
+        <Border BackgroundColor="#BBAA80" 
                 VerticalOptions="Start"
                 Margin="-2"
                 Grid.Row="0">
@@ -52,7 +52,7 @@
 
             <Grid ColumnDefinitions="*, auto, auto" ColumnSpacing="20">
 
-                <Entry  Text="{Binding ChiaveNotifica, Mode=TwoWay}" TextColor="#1A2A48"
+                <Entry  Text="{Binding ChiaveNotifica, Mode=TwoWay}" TextColor="#BBAA80"
                         FontSize="Medium" FontAttributes="Bold"
                         HorizontalOptions="Fill" VerticalOptions="Center"
                         Keyboard="Text"
@@ -60,7 +60,7 @@
                         TextChanged="Entry_TextChanged"/>
 
 
-                <Label  x:Name="xMark" Text="{x:Static icons:IconFontSolid.Xmark}" TextColor="#1A2A48"
+                <Label  x:Name="xMark" Text="{x:Static icons:IconFontSolid.Xmark}" TextColor="#BBAA80"
                         IsVisible="False"
                         FontSize="Medium" FontFamily="FontAwesomeSolid" 
                         HorizontalOptions="Center" VerticalOptions="Center"
@@ -72,7 +72,7 @@
 
                 </Label>
 
-                <Label Text="{x:Static icons:IconFontSolid.MagnifyingGlass}" TextColor="#1A2A48"
+                <Label Text="{x:Static icons:IconFontSolid.MagnifyingGlass}" TextColor="#BBAA80"
                         FontFamily="FontAwesomeSolid" FontSize="Large"
                         HorizontalOptions="Center" VerticalOptions="Center"
                         Grid.Column="2">
@@ -97,7 +97,7 @@
 
         </Border>
 
-        <Border Stroke="#1A2A48" BackgroundColor="#1A2A48"
+        <Border Stroke="#BBAA80" BackgroundColor="#BBAA80"
                 Margin="20,0,20,10"
                 Padding="20,10,20,10"
                 Grid.Row="2">
@@ -110,7 +110,7 @@
                         HorizontalOptions="Center" VerticalOptions="Center"
                         Grid.Column="0">
 
-                    <Label Text="{x:Static icons:IconFontRegular.Plus}" TextColor="#1A2A48"
+                    <Label Text="{x:Static icons:IconFontRegular.Plus}" TextColor="#BBAA80"
                            FontSize="15" FontFamily="FontAwesomeRegular" 
                            HorizontalOptions="Center" VerticalOptions="Center"/>
 
@@ -138,7 +138,7 @@
             <Grid RowDefinitions=" auto,*">
 
                 <BoxView HeightRequest="0.5"
-                         BackgroundColor="#1A2A48"
+                         BackgroundColor="#BBAA80"
                          Opacity="0.3"
                          HorizontalOptions="Fill"
                          VerticalOptions="Center"
@@ -160,7 +160,7 @@
                                       ColumnDefinitions="auto, *, auto"
                                       Margin="20,10,20,10">
 
-                                    <Border BackgroundColor="#1A2A48"
+                                    <Border BackgroundColor="#BBAA80"
                                             StrokeShape="Ellipse"
                                             HeightRequest="50" WidthRequest="50"
                                             HorizontalOptions="Center" VerticalOptions="Center"
@@ -174,17 +174,17 @@
 
                                     </Border>
 
-                                    <Label Text="{Binding Titolo}" TextColor="#1A2A48"
+                                    <Label Text="{Binding Titolo}" TextColor="#BBAA80"
                                            FontSize="Medium" FontAttributes="Bold"
                                            HorizontalOptions="Start" VerticalOptions="End"
                                            Grid.Row="0" Grid.Column="1"/>
 
-                                    <Label Text="{Binding Descrizione}" TextColor="#1A2A48"
+                                    <Label Text="{Binding Descrizione}" TextColor="#BBAA80"
                                            FontSize="Small" 
                                            HorizontalOptions="Start" VerticalOptions="Start"
                                            Grid.Row="1" Grid.Column="1"/>
 
-                                    <Label Text="{x:Static icons:IconFontRegular.TrashCan}" TextColor="#1A2A48"
+                                    <Label Text="{x:Static icons:IconFontRegular.TrashCan}" TextColor="#BBAA80"
                                            FontSize="Large" FontFamily="FontAwesomeRegular" 
                                            HorizontalOptions="Center" VerticalOptions="Center"
                                            Grid.Row="0" Grid.RowSpan="2"
@@ -202,7 +202,7 @@
                                 </Grid>
 
                                 <BoxView HeightRequest="0.5"
-                                         BackgroundColor="#1A2A48"
+                                         BackgroundColor="#BBAA80"
                                          Opacity="0.3"
                                          HorizontalOptions="Fill"
                                          VerticalOptions="Center"/>
@@ -227,7 +227,7 @@
             <ActivityIndicator IsRunning="{Binding IsNotificheLoading}" 
                                            Grid.Row="0"/>
 
-            <Label Text="Caricamento..." TextColor="#1A2A48"
+            <Label Text="Caricamento..." TextColor="#BBAA80"
                                HorizontalOptions="Center" 
                                Grid.Row="1"/>
 

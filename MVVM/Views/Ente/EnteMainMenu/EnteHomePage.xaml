@@ -104,7 +104,6 @@
 
             <Image Source="invia_notifica_ente.png"
                    HorizontalOptions="Fill" Aspect="AspectFit"
-                   IsVisible="False"
                    Grid.Row="1" Grid.Column="0">
 
                 <Image.GestureRecognizers>
