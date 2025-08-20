@@ -1650,6 +1650,7 @@ namespace PUC.MVVM.Services
                     var requestBody = new
                     {
                         idInsegna = Seller.SelectedAttività.IdInsegna,
+                        nomeInsegna = Seller.SelectedAttività.NomeInsegna,
                         dataInizio = Seller.SelectedAttività.NewOfferta.DataInizio?.ToString("yyyy-MM-dd"),
                         dataScadenza = Seller.SelectedAttività.NewOfferta.DataFine?.ToString("yyyy-MM-dd"),
                         notifica = Seller.SelectedAttività.NewOfferta.SendNotifica,
@@ -1873,7 +1874,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/insegne/lista-notifiche?page={page}&size={size}";
+                    string url = $"{Constants.BaseUrl}/api/insegne/seleziona-notifiche?page={page}&size={size}";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -1980,6 +1981,7 @@ namespace PUC.MVVM.Services
                     var requestBody = new
                     {
                         idInsegna = Seller.SelectedAttività.IdInsegna,
+                        nome = Seller.SelectedAttività.NomeInsegna,
                         titolo = Seller.SelectedAttività.NewNotifica.Titolo,
                         corpo = Seller.SelectedAttività.NewNotifica.Descrizione,
                         oraDiInvio = $"{Seller.SelectedAttività.NewNotifica.DataInvio:yyyy-MM-dd}T{Seller.SelectedAttività.NewNotifica.OraInvio}",
@@ -2363,6 +2365,7 @@ namespace PUC.MVVM.Services
                 {
                     var requestBody = new
                     {
+                        nomeEnte = Ente.Nome,
                         immagine = Ente.NewEvento.Foto != null ? Ente.NewEvento.Foto.Base64String : null,
                         luogo = Ente.NewEvento.Location,
                         latitudine = Ente.NewEvento.Latitudine,
@@ -2750,7 +2753,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/insegne/lista-notifiche-ente?page={page}&size={size}";
+                    string url = $"{Constants.BaseUrl}/api/ente/seleziona-notifiche?page={page}&size={size}";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -2856,13 +2859,13 @@ namespace PUC.MVVM.Services
                 {
                     var requestBody = new
                     {
-                        idEnte = Ente.IdEnte,
+                        nome = Ente.Nome,
                         titolo = Ente.NewNotifica.Titolo,
                         corpo = Ente.NewNotifica.Descrizione,
                         oraDiInvio = $"{Ente.NewNotifica.DataInvio:yyyy-MM-dd}T{Ente.NewNotifica.OraInvio}",
                     };
 
-                    string url = $"{Constants.BaseUrl}/api/insegne/notifica-ente";
+                    string url = $"{Constants.BaseUrl}/api/ente/notifica";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -3001,7 +3004,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/insegne/elimina-notifica-ente/{deletableNotifica.IdNotifica}/{Ente.IdEnte}";
+                    string url = $"{Constants.BaseUrl}/api/ente/elimina-notifica/{deletableNotifica.IdNotifica}";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -3388,6 +3391,134 @@ namespace PUC.MVVM.Services
                 return objRisposta;
             }
 
+        }
+
+        public async Task<Risposta> LoadBacheca()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("LoadBacheca", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/studente/bacheca-transazioni";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            Studente.FeedbackList = JsonConvert.DeserializeObject<ObservableCollection<FeedbackM>>(objRisposta.Text) ?? new ObservableCollection<FeedbackM>();
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("LoadBacheca", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> SendFeedback()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (!objRisposta.Esito && objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("SendFeedback", "", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+
+                    string url = $"{Constants.BaseUrl}/api/studente/inserisci-feedback/{Studente.Feedback.Id}/{Studente.Feedback.Valutazione}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        // Invio della richiesta POST
+                        HttpResponseMessage response = await client.PostAsync(url, null);
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("SendFeedback", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
         }
 
         public async Task<Risposta> LoadCategorieStudente()

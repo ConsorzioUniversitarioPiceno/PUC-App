@@ -136,7 +136,18 @@ namespace PUC.MVVM.Models
         [ObservableProperty]
         private ObservableCollection<Pin>? _pinsList;
 
+        [ObservableProperty]
+        private FeedbackM _feedback;
 
+        [ObservableProperty]
+        private ObservableCollection<FeedbackM>? _feedbackList;
+
+
+        [ObservableProperty]
+        private bool _areFeedbacksChecked;
+
+        [ObservableProperty]
+        private bool _zeroFeedbackTrovati;
 
         [ObservableProperty]
         private int _timeLeft;

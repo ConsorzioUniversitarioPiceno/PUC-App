@@ -35,6 +35,19 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [ObservableProperty]
         private bool _isLoading;
 
+        #region feedback
+
+        [ObservableProperty]
+        private int _rating = 0;
+
+        public string Star1Color => Rating >= 1 ? "#FFD700" : "#D3D3D3";
+        public string Star2Color => Rating >= 2 ? "#FFD700" : "#D3D3D3";
+        public string Star3Color => Rating >= 3 ? "#FFD700" : "#D3D3D3";
+        public string Star4Color => Rating >= 4 ? "#FFD700" : "#D3D3D3";
+        public string Star5Color => Rating >= 5 ? "#FFD700" : "#D3D3D3";
+
+        #endregion
+
         #region Home 
 
         //IconColor
@@ -231,6 +244,26 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 {
                     case "StudentHome":
 
+                        if (!dataPool.Studente.AreFeedbacksChecked)
+                        {
+                            dataPool.Studente.AreFeedbacksChecked = true;
+
+                            objRisposta = await dataPool.LoadBacheca();
+
+                            if (objRisposta.Esito)
+                            {
+                                if (dataPool.Studente.FeedbackList.Any())
+                                {
+                                    Studente.FeedbackList = dataPool.Studente.FeedbackList;
+                                    await navigation.NavigateToPage<StudentBachecaPage>();
+
+                                    Studente.Feedback = Studente.FeedbackList[0];
+
+                                    await navigation.NavigateToPage<StudentFeedbackPage>();
+                                }
+                            }
+                        }
+
                         HasMoreItems = true;
                         CurrentAttivitàPage = 0;
                         ChiaveAttività = string.Empty;
@@ -248,15 +281,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                                 {
                                     objRisposta = await LoadAttivitàStud_(Studente.SelectedCategoria);
                                     if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
-
-                                    //if (Studente.SelectedCategoria != null)
-                                    //{
-                                    //    foreach (var categ in Studente.CategorieList) categ.IsVisible = false;
-
-                                    //    var categoriaToShow = Studente.CategorieList.FirstOrDefault(c => c.IdCategoria == Studente.SelectedCategoria.IdCategoria);
-                                    //    if (categoriaToShow != null)
-                                    //        categoriaToShow.IsVisible = true;
-                                    //}
                                 }
                                 else
                                 {
@@ -375,6 +399,100 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             return objRisposta;
         }
 
+        #region Feedback
+
+        [RelayCommand]
+        public async Task GoToBacheca_()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await dataPool.LoadBacheca();
+
+                if (objRisposta.Esito)
+                {
+                    Studente.FeedbackList = dataPool.Studente.FeedbackList;
+
+                    if (!Studente.FeedbackList.Any()) Studente.ZeroFeedbackTrovati = true;
+                    else Studente.ZeroFeedbackTrovati = false;
+                }
+
+                await navigation.NavigateToPage<StudentBachecaPage>();
+
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"GoToBacheca_: {ex.Message}");
+            }
+        }
+
+        [RelayCommand]
+        public async Task SelectFeedback_(FeedbackM feedback)
+        {
+            dataPool.Studente.Feedback = Studente.Feedback = feedback;
+            await navigation.NavigateToPage<StudentFeedbackPage>();
+        }
+
+        partial void OnRatingChanged(int value) 
+        { 
+            OnPropertyChanged(nameof(Star1Color)); 
+            OnPropertyChanged(nameof(Star2Color)); 
+            OnPropertyChanged(nameof(Star3Color)); 
+            OnPropertyChanged(nameof(Star4Color)); 
+            OnPropertyChanged(nameof(Star5Color)); 
+        }
+
+        [RelayCommand] 
+        private void SetRating(string rating) 
+        { 
+            if (int.TryParse(rating, out int result))
+            { 
+                Rating = result;
+            }
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> InviaFeedback_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                Studente.Feedback.Valutazione = Rating.ToString();
+                dataPool.Studente.Feedback = Studente.Feedback;
+
+                objRisposta = await dataPool.SendFeedback();
+                if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
+
+                await pucPopupService.ShowAlertAsync("Grazie", "Il tuo Feedback è stato inviato con successo");
+
+                objRisposta = await dataPool.LoadBacheca();
+
+                if (objRisposta.Esito) 
+                {
+                    Studente.FeedbackList = dataPool.Studente.FeedbackList;
+
+                    if (!Studente.FeedbackList.Any()) Studente.ZeroFeedbackTrovati = true;
+                    else Studente.ZeroFeedbackTrovati = false;
+                }
+
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"PrenotaEvento: {ex.Message}");
+            }
+            finally
+            {
+                await GoBack_();
+            }
+
+            return objRisposta;
+        }
+
+        #endregion
+
         #region Home
 
         [RelayCommand]
@@ -383,15 +501,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             ChiaveAttività = string.Empty;
             Studente.ChiaveAttivitàOld = null;
             await LoadAttivitàStud_(Studente.SelectedCategoria);
-
-            //if (Studente.SelectedCategoria != null)
-            //{
-            //    foreach (var categ in Studente.CategorieList) categ.IsVisible = false;
-
-            //    var categoriaToShow = Studente.CategorieList.FirstOrDefault(c => c.IdCategoria == Studente.SelectedCategoria.IdCategoria);
-            //    if (categoriaToShow != null)
-            //        categoriaToShow.IsVisible = true;
-            //}
         }
 
         [RelayCommand]

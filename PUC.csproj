@@ -341,10 +341,16 @@
 	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentAttivitàDetailPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentBachecaPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentEventDetailPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentEventiPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentFeedbackPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentHomePage.xaml">
@@ -369,9 +375,6 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 		<MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentBusinessMapPage.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-		<MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentFeedbackPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 		<MauiXaml Update="MVVM\Views\SharedView\PopupView.xaml">

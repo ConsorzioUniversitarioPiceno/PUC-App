@@ -838,7 +838,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
         }
 
         [RelayCommand]
-        public void SendNotificaFlag_()
+        public void SendNotifica_()
         {
             Ente.NewEvento.SendNotifica = !Ente.NewEvento.SendNotifica;
         }
@@ -962,6 +962,12 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                 if (string.IsNullOrWhiteSpace(Ente.NewEvento.Location))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci una location per l'evento");
+                    return objRisposta;
+                }
+
+                if(!Ente.NewEvento.IsSingleDay && !Ente.NewEvento.IsMultiDay)
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Inserisci una durata per l'evento");
                     return objRisposta;
                 }
 
@@ -1176,7 +1182,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                     {
                         await pucPopupService.ShowAlertAsync("Successo", $"QrCode valido.");
                     }
-                    else if (!objRisposta.Esito && objRisposta.Errore.Numero == "101")
+                    else if (!objRisposta.Esito && objRisposta.Errore.Numero == "404")
                     {
                         await pucPopupService.ShowAlertAsync("Errore", $"QrCode già validato.");
                     }
@@ -1350,6 +1356,12 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                 DateTime data = Ente.NewNotifica.DataInvio.Date;
                 TimeSpan ora = Ente.NewNotifica.OraInvio;
 
+                if (data < DateTime.Today)
+                {
+                    await pucPopupService.ShowAlertAsync("Data non valida", "La data di invio non può essere anteriore a oggi");
+                    return objRisposta;
+                }
+
                 if (!DateValidator.IsSendTimeAllowed(data, ora))
                 {
                     await pucPopupService.ShowAlertAsync(
@@ -1417,6 +1429,12 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
                 DateTime data = Ente.SelectedNotifica.DataInvio.Date;
                 TimeSpan ora = Ente.SelectedNotifica.OraInvio;
+
+                if (data < DateTime.Today)
+                {
+                    await pucPopupService.ShowAlertAsync("Data non valida", "La data di invio non può essere anteriore a oggi");
+                    return objRisposta;
+                }
 
                 if (!DateValidator.IsSendTimeAllowed(data, ora))
                 {

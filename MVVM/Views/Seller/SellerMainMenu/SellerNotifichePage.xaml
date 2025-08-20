@@ -46,7 +46,8 @@
 
         </Border>
 
-        <Border Grid.Row="1"                   IsVisible="False"
+        <Border Grid.Row="1"
+                IsVisible="False"
                 BackgroundColor="White" 
                 Padding="20,0,20,0" Margin="20">
 

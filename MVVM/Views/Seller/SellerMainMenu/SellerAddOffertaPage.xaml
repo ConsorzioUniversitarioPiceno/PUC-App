@@ -398,7 +398,7 @@
                          Opacity="0.3"
                          HorizontalOptions="Fill" VerticalOptions="Center"/>
 
-                <Grid Grid.Row="15" IsVisible="False"
+                <Grid Grid.Row="15" 
                       ColumnDefinitions="*,auto"
                       Margin="20,0,20,0">
 
@@ -413,7 +413,7 @@
                               Grid.Column="1"/>
 
                     <Grid.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding SendNotificaFlag_Command}" />
+                        <TapGestureRecognizer Command="{Binding SendNotifica_Command}" />
                     </Grid.GestureRecognizers>
 
                 </Grid>

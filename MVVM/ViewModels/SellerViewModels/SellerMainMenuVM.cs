@@ -540,7 +540,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         [RelayCommand]
-        public void SendNotificaFlag_()
+        public void SendNotifica_()
         {
             Seller.SelectedAttività.NewOfferta.SendNotifica = !Seller.SelectedAttività.NewOfferta.SendNotifica;
         }
@@ -919,13 +919,13 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     {
                         await pucPopupService.ShowAlertAsync("Successo", $"QrCode valido.");
                     }
-                    else if (!objRisposta.Esito && objRisposta.Errore.Numero == "100")
+                    else if (!objRisposta.Esito && objRisposta.Errore.Numero == "404")
                     {
-                        await pucPopupService.ShowAlertAsync("Errore", $"QrCode già validato.");
+                        await pucPopupService.ShowAlertAsync("Errore", $"QrCode già validato recentemente.");
                     }
                     else
                     {
-                        await pucPopupService.ShowAlertAsync("Errore", $"QrCode non valido.");
+                        await pucPopupService.ShowAlertAsync("Errore", $"QrCode non valido");
                     }
 
                     await Navigate("SellerHome");
@@ -1095,6 +1095,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 DateTime data = Seller.SelectedAttività.NewNotifica.DataInvio.Date;
                 TimeSpan ora = Seller.SelectedAttività.NewNotifica.OraInvio;
 
+                if (data < DateTime.Today)
+                {
+                    await pucPopupService.ShowAlertAsync( "Data non valida", "La data di invio non può essere anteriore a oggi");
+                    return objRisposta;
+                }
+
                 if (!DateValidator.IsSendTimeAllowed(data, ora))
                 {
                     await pucPopupService.ShowAlertAsync(
@@ -1161,6 +1167,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                 DateTime data = Seller.SelectedAttività.SelectedNotifica.DataInvio.Date;
                 TimeSpan ora = Seller.SelectedAttività.SelectedNotifica.OraInvio;
+
+                if (data < DateTime.Today)
+                {
+                    await pucPopupService.ShowAlertAsync("Data non valida", "La data di invio non può essere anteriore a oggi");
+                    return objRisposta;
+                }
 
                 if (!DateValidator.IsSendTimeAllowed(data, ora))
                 {

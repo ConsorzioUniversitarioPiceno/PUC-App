@@ -117,6 +117,8 @@ namespace PUC.MVVM.Services
         Task<Risposta> ValidaOTP(string otp, string email);
         Task<Risposta> RegistraStudente();
         Task<Risposta> LoadStudente();
+        Task<Risposta> LoadBacheca();
+        Task<Risposta> SendFeedback();
         Task<Risposta> LoadCategorieStudente();
         Task<Risposta> LoadAttivitàStud(int page, int size, string chiave);
         Task<Risposta> GetDetailAttivitàStud();

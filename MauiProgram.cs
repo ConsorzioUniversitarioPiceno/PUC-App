@@ -164,7 +164,6 @@ namespace PUC
             //Studente
             builder.Services.AddTransient<StudentSignUpVM>();
             builder.Services.AddTransient<StudentMainMenuVM>();
-            builder.Services.AddTransient<StudentFeedbackVM>();
             builder.Services.AddTransient<StudentBusinessDetailVM>();
 
             //Views
@@ -222,7 +221,9 @@ namespace PUC
             builder.Services.AddTransient<StudentOtpPage>();
             builder.Services.AddTransient<StudentTermsPage>();
             builder.Services.AddTransient<StudentInformativaPage>();
-            builder.Services.AddTransient<StudentHomePage>();
+            builder.Services.AddTransient<StudentHomePage>(); 
+            builder.Services.AddTransient<StudentBachecaPage>();
+            builder.Services.AddTransient<StudentFeedbackPage>();
             builder.Services.AddTransient<StudentAttivitàDetailPage>();
             builder.Services.AddTransient<StudentEventiPage>();
             builder.Services.AddTransient<StudentEventDetailPage>();
@@ -230,7 +231,6 @@ namespace PUC
             builder.Services.AddTransient<StudentBusinessMapPage>();
             builder.Services.AddTransient<StudentMapsPage>();
             builder.Services.AddTransient<StudentQRCodePage>();
-            builder.Services.AddTransient<StudentFeedbackPage>();
             builder.Services.AddTransient<StudentProfilePage>();
 
             #endregion

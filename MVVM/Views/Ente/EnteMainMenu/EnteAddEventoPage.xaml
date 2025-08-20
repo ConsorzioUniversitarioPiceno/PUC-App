@@ -425,7 +425,8 @@
                             Grid.Column="2">
 
                         <Entry  Text="{Binding Ente.NewEvento.TotalSeats}" TextColor="White"
-                                Keyboard="Numeric"
+                                Keyboard="Numeric" Placeholder="0" PlaceholderColor="White"
+                                HorizontalOptions="Fill" HorizontalTextAlignment="Center" VerticalOptions="Center"
                                 IsEnabled="{Binding Ente.NewEvento.HasLimitedSeats}"
                                 FontSize ="Small" FontAttributes="Bold"/>
 
@@ -447,27 +448,31 @@
                          HorizontalOptions="Fill" VerticalOptions="Center" />
 
                 <Grid Grid.Row="18"
-                      ColumnDefinitions="auto,*"
-                      IsVisible="False"
-                      Margin="10,0,20,0">
+                      ColumnDefinitions="auto,*" ColumnSpacing="10"
+                      Margin="20,0,20,0">
 
                     <CheckBox IsChecked="{Binding Ente.NewEvento.SendNotifica}" Color="#BBAA80"
                               Scale="1.5"
-                              VerticalOptions="Center" 
+                              VerticalOptions="Start" 
+                              InputTransparent="True"
                               Grid.Column="0"/>
 
                     <Label Text=" Invia Notifica" TextColor="Black"
-                           FontSize="Large" FontAttributes="Bold" 
+                           FontSize="Small" FontAttributes="Bold" 
                            VerticalOptions="Center"
                            Grid.Column="1"/>
+
+
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SendNotifica_Command}" />
+                    </Grid.GestureRecognizers>
 
                 </Grid>
 
                 <BoxView Grid.Row="19" HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
-                         HorizontalOptions="Fill" VerticalOptions="Center" 
-                         IsVisible="False"/>
+                         HorizontalOptions="Fill" VerticalOptions="Center"/>
 
                 <Button Grid.Row="20"
                         Command="{Binding AddEvento_Command}"

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult" 
+             xmlns:page="clr-namespace:PUC.MVVM.Views.Student.StudentMainMenu"
+             xmlns:models="clr-namespace:PUC.MVVM.Models"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.StudentViewModels"
+             x:DataType="viewmodels:StudentMainMenuVM"
+             x:Class="PUC.MVVM.Views.Student.StudentMainMenu.StudentBachecaPage"
+             Title="StudentBachecaPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
+
+
+    <Grid RowDefinitions="10*,90*">
+
+        <Border Grid.Row="0" 
+                BackgroundColor="#E65C00"
+                Margin="-2">
+
+            <Grid ColumnDefinitions=" 10*, 80*, 10*"
+                  ColumnSpacing="10"
+                  Margin="20,10,20,10">
+
+                <Label Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
+                       FontFamily="FontAwesomeSolid"
+                       TextColor="White"
+                       FontSize="30"
+                       VerticalOptions="Center" Grid.Column="0">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBack_ToMainMenu_Command}" CommandParameter="StudentHome"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+                <Label Text="BACHECA" TextColor="White"
+                       FontSize ="Medium" FontAttributes="Bold"
+                       HorizontalOptions="Center" VerticalOptions="Center"
+                       Margin="10" Grid.Column="1"/>
+
+            </Grid>
+
+        </Border>
+
+        <CollectionView ItemsSource="{Binding Studente.FeedbackList}" 
+                        MaximumHeightRequest="1000"
+                        Margin="10"
+                        Grid.Row="1">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:FeedbackM">
+                    <VerticalStackLayout>
+
+                        <Grid RowDefinitions="*,*" RowSpacing="5"
+                              Margin="10,0,10,0">
+
+                            <Label  Text="Lascia una valutazione a:" TextColor="Black"
+                                    FontSize="Small" FontAttributes="Bold"
+                                    HorizontalOptions="Start" VerticalOptions="Center"
+                                    Grid.Row="0" />
+
+                            <Label  Text="{Binding Nome}" TextColor="Black"
+                                    FontSize="Medium" FontAttributes="Bold"
+                                    HorizontalOptions="Start" VerticalOptions="Center"
+                                    Grid.Row="1" />
+
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}}, Path=SelectFeedback_Command}" CommandParameter="{Binding .}"/>
+                            </Grid.GestureRecognizers>
+
+                        </Grid>
+
+                        <BoxView HeightRequest="0.5"
+                                 BackgroundColor="Black"
+                                 Opacity="0.3"
+                                 HorizontalOptions="Fill" VerticalOptions="Center"
+                                 Margin="0,5,0,5"/>
+
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <Label  Text="Al momento non ci sono comunicazioni in bacheca." TextColor="Black"
+                FontSize="Medium"
+                HorizontalOptions="Fill" HorizontalTextAlignment="Center" VerticalOptions="Center"
+                IsVisible="{Binding Studente.ZeroFeedbackTrovati}"
+                Margin="20"
+                Grid.Row="1"/>
+
+    </Grid>
+
+</ContentPage>

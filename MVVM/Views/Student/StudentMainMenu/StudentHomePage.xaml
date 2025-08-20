@@ -51,7 +51,7 @@
 
                 </Label>
 
-                <!--<Label Text="{ x:Static icons:IconFontRegular.Bell }"
+                <Label Text="{ x:Static icons:IconFontRegular.Bell }"
                        FontFamily="FontAwesomeRegular"
                        TextColor="White"
                        FontSize="25"
@@ -59,10 +59,10 @@
                        Grid.Column="2">
 
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToNotifiche_Command}"/>
+                        <TapGestureRecognizer Command="{Binding GoToBacheca_Command}"/>
                     </Label.GestureRecognizers>
 
-                </Label>-->
+                </Label>
 
             </Grid>
 

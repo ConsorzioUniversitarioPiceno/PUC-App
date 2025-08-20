@@ -10,7 +10,7 @@
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto, auto, auto, *, auto" RowSpacing="0">
+    <Grid RowDefinitions="auto, auto, auto, *, auto" RowSpacing="20">
 
         <Border BackgroundColor="#BBAA80" 
                 VerticalOptions="Start"
@@ -46,7 +46,8 @@
 
         </Border>
 
-        <Border Grid.Row="1" 
+        <Border Grid.Row="1"
+                IsVisible="False"
                 BackgroundColor="White" 
                 Padding="20,0,20,0" Margin="20">
 
@@ -174,12 +175,12 @@
 
                                     </Border>
 
-                                    <Label Text="{Binding Titolo}" TextColor="#BBAA80"
+                                    <Label Text="{Binding Titolo}" TextColor="Black"
                                            FontSize="Medium" FontAttributes="Bold"
                                            HorizontalOptions="Start" VerticalOptions="End"
                                            Grid.Row="0" Grid.Column="1"/>
 
-                                    <Label Text="{Binding Descrizione}" TextColor="#BBAA80"
+                                    <Label Text="{Binding Descrizione}" TextColor="Black"
                                            FontSize="Small" 
                                            HorizontalOptions="Start" VerticalOptions="Start"
                                            Grid.Row="1" Grid.Column="1"/>

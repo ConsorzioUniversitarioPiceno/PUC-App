@@ -70,11 +70,11 @@
 
                 </Grid>
 
-                <BoxView Grid.Row="1" 
+                <!--<BoxView Grid.Row="1" 
                          HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
-                         HorizontalOptions="Fill" VerticalOptions="Center"/>
+                         HorizontalOptions="Fill" VerticalOptions="Center"/>-->
 
                 <Grid Grid.Row="2"
                       RowDefinitions="auto, *"
