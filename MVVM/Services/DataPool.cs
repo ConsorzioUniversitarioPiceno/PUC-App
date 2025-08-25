@@ -3182,8 +3182,9 @@ namespace PUC.MVVM.Services
 
         #endregion
 
-        #region Student 
+        #region Student
 
+        #region StudentAccess
         public async Task<Risposta> LoadUni()
         {
             Risposta objRisposta = new Risposta();
@@ -3309,6 +3310,9 @@ namespace PUC.MVVM.Services
             }
         }
 
+        #endregion
+
+        #region StudentHome
         public async Task<Risposta> LoadStudente()
         {
             Risposta objRisposta = new Risposta();
@@ -4029,6 +4033,9 @@ namespace PUC.MVVM.Services
             }
         }
 
+        #endregion
+
+        #region StudentEventi
         public async Task<Risposta> LoadEventoStud(int page = 0, int size = 20, string chiave = "")
         {
             Risposta objRisposta = new Risposta();
@@ -4325,6 +4332,9 @@ namespace PUC.MVVM.Services
             }
         }
 
+        #endregion
+
+        #region StudentQrCode
         public async Task<Risposta> GetTokenJWT()
         {
             Risposta objRisposta = new Risposta();
@@ -4391,6 +4401,9 @@ namespace PUC.MVVM.Services
             }
         }
 
+        #endregion
+
+        #region StudentMaps
         public async Task<Risposta> LoadAttivitàFromPosition(string latitude, string longitude, double radius)
         {
             Risposta objRisposta = new Risposta();
@@ -4599,6 +4612,9 @@ namespace PUC.MVVM.Services
             }
         }
 
+        #endregion
+
+        #region StudentProfile
         public async Task<Risposta> LoadCorsiDiStudio()
         {
             Risposta objRisposta = new Risposta();
@@ -4849,6 +4865,8 @@ namespace PUC.MVVM.Services
                 return objRisposta;
             }
         }
+
+        #endregion
 
         #endregion
 

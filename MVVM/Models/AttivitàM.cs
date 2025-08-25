@@ -66,7 +66,7 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         [JsonProperty("rating")]
-        private int? _rating;
+        private string? _rating;
 
         [ObservableProperty]
         [JsonProperty("preferito")]

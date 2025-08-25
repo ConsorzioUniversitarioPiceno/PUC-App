@@ -332,6 +332,40 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                     case "StudentMaps":
 
+                        var status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
+
+                        if (status != PermissionStatus.Granted)
+                            status = await Permissions.RequestAsync<Permissions.LocationWhenInUse>();
+
+                        if (status != PermissionStatus.Granted)
+                        {
+                            bool openSettings = await pucPopupService.ShowConfirmationAsync(
+                                "Permessi",
+                                "È necessario concedere i permessi di localizzazione per visualizzare la mappa. Vuoi aprire le Impostazioni e modificarli?"
+                            );
+                            if (openSettings) AppInfo.ShowSettingsUI();
+
+                            objRisposta.Esito = false;
+                            await Navigate("StudentHome");
+                            return objRisposta;
+                        }
+
+                        try
+                        {
+                            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(2));
+                            _ = await Geolocation.GetLocationAsync(new GeolocationRequest(GeolocationAccuracy.Low), cts.Token);
+                        }
+                        catch (FeatureNotEnabledException)
+                        {
+                            await pucPopupService.ShowAlertAsync(
+                                "Servizi di localizzazione disattivati",
+                                "Attiva i servizi di localizzazione (GPS) nelle impostazioni del dispositivo e riprova."
+                            );
+                            objRisposta.Esito = false;
+                            await Navigate("StudentHome");
+                            return objRisposta;
+                        }
+
                         objRisposta = await GetUserLocationAsync();
                         if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
 
@@ -1149,20 +1183,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             Risposta objRisposta = new Risposta();
             try
             {
-                var status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
-                if (status != PermissionStatus.Granted)
-                {
-                    status = await Permissions.RequestAsync<Permissions.LocationWhenInUse>();
-                }
-
-                if (status != PermissionStatus.Granted)
-                {
-                    objRisposta.Esito = false;
-                    await pucPopupService.ShowAlertAsync("Permesso necessario", "Per visualizzare la mappa e la tua posizione, abilita i permessi di localizzazione.");
-                    await Navigate("StudentHome");
-                    return objRisposta;
-                }
-
                 var location = await Geolocation.GetLastKnownLocationAsync();
 
                 if (location == null)

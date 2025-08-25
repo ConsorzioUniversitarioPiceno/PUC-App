@@ -21,6 +21,7 @@
 
         <Border Grid.Row="0" 
                 BackgroundColor="#E65C00"
+                Stroke="#E65C00"
                 Margin="-2">
 
             <Grid ColumnDefinitions=" 10*, 80*, 10*"
@@ -38,7 +39,7 @@
 
                 </Label>
 
-                <Label Text="LASCIA FEEDBACK" TextColor="White"
+                <Label Text="IL TUO FEEDBACK" TextColor="White"
                        FontSize ="Medium" FontAttributes="Bold"
                        HorizontalOptions="Center" VerticalOptions="Center"
                        Margin="10" Grid.Column="1"/>
@@ -54,15 +55,16 @@
 
         <Label  Grid.Row="2"
                 HorizontalOptions="Fill" HorizontalTextAlignment="Center"
-		        VerticalOptions="Center" >
+		        VerticalOptions="Center" 
+                Margin="20,0,20,0">
 
             <Label.FormattedText>
                 <FormattedString>
                     <Span Text="Ciao " TextColor="Black" FontSize ="Medium" />
                     <Span Text="{Binding Studente.Nome}" TextColor="#E65C00" FontSize="Subtitle" FontAttributes="Bold"/>
-                    <Span Text=","  TextColor="Black" FontSize ="Medium" />
-                    <Span Text="&#10;Ti invitiamo a condividere il tuo feedback sull’esperienza presso:&#10;&#10;"  TextColor="Black" FontSize ="Medium" />
+                    <Span Text=",&#10;"  TextColor="Black" FontSize ="Medium" />
                     <Span Text="{Binding Studente.Feedback.Nome}" TextColor="#1A2A48" FontSize ="Large" FontAttributes="Bold"/>
+                    <Span Text=" vorrebbe ricevere una valutazione sulla tua esperienza presso di loro"  TextColor="Black" FontSize ="Medium" />
                 </FormattedString>
             </Label.FormattedText>
 
@@ -106,7 +108,7 @@
         </Grid>
 
         <Button Grid.Row="4"
-                Text="INVIA RECENSIONE" TextColor="White"
+                Text="INVIA" TextColor="White"
                 FontSize="Small" FontAttributes="Bold"
                 BackgroundColor="#E65C00"
                 HorizontalOptions="Center"
