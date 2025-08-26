@@ -125,6 +125,13 @@ namespace PUC.MVVM.Models
         //WithOut Scadenza
         [ObservableProperty]
         private ObservableCollection<OffertaM> _offerteWoSList;
+
+        [ObservableProperty]
+        private int _offerteWSListHeight;
+
+        [ObservableProperty]
+        private int _offerteWoSListHeight;
+
     }
 
 }

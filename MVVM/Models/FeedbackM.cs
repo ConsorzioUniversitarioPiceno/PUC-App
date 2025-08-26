@@ -22,5 +22,9 @@ namespace PUC.MVVM.Models
         [JsonProperty("nome")]
         private string? _nome;
 
+        [ObservableProperty]
+        [JsonProperty("dataTransazione")]
+        private DateTime _data;
+
     }
 }

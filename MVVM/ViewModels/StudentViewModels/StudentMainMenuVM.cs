@@ -25,6 +25,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         private readonly IDataPool dataPool;
         private readonly INavigationService navigation;
         private readonly IPucPopupService pucPopupService;
+        private readonly IMapOpener mapOpener;
 
         [ObservableProperty]
         private ContentView _currentPage;
@@ -201,11 +202,12 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         #endregion
 
 
-        public StudentMainMenuVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
+        public StudentMainMenuVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService, IMapOpener cMapOpener)
         {
             dataPool = cDataPool;
             navigation = cNavigation;
             pucPopupService = cPucPopupService;
+            mapOpener = cMapOpener;
 
             Studente = dataPool.Studente;
         }
@@ -244,25 +246,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 {
                     case "StudentHome":
 
-                        if (!dataPool.Studente.AreFeedbacksChecked)
-                        {
-                            dataPool.Studente.AreFeedbacksChecked = true;
-
-                            objRisposta = await dataPool.LoadBacheca();
-
-                            if (objRisposta.Esito)
-                            {
-                                if (dataPool.Studente.FeedbackList.Any())
-                                {
-                                    Studente.FeedbackList = dataPool.Studente.FeedbackList;
-                                    await navigation.NavigateToPage<StudentBachecaPage>();
-
-                                    Studente.Feedback = Studente.FeedbackList[0];
-
-                                    await navigation.NavigateToPage<StudentFeedbackPage>();
-                                }
-                            }
-                        }
+                        objRisposta = await dataPool.LoadBacheca();
 
                         HasMoreItems = true;
                         CurrentAttivitàPage = 0;
@@ -469,20 +453,20 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             await navigation.NavigateToPage<StudentFeedbackPage>();
         }
 
-        partial void OnRatingChanged(int value) 
-        { 
-            OnPropertyChanged(nameof(Star1Color)); 
-            OnPropertyChanged(nameof(Star2Color)); 
-            OnPropertyChanged(nameof(Star3Color)); 
-            OnPropertyChanged(nameof(Star4Color)); 
-            OnPropertyChanged(nameof(Star5Color)); 
+        partial void OnRatingChanged(int value)
+        {
+            OnPropertyChanged(nameof(Star1Color));
+            OnPropertyChanged(nameof(Star2Color));
+            OnPropertyChanged(nameof(Star3Color));
+            OnPropertyChanged(nameof(Star4Color));
+            OnPropertyChanged(nameof(Star5Color));
         }
 
-        [RelayCommand] 
-        private void SetRating(string rating) 
-        { 
+        [RelayCommand]
+        private void SetRating(string rating)
+        {
             if (int.TryParse(rating, out int result))
-            { 
+            {
                 Rating = result;
             }
         }
@@ -503,7 +487,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                 objRisposta = await dataPool.LoadBacheca();
 
-                if (objRisposta.Esito) 
+                if (objRisposta.Esito)
                 {
                     Studente.FeedbackList = dataPool.Studente.FeedbackList;
 
@@ -639,6 +623,9 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     throw new Exception(objRisposta.Errore.Messaggio);
                 }
 
+                Studente.SelectedAttività.OfferteWSListHeight = 110;
+                Studente.SelectedAttività.OfferteWoSListHeight = 100;
+
                 if (Studente.SelectedAttività is null)
                 {
                     SetIconVisibility(false, false, false, false, false);
@@ -735,6 +722,12 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         }
 
         [RelayCommand]
+        public void OpenInMaps_()
+        {
+            mapOpener.OpenAsync(Studente.SelectedAttività.Latitudine, Studente.SelectedAttività.Longitudine, Studente.SelectedAttività.NomeInsegna);
+        }
+
+        [RelayCommand]
         public async Task<Risposta> ChangeLikeStatus_()
         {
             Risposta objRisposta = new Risposta();
@@ -769,46 +762,90 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             IsFacebookIconVisible = facebook;
         }
 
+        //[RelayCommand]
+        //public async Task<Risposta> OffertaTapped_(OffertaM selectedOfferta)
+        //{
+        //    Risposta objRisposta = new Risposta();
+        //    try
+        //    {
+        //        Studente.SelectedAttività.SelectedOfferta = selectedOfferta;
+
+        //        if (selectedOfferta.DataFine == null)
+        //        {
+        //            Studente.SelectedAttività.SelectedOfferta.PopupOffertaDurata = "Questa offerta non ha scadenza";
+        //        }
+        //        else
+        //        {
+        //            Studente.SelectedAttività.SelectedOfferta.PopupOffertaDurata = $"Offerta valida dal {selectedOfferta.DataInizio:dd/MM/yyyy} al {selectedOfferta.DataFine:dd/MM/yyyy}";
+        //        }
+
+        //        if (string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && selectedOfferta.IsOmaggio)
+        //        {
+        //            Studente.SelectedAttività.SelectedOfferta.PopupOffertaTipo = "Offerta: prodotto in omaggio";
+        //        }
+        //        else if (!string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && !selectedOfferta.IsOmaggio)
+        //        {
+        //            Studente.SelectedAttività.SelectedOfferta.PopupOffertaTipo = $"Offerta: sconto di {selectedOfferta.ScontoEuro} euro";
+        //        }
+        //        else if (string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && !string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && !selectedOfferta.IsOmaggio)
+        //        {
+        //            Studente.SelectedAttività.SelectedOfferta.PopupOffertaTipo = $"Offerta: sconto del {selectedOfferta.ScontoPercentuale}%";
+        //        }
+
+        //        await navigation.ShowPopupAsync<StudentOffertaDetailPopup>();
+
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        objRisposta.Esito = false;
+        //        await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - OffertaTapped: {ex.Message}");
+        //    }
+
+        //    return objRisposta;
+        //}
+
         [RelayCommand]
-        public async Task<Risposta> OffertaTapped_(OffertaM selectedOfferta)
+        public void OffertaWSTapped_(OffertaM selectedOfferta)
         {
-            Risposta objRisposta = new Risposta();
-            try
+            if (selectedOfferta.IsOffertaWSExtended)
             {
-                Studente.SelectedAttività.SelectedOfferta = selectedOfferta;
+                selectedOfferta.IsOffertaWSExtended = false;
+                selectedOfferta.OffertaWSHeight = 110;
 
-                if (selectedOfferta.DataFine == null)
-                {
-                    Studente.SelectedAttività.SelectedOfferta.PopupOffertaDurata = "Questa offerta non ha scadenza";
-                }
-                else
-                {
-                    Studente.SelectedAttività.SelectedOfferta.PopupOffertaDurata = $"Offerta valida dal {selectedOfferta.DataInizio:dd/MM/yyyy} al {selectedOfferta.DataFine:dd/MM/yyyy}";
-                }
+                bool anyExtended = Studente.SelectedAttività.OfferteWSList
+                                   .Any(x => x.IsOffertaWSExtended);
 
-                if (string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && selectedOfferta.IsOmaggio)
-                {
-                    Studente.SelectedAttività.SelectedOfferta.PopupOffertaTipo = "Offerta: prodotto in omaggio";
-                }
-                else if (!string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && !selectedOfferta.IsOmaggio)
-                {
-                    Studente.SelectedAttività.SelectedOfferta.PopupOffertaTipo = $"Offerta: sconto di {selectedOfferta.ScontoEuro} euro";
-                }
-                else if (string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && !string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && !selectedOfferta.IsOmaggio)
-                {
-                    Studente.SelectedAttività.SelectedOfferta.PopupOffertaTipo = $"Offerta: sconto del {selectedOfferta.ScontoPercentuale}%";
-                }
-
-                await navigation.ShowPopupAsync<StudentOffertaDetailPopup>();
-
+                if (!anyExtended) Studente.SelectedAttività.OfferteWSListHeight = 110;
             }
-            catch (Exception ex)
+            else
             {
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - OffertaTapped: {ex.Message}");
-            }
+                Studente.SelectedAttività.OfferteWSListHeight = 200;
 
-            return objRisposta;
+                selectedOfferta.IsOffertaWSExtended = true;
+                selectedOfferta.OffertaWSHeight = 200;
+            }
+        }
+
+        [RelayCommand]
+        public void OffertaWoSTapped_(OffertaM selectedOfferta)
+        {
+            if (selectedOfferta.IsOffertaWoSExtended)
+            {
+                selectedOfferta.IsOffertaWoSExtended = false;
+                selectedOfferta.OffertaWoSHeight = 100;
+
+                bool anyExtended = Studente.SelectedAttività.OfferteWoSList
+                                   .Any(x => x.IsOffertaWoSExtended);
+
+                if (!anyExtended) Studente.SelectedAttività.OfferteWoSListHeight = 100;
+            }
+            else
+            {
+                Studente.SelectedAttività.OfferteWoSListHeight = 200;
+
+                selectedOfferta.IsOffertaWoSExtended = true;
+                selectedOfferta.OffertaWoSHeight = 200;
+            }
         }
 
         [RelayCommand]

@@ -61,8 +61,8 @@
                                     HorizontalOptions="Start" VerticalOptions="Center"
                                     Grid.Row="0" />
 
-                            <Label  Text="{Binding Nome}" TextColor="Black"
-                                    FontSize="Medium" FontAttributes="Bold"
+                            <Label  Text="{Binding Nome}" TextColor="#1A2A48" 
+                                    FontSize ="Medium" FontAttributes="Bold"
                                     HorizontalOptions="Start" VerticalOptions="Center"
                                     Grid.Row="1" />
 

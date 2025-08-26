@@ -40,7 +40,6 @@ namespace PUC.MVVM.Services
         [ObservableProperty]
         private StudenteM _studente;
 
-
         public DataPool()
         {
             Utente = new UtenteM();
@@ -3449,6 +3448,8 @@ namespace PUC.MVVM.Services
                         if (objRisposta.Esito)
                         {
                             Studente.FeedbackList = JsonConvert.DeserializeObject<ObservableCollection<FeedbackM>>(objRisposta.Text) ?? new ObservableCollection<FeedbackM>();
+                        
+                            Studente.NotificationNumber = Studente.FeedbackList.Count;
                         }
                     }
                 }

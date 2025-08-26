@@ -144,6 +144,7 @@ namespace PUC
             builder.Services.AddSingleton<INavigationService, NavigationService>();
             builder.Services.AddSingleton<IPucPopupService, PucPopupService>();
             builder.Services.AddHttpClient<IPlacesService, PlacesService>();
+            builder.Services.AddSingleton<IMapOpener, MapOpener>();
 
             //ViewModels
 

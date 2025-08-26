@@ -127,7 +127,7 @@
 
                             <Editor Text="{Binding Seller.SelectedAttività.NewNotifica.Descrizione, Mode=TwoWay}" TextColor="#1A2A48"
                                     Placeholder="Inserisci la descrizione della notifica" PlaceholderColor="Grey"
-                                    FontSize="Small" FontAttributes="Bold" MaxLength="2000"
+                                    FontSize="Small" FontAttributes="Bold" MaxLength="200"
                                     Keyboard="Text"
                                     AutoSize="TextChanges" MinimumHeightRequest="100"
                                     Margin="0,0,0,5"/>

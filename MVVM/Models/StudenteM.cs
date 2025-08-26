@@ -142,6 +142,8 @@ namespace PUC.MVVM.Models
         [ObservableProperty]
         private ObservableCollection<FeedbackM>? _feedbackList;
 
+        [ObservableProperty]
+        private int _notificationNumber;
 
         [ObservableProperty]
         private bool _areFeedbacksChecked;

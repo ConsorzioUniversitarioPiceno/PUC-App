@@ -52,18 +52,34 @@
 
                 </Label>
 
-                <Label Text="{ x:Static icons:IconFontRegular.Bell }"
-                       FontFamily="FontAwesomeRegular"
-                       TextColor="White"
-                       FontSize="25"
-                       VerticalOptions="Center" 
-                       Grid.Column="2">
+                <Grid Grid.Column="2">
 
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToBacheca_Command}"/>
-                    </Label.GestureRecognizers>
+                    <Label Text="{ x:Static icons:IconFontRegular.Bell }"
+                           FontFamily="FontAwesomeRegular"
+                           TextColor="White"
+                           FontSize="30"
+                           VerticalOptions="Center" 
+                           Grid.Column="2">
 
-                </Label>
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding GoToBacheca_Command}"/>
+                        </Label.GestureRecognizers>
+
+                    </Label>
+
+                    <Border StrokeShape="Ellipse" BackgroundColor="Red" Stroke="Red"
+                            HeightRequest="20" WidthRequest="20"
+                            HorizontalOptions="End" VerticalOptions="Start"
+                            Margin="10,0,0,0">
+
+                        <Label Text="{Binding Studente.NotificationNumber}"
+                               FontSize="12" FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               TextColor="White"/>
+                    </Border>
+
+                </Grid>
 
             </Grid>
 

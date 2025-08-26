@@ -5,11 +5,17 @@
              xmlns:page="clr-namespace:PUC.MVVM.Views.Student.StudentMainMenu"
              xmlns:models="clr-namespace:PUC.MVVM.Models"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.StudentViewModels"
+             xmlns:converters="clr-namespace:PUC.MVVM.Converters"
              x:DataType="viewmodels:StudentMainMenuVM"
              x:Class="PUC.MVVM.Views.Student.StudentMainMenu.StudentAttivitàDetailPage"
              Title="StudentAttivitàDetailPage"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
+
+    <ContentPage.Resources>
+        <converters:MultiplyConverter x:Key="MultiplyConverter" />
+        <converters:InverseBooleanConverter x:Key="InverseBooleanConverter" /> 
+    </ContentPage.Resources>
 
     <Grid RowDefinitions="10*,90*">
         
@@ -43,7 +49,7 @@
 
         </Border>
 
-        <ScrollView VerticalScrollBarVisibility="Never" Margin="10,10,10,0" Grid.Row="1">
+        <ScrollView VerticalScrollBarVisibility="Never" Margin="10" Grid.Row="1">
 
             <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto"
                   RowSpacing="5">
@@ -112,7 +118,7 @@
                     </Label>
 
                     <Grid.GestureRecognizers>
-                        <TapGestureRecognizer  />
+                        <TapGestureRecognizer Command="{Binding OpenInMaps_Command}"/>
                     </Grid.GestureRecognizers>
 
                 </Grid>
@@ -180,10 +186,12 @@
                          Margin="0,10,0,10"
                          Grid.Row="4"/>
 
-                <CollectionView ItemsSource="{Binding Studente.SelectedAttività.OfferteWSList}"
+                <CollectionView x:Name="OfferteWSList"
+                                ItemsSource="{Binding Studente.SelectedAttività.OfferteWSList}"
                                 IsVisible="{Binding IsOfferteWSListVisible}"
-                                HorizontalOptions="Fill" MaximumHeightRequest="130"
+                                HorizontalOptions="Fill" 
                                 HorizontalScrollBarVisibility="Always"
+                                HeightRequest="{Binding Studente.SelectedAttività.OfferteWSListHeight}"
                                 Grid.Row="5">
 
                     <CollectionView.ItemsLayout>
@@ -194,58 +202,76 @@
                         <DataTemplate x:DataType="models:OffertaM">
 
                             <Border BackgroundColor="ForestGreen" Stroke="Transparent"
-                                    WidthRequest="350" HeightRequest="100" Padding="10,5,10,10"
-                                    Grid.Row="5">
+                                    WidthRequest="{Binding Source={x:Reference OfferteWSList}, Path=Width,
+                                                   Converter={StaticResource MultiplyConverter}, ConverterParameter=0.95}"
+                                    HeightRequest="{Binding OffertaWSHeight}" >
 
-                                <Grid RowDefinitions="auto,auto, *" 
+                                <Grid RowDefinitions="auto,auto, *" RowSpacing="10"
                                       ColumnDefinitions="auto, *" ColumnSpacing="10"
-                                      HorizontalOptions="Start" VerticalOptions="Center" 
-                                      Margin="5">
-                        
+                                      HorizontalOptions="Start" VerticalOptions="Center"
+                                      Padding="10" Margin="0,0,5,0">
+
                                     <Image Source="sconto_bianco.png" 
-                                           Aspect="AspectFit" WidthRequest="50"
+                                           WidthRequest="{Binding Source={x:Reference OfferteWSList}, Path=Width,
+                                                          Converter={StaticResource MultiplyConverter}, ConverterParameter=0.15}"
+                                           Aspect="AspectFit" 
                                            HorizontalOptions="Start"
                                            Grid.Row="0" Grid.RowSpan="3"
                                            Grid.Column="0"/>
 
                                     <Label Text="{Binding Titolo}" TextColor="White" 
                                            FontSize="Medium" FontAttributes="Bold"
-                                           LineBreakMode="TailTruncation"
-                                           HorizontalOptions="Start" MaximumWidthRequest="270"
+                                           LineBreakMode="TailTruncation" MaxLines="2"
+                                           HorizontalOptions="Start"  VerticalOptions="Start"
+                                           WidthRequest="{Binding Source={x:Reference OfferteWSList}, Path=Width,
+                                                          Converter={StaticResource MultiplyConverter}, ConverterParameter=0.65}"
                                            Grid.Row="0" Grid.Column="1"/>
 
                                     <Label Text="{Binding DataFine, StringFormat= '(Scad. {0:dd/MM/yyyy})'}" TextColor="White"
                                            FontSize="10"
                                            LineBreakMode="TailTruncation"
-                                           HorizontalOptions="Start" VerticalOptions="Center" MaximumWidthRequest="270"
+                                           HorizontalOptions="Start" VerticalOptions="Center" 
+                                           WidthRequest="{Binding Source={x:Reference OfferteWSList}, Path=Width,
+                                                          Converter={StaticResource MultiplyConverter}, ConverterParameter=0.65}"
                                            Margin="0,-2,0,0"
                                            Grid.Row="1" Grid.Column="1"/>
 
                                     <Label Text="{Binding Descrizione}" TextColor="White" FontSize="Small"
-                                           LineBreakMode="TailTruncation" MaxLines="2"
-                                           HorizontalOptions="Start" VerticalOptions="Center" MaximumWidthRequest="270"
-                                           Margin="0,5,0,0"
+                                           LineBreakMode="TailTruncation" MaxLines="1"
+                                           HorizontalOptions="Start" VerticalOptions="Center" 
+                                           WidthRequest="{Binding Source={x:Reference OfferteWSList}, Path=Width,
+                                                          Converter={StaticResource MultiplyConverter}, ConverterParameter=0.65}"
+                                           IsVisible="{Binding IsOffertaWSExtended, Converter={StaticResource InverseBooleanConverter}}"
                                            Grid.Row="2" Grid.Column="1"/>
 
+                                    <ScrollView IsVisible="{Binding IsOffertaWSExtended}" Grid.Row="2" Grid.Column="1" >
+                                        
+                                        <Label Text="{Binding Descrizione}" TextColor="White" FontSize="Small"
+                                               HorizontalOptions="Start" VerticalOptions="Center" 
+                                               WidthRequest="{Binding Source={x:Reference OfferteWSList}, Path=Width,
+                                                              Converter={StaticResource MultiplyConverter}, ConverterParameter=0.65}"  />
+                                        
+                                    </ScrollView>
+                                    
+
                                 </Grid>
-                    
+
                                 <Border.StrokeShape>
                                     <RoundRectangle CornerRadius="10" />
                                 </Border.StrokeShape>
 
-                                <!--<Border.GestureRecognizers>
+                                <Border.GestureRecognizers>
                                     <TapGestureRecognizer 
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}}, Path=OffertaTapped_Command}" 
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}}, Path=OffertaWSTapped_Command}" 
                                     CommandParameter="{Binding .}" />
-                                </Border.GestureRecognizers>-->
-                                
+                                </Border.GestureRecognizers>
+
                             </Border>
 
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
 
                 </CollectionView>
-
 
                 <BoxView HeightRequest="0.5"
                          BackgroundColor="Black"
@@ -409,11 +435,13 @@
                          VerticalOptions="Center"
                          Margin="0,10,0,10"
                          Grid.Row="11"/>
-                
-                <CollectionView ItemsSource="{Binding Studente.SelectedAttività.OfferteWoSList}"
+
+                <CollectionView x:Name="OfferteWoSList"
+                                ItemsSource="{Binding Studente.SelectedAttività.OfferteWoSList}"
                                 IsVisible="{Binding IsOfferteWoSListVisible}"
-                                HorizontalOptions="Fill" MaximumHeightRequest="100"
+                                HorizontalOptions="Fill" 
                                 HorizontalScrollBarVisibility="Always"
+                                HeightRequest="{Binding Studente.SelectedAttività.OfferteWoSListHeight}"
                                 Grid.Row="12">
 
                     <CollectionView.ItemsLayout>
@@ -424,28 +452,50 @@
                         <DataTemplate x:DataType="models:OffertaM">
 
                             <Border BackgroundColor="#E65C00" Stroke="Transparent"
-                                    WidthRequest="350" HeightRequest="100" Padding="10,5,10,10"
+                                    WidthRequest="{Binding Source={x:Reference OfferteWoSList}, Path=Width,
+                                                   Converter={StaticResource MultiplyConverter}, ConverterParameter=0.95}"
+                                    HeightRequest="{Binding OffertaWoSHeight}"
                                     Grid.Row="5">
 
-                                <Grid RowDefinitions="auto, *" 
-                                      ColumnDefinitions="auto, *" ColumnSpacing="10">
+                                <Grid RowDefinitions="auto, *" RowSpacing="10"
+                                      ColumnDefinitions="auto, *" ColumnSpacing="10"
+                                      HorizontalOptions="Start" VerticalOptions="Center"
+                                      Padding="10" Margin="0,0,5,0"
+                                      HeightRequest="{Binding OffertaWoSHeight}" >
 
                                     <Image Source="sconto_bianco.png" 
-                                           Aspect="AspectFit" WidthRequest="50"
+                                           Aspect="AspectFit" 
+                                           WidthRequest="{Binding Source={x:Reference OfferteWoSList}, Path=Width,
+                                                          Converter={StaticResource MultiplyConverter}, ConverterParameter=0.15}"
                                            HorizontalOptions="Start"
                                            Grid.Row="0" Grid.RowSpan="2"
                                            Grid.Column="0"/>
 
                                     <Label Text="{Binding Titolo}" TextColor="White" 
                                            FontSize="Medium" FontAttributes="Bold"
-                                           LineBreakMode="TailTruncation"
-                                           HorizontalOptions="Start" MaximumWidthRequest="270"
+                                           LineBreakMode="TailTruncation" MaxLines="2"
+                                           HorizontalOptions="Start" 
+                                           WidthRequest="{Binding Source={x:Reference OfferteWoSList}, Path=Width,
+                                                          Converter={StaticResource MultiplyConverter}, ConverterParameter=0.65}"
                                            Grid.Row="0" Grid.Column="1"/>
 
                                     <Label Text="{Binding Descrizione}" TextColor="White" FontSize="Small"
-                                           LineBreakMode="TailTruncation" MaxLines="2"
-                                           HorizontalOptions="Start" VerticalOptions="Center" MaximumWidthRequest="270"
+                                           LineBreakMode="TailTruncation" MaxLines="1"
+                                           HorizontalOptions="Start" VerticalOptions="Center" 
+                                           WidthRequest="{Binding Source={x:Reference OfferteWoSList}, Path=Width,
+                                                          Converter={StaticResource MultiplyConverter}, ConverterParameter=0.65}"
+                                           IsVisible="{Binding IsOffertaWoSExtended, Converter={StaticResource InverseBooleanConverter}}"
                                            Grid.Row="1" Grid.Column="1"/>
+
+                                    <ScrollView IsVisible="{Binding IsOffertaWoSExtended}" Grid.Row="1" Grid.Column="1">
+                                        
+                                        <Label Text="{Binding Descrizione}" TextColor="White" FontSize="Small"
+                                               HorizontalOptions="Start" VerticalOptions="Center" 
+                                               WidthRequest="{Binding Source={x:Reference OfferteWoSList}, Path=Width,
+                                                              Converter={StaticResource MultiplyConverter}, ConverterParameter=0.65}" />
+                                        
+                                    </ScrollView>
+                                    
 
                                 </Grid>
 
@@ -453,10 +503,10 @@
                                     <RoundRectangle CornerRadius="10" />
                                 </Border.StrokeShape>
 
-                                <!--<Border.GestureRecognizers>
-                                    <TapGestureRecognizer  Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}}, Path=OffertaTapped_Command}" 
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer  Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}}, Path=OffertaWoSTapped_Command}" 
                                     CommandParameter="{Binding .}" />
-                                </Border.GestureRecognizers>-->
+                                </Border.GestureRecognizers>
 
                             </Border>
 
