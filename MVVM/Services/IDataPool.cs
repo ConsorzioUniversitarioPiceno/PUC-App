@@ -15,6 +15,7 @@ namespace PUC.MVVM.Services
         SellerM Seller { get; set; }
         EnteM Ente { get; set; }
         StudenteM Studente { get; set; }
+        PushNotificationM Push { get; set; }
 
         #region Shared Methods
 

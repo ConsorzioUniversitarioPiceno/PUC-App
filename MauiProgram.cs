@@ -237,6 +237,9 @@ namespace PUC
             #endregion
 
             var app = builder.Build();
+
+            HookNotificationTappedOnce(app.Services);
+
             return app;
         }
 
@@ -258,6 +261,58 @@ namespace PUC
             });
 
             return builder;
+        }
+
+        private static bool _notificationTappedHooked;
+
+        private static void HookNotificationTappedOnce(IServiceProvider services)
+        {
+            if (_notificationTappedHooked)
+                return;
+
+            _notificationTappedHooked = true;
+
+            CrossFirebaseCloudMessaging.Current.NotificationTapped += async (sender, e) =>
+            {
+                try
+                {
+                    var data = e?.Notification?.Data;
+                    if (data == null || data.Count == 0) return;
+
+                    if (!data.TryGetValue("tipo", out var tipoValue))  return;
+
+                    var tipo = tipoValue?.ToString()?.Trim().ToLowerInvariant();
+                    if (string.IsNullOrEmpty(tipo))  return;
+
+                    data.TryGetValue("id", out var id);
+
+                    var navService = services.GetService<INavigationService>();
+                    if (navService == null)
+                        return;
+
+                    await MainThread.InvokeOnMainThreadAsync(async () =>
+                    {
+                        var start = DateTime.UtcNow;
+                        while (Application.Current?.MainPage == null &&
+                               (DateTime.UtcNow - start).TotalMilliseconds < 3000)
+                        {
+                            await Task.Delay(50);
+                        }
+
+                        var dataPool = services.GetService<IDataPool>();
+                        if (dataPool == null) return;
+
+                        dataPool.Push.IsFromNotification = true;
+                        dataPool.Push.Tipo = tipo;
+                        dataPool.Push.Id = id;
+
+                    });
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine($"Errore in NotificationTapped: {ex}");
+                }
+            };
         }
     }
 }

@@ -70,6 +70,7 @@
                     <Border StrokeShape="Ellipse" BackgroundColor="Red" Stroke="Red"
                             HeightRequest="20" WidthRequest="20"
                             HorizontalOptions="End" VerticalOptions="Start"
+                            IsVisible="{Binding Studente.IsNotificationCircleVisible}"
                             Margin="10,0,0,0">
 
                         <Label Text="{Binding Studente.NotificationNumber}"

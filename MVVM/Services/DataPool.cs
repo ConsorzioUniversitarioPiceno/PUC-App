@@ -40,6 +40,9 @@ namespace PUC.MVVM.Services
         [ObservableProperty]
         private StudenteM _studente;
 
+        [ObservableProperty]
+        private PushNotificationM _push;
+
         public DataPool()
         {
             Utente = new UtenteM();
@@ -85,6 +88,7 @@ namespace PUC.MVVM.Services
 
             Ente = new EnteM();
             Studente = new StudenteM();
+            Push = new PushNotificationM();
         }
 
         #region Shared 

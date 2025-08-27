@@ -64,7 +64,7 @@
                     <Span Text="{Binding Studente.Nome}" TextColor="#E65C00" FontSize="Subtitle" FontAttributes="Bold"/>
                     <Span Text=",&#10;"  TextColor="Black" FontSize ="Medium" />
                     <Span Text="{Binding Studente.Feedback.Nome}" TextColor="#1A2A48" FontSize ="Large" FontAttributes="Bold"/>
-                    <Span Text=" vorrebbe ricevere una valutazione sulla tua esperienza presso di loro effettuata in data: "  TextColor="Black" FontSize ="Medium" />
+                    <Span Text=" vorrebbe ricevere una valutazione sulla tua esperienza con loro effettuata in data: "  TextColor="Black" FontSize ="Medium" />
                     <Span Text="{Binding Studente.Feedback.Data, StringFormat='{}{0:dd/MM/yyyy}'}" TextColor="#E65C00" FontSize="Subtitle" FontAttributes="Bold"/>
                 </FormattedString>
             </Label.FormattedText>

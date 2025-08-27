@@ -152,6 +152,9 @@ namespace PUC.MVVM.Models
         private bool _zeroFeedbackTrovati;
 
         [ObservableProperty]
+        private bool _isNotificationCircleVisible;
+
+        [ObservableProperty]
         private int _timeLeft;
 
         [ObservableProperty]

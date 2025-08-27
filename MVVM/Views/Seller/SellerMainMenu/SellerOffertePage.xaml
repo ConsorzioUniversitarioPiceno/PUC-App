@@ -174,12 +174,12 @@
                                     </Border>
 
                                     <Label Text="{Binding Titolo}" TextColor="{Binding OffertaColor}"
-                                           FontSize="Medium" FontAttributes="Bold"
+                                           FontSize="Medium" FontAttributes="Bold" LineBreakMode="TailTruncation"
                                            HorizontalOptions="Start" VerticalOptions="End"
                                            Grid.Row="0" Grid.Column="1"/>
 
                                     <Label Text="{Binding Descrizione}" TextColor="{Binding OffertaColor}"
-                                           FontSize="Small" 
+                                           FontSize="Small" LineBreakMode="TailTruncation"
                                            HorizontalOptions="Start" VerticalOptions="Start"
                                            Grid.Row="1" Grid.Column="1"/>
 

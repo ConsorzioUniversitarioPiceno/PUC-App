@@ -111,7 +111,7 @@
                    Grid.Row="1"/>
         </Grid>
 
-        <Grid RowDefinitions="auto,auto" RowSpacing="10"
+        <Grid RowDefinitions="*,*" RowSpacing="10"
               ColumnDefinitions="*,*" ColumnSpacing="10"
               Margin="10,10,10,20"
               Grid.Row="2">

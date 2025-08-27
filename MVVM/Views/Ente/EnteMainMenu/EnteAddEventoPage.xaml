@@ -102,9 +102,20 @@
                     <Border BackgroundColor="White" Stroke="Black"
                             Grid.Row="1">
 
-                        <Entry Text="{Binding Ente.NewEvento.Titolo}" TextColor="Black"
-                               FontSize="Small" FontAttributes="Bold"
-                               Margin="10,0,0,0"/>
+                        <Grid Padding="10,0,10,5">
+
+                            <Entry Text="{Binding Ente.NewEvento.Titolo}" TextColor="Black"
+                                   FontSize="Small" FontAttributes="Bold" MaxLength="50" 
+                                   Margin="0,0,0,5"/>
+
+                            <Label Text="max 50 caratteri" TextColor="Black" 
+                                   FontSize="Micro" FontAttributes="Bold"
+                                   HorizontalOptions="End" VerticalOptions="End"
+                                   Margin="0,5,0,0"/>
+
+                        </Grid>
+
+
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
@@ -253,10 +264,19 @@
                     <Border BackgroundColor="White" Stroke="Black"
                             Grid.Row="1">
 
-                        <Editor Text="{Binding Ente.NewEvento.Descrizione}" TextColor="Black"
-                                FontSize="Small" FontAttributes="Bold"
-                                AutoSize="TextChanges" MinimumHeightRequest="100"
-                                Margin="10,0,0,0"/>
+                        <Grid Padding="10,0,10,5">
+
+                            <Editor Text="{Binding Ente.NewEvento.Descrizione}" TextColor="Black"
+                                    FontSize="Small" FontAttributes="Bold" MaxLength="2000"
+                                    AutoSize="TextChanges" MinimumHeightRequest="100"
+                                    Margin="0,0,0,5"/>
+
+                            <Label Text="max 2000 caratteri" TextColor="#1A2A48" 
+                                   FontSize="Micro" FontAttributes="Bold"
+                                   HorizontalOptions="End" VerticalOptions="End"
+                                   Margin="0,5,0,0"/>
+
+                        </Grid>
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />

@@ -56,7 +56,7 @@
                         <Grid RowDefinitions="*,*" RowSpacing="5"
                               Margin="10,0,10,0">
 
-                            <Label  Text="Lascia una valutazione a:" TextColor="Black"
+                            <Label  Text="Dicci com'è andata la tua esperienza da:" TextColor="Black"
                                     FontSize="Small" FontAttributes="Bold"
                                     HorizontalOptions="Start" VerticalOptions="Center"
                                     Grid.Row="0" />

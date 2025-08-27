@@ -5,7 +5,8 @@
              x:DataType="viewmodels:SplashScreenVM"
              x:Class="PUC.MVVM.Views.SharedView.SplashScreen"
              Title="SplashScreen"
-             BackgroundColor="White">
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
 
     <Grid>
         

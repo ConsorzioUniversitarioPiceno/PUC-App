@@ -116,8 +116,32 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
 
                                     if (objRisposta.Esito)
                                     {
-                                        dataPool.Studente.MainMenuPage = "StudentHome";
-                                        await navigation.NavigateToPage<StudentMainMenuPage>();
+                                        if ()
+                                        {
+                                            switch (tipo.ToLowerInvariant())
+                                            {
+                                                case "feedback":
+
+                                                    break;
+
+                                                case "offerta":
+
+                                                    break;
+
+                                                case "evento":
+
+                                                    break;
+
+                                                default:
+                                                    // altro tipo: non navighiamo (apre solo l’app)
+                                                    break;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            dataPool.Studente.MainMenuPage = "StudentHome";
+                                            await navigation.NavigateToPage<StudentMainMenuPage>();
+                                        }
                                     }
                                     else
                                     {

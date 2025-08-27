@@ -68,8 +68,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         private bool _zeroInsegneTrovate = false;
         [ObservableProperty]
         private string? _chiaveAttività = string.Empty;
-        //[ObservableProperty]
-        //private string? _chiaveAttivitàOld;
         [ObservableProperty]
         private int _currentAttivitàPage = 0;
         [ObservableProperty]
@@ -131,8 +129,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
         [ObservableProperty]
         private string? _chiaveEvento = string.Empty;
-        //[ObservableProperty]
-        //private string? _chiaveAttivitàOld;
         [ObservableProperty]
         private int _currentEventoPage = 0;
         [ObservableProperty]
@@ -240,13 +236,63 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     }
                 }
 
+                if (dataPool.Push.IsFromNotification)
+                {
+                    dataPool.Push.IsFromNotification = false;
+
+                    switch (dataPool.Push.Tipo)
+                    {
+                        case "feedback":
+
+                            await GoToBacheca_();
+
+                            var idFromPush = dataPool.Push.Id;
+                            var feedback = Studente.FeedbackList
+                                .FirstOrDefault(f => f.Id == idFromPush);
+
+                            if (feedback != null)
+                            {
+                                dataPool.Studente.Feedback = Studente.Feedback = feedback;
+
+                                await navigation.NavigateToPage<StudentFeedbackPage>();
+                            }
+                            else
+                            {
+                                await pucPopupService.ShowAlertAsync("Attenzione", $"Feedback non trovato o già valutato");
+                            }
+
+                            dataPool.Studente.Feedback = Studente.Feedback = feedback;
+                            await navigation.NavigateToPage<StudentFeedbackPage>();
+
+                            break;
+
+                        case "offerta":
+
+                            break;
+
+                        case "evento":
+
+                            break;
+
+                        default:
+                            // altro tipo: non navighiamo (apre solo l’app)
+                            break;
+                    }
+                }
+
                 HomeIconColor = EventiIconColor = MapsIconColor = ProfileIconColor = "#999999";
 
                 switch (pageName)
                 {
                     case "StudentHome":
 
+                        Studente.ChiaveAttivitàOld = null;
                         objRisposta = await dataPool.LoadBacheca();
+                        if (objRisposta.Esito)
+                        {
+                            Studente.NotificationNumber = dataPool.Studente.NotificationNumber;
+                            Studente.IsNotificationCircleVisible = Studente.NotificationNumber > 0;
+                        }
 
                         HasMoreItems = true;
                         CurrentAttivitàPage = 0;
@@ -407,7 +453,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - Navigate: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - Navigate: {ex.Message}");
             }
             finally
             {
@@ -576,7 +622,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - LoadAttivitàStud: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - LoadAttivitàStud: {ex.Message}");
             }
 
             finally
@@ -658,7 +704,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             {
 
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - initAttivitàDetailPage: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - InitAttivitàDetailPage: {ex.Message}");
             }
             finally
             {
@@ -724,6 +770,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [RelayCommand]
         public void OpenInMaps_()
         {
+            if (IsFotoListLoading) return;
             mapOpener.OpenAsync(Studente.SelectedAttività.Latitudine, Studente.SelectedAttività.Longitudine, Studente.SelectedAttività.NomeInsegna);
         }
 
@@ -747,7 +794,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - ChangeLikeStatus_: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - ChangeLikeStatus_: {ex.Message}");
             }
 
             return objRisposta;
@@ -798,7 +845,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         //    catch (Exception ex)
         //    {
         //        objRisposta.Esito = false;
-        //        await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - OffertaTapped: {ex.Message}");
+        //        await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - OffertaTapped: {ex.Message}");
         //    }
 
         //    return objRisposta;
@@ -997,7 +1044,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - LoadAEventiStud: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - LoadAEventiStud: {ex.Message}");
             }
 
             finally
@@ -1075,7 +1122,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - PrenotaEvento: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - PrenotaEvento: {ex.Message}");
             }
             finally
             {
@@ -1109,7 +1156,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - DisdiciEvento: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - DisdiciEvento: {ex.Message}");
             }
             finally
             {
@@ -1173,7 +1220,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             }
             catch (Exception ex)
             {
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - StartTimer: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - StartTimer: {ex.Message}");
             }
         }
 
@@ -1203,7 +1250,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - GetTokenJWT: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - GetTokenJWT: {ex.Message}");
             }
 
             return objRisposta;
@@ -1253,7 +1300,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - GetUserLocationAsync: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - GetUserLocationAsync: {ex.Message}");
             }
 
             return objRisposta;
@@ -1277,7 +1324,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - LoadAttivitàInMaps: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - LoadAttivitàInMaps: {ex.Message}");
             }
 
             return objRisposta;
@@ -1301,7 +1348,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - LoadEventiInMaps: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - LoadEventiInMaps: {ex.Message}");
             }
 
             return objRisposta;
@@ -1377,7 +1424,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - CameraMoved: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - CameraMoved: {ex.Message}");
             }
             return objRisposta;
         }
@@ -1405,6 +1452,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
             return R * c;
         }
+
         #endregion
 
         #region Profile
@@ -1525,7 +1573,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - AcceptInformativa_: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - AcceptInformativa_: {ex.Message}");
             }
 
             return objRisposta;
@@ -1552,7 +1600,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - PreferenzaTapped_: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - PreferenzaTapped_: {ex.Message}");
             }
 
             return objRisposta;
@@ -1624,7 +1672,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 IsLoading = false;
 
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - ModifyProfile: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - ModifyProfile: {ex.Message}");
             }
             finally
             {
@@ -1663,7 +1711,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - Logout: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - Logout: {ex.Message}");
 
                 return objRisposta;
             }
@@ -1705,7 +1753,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - DeleteAccount: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - DeleteAccount: {ex.Message}");
 
                 return objRisposta;
             }

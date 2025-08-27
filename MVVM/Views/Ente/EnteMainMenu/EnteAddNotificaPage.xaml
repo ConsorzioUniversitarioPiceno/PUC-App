@@ -127,12 +127,12 @@
 
                             <Editor Text="{Binding Ente.NewNotifica.Descrizione, Mode=TwoWay}" TextColor="Black"
                                     Placeholder="Inserisci la descrizione della notifica" PlaceholderColor="Grey"
-                                    FontSize="Small" FontAttributes="Bold" MaxLength="200"
+                                    FontSize="Small" FontAttributes="Bold" MaxLength="250"
                                     Keyboard="Text"
                                     AutoSize="TextChanges" MinimumHeightRequest="100"
                                     Margin="0,0,0,5"/>
 
-                            <Label Text="max 2000 caratteri" TextColor="Black" 
+                            <Label Text="max 250 caratteri" TextColor="Black" 
                                    FontSize="Micro" FontAttributes="Bold"
                                    HorizontalOptions="End" VerticalOptions="End"/>
 
