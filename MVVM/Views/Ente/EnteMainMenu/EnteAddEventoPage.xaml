@@ -61,35 +61,29 @@
             <Grid RowDefinitions="auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto,
                                   auto, auto, auto, auto, auto, auto, auto, auto, auto, auto" 
                   RowSpacing="10"
-                  Margin="0,0,0,50">
+                  Margin="10,0,10,50">
 
 
-                <Grid Grid.Row="1" RowDefinitions="*,*"
-                      ColumnDefinitions="auto, *" 
+                <Grid Grid.Row="1" 
+                      ColumnDefinitions="auto, *" ColumnSpacing="10"
                       Margin="20,0,20,0">
 
                     <Image Source="add_evento_icon.png" 
                            WidthRequest="80" Aspect="AspectFit"
-                           Grid.Row="0" Grid.RowSpan="2"
                            Grid.Column="0"/>
 
-                    <Label Text="Aggiungi Evento" TextColor="#BBAA80"
-                           FontSize="Large" FontAttributes="Bold"
-                           HorizontalOptions="Center" VerticalOptions="Center"
-                           Grid.Row="0" Grid.Column="1"/>
-
-                    <Label Text="Aggiungi qui l'evento" TextColor="Black"
-                           FontSize="Small" FontAttributes="Bold"
-                           HorizontalOptions="Center" VerticalOptions="Start"
-                           Grid.Row="1" Grid.Column="1"/>
+                    <Label Text="Inserisci i dati del tuo Evento" TextColor="#BBAA80"
+                           FontSize="Medium" FontAttributes="Bold"
+                           HorizontalOptions="Fill" HorizontalTextAlignment="Center" VerticalOptions="Center"
+                           Grid.Column="1"/>
 
                 </Grid>
 
-                <BoxView Grid.Row="2"
+                <!--<BoxView Grid.Row="2"
                          HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
-                         HorizontalOptions="Fill" VerticalOptions="Center"/>
+                         HorizontalOptions="Fill" VerticalOptions="Center"/>-->
 
                 <Grid Grid.Row="3"
                       RowDefinitions="auto,auto"
@@ -296,11 +290,18 @@
                       RowDefinitions="auto,auto"
                       Margin="20,0,20,0">
 
-                    <RadioButton Content="  Giorno Singolo" TextColor="Black" 
-                                 FontSize="Small" FontAttributes="Bold"
-                                 InputTransparent="True"
+                    <RadioButton InputTransparent="True"
                                  IsChecked="{Binding Ente.NewEvento.IsSingleDay}"
-                                 Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
+                                 Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
+
+                        <RadioButton.Content>
+                            <Label Text="  Giorno Singolo"
+                                   TextColor="Black"
+                                   FontSize="Medium"
+                                   FontAttributes="Bold" />
+                        </RadioButton.Content>
+
+                    </RadioButton>
 
                     <Grid Grid.Row="1"
                           RowDefinitions="auto,auto"
@@ -346,11 +347,18 @@
                       RowDefinitions="auto,auto"
                       Margin="20,0,20,0">
 
-                    <RadioButton Content="  Multi-Giorno" TextColor="Black" 
-                                 FontSize="Small" FontAttributes="Bold"
-                                 InputTransparent="True"
+                    <RadioButton InputTransparent="True"
                                  IsChecked="{Binding Ente.NewEvento.IsMultiDay}"
-                                 Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
+                                 Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
+
+                        <RadioButton.Content>
+                            <Label Text="  Multi-Giorno"
+                                   TextColor="Black"
+                                   FontSize="Medium"
+                                   FontAttributes="Bold" />
+                        </RadioButton.Content>
+
+                    </RadioButton>
 
                     <Grid Grid.Row="1"
                           RowDefinitions="auto,auto"
@@ -489,10 +497,10 @@
 
                 </Grid>
 
-                <BoxView Grid.Row="19" HeightRequest="0.5"
+                <!--<BoxView Grid.Row="19" HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
-                         HorizontalOptions="Fill" VerticalOptions="Center"/>
+                         HorizontalOptions="Fill" VerticalOptions="Center"/>-->
 
                 <Button Grid.Row="20"
                         Command="{Binding AddEvento_Command}"

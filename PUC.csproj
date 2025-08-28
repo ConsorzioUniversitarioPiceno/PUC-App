@@ -260,6 +260,9 @@
 	  <MauiXaml Update="MVVM\Views\Seller\SellerAccess\SellerInformativaPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\AttivitàPreview.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerAddAttivitàPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

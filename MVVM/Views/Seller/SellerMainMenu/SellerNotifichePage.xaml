@@ -12,7 +12,7 @@
 
     <Grid RowDefinitions="auto, auto, auto, *, auto" RowSpacing="20">
 
-        <Border BackgroundColor="#1A2A48" 
+        <Border BackgroundColor="#1A2A48" Stroke="#1A2A48"
                 VerticalOptions="Start"
                 Margin="-2"
                 Grid.Row="0">
@@ -105,7 +105,7 @@
 
             <Grid ColumnDefinitions="auto, *" ColumnSpacing="10">
 
-                <Border Background="White"
+                <Border Background="White" Stroke="White"
                         StrokeShape="Ellipse"
                         HeightRequest="30" WidthRequest="30"
                         HorizontalOptions="Center" VerticalOptions="Center"

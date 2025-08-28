@@ -92,6 +92,7 @@
                 <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
 
                     <Border BackgroundColor="#BBAA80"
+                            Stroke="#BBAA80"
                             Padding="10"
                             HeightRequest="60"
                             WidthRequest="60"

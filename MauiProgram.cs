@@ -300,11 +300,17 @@ namespace PUC
                         }
 
                         var dataPool = services.GetService<IDataPool>();
-                        if (dataPool == null) return;
+                        var navigation = services.GetService<INavigationService>();
 
                         dataPool.Push.IsFromNotification = true;
                         dataPool.Push.Tipo = tipo;
                         dataPool.Push.Id = id;
+
+                        if (dataPool.IsAppReady)
+                        {
+                            dataPool.Seller.MainMenuPage = "StudentHome";
+                            await navigation.NavigateToPage<StudentMainMenuPage>();
+                        }
 
                     });
                 }

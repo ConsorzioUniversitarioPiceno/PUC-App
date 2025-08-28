@@ -15,18 +15,18 @@ namespace PUC.MVVM.Models
 {
     public static class SettingsM 
     {
-        public static double NumDayPecConfirm { get; set; } = 0;
-        public static double DefaultDurationOfferte { get; set; } = 0;
-        public static double MaxDurationOfferte { get; set; } = 0;
-        public static double MaxAdvanceOfferte { get; set; } = 0;
-        public static int PageSizeAttivitàList { get; set; } = 0;
-        public static int PageSizeOfferteList { get; set; } = 0;
-        public static int PageSizeNotificheList { get; set; } = 0;
-        public static int PageSizeEventiList { get; set; } = 0;
-        public static int QRCodeTimer { get; set; } = 0;
-        public static int OtpTimer { get; set; } = 0;
-        public static int MaxOtpRequest { get; set; } = 0;
-        public static string CupContatti { get; set; } = string.Empty;
+        public static double NumDayPecConfirm { get; set; }
+        public static double DefaultDurationOfferte { get; set; }
+        public static double MaxDurationOfferte { get; set; }
+        public static double MaxAdvanceOfferte { get; set; }
+        public static int PageSizeAttivitàList { get; set; }
+        public static int PageSizeOfferteList { get; set; }
+        public static int PageSizeNotificheList { get; set; }
+        public static int PageSizeEventiList { get; set; }
+        public static int QRCodeTimer { get; set; }
+        public static int OtpTimer { get; set; }
+        public static int MaxOtpRequest { get; set; }
+        public static string CupContatti { get; set; }
 
         public static double AggiornamentoSogliaMetri;
         public static double DefaultRadius;

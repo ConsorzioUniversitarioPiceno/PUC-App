@@ -594,9 +594,9 @@
                     
                 </Image>-->
 
-                <Button Grid.Row="15"
+                <Button Grid.Row="14"
                         Command="{Binding ConfermaModificheAttività_Command}"
-                        Text="Conferma" TextColor="White"
+                        Text="Salva" TextColor="White"
                         FontAttributes="Bold"
                         FontSize="Medium"
                         BackgroundColor="#1A2A48"
@@ -604,6 +604,19 @@
                         VerticalOptions="Center"
                         CornerRadius="20"
                         WidthRequest="200"
+                        Margin="0,0,0,20"/>
+
+                <Button Grid.Row="15"
+                        Command="{Binding VisualizzaPreview_Command}"
+                        Text="Visualizza Preview" TextColor="#1A2A48"
+                        FontAttributes="Bold"
+                        FontSize="Medium"
+                        BackgroundColor="White" 
+                        BorderColor="#1A2A48"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        CornerRadius="20"
+                        WidthRequest="270"
                         Margin="0,0,0,20"/>
 
             </Grid>

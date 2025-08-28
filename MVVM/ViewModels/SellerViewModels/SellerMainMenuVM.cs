@@ -1095,9 +1095,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 DateTime data = Seller.SelectedAttività.NewNotifica.DataInvio.Date;
                 TimeSpan ora = Seller.SelectedAttività.NewNotifica.OraInvio;
 
-                if (data < DateTime.Today)
+                DateTime dataInvio = data.Add(ora);
+
+                if (dataInvio < DateTime.Now)
                 {
-                    await pucPopupService.ShowAlertAsync( "Data non valida", "La data di invio non può essere anteriore a oggi");
+                    await pucPopupService.ShowAlertAsync("Data/Ora non valida",
+                        "La data e l’ora di invio non possono essere anteriori a questo momento");
                     return objRisposta;
                 }
 
@@ -1168,9 +1171,12 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 DateTime data = Seller.SelectedAttività.SelectedNotifica.DataInvio.Date;
                 TimeSpan ora = Seller.SelectedAttività.SelectedNotifica.OraInvio;
 
-                if (data < DateTime.Today)
+                DateTime dataInvio = data.Add(ora);
+
+                if (dataInvio < DateTime.Now)
                 {
-                    await pucPopupService.ShowAlertAsync("Data non valida", "La data di invio non può essere anteriore a oggi");
+                    await pucPopupService.ShowAlertAsync("Data/Ora non valida",
+                        "La data e l’ora di invio non possono essere anteriori a questo momento");
                     return objRisposta;
                 }
 

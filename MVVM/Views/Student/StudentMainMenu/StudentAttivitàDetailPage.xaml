@@ -186,19 +186,22 @@
                          Margin="0,10,0,10"
                          Grid.Row="4"/>
 
-                <CollectionView x:Name="OfferteWSList"
+                <CarouselView  x:Name="OfferteWSList"
                                 ItemsSource="{Binding Studente.SelectedAttività.OfferteWSList}"
                                 IsVisible="{Binding IsOfferteWSListVisible}"
                                 HorizontalOptions="Fill" 
-                                HorizontalScrollBarVisibility="Always"
                                 HeightRequest="{Binding Studente.SelectedAttività.OfferteWSListHeight}"
+                                PeekAreaInsets="10" Loop="False"
                                 Grid.Row="5">
 
-                    <CollectionView.ItemsLayout>
-                        <LinearItemsLayout Orientation="Horizontal" ItemSpacing="5"/>
-                    </CollectionView.ItemsLayout>
+                    <CarouselView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Horizontal"
+                                           ItemSpacing="5"
+                                           SnapPointsType="MandatorySingle"
+                                           SnapPointsAlignment="Start" />
+                    </CarouselView.ItemsLayout>
 
-                    <CollectionView.ItemTemplate>
+                    <CarouselView.ItemTemplate>
                         <DataTemplate x:DataType="models:OffertaM">
 
                             <Border BackgroundColor="ForestGreen" Stroke="Transparent"
@@ -278,9 +281,9 @@
                             </Border>
 
                         </DataTemplate>
-                    </CollectionView.ItemTemplate>
+                    </CarouselView.ItemTemplate>
 
-                </CollectionView>
+                </CarouselView>
 
                 <BoxView HeightRequest="0.5"
                          BackgroundColor="Black"
@@ -445,19 +448,22 @@
                          Margin="0,10,0,10"
                          Grid.Row="11"/>
 
-                <CollectionView x:Name="OfferteWoSList"
+                <CarouselView x:Name="OfferteWoSList"
                                 ItemsSource="{Binding Studente.SelectedAttività.OfferteWoSList}"
                                 IsVisible="{Binding IsOfferteWoSListVisible}"
                                 HorizontalOptions="Fill" 
-                                HorizontalScrollBarVisibility="Always"
                                 HeightRequest="{Binding Studente.SelectedAttività.OfferteWoSListHeight}"
+                                PeekAreaInsets="10" Loop="False"
                                 Grid.Row="12">
 
-                    <CollectionView.ItemsLayout>
-                        <LinearItemsLayout Orientation="Horizontal" ItemSpacing="5"/>
-                    </CollectionView.ItemsLayout>
+                    <CarouselView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Horizontal"
+                                           ItemSpacing="5"
+                                           SnapPointsType="MandatorySingle"
+                                           SnapPointsAlignment="Start" />
+                    </CarouselView.ItemsLayout>
 
-                    <CollectionView.ItemTemplate>
+                    <CarouselView.ItemTemplate>
                         <DataTemplate x:DataType="models:OffertaM">
 
                             <Border BackgroundColor="#E65C00" Stroke="Transparent"
@@ -520,15 +526,15 @@
 
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer  Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}}, Path=OffertaWoSTapped_Command}" 
-                                    CommandParameter="{Binding .}" />
+                                                           CommandParameter="{Binding .}" />
                                 </Border.GestureRecognizers>
 
                             </Border>
 
                         </DataTemplate>
-                    </CollectionView.ItemTemplate>
+                    </CarouselView.ItemTemplate>
 
-                </CollectionView>
+                </CarouselView>
 
             </Grid>
             

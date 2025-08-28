@@ -10,6 +10,7 @@ namespace PUC.MVVM.Services
 {
     public interface IDataPool
     {
+        bool IsAppReady { get; set; }
         Uri Endpoint { get; set; }
         UtenteM Utente { get; set; }
         SellerM Seller { get; set; }
@@ -51,6 +52,9 @@ namespace PUC.MVVM.Services
         Task<Risposta> AddAttività();
         Task<Risposta> ModifyAttività();
         Task<Risposta> DeleteAttività(AttivitàM deletableAttività);
+        Task<Risposta> GetDetailPreview();
+        Task<Risposta> GetFotoPreview();
+
         #endregion
 
         #region SellerOfferte

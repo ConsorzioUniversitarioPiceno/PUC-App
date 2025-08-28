@@ -20,6 +20,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         private readonly INavigationService navigation;
         private readonly IPucPopupService pucPopupService;
         private readonly IPlacesService placesService;
+        private readonly IMapOpener mapOpener;
 
         [ObservableProperty]
         private SellerM _seller;
@@ -46,6 +47,49 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         [ObservableProperty]
         private bool _isLoading;
+
+        #endregion
+
+        #region Home 
+
+        //FotoList
+        [ObservableProperty]
+        private bool _isFotoListLoading;
+
+        //Offerte
+
+        [ObservableProperty]
+        private bool _isOfferteWSListVisible;
+        [ObservableProperty]
+        private bool _isOfferteWoSListVisible;
+
+        //Social
+
+        [ObservableProperty]
+        private bool _isAnySocialVisible;
+
+        [ObservableProperty]
+        private bool _isWebSiteIconVisible;
+        [ObservableProperty]
+        private bool _isPhoneIconVisible;
+        [ObservableProperty]
+        private bool _isWhatsappIconVisible;
+        [ObservableProperty]
+        private bool _isInstagramIconVisible;
+        [ObservableProperty]
+        private bool _isFacebookIconVisible;
+
+
+        [ObservableProperty]
+        private bool _isWebSiteVisible;
+        [ObservableProperty]
+        private bool _isPhoneVisible;
+        [ObservableProperty]
+        private bool _isWhatsappVisible;
+        [ObservableProperty]
+        private bool _isInstagramVisible;
+        [ObservableProperty]
+        private bool _isFacebookVisible;
 
         #endregion
 
@@ -87,12 +131,13 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         #endregion
 
-        public SellerAttivitàVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService, IPlacesService cPlacesService)
+        public SellerAttivitàVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService, IPlacesService cPlacesService, IMapOpener cMapOpener)
         {
             navigation = cNavigation;
             dataPool = cDataPool;
             pucPopupService = cPucPopupService;
             placesService = cPlacesService;
+            mapOpener = cMapOpener;
 
             Seller = dataPool.Seller;
 
@@ -1363,23 +1408,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         [RelayCommand]
-        public async Task<Risposta> VisualizzaPreview_()
-        {
-            Risposta objRisposta = new Risposta();
-            try
-            {
-
-            }
-            catch (Exception ex)
-            {
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerAttivitàVM - 1.0: {ex.Message}");
-            }
-
-            return objRisposta;
-        }
-
-        [RelayCommand]
         public async Task<Risposta> ConfermaModificheAttività_()
         {
             Risposta objRisposta = new Risposta();
@@ -1526,6 +1554,296 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             finally { IsLoading = false; }
 
             return objRisposta;
+        }
+
+        [RelayCommand]
+        public async Task VisualizzaPreview_()
+        {
+            bool confirmDelete = await pucPopupService.ShowConfirmationAsync("Conferma", "Le modifiche non salvate saranno eliminate. Continuare?", "Sì", "No");
+
+            if (!confirmDelete)
+            {
+                return ;
+            }
+
+            await navigation.NavigateToPage<SellerAddAttivitàPage>();
+        }
+
+        public async Task<Risposta> InitAttivitàPreview()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                IsFotoListLoading = true;
+
+                objRisposta = await LoadDetailAttività();
+                if (!objRisposta.Esito)
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+
+                objRisposta = await LoadFotoAttività();
+                if (!objRisposta.Esito)
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+
+                Seller.SelectedAttività.OfferteWSListHeight = 110;
+                Seller.SelectedAttività.OfferteWoSListHeight = 100;
+
+                if (Seller.SelectedAttività is null)
+                {
+                    SetIconVisibility(false, false, false, false, false);
+                    ChangeSocialVisibility_("");
+                    return objRisposta;
+                }
+
+                IsWebSiteIconVisible = !string.IsNullOrEmpty(Seller.SelectedAttività.SitoWeb);
+                IsPhoneIconVisible = !string.IsNullOrEmpty(Seller.SelectedAttività.Telefono);
+                IsWhatsappIconVisible = !string.IsNullOrEmpty(Seller.SelectedAttività.WhatsApp);
+                IsInstagramIconVisible = !string.IsNullOrEmpty(Seller.SelectedAttività.Instagram);
+                IsFacebookIconVisible = !string.IsNullOrEmpty(Seller.SelectedAttività.Facebook);
+
+                // Mostra il primo valore disponibile
+                if (IsWebSiteIconVisible)
+                    ChangeSocialVisibility_("WebSite");
+                else if (IsPhoneIconVisible)
+                    ChangeSocialVisibility_("Phone");
+                else if (IsWhatsappIconVisible)
+                    ChangeSocialVisibility_("Whatsapp");
+                else if (IsInstagramIconVisible)
+                    ChangeSocialVisibility_("Instagram");
+                else if (IsFacebookIconVisible)
+                    ChangeSocialVisibility_("Facebook");
+                else
+                    ChangeSocialVisibility_("");
+
+            }
+            catch (Exception ex)
+            {
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"SeAVM - InitAttivitàPreview: {ex.Message}");
+                }
+            }
+            finally
+            {
+                IsFotoListLoading = false;
+            }
+
+            return objRisposta;
+
+            async Task<Risposta> LoadDetailAttività()
+            {
+                Risposta objRisposta = new Risposta();
+                try
+                {
+                    objRisposta = await dataPool.GetDetailPreview();
+
+                    if (objRisposta.Esito)
+                    {
+                        Seller.SelectedAttività = dataPool.Seller.SelectedAttività;
+
+                        if (Seller.SelectedAttività.OfferteWoSList != null)
+                        {
+                            Seller.SelectedAttività.OfferteWoSList = new ObservableCollection<OffertaM>(
+                                Seller.SelectedAttività.OfferteWoSList.OrderBy(o => o.DataFine)
+                            );
+                        }
+
+                        IsOfferteWSListVisible = Seller.SelectedAttività.OfferteWSList?.Any() ?? false;
+                        IsOfferteWoSListVisible = Seller.SelectedAttività.OfferteWoSList?.Any() ?? false;
+                    }
+                    else
+                    {
+                        throw new Exception(objRisposta.Errore.Messaggio);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    objRisposta.Esito = false;
+                }
+
+                return objRisposta;
+            }
+
+            async Task<Risposta> LoadFotoAttività()
+            {
+                Risposta objRisposta = new Risposta();
+                try
+                {
+                    objRisposta = await dataPool.GetFotoPreview();
+
+                    if (objRisposta.Esito)
+                    {
+                        Seller.SelectedAttività.Logo = dataPool.Seller.SelectedAttività.Logo;
+                        Seller.SelectedAttività.FotoList = dataPool.Seller.SelectedAttività.FotoList;
+                    }
+                    else
+                    {
+                        throw new Exception(objRisposta.Errore.Messaggio);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    objRisposta.Esito = false;
+                }
+
+                return objRisposta;
+            }
+
+        }
+
+        [RelayCommand]
+        public void OpenInMaps_()
+        {
+            if (IsFotoListLoading) return;
+            mapOpener.OpenAsync(Seller.SelectedAttività.Latitudine, Seller.SelectedAttività.Longitudine, Seller.SelectedAttività.NomeInsegna);
+        }
+
+        [RelayCommand]
+        public void OffertaWSTapped_(OffertaM selectedOfferta)
+        {
+            if (selectedOfferta.IsOffertaWSExtended)
+            {
+                selectedOfferta.IsOffertaWSExtended = false;
+                selectedOfferta.OffertaWSHeight = 110;
+
+                bool anyExtended = Seller.SelectedAttività.OfferteWSList
+                                   .Any(x => x.IsOffertaWSExtended);
+
+                if (!anyExtended) Seller.SelectedAttività.OfferteWSListHeight = 110;
+            }
+            else
+            {
+                Seller.SelectedAttività.OfferteWSListHeight = 200;
+
+                selectedOfferta.IsOffertaWSExtended = true;
+                selectedOfferta.OffertaWSHeight = 200;
+            }
+        }
+
+        [RelayCommand]
+        public void OffertaWoSTapped_(OffertaM selectedOfferta)
+        {
+            if (selectedOfferta.IsOffertaWoSExtended)
+            {
+                selectedOfferta.IsOffertaWoSExtended = false;
+                selectedOfferta.OffertaWoSHeight = 100;
+
+                bool anyExtended = Seller.SelectedAttività.OfferteWoSList
+                                   .Any(x => x.IsOffertaWoSExtended);
+
+                if (!anyExtended) Seller.SelectedAttività.OfferteWoSListHeight = 100;
+            }
+            else
+            {
+                Seller.SelectedAttività.OfferteWoSListHeight = 200;
+
+                selectedOfferta.IsOffertaWoSExtended = true;
+                selectedOfferta.OffertaWoSHeight = 200;
+            }
+        }
+        private void SetIconVisibility(bool website, bool phone, bool whatsapp, bool instagram, bool facebook)
+        {
+            IsWebSiteIconVisible = website;
+            IsPhoneIconVisible = phone;
+            IsWhatsappIconVisible = whatsapp;
+            IsInstagramIconVisible = instagram;
+            IsFacebookIconVisible = facebook;
+        }
+
+        [RelayCommand]
+        public void ChangeSocialVisibility_(string social)
+        {
+            IsAnySocialVisible = true;
+
+            IsWebSiteVisible = false;
+            IsPhoneVisible = false;
+            IsWhatsappVisible = false;
+            IsInstagramVisible = false;
+            IsFacebookVisible = false;
+
+            switch (social)
+            {
+                case "WebSite":
+                    IsWebSiteVisible = true;
+                    break;
+
+                case "Phone":
+                    IsPhoneVisible = true;
+                    break;
+
+                case "Whatsapp":
+                    IsWhatsappVisible = true;
+                    break;
+
+                case "Instagram":
+                    IsInstagramVisible = true;
+                    break;
+
+                case "Facebook":
+                    IsFacebookVisible = true;
+                    break;
+
+                case "":
+                    IsAnySocialVisible = false;
+                    break;
+            }
+        }
+
+        [RelayCommand]
+        private async Task ApriLinkAsync(string social)
+        {
+            string? url = social switch
+            {
+                "WebSite" => Seller.SelectedAttività?.SitoWeb,
+                "Instagram" => Seller.SelectedAttività?.Instagram,
+                "Facebook" => Seller.SelectedAttività?.Facebook,
+                _ => null
+            };
+
+            if (string.IsNullOrWhiteSpace(url)) return;
+
+            // se l’utente ha scritto “instagram.com/…”, aggiungiamo lo schema
+            if (!url.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+                url = $"https://{url}";
+
+            await Launcher.Default.OpenAsync(new Uri(url));
+        }
+
+        [RelayCommand]
+        private async Task Chiama_(string? numero)
+        {
+            if (string.IsNullOrWhiteSpace(numero)) return;
+
+            PhoneDialer.Default.Open(numero);
+
+            if (PhoneDialer.Default.IsSupported)
+                PhoneDialer.Default.Open(numero);
+            else
+                await pucPopupService.ShowAlertAsync("Chiamata non disponibile", "Questo dispositivo non supporta l’apertura del dialer.");
+        }
+
+        [RelayCommand]
+        private async Task ChatWhatsappAsync(string? numero)
+        {
+            if (string.IsNullOrWhiteSpace(numero)) return;
+
+            // WhatsApp richiede il numero in formato internazionale, senza +
+            numero = numero.Replace("+", "").Replace(" ", "");
+            var uri = new Uri($"https://wa.me/{numero}");
+
+            if (await Launcher.Default.CanOpenAsync(uri))
+                await Launcher.Default.OpenAsync(uri);
+            else
+                await pucPopupService.ShowAlertAsync("WhatsApp mancante", "Sul dispositivo non è installato WhatsApp.");
         }
 
         #endregion

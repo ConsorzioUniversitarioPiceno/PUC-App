@@ -73,16 +73,16 @@
 
                     <Label Text="Modifica i dati dell'evento" TextColor="Black"
                            FontSize="Medium" FontAttributes="Bold"
-                           HorizontalOptions="Center" VerticalOptions="Center"
+                           HorizontalOptions="Fill" HorizontalTextAlignment="Center" VerticalOptions="Center"
                            Grid.Column="1"/>
 
                 </Grid>
 
-                <BoxView Grid.Row="1"
+                <!--<BoxView Grid.Row="1"
                          HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
-                         HorizontalOptions="Fill" VerticalOptions="Center"/>
+                         HorizontalOptions="Fill" VerticalOptions="Center"/>-->
 
                 <Grid Grid.Row="2"
                       RowDefinitions="auto,auto"
@@ -455,10 +455,10 @@
 
                 </Grid>
                 
-                <BoxView Grid.Row="16" HeightRequest="0.5"
+                <!--<BoxView Grid.Row="16" HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
-                         HorizontalOptions="Fill" VerticalOptions="Center" />
+                         HorizontalOptions="Fill" VerticalOptions="Center" />-->
 
                 <Button Grid.Row="17"
                         Command="{Binding ModifyEvento_Command}"

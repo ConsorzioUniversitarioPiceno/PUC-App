@@ -4,12 +4,19 @@
              xmlns:icons="clr-namespace:PUC.CustomResult" 
              xmlns:page="clr-namespace:PUC.MVVM.Views.Seller.SellerMainMenu"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
+             xmlns:converters="clr-namespace:PUC.MVVM.Converters"
              x:DataType="viewmodels:SellerMainMenuVM"
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerHomePage"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto, auto, *" RowSpacing="10">
+
+    <ContentView.Resources>
+        <converters:MultiplyConverter x:Key="MultiplyConverter" />
+    </ContentView.Resources>
+
+    <Grid x:Name="SellerHomeMenu" 
+          RowDefinitions="auto, auto, auto" RowSpacing="10">
 
         <Border  BackgroundColor="#1A2A48" Stroke="#1A2A48"
                  Margin="-2"
@@ -17,7 +24,7 @@
 
             <Grid  ColumnDefinitions=" auto, *, auto, auto" ColumnSpacing="10"
                    RowDefinitions="auto,auto,auto"
-                   Margin="10,15,10,15">
+                   Margin="10">
 
                 <Image Source="user_icon.png"
                        WidthRequest="50" Aspect="AspectFit"
@@ -111,13 +118,15 @@
                    Grid.Row="1"/>
         </Grid>
 
-        <Grid RowDefinitions="*,*" RowSpacing="10"
-              ColumnDefinitions="*,*" ColumnSpacing="10"
-              Margin="10,10,10,20"
+        <Grid RowDefinitions="auto,auto" RowSpacing="10"
+              ColumnDefinitions="auto,auto" ColumnSpacing="10"
+              HorizontalOptions="Center"
               Grid.Row="2">
 
             <Image Source="gestione_offerte_esercente.png"
                    HorizontalOptions="Fill" Aspect="AspectFit"
+                   MaximumWidthRequest="{Binding Source={x:Reference SellerHomeMenu}, Path=Width,
+                                         Converter={StaticResource MultiplyConverter}, ConverterParameter=0.45}"
                    Grid.Row="0" Grid.Column="0">
 
                 <Image.GestureRecognizers>
@@ -129,6 +138,8 @@
 
             <Image Source="invia_notifica_esercente.png"
                    HorizontalOptions="Fill" Aspect="AspectFit"
+                   MaximumWidthRequest="{Binding Source={x:Reference SellerHomeMenu}, Path=Width,
+                                         Converter={StaticResource MultiplyConverter}, ConverterParameter=0.45}"
                    Grid.Row="1" Grid.Column="0">
 
                 <Image.GestureRecognizers>
@@ -140,6 +151,8 @@
 
             <Image Source="gestione_attivita_esercente.png"
                    HorizontalOptions="Fill" Aspect="AspectFit"
+                   MaximumWidthRequest="{Binding Source={x:Reference SellerHomeMenu}, Path=Width,
+                                         Converter={StaticResource MultiplyConverter}, ConverterParameter=0.45}"
                    Grid.Row="0" Grid.Column="1">
 
                 <Image.GestureRecognizers>
@@ -150,6 +163,8 @@
 
             <Image Source="visualizza_statistiche_esercente.png"
                    HorizontalOptions="Fill" Aspect="AspectFit"
+                   MaximumWidthRequest="{Binding Source={x:Reference SellerHomeMenu}, Path=Width,
+                                         Converter={StaticResource MultiplyConverter}, ConverterParameter=0.45}"
                    IsVisible="False"
                    Grid.Row="1" Grid.Column="1">
 
