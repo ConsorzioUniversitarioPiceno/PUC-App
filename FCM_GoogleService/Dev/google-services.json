@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "76911753045",
+    "project_id": "puc-dev-f9a2b",
+    "storage_bucket": "puc-dev-f9a2b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:76911753045:android:8608a4a242b20c7151a1dc",
+        "android_client_info": {
+          "package_name": "it.picenouniversitycard.puc"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCYi9CcpWiHlEi-utjLQrS59YdJ4R3s1wM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

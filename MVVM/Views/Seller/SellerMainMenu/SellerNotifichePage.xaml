@@ -12,7 +12,7 @@
 
     <Grid RowDefinitions="auto, auto, auto, *, auto" RowSpacing="20">
 
-        <Border BackgroundColor="#1A2A48" 
+        <Border BackgroundColor="#1A2A48" Stroke="#1A2A48"
                 VerticalOptions="Start"
                 Margin="-2"
                 Grid.Row="0">
@@ -46,7 +46,8 @@
 
         </Border>
 
-        <Border Grid.Row="1"                   IsVisible="False"
+        <Border Grid.Row="1"
+                IsVisible="False"
                 BackgroundColor="White" 
                 Padding="20,0,20,0" Margin="20">
 
@@ -104,7 +105,7 @@
 
             <Grid ColumnDefinitions="auto, *" ColumnSpacing="10">
 
-                <Border Background="White"
+                <Border Background="White" Stroke="White"
                         StrokeShape="Ellipse"
                         HeightRequest="30" WidthRequest="30"
                         HorizontalOptions="Center" VerticalOptions="Center"

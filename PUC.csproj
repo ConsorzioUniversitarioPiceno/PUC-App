@@ -17,8 +17,8 @@
 		<ApplicationId>it.picenouniversitycard.puc</ApplicationId>
 
 		<!-- Versions -->
-		<ApplicationDisplayVersion>1.5</ApplicationDisplayVersion>
-		<ApplicationVersion>1</ApplicationVersion>
+		<ApplicationDisplayVersion>3.0</ApplicationDisplayVersion>
+		<ApplicationVersion>3</ApplicationVersion>
 
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">26.0</SupportedOSPlatformVersion>
@@ -111,15 +111,6 @@
 	  <AndroidResource Remove="Platforms\Android\Resources\values\styles.xml" />
 	</ItemGroup>
 
-	<ItemGroup Condition="'$(TargetFramework)' == 'net9.0-ios'">
-		<BundleResource Include="GoogleService-Info.plist" />
-	</ItemGroup>
-
-	<ItemGroup Condition="'$(TargetFramework)' == 'net9.0-android'">
-		<GoogleServicesJson Include="google-services.json" />
-		<None Include="Platforms\Android\Resources\xml\network_security_config.xml" />
-	</ItemGroup>
-
 	<ItemGroup>
 	  <None Remove="Platforms\iOS\PrivacyManifests\PrivacyInfo.xcprivacy" />
 	</ItemGroup>
@@ -141,11 +132,9 @@
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
 
 		<PackageReference Include="Onion.Maui.GoogleMaps" Version="6.2.0" />
-
 		<PackageReference Include="Onion.Maui.GoogleMaps.Clustering" Version="6.2.0" />
 
 		<PackageReference Include="QRCoder" Version="1.6.0" />
-
 		<PackageReference Include="SkiaSharp.Views.Maui.Controls" Version="3.119.0" />
 		<PackageReference Include="Xabe.FFmpeg" Version="6.0.1" />
 
@@ -178,6 +167,16 @@
 	<ItemGroup>
 		<MauiImage Include="Resources\Raw\gif_logo.gif" />
 	</ItemGroup>
+
+		<ItemGroup Condition="'$(TargetFramework)' == 'net9.0-ios'">
+		<BundleResource Include="GoogleService-Info.plist" />
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(TargetFramework)' == 'net9.0-android'">
+		<GoogleServicesJson Include="google-services.json" />
+		<None Include="Platforms\Android\Resources\xml\network_security_config.xml" />
+	</ItemGroup>
+
 
 	<ItemGroup>
 		<BundleResource Include="Platforms\iOS\PrivacyManifests\PrivacyInfo.xcprivacy">
@@ -261,6 +260,9 @@
 	  <MauiXaml Update="MVVM\Views\Seller\SellerAccess\SellerInformativaPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\AttivitàPreview.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerAddAttivitàPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
@@ -342,10 +344,16 @@
 	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentAttivitàDetailPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentBachecaPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentEventDetailPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentEventiPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentFeedbackPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentHomePage.xaml">
@@ -370,9 +378,6 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 		<MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentBusinessMapPage.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-		<MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentFeedbackPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 		<MauiXaml Update="MVVM\Views\SharedView\PopupView.xaml">

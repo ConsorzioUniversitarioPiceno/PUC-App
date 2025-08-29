@@ -15,6 +15,7 @@
 
         <Border Grid.Row="0" 
                 BackgroundColor="#E65C00" 
+                Stroke="#E65C00"
                 VerticalOptions="Start"
                 Margin="-2">
 
@@ -121,8 +122,7 @@
                             RemainingItemsThreshold="5"
                             RemainingItemsThresholdReached="OnRemainingItemsThresholdReached"
                             VerticalOptions="Fill"
-                            Grid.Row="1"
->
+                            Grid.Row="1">
 
                 <CollectionView.ItemsLayout>
                     <LinearItemsLayout Orientation="Vertical" ItemSpacing="15"/>
@@ -155,7 +155,7 @@
                                 <Grid Grid.Column="1"
                                       RowDefinitions="*, auto, *, *" RowSpacing="5"
                                       Padding="10,5,5,5">
-                                    
+
                                     <Label  Text="{Binding Data, StringFormat= '{0:dd/MM/yyyy}'}" TextColor="#E65C00"
                                             FontSize="Medium" FontAttributes="Bold"
                                             HorizontalOptions="Start" VerticalOptions="Center"
@@ -190,9 +190,9 @@
                                                 HorizontalOptions="Center" VerticalOptions="Center"/>
 
                                     </Border>
-                                    
+
                                 </Grid>
-                                
+
 
                             </Grid>
 

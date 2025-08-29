@@ -1,5 +1,4 @@
 using PUC.MVVM.ViewModels.EnteViewModels;
-using PUC.MVVM.ViewModels.SellerViewModels;
 
 namespace PUC.MVVM.Views.Ente.EnteMainMenu;
 

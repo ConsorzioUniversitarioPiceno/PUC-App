@@ -137,7 +137,8 @@
 
                             <Label Text="max 2000 caratteri" TextColor="#1A2A48" 
                                    FontSize="Micro" FontAttributes="Bold"
-                                   HorizontalOptions="End" VerticalOptions="End"/>
+                                   HorizontalOptions="End" VerticalOptions="End"
+                                   Margin="0,5,0,0"/>
 
                         </Grid>
 
@@ -398,7 +399,7 @@
                          Opacity="0.3"
                          HorizontalOptions="Fill" VerticalOptions="Center"/>
 
-                <Grid Grid.Row="15" IsVisible="False"
+                <Grid Grid.Row="15" 
                       ColumnDefinitions="*,auto"
                       Margin="20,0,20,0">
 
@@ -413,7 +414,7 @@
                               Grid.Column="1"/>
 
                     <Grid.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding SendNotificaFlag_Command}" />
+                        <TapGestureRecognizer Command="{Binding SendNotifica_Command}" />
                     </Grid.GestureRecognizers>
 
                 </Grid>

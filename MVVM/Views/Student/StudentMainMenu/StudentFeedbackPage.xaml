@@ -1,25 +1,31 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.StudentViewModels"
-             xmlns:system="clr-namespace:System;assembly=netstandard"
              xmlns:icons="clr-namespace:PUC.CustomResult" 
+             xmlns:page="clr-namespace:PUC.MVVM.Views.Student.StudentMainMenu"
+             xmlns:models="clr-namespace:PUC.MVVM.Models"
+             xmlns:conv="clr-namespace:PUC.MVVM.Converters"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.StudentViewModels"
+             x:DataType="viewmodels:StudentMainMenuVM"
              x:Class="PUC.MVVM.Views.Student.StudentMainMenu.StudentFeedbackPage"
-             Title="StudentFeedbackPage">
+             Title="StudentFeedbackPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
 
-    <ContentPage.BindingContext>
-        <viewmodels:StudentFeedbackVM/>
-    </ContentPage.BindingContext>
+    <ContentPage.Resources>
+        <conv:StarColorConverter x:Key="StarColorConverter"/>
+    </ContentPage.Resources>
 
-    <VerticalStackLayout>
+    <Grid RowDefinitions="auto,auto,25*,25*,auto"
+          RowSpacing="10">
 
-        <Border BackgroundColor="#E65C00" 
-                VerticalOptions="Start"
-                Grid.Row="0">
+        <Border Grid.Row="0" 
+                BackgroundColor="#E65C00"
+                Stroke="#E65C00"
+                Margin="-2">
 
-            <Grid ColumnDefinitions=" auto, *, auto"
-                  ColumnSpacing="10"
-                  Margin="20,10,20,10">
+            <Grid ColumnDefinitions=" 10*, 80*, 10*"
+                  Margin="10">
 
                 <Label Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
                        FontFamily="FontAwesomeSolid"
@@ -28,128 +34,88 @@
                        VerticalOptions="Center" Grid.Column="0">
 
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoBackCommand}"/>
+                        <TapGestureRecognizer Command="{Binding GoBack_Command}"/>
                     </Label.GestureRecognizers>
 
                 </Label>
 
-                <Label Text="LASCIA FEEDBACK" TextColor="white"
-                       FontSize="Medium" 
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center"
+                <Label Text="IL TUO FEEDBACK" TextColor="White"
+                       FontSize ="Medium" FontAttributes="Bold"
+                       HorizontalOptions="Center" VerticalOptions="Center"
                        Margin="10" Grid.Column="1"/>
 
-                <Label Text="{ x:Static icons:IconFontRegular.Bell }"
-                       FontFamily="FontAwesomeRegular"
-                       TextColor="White"
-                       FontSize="25"
-                       VerticalOptions="Center" 
-                       Grid.Column="2">
-
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToNotifiche_Command}"/>
-                    </Label.GestureRecognizers>
-
-                </Label>
-
             </Grid>
-
+            
         </Border>
 
-        <Image Source="feedback.png" 
-               Aspect="AspectFit" WidthRequest="150"
-               Margin="0,40,0,20"/>
+        <Image Grid.Row="1"
+               Source="feedback.png"
+               WidthRequest="150" Aspect="AspectFit"
+               Margin="0,20,0,20"/>
 
-        <Label  FontSize ="Title"
-                HorizontalOptions="Center" VerticalOptions="Center"
-                HorizontalTextAlignment="Center">
+        <Label  Grid.Row="2"
+                HorizontalOptions="Fill" HorizontalTextAlignment="Center"
+		        VerticalOptions="Center" 
+                Margin="20,0,20,0">
 
             <Label.FormattedText>
                 <FormattedString>
-                    <Span Text="Ciao " TextColor="Black"/>
-                    <Span Text="{Binding Student.Nome}" TextColor="Black" FontAttributes="Bold" />
-                    <Span Text=",&#10; Condividi il tuo feedback" TextColor="Black" />
+                    <Span Text="Ciao " TextColor="Black" FontSize ="Medium" />
+                    <Span Text="{Binding Studente.Nome}" TextColor="#E65C00" FontSize="Subtitle" FontAttributes="Bold"/>
+                    <Span Text=",&#10;"  TextColor="Black" FontSize ="Medium" />
+                    <Span Text="{Binding Studente.Feedback.Nome}" TextColor="#1A2A48" FontSize ="Large" FontAttributes="Bold"/>
+                    <Span Text=" vorrebbe ricevere una valutazione sulla tua esperienza con loro effettuata in data: "  TextColor="Black" FontSize ="Medium" />
+                    <Span Text="{Binding Studente.Feedback.Data, StringFormat='{}{0:dd/MM/yyyy}'}" TextColor="#E65C00" FontSize="Subtitle" FontAttributes="Bold"/>
                 </FormattedString>
             </Label.FormattedText>
 
         </Label>
 
-        <Label Text="Nemo enim ipsam voluptatem, quia voluptas sit, aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos,
-               qui ratione voluptatem sequi nesciunt, neque porro quisquam est, qui dolorem ipsum, quia dolor sit, amet, consectetur."
-               TextColor="Grey" FontSize="Small"
-               HorizontalOptions="Center" VerticalOptions="Center"
-               HorizontalTextAlignment="Center"
-               Margin="40,20,40,20"/>
-
-        <Label Text="Seleziona quante stelle vuoi lasciare"
-               TextColor="Black" FontSize="Medium"
-               HorizontalOptions="Center" VerticalOptions="Center"
-               HorizontalTextAlignment="Center"
-               Margin="40,20,40,20"/>
-
-        <Grid  ColumnDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="10"
-               HorizontalOptions="Center">
-
-            <Label  Grid.Column="0"
-                    Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star1Color}"
-                    FontFamily="FontAwesomeSolid" FontSize="40">
-
+        <Grid Grid.Row="3"
+              ColumnDefinitions="Auto,Auto,Auto,Auto,Auto" 
+              ColumnSpacing="10" 
+              HorizontalOptions="Center">
+            
+            <Label Grid.Column="0" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star1Color}" FontFamily="FontAwesomeSolid" FontSize="40">
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding SetRatingCommand}" CommandParameter="1" />
                 </Label.GestureRecognizers>
             </Label>
-
-            <Label  Grid.Column="1"
-                    Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star2Color}"
-                    FontFamily="FontAwesomeSolid" FontSize="40">
-
+            
+            <Label Grid.Column="1" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star2Color}" FontFamily="FontAwesomeSolid" FontSize="40">
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding SetRatingCommand}" CommandParameter="2" />
                 </Label.GestureRecognizers>
             </Label>
-
-            <Label  Grid.Column="2"
-                    Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star3Color}"
-                    FontFamily="FontAwesomeSolid" FontSize="40">
-
+            
+            <Label Grid.Column="2" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star3Color}" FontFamily="FontAwesomeSolid" FontSize="40">
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding SetRatingCommand}" CommandParameter="3" />
                 </Label.GestureRecognizers>
             </Label>
-
-            <Label  Grid.Column="3"
-                    Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star4Color}"
-                    FontFamily="FontAwesomeSolid" FontSize="40">
-
+            
+            <Label Grid.Column="3" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star4Color}" FontFamily="FontAwesomeSolid" FontSize="40">
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding SetRatingCommand}" CommandParameter="4" />
                 </Label.GestureRecognizers>
             </Label>
-
-            <Label  Grid.Column="4"
-                    Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star5Color}"
-                    FontFamily="FontAwesomeSolid" FontSize="40">
-
+            
+            <Label Grid.Column="4" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star5Color}" FontFamily="FontAwesomeSolid" FontSize="40">
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding SetRatingCommand}" CommandParameter="5" />
                 </Label.GestureRecognizers>
             </Label>
- 
+            
         </Grid>
 
-        <Button Command="{Binding PrenotaEventoCommand}"
-                IsVisible="{Binding Evento.IsEventBooked}"
-                Text="INVIA RECENSIONE"
-                FontSize="Medium"
-                FontAttributes="Bold"
-                BackgroundColor="#E65C00" 
+        <Button Grid.Row="4"
+                Text="INVIA" TextColor="White"
+                FontSize="Medium" FontAttributes="Bold"
+                BackgroundColor="#E65C00"
                 HorizontalOptions="Center"
-                VerticalOptions="End"
-                CornerRadius="50"
-                WidthRequest="300"
-                HeightRequest="60"
-                Margin="40,70,40,0"/>
-        
-    </VerticalStackLayout>
-    
+                WidthRequest="200" CornerRadius="20" Margin="0,0,0,20"
+                Command="{Binding InviaFeedback_Command}"/>
+
+    </Grid>
+
 </ContentPage>

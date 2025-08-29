@@ -73,16 +73,16 @@
 
                     <Label Text="Modifica i dati dell'evento" TextColor="Black"
                            FontSize="Medium" FontAttributes="Bold"
-                           HorizontalOptions="Center" VerticalOptions="Center"
+                           HorizontalOptions="Fill" HorizontalTextAlignment="Center" VerticalOptions="Center"
                            Grid.Column="1"/>
 
                 </Grid>
 
-                <BoxView Grid.Row="1"
+                <!--<BoxView Grid.Row="1"
                          HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
-                         HorizontalOptions="Fill" VerticalOptions="Center"/>
+                         HorizontalOptions="Fill" VerticalOptions="Center"/>-->
 
                 <Grid Grid.Row="2"
                       RowDefinitions="auto,auto"
@@ -95,9 +95,18 @@
                     <Border BackgroundColor="White" Stroke="Black"
                             Grid.Row="1">
 
-                        <Entry Text="{Binding Ente.SelectedEvento.Titolo}" TextColor="Black"
-                               FontSize="Small" FontAttributes="Bold" 
-                               Margin="10,0,0,0"/>
+                        <Grid Padding="10,0,10,5">
+
+                            <Entry Text="{Binding Ente.SelectedEvento.Titolo}" TextColor="Black"
+                                   FontSize="Small" FontAttributes="Bold" MaxLength="50" 
+                                   Margin="0,0,0,05"/>
+
+                            <Label Text="max 50 caratteri" TextColor="#1A2A48" 
+                                   FontSize="Micro" FontAttributes="Bold"
+                                   HorizontalOptions="End" VerticalOptions="End"
+                                   Margin="0,5,0,0"/>
+
+                        </Grid>
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
@@ -217,7 +226,7 @@
                             MinimumHeightRequest="40" 
                             Grid.Row="1">
 
-                        <Entry Text="{Binding Ente.SelectedEvento.Location}" TextColor="Black"
+                        <Label Text="{Binding Ente.SelectedEvento.Location}" TextColor="Black"
                                FontSize="Small" FontAttributes="Bold"
                                Margin="10,0,0,0"/>
 
@@ -246,10 +255,20 @@
                     <Border BackgroundColor="White" Stroke="Black"
                             Grid.Row="1">
 
-                        <Editor Text="{Binding Ente.SelectedEvento.Descrizione}" TextColor="Black"
-                                FontSize="Small" FontAttributes="Bold"
-                                AutoSize="TextChanges" MinimumHeightRequest="100" 
-                                Margin="10,0,0,0"/>
+                        <Grid Padding="10,0,10,5">
+
+                            <Editor Text="{Binding Ente.SelectedEvento.Descrizione}" TextColor="Black"
+                                    FontSize="Small" FontAttributes="Bold" MaxLength="2000"
+                                    AutoSize="TextChanges" MinimumHeightRequest="100" 
+                                    Margin="0,0,0,5"/>
+
+                            <Label Text="max 2000 caratteri" TextColor="#1A2A48" 
+                                   FontSize="Micro" FontAttributes="Bold"
+                                   HorizontalOptions="End" VerticalOptions="End"
+                                   Margin="0,5,0,0"/>
+
+                        </Grid>
+
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
@@ -410,7 +429,7 @@
 
                     <Label Text=" Posti Limitati" TextColor="Black"
                            FontSize="Small" FontAttributes="Bold" 
-                           VerticalOptions="Center"
+                           VerticalOptions="End"
                            Grid.Column="1"/>
 
                     <Border BackgroundColor="LightGray" Stroke="LightGray"
@@ -436,10 +455,10 @@
 
                 </Grid>
                 
-                <BoxView Grid.Row="16" HeightRequest="0.5"
+                <!--<BoxView Grid.Row="16" HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
-                         HorizontalOptions="Fill" VerticalOptions="Center" />
+                         HorizontalOptions="Fill" VerticalOptions="Center" />-->
 
                 <Button Grid.Row="17"
                         Command="{Binding ModifyEvento_Command}"

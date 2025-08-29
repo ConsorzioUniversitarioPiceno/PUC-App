@@ -12,7 +12,7 @@
              BackgroundColor="#F9F9F9">
 
     <Grid>
-        
+
         <maps:Map x:Name="GoogleMapView"
                   MapType="Street"
                   MyLocationEnabled="True"
@@ -21,6 +21,5 @@
                   InitialCameraUpdate="{Binding Studente.PosizioneCamera}"/>
 
     </Grid>
-
 
 </ContentView>

@@ -136,7 +136,23 @@ namespace PUC.MVVM.Models
         [ObservableProperty]
         private ObservableCollection<Pin>? _pinsList;
 
+        [ObservableProperty]
+        private FeedbackM _feedback;
 
+        [ObservableProperty]
+        private ObservableCollection<FeedbackM>? _feedbackList;
+
+        [ObservableProperty]
+        private int _notificationNumber;
+
+        [ObservableProperty]
+        private bool _areFeedbacksChecked;
+
+        [ObservableProperty]
+        private bool _zeroFeedbackTrovati;
+
+        [ObservableProperty]
+        private bool _isNotificationCircleVisible;
 
         [ObservableProperty]
         private int _timeLeft;
@@ -146,6 +162,9 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         private bool _isPrivacyAccepted;
+
+        [ObservableProperty]
+        private bool _zeroEventiTrovati;
 
         [ObservableProperty]
         private bool _yesRadioButton = false;

@@ -33,7 +33,7 @@ using Foundation;
 using Plugin.Firebase.Core.Platforms.iOS;
 #elif ANDROID
 using Microsoft.Maui.Controls.Compatibility.Platform.Android;
-    using Plugin.Firebase.Core.Platforms.Android;
+using Plugin.Firebase.Core.Platforms.Android;
 #endif
 
 namespace PUC
@@ -144,6 +144,7 @@ namespace PUC
             builder.Services.AddSingleton<INavigationService, NavigationService>();
             builder.Services.AddSingleton<IPucPopupService, PucPopupService>();
             builder.Services.AddHttpClient<IPlacesService, PlacesService>();
+            builder.Services.AddSingleton<IMapOpener, MapOpener>();
 
             //ViewModels
 
@@ -164,7 +165,6 @@ namespace PUC
             //Studente
             builder.Services.AddTransient<StudentSignUpVM>();
             builder.Services.AddTransient<StudentMainMenuVM>();
-            builder.Services.AddTransient<StudentFeedbackVM>();
             builder.Services.AddTransient<StudentBusinessDetailVM>();
 
             //Views
@@ -187,6 +187,8 @@ namespace PUC
             builder.Services.AddTransient<SellerProfilePage>();
             builder.Services.AddTransient<StudentInformativaProfilePage>();
             builder.Services.AddTransient<SellerListaAttivitàPage>();
+            builder.Services.AddTransient<SellerAttivitàPage>();
+            builder.Services.AddTransient<AttivitàPreview>();
             builder.Services.AddTransient<SellerAddAttivitàPage>();
             builder.Services.AddTransient<SellerOffertePage>();
             builder.Services.AddTransient<SellerAddOffertaPage>();
@@ -195,7 +197,6 @@ namespace PUC
             builder.Services.AddTransient<SellerAddNotificaPage>();
             builder.Services.AddTransient<SellerNotificaDetailPage>();
             builder.Services.AddTransient<SellerQRCodePage>();
-            builder.Services.AddTransient<SellerAttivitàPage>();
             builder.Services.AddTransient<SellerStatistichePage>();
 
             //Ente Views
@@ -222,7 +223,9 @@ namespace PUC
             builder.Services.AddTransient<StudentOtpPage>();
             builder.Services.AddTransient<StudentTermsPage>();
             builder.Services.AddTransient<StudentInformativaPage>();
-            builder.Services.AddTransient<StudentHomePage>();
+            builder.Services.AddTransient<StudentHomePage>(); 
+            builder.Services.AddTransient<StudentBachecaPage>();
+            builder.Services.AddTransient<StudentFeedbackPage>();
             builder.Services.AddTransient<StudentAttivitàDetailPage>();
             builder.Services.AddTransient<StudentEventiPage>();
             builder.Services.AddTransient<StudentEventDetailPage>();
@@ -230,12 +233,14 @@ namespace PUC
             builder.Services.AddTransient<StudentBusinessMapPage>();
             builder.Services.AddTransient<StudentMapsPage>();
             builder.Services.AddTransient<StudentQRCodePage>();
-            builder.Services.AddTransient<StudentFeedbackPage>();
             builder.Services.AddTransient<StudentProfilePage>();
 
             #endregion
 
             var app = builder.Build();
+
+            HookNotificationTappedOnce(app.Services);
+
             return app;
         }
 
@@ -243,20 +248,78 @@ namespace PUC
         {
             builder.ConfigureLifecycleEvents(events =>
             {
-#if ANDROID
-                events.AddAndroid(android => android.OnCreate((activity, _) =>
-                    CrossFirebase.Initialize(activity)));
-#elif IOS
+#if IOS
                 events.AddiOS(iOS => iOS.WillFinishLaunching((_, __) =>
                 {
                     CrossFirebase.Initialize();
                     FirebaseCloudMessagingImplementation.Initialize();
                     return false;
                 }));
+#elif ANDROID
+                events.AddAndroid(android => android.OnCreate((activity, _) =>
+                    CrossFirebase.Initialize(activity)));
 #endif
             });
 
             return builder;
+        }
+
+        private static bool _notificationTappedHooked;
+
+        private static void HookNotificationTappedOnce(IServiceProvider services)
+        {
+            if (_notificationTappedHooked)
+                return;
+
+            _notificationTappedHooked = true;
+
+            CrossFirebaseCloudMessaging.Current.NotificationTapped += async (sender, e) =>
+            {
+                try
+                {
+                    var data = e?.Notification?.Data;
+                    if (data == null || data.Count == 0) return;
+
+                    if (!data.TryGetValue("tipo", out var tipoValue))  return;
+
+                    var tipo = tipoValue?.ToString()?.Trim().ToLowerInvariant();
+                    if (string.IsNullOrEmpty(tipo))  return;
+
+                    data.TryGetValue("id", out var id);
+
+                    var navService = services.GetService<INavigationService>();
+                    if (navService == null)
+                        return;
+
+                    await MainThread.InvokeOnMainThreadAsync(async () =>
+                    {
+                        var start = DateTime.UtcNow;
+                        while (Application.Current?.MainPage == null &&
+                               (DateTime.UtcNow - start).TotalMilliseconds < 3000)
+                        {
+                            await Task.Delay(50);
+                        }
+
+                        var dataPool = services.GetService<IDataPool>();
+                        var navigation = services.GetService<INavigationService>();
+
+                        dataPool.Push.IsFromNotification = true;
+                        dataPool.Push.Tipo = tipo;
+                        dataPool.Push.Id = id;
+
+                        if (dataPool.IsAppReady)
+                        {
+                            dataPool.Seller.MainMenuPage = "StudentHome";
+                            await navigation.NavigateToPage<StudentMainMenuPage>();
+                        }
+
+                    });
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine($"Errore in NotificationTapped: {ex}");
+                }
+            };
         }
     }
 }

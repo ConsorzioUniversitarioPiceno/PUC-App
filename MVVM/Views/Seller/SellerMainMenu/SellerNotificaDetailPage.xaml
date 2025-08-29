@@ -1,12 +1,216 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:PUC.CustomResult" 
+             xmlns:models="clr-namespace:PUC.MVVM.Models"
+             xmlns:page="clr-namespace:PUC.MVVM.Views.Seller.SellerMainMenu"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
+             x:DataType="viewmodels:SellerMainMenuVM"
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerNotificaDetailPage"
-             Title="SellerNotificaDetailPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             Title="SellerNotificaDetailPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F9F9F9">
+
+    <Grid  RowDefinitions="auto,*">
+
+        <Border BackgroundColor="#1A2A48" Stroke="#1A2A48"
+                VerticalOptions="Start"
+                Margin="-2"
+                Grid.Row="0">
+
+            <Grid  ColumnDefinitions=" 15*, 70*, 15*"
+                   ColumnSpacing="10"
+                   Margin="20,10,20,10">
+
+                <Label  Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
+                        FontFamily="FontAwesomeSolid"
+                        TextColor="White"
+                        FontSize="30"
+                        VerticalOptions="Center" 
+                        Grid.Column="0">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBack_ToMainMenu_Command}" 
+                                              CommandParameter="SellerNotifiche"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+                <Label  Text="MODIFICA NOTIFICA" TextColor="White"
+                        FontAttributes="Bold" FontSize ="Small"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Margin="10" 
+                        Grid.Column="1"/>
+
+            </Grid>
+
+        </Border>
+
+        <ScrollView Grid.Row="1">
+
+            <Grid RowDefinitions="auto, auto, auto, auto, auto, auto, auto, auto, auto, auto" 
+                  RowSpacing="10" 
+                  Margin="10,30,10,40">
+
+                <Grid Grid.Row="0"
+                      ColumnDefinitions="auto, *" 
+                      Margin="20,0,20,0">
+
+                    <Image Source="aggiungi_notifica.png" 
+                           WidthRequest="60" Aspect="AspectFit"
+                           Grid.Column="0"/>
+
+                    <Label Text="Modifica i dati della tua notifica" TextColor="#1A2A48"
+                           FontSize="Small" FontAttributes="Bold"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           Margin="20,0,10,0"
+                           Grid.Column="1"/>
+
+                </Grid>
+
+                <BoxView Grid.Row="1" 
+                         HeightRequest="0.5"
+                         BackgroundColor="#1A2A48"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill" VerticalOptions="Center"/>
+
+                <Grid Grid.Row="2"
+                      RowDefinitions="auto, *"
+                      Margin="20,0,20,0">
+
+                    <Label Text="Titolo" TextColor="#1A2A48" 
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border BackgroundColor="White"
+            			    Stroke="#1A2A48"
+                            Grid.Row="1">
+
+                        <Grid Padding="10,0,10,5">
+
+                            <Entry Text="{Binding Seller.SelectedAttività.SelectedNotifica.Titolo, Mode=TwoWay}" TextColor="#1A2A48"
+                                   Keyboard="Text"
+                                   Placeholder="Titolo della notifica" PlaceholderColor="Grey"
+                                   FontSize="Small" FontAttributes="Bold" MaxLength="50" 
+                                   Margin="0,0,0,5"/>
+
+                            <Label Text="max 50 caratteri" TextColor="#1A2A48" 
+                                   FontSize="Micro" FontAttributes="Bold"
+                                   HorizontalOptions="End" VerticalOptions="End"
+                                   Margin="0,5,0,0"/>
+
+                        </Grid>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </Grid>
+
+                <Grid Grid.Row="3"
+                      RowDefinitions="auto,*"
+                      Margin="20,0,20,0">
+
+                    <Label Text="Descrizione" TextColor="#1A2A48" 
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border BackgroundColor="White"
+            			    Stroke="#1A2A48"
+                            Grid.Row="1">
+
+                        <Grid Padding="10,0,10,5">
+
+                            <Editor Text="{Binding Seller.SelectedAttività.SelectedNotifica.Descrizione, Mode=TwoWay}" TextColor="#1A2A48"
+                                    Placeholder="Inserisci la descrizione della notifica" PlaceholderColor="Grey"
+                                    FontSize="Small" FontAttributes="Bold" MaxLength="250"
+                                    Keyboard="Text"
+                                    AutoSize="TextChanges" MinimumHeightRequest="100"
+                                    Margin="0,0,0,5"/>
+
+                            <Label Text="max 250 caratteri" TextColor="#1A2A48" 
+                                   FontSize="Micro" FontAttributes="Bold"
+                                   HorizontalOptions="End" VerticalOptions="End"/>
+
+                        </Grid>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </Grid>
+
+                <BoxView Grid.Row="4"
+                         HeightRequest="0.5"
+                         BackgroundColor="#1A2A48"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill" VerticalOptions="Center"/>
+
+                <Grid Grid.Row="5"
+				      ColumnDefinitions ="auto,*" 
+                      Margin="20,0,0,0">
+
+                    <Label Text="Data Invio" TextColor="#1A2A48"
+                           FontSize="Small" FontAttributes="Bold" 
+                           VerticalOptions="Center"
+                           Grid.Column="0"/>
+
+                    <DatePicker  Date="{Binding Seller.SelectedAttività.SelectedNotifica.DataInvio}" TextColor="#1A2A48"
+                                 FontSize="Medium" FontAttributes="Bold"
+                                 HorizontalOptions="Center" VerticalOptions="Center" 
+                                 Grid.Column="1"/>
+
+                </Grid>
+
+                <BoxView Grid.Row="6"
+                         HeightRequest="0.5"
+                         BackgroundColor="#1A2A48"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill" VerticalOptions="Center"/>
+
+                <Grid Grid.Row="7"
+				      ColumnDefinitions ="auto,*" 
+                      Margin="20,0,0,0">
+
+                    <Label Text="Ora Invio" TextColor="#1A2A48"
+                           FontSize="Small" FontAttributes="Bold" 
+                           VerticalOptions="Center"
+                           Grid.Column="0"/>
+
+                    <TimePicker  Time="{Binding Seller.SelectedAttività.SelectedNotifica.OraInvio}" TextColor="#1A2A48"
+                                 FontSize="Medium" FontAttributes="Bold"
+                                 HorizontalOptions="Center" VerticalOptions="Center" 
+                                 Grid.Column="1"/>
+
+                </Grid>
+
+                <Label Grid.Row="8"
+                       Text="Le notifiche possono essere inviate:&#10;Dal lunedì al venerdì: 08:00/13:00 - 15:00/21:00&#10;Sabato: 10:00/13:00 - 16:00/19:00&#10;Domenica: nessuna notifica ammessa" 
+                       TextColor="#1A2A48" FontSize="Small"
+                       HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                <Button Grid.Row="9"
+                        Command="{Binding ModifyNotifica_Command}"
+                        Text="Invia Notifica" TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="Small"
+                        BackgroundColor="#1A2A48"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        CornerRadius="20"
+                        WidthRequest="250"
+                        Margin="0,30,0,0"/>
+
+            </Grid>
+
+        </ScrollView>
+
+    </Grid>
+
 </ContentPage>

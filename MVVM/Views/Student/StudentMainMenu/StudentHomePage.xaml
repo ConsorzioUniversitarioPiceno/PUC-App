@@ -15,6 +15,7 @@
 
         <Border Grid.Row="0" 
                 BackgroundColor="#E65C00" 
+                Stroke="#E65C00"
                 VerticalOptions="Start"
                 Margin="-2">
 
@@ -51,18 +52,35 @@
 
                 </Label>
 
-                <!--<Label Text="{ x:Static icons:IconFontRegular.Bell }"
-                       FontFamily="FontAwesomeRegular"
-                       TextColor="White"
-                       FontSize="25"
-                       VerticalOptions="Center" 
-                       Grid.Column="2">
+                <Grid Grid.Column="2">
 
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToNotifiche_Command}"/>
-                    </Label.GestureRecognizers>
+                    <Label Text="{ x:Static icons:IconFontRegular.Bell }"
+                           FontFamily="FontAwesomeRegular"
+                           TextColor="White"
+                           FontSize="30"
+                           VerticalOptions="Center" 
+                           Grid.Column="2">
 
-                </Label>-->
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding GoToBacheca_Command}"/>
+                        </Label.GestureRecognizers>
+
+                    </Label>
+
+                    <Border StrokeShape="Ellipse" BackgroundColor="Red" Stroke="Red"
+                            HeightRequest="20" WidthRequest="20"
+                            HorizontalOptions="End" VerticalOptions="Start"
+                            IsVisible="{Binding Studente.IsNotificationCircleVisible}"
+                            Margin="10,0,0,0">
+
+                        <Label Text="{Binding Studente.NotificationNumber}"
+                               FontSize="12" FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               TextColor="White"/>
+                    </Border>
+
+                </Grid>
 
             </Grid>
 
@@ -138,7 +156,7 @@
         
         <Grid Grid.Row="2"
               RowDefinitions="auto, *" RowSpacing="5" 
-              Margin="20,10,20,0">
+              Margin="10,10,10,0">
 
             <CollectionView Grid.Row="0" 
                             ItemsSource="{Binding Studente.CategorieList}"
@@ -234,8 +252,8 @@
                     <DataTemplate x:DataType="models:AttivitàM">
 
                         <Border Stroke="Black"
-                                MaximumWidthRequest="350" HeightRequest="250" 
-                                Margin="10,0,10,20">
+                                MaximumWidthRequest="500" HeightRequest="250" 
+                                Margin="0,0,0,20">
 
                             <Grid RowDefinitions="*,auto,*"
                                   ColumnDefinitions="*,auto,*"

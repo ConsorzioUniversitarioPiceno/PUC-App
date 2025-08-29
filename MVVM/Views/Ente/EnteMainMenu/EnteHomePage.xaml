@@ -4,12 +4,19 @@
              xmlns:icons="clr-namespace:PUC.CustomResult"  
              xmlns:page="clr-namespace:PUC.MVVM.Views.Ente.EnteMainMenu"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.EnteViewModels"
+             xmlns:converters="clr-namespace:PUC.MVVM.Converters"
              x:DataType="viewmodels:EnteMainMenuVM"
              x:Class="PUC.MVVM.Views.Ente.EnteMainMenu.EnteHomePage"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto, auto, *" RowSpacing="10">
+
+    <ContentView.Resources>
+        <converters:MultiplyConverter x:Key="MultiplyConverter" />
+    </ContentView.Resources>
+
+    <Grid x:Name="EnteHomeMenu" 
+          RowDefinitions="auto, auto, *" RowSpacing="10" >
 
         <Border  BackgroundColor="#BBAA80" Stroke="#BBAA80"
                  Margin="-2"
@@ -72,12 +79,11 @@
 
         </Border>
 
-        <Grid   RowDefinitions="auto, auto, auto"
-                Margin="30,0,30,0"
+        <Grid   RowDefinitions="auto, auto"
                 Grid.Row="1">
 
             <Image Source="logo.png" 
-                   WidthRequest="100" Aspect="AspectFit"
+                   WidthRequest="80" Aspect="AspectFit"
                    Grid.Row="0"/>
 
             <Label Text="I tuoi strumenti" TextColor="#BBAA80"
@@ -86,13 +92,15 @@
                    Grid.Row="1"/>
         </Grid>
 
-        <Grid RowDefinitions="*,*" RowSpacing="10"
-              ColumnDefinitions="*,*" ColumnSpacing="10"
-              Margin="10,10,10,20"
+        <Grid RowDefinitions="auto,auto" RowSpacing="10"
+              ColumnDefinitions="auto,auto" ColumnSpacing="10"
+              HorizontalOptions="Center" VerticalOptions="Center"
               Grid.Row="2">
 
             <Image Source="gestione_eventi_ente.png"
                    HorizontalOptions="Fill" Aspect="AspectFit"
+                   MaximumWidthRequest="{Binding Source={x:Reference EnteHomeMenu}, Path=Width,
+                                         Converter={StaticResource MultiplyConverter}, ConverterParameter=0.45}"
                    Grid.Row="0" Grid.Column="0">
 
                 <Image.GestureRecognizers>
@@ -104,7 +112,8 @@
 
             <Image Source="invia_notifica_ente.png"
                    HorizontalOptions="Fill" Aspect="AspectFit"
-                   IsVisible="False"
+                   MaximumWidthRequest="{Binding Source={x:Reference EnteHomeMenu}, Path=Width,
+                                         Converter={StaticResource MultiplyConverter}, ConverterParameter=0.45}"
                    Grid.Row="1" Grid.Column="0">
 
                 <Image.GestureRecognizers>
@@ -116,6 +125,8 @@
 
             <Image Source="gestione_profilo_ente.png"
                    HorizontalOptions="Fill" Aspect="AspectFit"
+                   MaximumWidthRequest="{Binding Source={x:Reference EnteHomeMenu}, Path=Width,
+                                         Converter={StaticResource MultiplyConverter}, ConverterParameter=0.45}"
                    Grid.Row="0" Grid.Column="1">
 
                 <Image.GestureRecognizers>
@@ -126,6 +137,8 @@
 
             <Image Source="visualizza_statistiche_ente.png"
                    HorizontalOptions="Fill" Aspect="AspectFit"
+                   MaximumWidthRequest="{Binding Source={x:Reference EnteHomeMenu}, Path=Width,
+                                         Converter={StaticResource MultiplyConverter}, ConverterParameter=0.45}"
                    IsVisible="False"
                    Grid.Row="1" Grid.Column="1">
 

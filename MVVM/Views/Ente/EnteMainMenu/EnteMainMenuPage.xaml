@@ -92,6 +92,7 @@
                 <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
 
                     <Border BackgroundColor="#BBAA80"
+                            Stroke="#BBAA80"
                             Padding="10"
                             HeightRequest="60"
                             WidthRequest="60"
@@ -124,13 +125,11 @@
             </Border>
 
             <Border Grid.Column="3"
-                    IsEnabled="False"
                     BackgroundColor="Transparent"
                     Stroke="Transparent"
                     Padding="0"
                     HorizontalOptions="Center"
-                    VerticalOptions="Center"
-                    IsVisible="False">
+                    VerticalOptions="Center">
 
                 <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
 
@@ -155,11 +154,11 @@
             </Border>
 
             <Border Grid.Column="4"
-                    IsEnabled="False"
                     BackgroundColor="Transparent"
                     Stroke="Transparent"
                     HorizontalOptions="Center"
                     VerticalOptions="Center"
+                    IsEnabled="False"
                     IsVisible="False">
 
                 <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">

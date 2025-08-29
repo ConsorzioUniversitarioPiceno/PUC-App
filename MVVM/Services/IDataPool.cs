@@ -10,11 +10,13 @@ namespace PUC.MVVM.Services
 {
     public interface IDataPool
     {
+        bool IsAppReady { get; set; }
         Uri Endpoint { get; set; }
         UtenteM Utente { get; set; }
         SellerM Seller { get; set; }
         EnteM Ente { get; set; }
         StudenteM Studente { get; set; }
+        PushNotificationM Push { get; set; }
 
         #region Shared Methods
 
@@ -50,6 +52,9 @@ namespace PUC.MVVM.Services
         Task<Risposta> AddAttività();
         Task<Risposta> ModifyAttività();
         Task<Risposta> DeleteAttività(AttivitàM deletableAttività);
+        Task<Risposta> GetDetailPreview();
+        Task<Risposta> GetFotoPreview();
+
         #endregion
 
         #region SellerOfferte
@@ -99,6 +104,15 @@ namespace PUC.MVVM.Services
 
         Task<Risposta> VerifyQrCodeEnte(string scannedQrCode);
 
+        #region EnteNotifiche
+
+        Task<Risposta> LoadNotificheEnte(int page, int size, string chiave);
+        Task<Risposta> AddNotificaEnte();
+        Task<Risposta> ModifyNotificaEnte();
+        Task<Risposta> DeleteNotificaEnte(NotificaM deletableNotifica);
+
+        #endregion
+
         #endregion
 
         #region Student Methods
@@ -108,6 +122,8 @@ namespace PUC.MVVM.Services
         Task<Risposta> ValidaOTP(string otp, string email);
         Task<Risposta> RegistraStudente();
         Task<Risposta> LoadStudente();
+        Task<Risposta> LoadBacheca();
+        Task<Risposta> SendFeedback();
         Task<Risposta> LoadCategorieStudente();
         Task<Risposta> LoadAttivitàStud(int page, int size, string chiave);
         Task<Risposta> GetDetailAttivitàStud();

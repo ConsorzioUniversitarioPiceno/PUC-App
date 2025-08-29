@@ -16,7 +16,7 @@ public partial class EnteEventoDetailPage : ContentPage
 
         if (BindingContext is EnteMainMenuVM viewModel)
         {
-            viewModel.InitilizeModEvento();
+            viewModel.InitializeModEvento();
         }
     }
     protected override bool OnBackButtonPressed()

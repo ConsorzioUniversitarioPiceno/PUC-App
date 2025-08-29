@@ -12,7 +12,7 @@ namespace PUC
 
             //var mainPage = serviceProvider.GetRequiredService<StudentAttivitàDetailPage>();
             var mainPage = serviceProvider.GetRequiredService<SplashScreen>();
-            MainPage = mainPage;
+            MainPage = new NavigationPage(mainPage);
             
         }
     }

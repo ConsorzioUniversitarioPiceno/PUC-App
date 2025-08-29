@@ -62,6 +62,9 @@ namespace PUC.MVVM.Models
         private AttivitàM _newAttività;
 
         [ObservableProperty]
+        private AttivitàM _previewAttività;
+
+        [ObservableProperty]
         private ObservableCollection<AttivitàM> _attivitàList;
 
         [ObservableProperty]

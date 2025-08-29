@@ -76,6 +76,17 @@ namespace PUC.MVVM.Models
         [ObservableProperty]
         private string _popupOffertaTipo;
 
+        [ObservableProperty]
+        private int _offertaWSHeight = 110;
+
+        [ObservableProperty]
+        private bool _isOffertaWSExtended;
+
+        [ObservableProperty]
+        private int _offertaWoSHeight = 100;
+
+        [ObservableProperty]
+        private bool _isOffertaWoSExtended;
     }
 
 

@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using PUC.CustomResult;
 using PUC.MVVM.Models;
 using PUC.MVVM.Services;
+using PUC.MVVM.Utilities;
 using PUC.MVVM.Views.Seller.SellerMainMenu;
 using PUC.MVVM.Views.SharedView;
 using System.Collections.ObjectModel;
@@ -539,7 +540,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         [RelayCommand]
-        public void SendNotificaFlag_()
+        public void SendNotifica_()
         {
             Seller.SelectedAttività.NewOfferta.SendNotifica = !Seller.SelectedAttività.NewOfferta.SendNotifica;
         }
@@ -918,13 +919,13 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     {
                         await pucPopupService.ShowAlertAsync("Successo", $"QrCode valido.");
                     }
-                    else if (!objRisposta.Esito && objRisposta.Errore.Numero == "100")
+                    else if (!objRisposta.Esito && objRisposta.Errore.Numero == "404")
                     {
-                        await pucPopupService.ShowAlertAsync("Errore", $"QrCode già validato.");
+                        await pucPopupService.ShowAlertAsync("Errore", $"QrCode già validato recentemente.");
                     }
                     else
                     {
-                        await pucPopupService.ShowAlertAsync("Errore", $"QrCode non valido.");
+                        await pucPopupService.ShowAlertAsync("Errore", $"QrCode non valido");
                     }
 
                     await Navigate("SellerHome");
@@ -1038,7 +1039,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SellerMainMenuVM - LoadNotifiche_: {ex.Message}");
                 }
             }
-
             finally
             {
                 IsNotificheLoading = false;
@@ -1053,8 +1053,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         public void InitilizeAddNotifica()
         {
-            Seller.SelectedAttività.NewNotifica.DataInvio = DateOnly.FromDateTime(DateTime.Now.AddDays(1));
-            Seller.SelectedAttività.NewNotifica.OraInvio = new TimeOnly(12, 0);
+            Seller.SelectedAttività.NewNotifica.DataInvio = DateTime.Today.AddDays(1);
+            Seller.SelectedAttività.NewNotifica.OraInvio = new TimeSpan(12, 0, 0);
         }
 
         [RelayCommand]
@@ -1092,26 +1092,26 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     return objRisposta;
                 }
 
-                var giornoSettimana = Seller.SelectedAttività.NewNotifica.DataInvio.DayOfWeek;
-                var oraNotifica = Seller.SelectedAttività.NewNotifica.OraInvio;
+                DateTime data = Seller.SelectedAttività.NewNotifica.DataInvio.Date;
+                TimeSpan ora = Seller.SelectedAttività.NewNotifica.OraInvio;
 
-                // Controllo restrizioni giorno e orario
-                bool orarioValido = giornoSettimana switch
+                DateTime dataInvio = data.Add(ora);
+
+                if (dataInvio < DateTime.Now)
                 {
-                    DayOfWeek.Monday or DayOfWeek.Tuesday or DayOfWeek.Wednesday or DayOfWeek.Thursday or DayOfWeek.Friday =>
-                        (oraNotifica >= new TimeOnly(8, 0) && oraNotifica <= new TimeOnly(13, 0)) ||
-                        (oraNotifica >= new TimeOnly(15, 0) && oraNotifica <= new TimeOnly(21, 0)),
+                    await pucPopupService.ShowAlertAsync("Data/Ora non valida",
+                        "La data e l’ora di invio non possono essere anteriori a questo momento");
+                    return objRisposta;
+                }
 
-                    DayOfWeek.Saturday =>
-                        (oraNotifica >= new TimeOnly(10, 0) && oraNotifica <= new TimeOnly(13, 0)) ||
-                        (oraNotifica >= new TimeOnly(16, 0) && oraNotifica <= new TimeOnly(19, 0)),
-
-                    _ => false // Domenica non ammessa
-                };
-
-                if (!orarioValido)
+                if (!DateValidator.IsSendTimeAllowed(data, ora))
                 {
-                    await pucPopupService.ShowAlertAsync("Errore", "Orario o giorno non valido per inviare notifiche.");
+                    await pucPopupService.ShowAlertAsync(
+                        "Orario non valido",
+                        "Le notifiche possono essere inviate solo nei seguenti intervalli:\n" +
+                        "• Lun-Ven: 08:00-13:00 / 15:00-21:00\n" +
+                        "• Sabato: 10:00-13:00 / 16:00-19:00\n" +
+                        "• Domenica: non consentite");
                     return objRisposta;
                 }
 
@@ -1165,6 +1165,29 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 if (string.IsNullOrWhiteSpace(Seller.SelectedAttività.SelectedNotifica.Descrizione))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci una descrizione per la notifica");
+                    return objRisposta;
+                }
+
+                DateTime data = Seller.SelectedAttività.SelectedNotifica.DataInvio.Date;
+                TimeSpan ora = Seller.SelectedAttività.SelectedNotifica.OraInvio;
+
+                DateTime dataInvio = data.Add(ora);
+
+                if (dataInvio < DateTime.Now)
+                {
+                    await pucPopupService.ShowAlertAsync("Data/Ora non valida",
+                        "La data e l’ora di invio non possono essere anteriori a questo momento");
+                    return objRisposta;
+                }
+
+                if (!DateValidator.IsSendTimeAllowed(data, ora))
+                {
+                    await pucPopupService.ShowAlertAsync(
+                        "Orario non valido",
+                        "Le notifiche possono essere inviate solo nei seguenti intervalli:\n" +
+                        "• Lun-Ven: 08:00-13:00 / 15:00-21:00\n" +
+                        "• Sabato: 10:00-13:00 / 16:00-19:00\n" +
+                        "• Domenica: non consentite");
                     return objRisposta;
                 }
 

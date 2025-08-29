@@ -25,6 +25,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         private readonly IDataPool dataPool;
         private readonly INavigationService navigation;
         private readonly IPucPopupService pucPopupService;
+        private readonly IMapOpener mapOpener;
 
         [ObservableProperty]
         private ContentView _currentPage;
@@ -34,6 +35,19 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
         [ObservableProperty]
         private bool _isLoading;
+
+        #region feedback
+
+        [ObservableProperty]
+        private int _rating = 0;
+
+        public string Star1Color => Rating >= 1 ? "#FFD700" : "#D3D3D3";
+        public string Star2Color => Rating >= 2 ? "#FFD700" : "#D3D3D3";
+        public string Star3Color => Rating >= 3 ? "#FFD700" : "#D3D3D3";
+        public string Star4Color => Rating >= 4 ? "#FFD700" : "#D3D3D3";
+        public string Star5Color => Rating >= 5 ? "#FFD700" : "#D3D3D3";
+
+        #endregion
 
         #region Home 
 
@@ -54,8 +68,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         private bool _zeroInsegneTrovate = false;
         [ObservableProperty]
         private string? _chiaveAttività = string.Empty;
-        //[ObservableProperty]
-        //private string? _chiaveAttivitàOld;
         [ObservableProperty]
         private int _currentAttivitàPage = 0;
         [ObservableProperty]
@@ -117,8 +129,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
         [ObservableProperty]
         private string? _chiaveEvento = string.Empty;
-        //[ObservableProperty]
-        //private string? _chiaveAttivitàOld;
         [ObservableProperty]
         private int _currentEventoPage = 0;
         [ObservableProperty]
@@ -188,11 +198,12 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         #endregion
 
 
-        public StudentMainMenuVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
+        public StudentMainMenuVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService, IMapOpener cMapOpener)
         {
             dataPool = cDataPool;
             navigation = cNavigation;
             pucPopupService = cPucPopupService;
+            mapOpener = cMapOpener;
 
             Studente = dataPool.Studente;
         }
@@ -214,6 +225,68 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             try
             {
                 IsLoading = true;
+                dataPool.IsAppReady = true;
+
+                if (dataPool.Push.IsFromNotification)
+                {
+                    dataPool.Push.IsFromNotification = false;
+
+                    switch (dataPool.Push.Tipo)
+                    {
+                        case "feedback":
+
+                            await Navigate("StudentHome");
+
+                            await GoToBacheca_();
+
+                            var idFeedback = dataPool.Push.Id;
+                            var feedback = Studente.FeedbackList.FirstOrDefault(f => f.Id == idFeedback);
+
+                            if (feedback != null)
+                            {
+                                dataPool.Studente.Feedback = Studente.Feedback = feedback;
+
+                                await navigation.NavigateToPage<StudentFeedbackPage>();
+                            }
+                            else
+                            {
+                                await pucPopupService.ShowAlertAsync("Attenzione", $"Feedback non trovato o già valutato");
+                            }
+
+                            dataPool.Studente.Feedback = Studente.Feedback = feedback;
+                            await navigation.NavigateToPage<StudentFeedbackPage>();
+
+                            break;
+
+                        case "insegna":
+
+                            await Navigate("StudentHome");
+
+                            var idInsegna = dataPool.Push.Id;
+                            var attività = Studente.AttivitàList.FirstOrDefault(a => a.IdInsegna == idInsegna);
+
+                            dataPool.Studente.SelectedAttività = Studente.SelectedAttività = attività;
+                            await navigation.NavigateToPage<StudentAttivitàDetailPage>();
+
+                            break;
+
+                        case "ente":
+
+                            await Navigate("StudentEventi"); 
+
+                            var idEvento = dataPool.Push.Id;
+                            var evento = Studente.EventsList.FirstOrDefault(e => e.IdEvento == idEvento);
+
+                            dataPool.Studente.SelectedEvento = Studente.SelectedEvento = evento;
+                            await navigation.NavigateToPage<StudentEventDetailPage>();
+
+
+                            break;
+
+                    }
+
+                    return objRisposta;
+                }
 
                 if (string.IsNullOrWhiteSpace(pageName))
                 {
@@ -230,6 +303,14 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 switch (pageName)
                 {
                     case "StudentHome":
+
+                        Studente.ChiaveAttivitàOld = null;
+                        objRisposta = await dataPool.LoadBacheca();
+                        if (objRisposta.Esito)
+                        {
+                            Studente.NotificationNumber = dataPool.Studente.NotificationNumber;
+                            Studente.IsNotificationCircleVisible = Studente.NotificationNumber > 0;
+                        }
 
                         HasMoreItems = true;
                         CurrentAttivitàPage = 0;
@@ -248,15 +329,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                                 {
                                     objRisposta = await LoadAttivitàStud_(Studente.SelectedCategoria);
                                     if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
-
-                                    //if (Studente.SelectedCategoria != null)
-                                    //{
-                                    //    foreach (var categ in Studente.CategorieList) categ.IsVisible = false;
-
-                                    //    var categoriaToShow = Studente.CategorieList.FirstOrDefault(c => c.IdCategoria == Studente.SelectedCategoria.IdCategoria);
-                                    //    if (categoriaToShow != null)
-                                    //        categoriaToShow.IsVisible = true;
-                                    //}
                                 }
                                 else
                                 {
@@ -307,6 +379,40 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                         break;
 
                     case "StudentMaps":
+
+                        var status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
+
+                        if (status != PermissionStatus.Granted)
+                            status = await Permissions.RequestAsync<Permissions.LocationWhenInUse>();
+
+                        if (status != PermissionStatus.Granted)
+                        {
+                            bool openSettings = await pucPopupService.ShowConfirmationAsync(
+                                "Permessi",
+                                "È necessario concedere i permessi di localizzazione per visualizzare la mappa. Vuoi aprire le Impostazioni e modificarli?"
+                            );
+                            if (openSettings) AppInfo.ShowSettingsUI();
+
+                            objRisposta.Esito = false;
+                            await Navigate("StudentHome");
+                            return objRisposta;
+                        }
+
+                        try
+                        {
+                            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(2));
+                            _ = await Geolocation.GetLocationAsync(new GeolocationRequest(GeolocationAccuracy.Low), cts.Token);
+                        }
+                        catch (FeatureNotEnabledException)
+                        {
+                            await pucPopupService.ShowAlertAsync(
+                                "Servizi di localizzazione disattivati",
+                                "Attiva i servizi di localizzazione (GPS) nelle impostazioni del dispositivo e riprova."
+                            );
+                            objRisposta.Esito = false;
+                            await Navigate("StudentHome");
+                            return objRisposta;
+                        }
 
                         objRisposta = await GetUserLocationAsync();
                         if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
@@ -365,7 +471,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - Navigate: {ex.Message}");
+                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - Navigate: {ex.Message}");
             }
             finally
             {
@@ -375,6 +481,100 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             return objRisposta;
         }
 
+        #region Feedback
+
+        [RelayCommand]
+        public async Task GoToBacheca_()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await dataPool.LoadBacheca();
+
+                if (objRisposta.Esito)
+                {
+                    Studente.FeedbackList = dataPool.Studente.FeedbackList;
+
+                    if (!Studente.FeedbackList.Any()) Studente.ZeroFeedbackTrovati = true;
+                    else Studente.ZeroFeedbackTrovati = false;
+                }
+
+                await navigation.NavigateToPage<StudentBachecaPage>();
+
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"GoToBacheca_: {ex.Message}");
+            }
+        }
+
+        [RelayCommand]
+        public async Task SelectFeedback_(FeedbackM feedback)
+        {
+            dataPool.Studente.Feedback = Studente.Feedback = feedback;
+            await navigation.NavigateToPage<StudentFeedbackPage>();
+        }
+
+        partial void OnRatingChanged(int value)
+        {
+            OnPropertyChanged(nameof(Star1Color));
+            OnPropertyChanged(nameof(Star2Color));
+            OnPropertyChanged(nameof(Star3Color));
+            OnPropertyChanged(nameof(Star4Color));
+            OnPropertyChanged(nameof(Star5Color));
+        }
+
+        [RelayCommand]
+        private void SetRating(string rating)
+        {
+            if (int.TryParse(rating, out int result))
+            {
+                Rating = result;
+            }
+        }
+
+        [RelayCommand]
+        public async Task<Risposta> InviaFeedback_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                Studente.Feedback.Valutazione = Rating.ToString();
+                dataPool.Studente.Feedback = Studente.Feedback;
+
+                objRisposta = await dataPool.SendFeedback();
+                if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
+
+                await pucPopupService.ShowAlertAsync("Grazie", "Il tuo Feedback è stato inviato con successo");
+
+                objRisposta = await dataPool.LoadBacheca();
+
+                if (objRisposta.Esito)
+                {
+                    Studente.FeedbackList = dataPool.Studente.FeedbackList;
+
+                    if (!Studente.FeedbackList.Any()) Studente.ZeroFeedbackTrovati = true;
+                    else Studente.ZeroFeedbackTrovati = false;
+                }
+
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"PrenotaEvento: {ex.Message}");
+            }
+            finally
+            {
+                await GoBack_();
+            }
+
+            return objRisposta;
+        }
+
+        #endregion
+
         #region Home
 
         [RelayCommand]
@@ -383,15 +583,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             ChiaveAttività = string.Empty;
             Studente.ChiaveAttivitàOld = null;
             await LoadAttivitàStud_(Studente.SelectedCategoria);
-
-            //if (Studente.SelectedCategoria != null)
-            //{
-            //    foreach (var categ in Studente.CategorieList) categ.IsVisible = false;
-
-            //    var categoriaToShow = Studente.CategorieList.FirstOrDefault(c => c.IdCategoria == Studente.SelectedCategoria.IdCategoria);
-            //    if (categoriaToShow != null)
-            //        categoriaToShow.IsVisible = true;
-            //}
         }
 
         [RelayCommand]
@@ -449,7 +640,16 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - LoadAttivitàStud: {ex.Message}");
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - LoadAttivitàStud: {ex.Message}");
+                }
             }
 
             finally
@@ -482,6 +682,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             Risposta objRisposta = new Risposta();
             try
             {
+                IsLoading = true;
                 IsFotoListLoading = true;
 
                 objRisposta = await LoadDetailAttività();
@@ -495,6 +696,9 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 {
                     throw new Exception(objRisposta.Errore.Messaggio);
                 }
+
+                Studente.SelectedAttività.OfferteWSListHeight = 110;
+                Studente.SelectedAttività.OfferteWoSListHeight = 100;
 
                 if (Studente.SelectedAttività is null)
                 {
@@ -527,11 +731,19 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
 
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - initAttivitàDetailPage: {ex.Message}");
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - InitAttivitàDetailPage: {ex.Message}");
+                }
             }
             finally
             {
+                IsLoading = false;
                 IsFotoListLoading = false;
             }
 
@@ -547,6 +759,13 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     if (objRisposta.Esito)
                     {
                         Studente.SelectedAttività = dataPool.Studente.SelectedAttività;
+
+                        if (Studente.SelectedAttività.OfferteWoSList != null)
+                        {
+                            Studente.SelectedAttività.OfferteWoSList = new ObservableCollection<OffertaM>(
+                                Studente.SelectedAttività.OfferteWoSList.OrderBy(o => o.DataFine)
+                            );
+                        }
 
                         IsOfferteWSListVisible = Studente.SelectedAttività.OfferteWSList?.Any() ?? false;
                         IsOfferteWoSListVisible = Studente.SelectedAttività.OfferteWoSList?.Any() ?? false;
@@ -592,6 +811,13 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         }
 
         [RelayCommand]
+        public void OpenInMaps_()
+        {
+            if (IsFotoListLoading) return;
+            mapOpener.OpenAsync(Studente.SelectedAttività.Latitudine, Studente.SelectedAttività.Longitudine, Studente.SelectedAttività.NomeInsegna);
+        }
+
+        [RelayCommand]
         public async Task<Risposta> ChangeLikeStatus_()
         {
             Risposta objRisposta = new Risposta();
@@ -611,12 +837,108 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - ChangeLikeStatus_: {ex.Message}");
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - ChangeLikeStatus_: {ex.Message}");
+                }
+
             }
 
             return objRisposta;
         }
 
+
+        //[RelayCommand]
+        //public async Task<Risposta> OffertaTapped_(OffertaM selectedOfferta)
+        //{
+        //    Risposta objRisposta = new Risposta();
+        //    try
+        //    {
+        //        Studente.SelectedAttività.SelectedOfferta = selectedOfferta;
+
+        //        if (selectedOfferta.DataFine == null)
+        //        {
+        //            Studente.SelectedAttività.SelectedOfferta.PopupOffertaDurata = "Questa offerta non ha scadenza";
+        //        }
+        //        else
+        //        {
+        //            Studente.SelectedAttività.SelectedOfferta.PopupOffertaDurata = $"Offerta valida dal {selectedOfferta.DataInizio:dd/MM/yyyy} al {selectedOfferta.DataFine:dd/MM/yyyy}";
+        //        }
+
+        //        if (string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && selectedOfferta.IsOmaggio)
+        //        {
+        //            Studente.SelectedAttività.SelectedOfferta.PopupOffertaTipo = "Offerta: prodotto in omaggio";
+        //        }
+        //        else if (!string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && !selectedOfferta.IsOmaggio)
+        //        {
+        //            Studente.SelectedAttività.SelectedOfferta.PopupOffertaTipo = $"Offerta: sconto di {selectedOfferta.ScontoEuro} euro";
+        //        }
+        //        else if (string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && !string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && !selectedOfferta.IsOmaggio)
+        //        {
+        //            Studente.SelectedAttività.SelectedOfferta.PopupOffertaTipo = $"Offerta: sconto del {selectedOfferta.ScontoPercentuale}%";
+        //        }
+
+        //        await navigation.ShowPopupAsync<StudentOffertaDetailPopup>();
+
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        objRisposta.Esito = false;
+        //        await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - OffertaTapped: {ex.Message}");
+        //    }
+
+        //    return objRisposta;
+        //}
+
+        [RelayCommand]
+        public void OffertaWSTapped_(OffertaM selectedOfferta)
+        {
+            if (selectedOfferta.IsOffertaWSExtended)
+            {
+                selectedOfferta.IsOffertaWSExtended = false;
+                selectedOfferta.OffertaWSHeight = 110;
+
+                bool anyExtended = Studente.SelectedAttività.OfferteWSList
+                                   .Any(x => x.IsOffertaWSExtended);
+
+                if (!anyExtended) Studente.SelectedAttività.OfferteWSListHeight = 110;
+            }
+            else
+            {
+                Studente.SelectedAttività.OfferteWSListHeight = 200;
+
+                selectedOfferta.IsOffertaWSExtended = true;
+                selectedOfferta.OffertaWSHeight = 200;
+            }
+        }
+
+        [RelayCommand]
+        public void OffertaWoSTapped_(OffertaM selectedOfferta)
+        {
+            if (selectedOfferta.IsOffertaWoSExtended)
+            {
+                selectedOfferta.IsOffertaWoSExtended = false;
+                selectedOfferta.OffertaWoSHeight = 100;
+
+                bool anyExtended = Studente.SelectedAttività.OfferteWoSList
+                                   .Any(x => x.IsOffertaWoSExtended);
+
+                if (!anyExtended) Studente.SelectedAttività.OfferteWoSListHeight = 100;
+            }
+            else
+            {
+                Studente.SelectedAttività.OfferteWoSListHeight = 200;
+
+                selectedOfferta.IsOffertaWoSExtended = true;
+                selectedOfferta.OffertaWoSHeight = 200;
+            }
+        }
         private void SetIconVisibility(bool website, bool phone, bool whatsapp, bool instagram, bool facebook)
         {
             IsWebSiteIconVisible = website;
@@ -624,48 +946,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             IsWhatsappIconVisible = whatsapp;
             IsInstagramIconVisible = instagram;
             IsFacebookIconVisible = facebook;
-        }
-
-        [RelayCommand]
-        public async Task<Risposta> OffertaTapped_(OffertaM selectedOfferta)
-        {
-            Risposta objRisposta = new Risposta();
-            try
-            {
-                Studente.SelectedAttività.SelectedOfferta = selectedOfferta;
-
-                if (selectedOfferta.DataFine == null)
-                {
-                    Studente.SelectedAttività.SelectedOfferta.PopupOffertaDurata = "Questa offerta non ha scadenza";
-                }
-                else
-                {
-                    Studente.SelectedAttività.SelectedOfferta.PopupOffertaDurata = $"Offerta valida dal {selectedOfferta.DataInizio:dd/MM/yyyy} al {selectedOfferta.DataFine:dd/MM/yyyy}";
-                }
-
-                if (string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && selectedOfferta.IsOmaggio)
-                {
-                    Studente.SelectedAttività.SelectedOfferta.PopupOffertaTipo = "Offerta: prodotto in omaggio";
-                }
-                else if (!string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && !selectedOfferta.IsOmaggio)
-                {
-                    Studente.SelectedAttività.SelectedOfferta.PopupOffertaTipo = $"Offerta: sconto di {selectedOfferta.ScontoEuro} euro";
-                }
-                else if (string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && !string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && !selectedOfferta.IsOmaggio)
-                {
-                    Studente.SelectedAttività.SelectedOfferta.PopupOffertaTipo = $"Offerta: sconto del {selectedOfferta.ScontoPercentuale}%";
-                }
-
-                await navigation.ShowPopupAsync<StudentOffertaDetailPopup>();
-
-            }
-            catch (Exception ex)
-            {
-                objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - OffertaTapped: {ex.Message}");
-            }
-
-            return objRisposta;
         }
 
         [RelayCommand]
@@ -816,9 +1096,18 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - LoadAEventiStud: {ex.Message}");
-            }
 
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - LoadEventiStud: {ex.Message}");
+                }
+
+            }
             finally
             {
                 IsEventoLoading = false;
@@ -894,11 +1183,21 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - PrenotaEvento: {ex.Message}");
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - PrenotaEvento: {ex.Message}");
+                }
             }
             finally
             {
-                await GoBack_ToMainMenu_("StudentEventi");
+                if (objRisposta.Errore.Numero != "401") await GoBack_ToMainMenu_("StudentEventi");
             }
 
             return objRisposta;
@@ -928,11 +1227,21 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - DisdiciEvento: {ex.Message}");
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - DisdiciEvento: {ex.Message}");
+                }
+
             }
             finally
             {
-                await GoBack_ToMainMenu_("StudentEventi");
+                if (objRisposta.Errore.Numero != "401") await GoBack_ToMainMenu_("StudentEventi"); await GoBack_ToMainMenu_("StudentEventi");
             }
 
             return objRisposta;
@@ -992,7 +1301,16 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             }
             catch (Exception ex)
             {
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - StartTimer: {ex.Message}");
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                    return;
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - StartTimer: {ex.Message}");
+                }
             }
         }
 
@@ -1022,7 +1340,17 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - GetTokenJWT: {ex.Message}");
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                    return objRisposta;
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - GetTokenJWT: {ex.Message}");
+                }
             }
 
             return objRisposta;
@@ -1039,20 +1367,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             Risposta objRisposta = new Risposta();
             try
             {
-                var status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
-                if (status != PermissionStatus.Granted)
-                {
-                    status = await Permissions.RequestAsync<Permissions.LocationWhenInUse>();
-                }
-
-                if (status != PermissionStatus.Granted)
-                {
-                    objRisposta.Esito = false;
-                    await pucPopupService.ShowAlertAsync("Permesso necessario", "Per visualizzare la mappa e la tua posizione, abilita i permessi di localizzazione.");
-                    await Navigate("StudentHome");
-                    return objRisposta;
-                }
-
                 var location = await Geolocation.GetLastKnownLocationAsync();
 
                 if (location == null)
@@ -1086,7 +1400,16 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - GetUserLocationAsync: {ex.Message}");
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                    return objRisposta;
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - GetUserLocationAsync: {ex.Message}");
+                }
             }
 
             return objRisposta;
@@ -1110,7 +1433,17 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - LoadAttivitàInMaps: {ex.Message}");
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                    return objRisposta;
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - LoadAttivitàInMaps: {ex.Message}");
+                }
             }
 
             return objRisposta;
@@ -1134,7 +1467,17 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - LoadEventiInMaps: {ex.Message}");
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                    return objRisposta;
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - LoadEventiInMaps: {ex.Message}");
+                }
             }
 
             return objRisposta;
@@ -1210,7 +1553,17 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - CameraMoved: {ex.Message}");
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                    return objRisposta;
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - CameraMoved: {ex.Message}");
+                }
             }
             return objRisposta;
         }
@@ -1238,6 +1591,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
             return R * c;
         }
+
         #endregion
 
         #region Profile
@@ -1358,7 +1712,17 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - AcceptInformativa_: {ex.Message}");
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                    return objRisposta;
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - AcceptInformativa_: {ex.Message}");
+                }
             }
 
             return objRisposta;
@@ -1385,7 +1749,17 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - PreferenzaTapped_: {ex.Message}");
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                    return objRisposta;
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - PreferenzaTapped_: {ex.Message}");
+                }
             }
 
             return objRisposta;
@@ -1457,7 +1831,17 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 IsLoading = false;
 
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"StudentMainMenuVM - ModifyProfile: {ex.Message}");
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                    return objRisposta;
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - ModifyProfile: {ex.Message}");
+                }
             }
             finally
             {
@@ -1465,7 +1849,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             }
 
             return objRisposta;
-
         }
 
         [RelayCommand]
@@ -1496,7 +1879,17 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - Logout: {ex.Message}");
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                    return objRisposta;
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - Logout: {ex.Message}");
+                }
 
                 return objRisposta;
             }
@@ -1538,7 +1931,17 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
-                await pucPopupService.ShowAlertAsync("Eccezione", $"Errore StudentMainMenuVM - DeleteAccount: {ex.Message}");
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                    return objRisposta;
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - DeleteAccount: {ex.Message}");
+                }
 
                 return objRisposta;
             }

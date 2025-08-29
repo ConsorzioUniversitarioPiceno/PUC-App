@@ -15,6 +15,7 @@
 
         <Border Grid.Row="0" 
                 BackgroundColor="#E65C00"
+                Stroke="#E65C00"
                 Margin="-2">
 
             <Grid ColumnDefinitions=" 10*, 80*, 10*"
@@ -34,7 +35,7 @@
                 </Label>
 
                 <Label Text="{Binding Studente.SelectedEvento.Titolo}" TextColor="White"
-                       FontSize ="Medium" FontAttributes="Bold"
+                       FontSize ="Large" FontAttributes="Bold"
                        HorizontalOptions="Fill" HorizontalTextAlignment="Center" VerticalOptions="Center"
                        Margin="10" Grid.Column="1"/>
 

@@ -14,7 +14,7 @@
 
     <Grid  RowDefinitions="auto,*">
 
-        <Border BackgroundColor="#1A2A48" 
+        <Border BackgroundColor="#1A2A48" Stroke="#1A2A48"
                 VerticalOptions="Start"
                 Margin="-2"
                 Grid.Row="0">
@@ -127,12 +127,12 @@
 
                             <Editor Text="{Binding Seller.SelectedAttività.NewNotifica.Descrizione, Mode=TwoWay}" TextColor="#1A2A48"
                                     Placeholder="Inserisci la descrizione della notifica" PlaceholderColor="Grey"
-                                    FontSize="Small" FontAttributes="Bold" MaxLength="2000"
+                                    FontSize="Small" FontAttributes="Bold" MaxLength="250"
                                     Keyboard="Text"
                                     AutoSize="TextChanges" MinimumHeightRequest="100"
                                     Margin="0,0,0,5"/>
 
-                            <Label Text="max 2000 caratteri" TextColor="#1A2A48" 
+                            <Label Text="max 250 caratteri" TextColor="#1A2A48" 
                                    FontSize="Micro" FontAttributes="Bold"
                                    HorizontalOptions="End" VerticalOptions="End"/>
 
@@ -161,7 +161,7 @@
                            VerticalOptions="Center"
                            Grid.Column="0"/>
 
-                    <DatePicker  Date="{Binding Seller.SelectedAttività.NewNotifica.DataInvioBindable}" TextColor="#1A2A48"
+                    <DatePicker  Date="{Binding Seller.SelectedAttività.NewNotifica.DataInvio}" TextColor="#1A2A48"
                                  FontSize="Medium" FontAttributes="Bold"
                                  HorizontalOptions="Center" VerticalOptions="Center" 
                                  Grid.Column="1"/>
@@ -183,7 +183,7 @@
                            VerticalOptions="Center"
                            Grid.Column="0"/>
 
-                    <TimePicker  Time="{Binding Seller.SelectedAttività.NewNotifica.OraInvioBindable}" TextColor="#1A2A48"
+                    <TimePicker  Time="{Binding Seller.SelectedAttività.NewNotifica.OraInvio}" TextColor="#1A2A48"
                                  FontSize="Medium" FontAttributes="Bold"
                                  HorizontalOptions="Center" VerticalOptions="Center" 
                                  Grid.Column="1"/>

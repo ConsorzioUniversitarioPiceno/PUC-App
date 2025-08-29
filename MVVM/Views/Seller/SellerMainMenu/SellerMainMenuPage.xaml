@@ -14,7 +14,7 @@
         <ContentView Content="{Binding CurrentPage}" Grid.Row="0" />
 
         <ActivityIndicator IsRunning="{Binding IsLoading}" Grid.Row="0"
-                           MaximumWidthRequest="200" MaximumHeightRequest="200"
+                           Scale="2"
                            HorizontalOptions="Center" VerticalOptions="Center"/>
 
         <Grid Grid.Row="1" 
@@ -91,6 +91,7 @@
                 <Grid RowDefinitions="Auto,Auto" RowSpacing="5" Padding="1">
 
                     <Border BackgroundColor="#1A2A48"
+                            Stroke="#1A2A48"
                             Padding="10"
                             HeightRequest="60"
                             WidthRequest="60"
@@ -123,7 +124,6 @@
             </Border>
 
             <Border Grid.Column="3"
-                    IsVisible="False"
                     BackgroundColor="Transparent" Stroke="Transparent"
                     HorizontalOptions="Center" VerticalOptions="Center">
 
