@@ -682,6 +682,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             Risposta objRisposta = new Risposta();
             try
             {
+                IsLoading = true;
                 IsFotoListLoading = true;
 
                 objRisposta = await LoadDetailAttività();
@@ -742,6 +743,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             }
             finally
             {
+                IsLoading = false;
                 IsFotoListLoading = false;
             }
 

@@ -429,7 +429,7 @@
 
                     <Label Text=" Posti Limitati" TextColor="Black"
                            FontSize="Small" FontAttributes="Bold" 
-                           VerticalOptions="Center"
+                           VerticalOptions="End"
                            Grid.Column="1"/>
 
                     <Border BackgroundColor="LightGray" Stroke="LightGray"

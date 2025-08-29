@@ -232,7 +232,7 @@
                                            Grid.Row="0" Grid.Column="1"/>
 
                                     <Label Text="{Binding Titolo}" TextColor="White" 
-                                           FontSize="Small" FontAttributes="Bold"
+                                           FontSize="Medium" FontAttributes="Bold"
                                            HorizontalOptions="Start"  VerticalOptions="Start"
                                            WidthRequest="{Binding Source={x:Reference OfferteWSList}, Path=Width,
                                                           Converter={StaticResource MultiplyConverter}, ConverterParameter=0.65}"
@@ -485,7 +485,7 @@
                                            Grid.Column="0"/>
 
                                     <Label Text="{Binding Titolo}" TextColor="White" 
-                                           FontSize="Small" FontAttributes="Bold"
+                                           FontSize="Medium" FontAttributes="Bold"
                                            MaxLines="1" LineBreakMode="TailTruncation" 
                                            HorizontalOptions="Start" VerticalOptions="Start"
                                            WidthRequest="{Binding Source={x:Reference OfferteWoSList}, Path=Width,

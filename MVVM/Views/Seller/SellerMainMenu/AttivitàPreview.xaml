@@ -34,7 +34,7 @@
                        VerticalOptions="Center" Grid.Column="0">
 
                     <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoBack_Command}" />
+                        <TapGestureRecognizer Command="{Binding GoBackSoft_Command}" />
                     </Label.GestureRecognizers>
 
                 </Label>
@@ -273,7 +273,7 @@
 
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer 
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}}, Path=OffertaWSTapped_Command}" 
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SellerAttivitàVM}}, Path=OffertaWSTapped_Command}" 
                                     CommandParameter="{Binding .}" />
                                 </Border.GestureRecognizers>
 
@@ -524,7 +524,7 @@
                                 </Border.StrokeShape>
 
                                 <Border.GestureRecognizers>
-                                    <TapGestureRecognizer  Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:StudentMainMenuVM}}, Path=OffertaWoSTapped_Command}" 
+                                    <TapGestureRecognizer  Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SellerAttivitàVM}}, Path=OffertaWoSTapped_Command}" 
                                                            CommandParameter="{Binding .}" />
                                 </Border.GestureRecognizers>
 

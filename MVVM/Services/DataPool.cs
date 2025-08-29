@@ -1484,7 +1484,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/insegna/info-insegna/{Seller.SelectedAttività.IdInsegna}";
+                    string url = $"{Constants.BaseUrl}/api/insegne/info-insegna/{Seller.SelectedAttività.IdInsegna}";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -1592,7 +1592,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/insegna/foto-insegna/{Seller.SelectedAttività.IdInsegna}";
+                    string url = $"{Constants.BaseUrl}/api/insegne/foto-insegna/{Seller.SelectedAttività.IdInsegna}";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -3172,7 +3172,7 @@ namespace PUC.MVVM.Services
                         oraDiInvio = $"{Ente.SelectedNotifica.DataInvio:yyyy-MM-dd}T{Ente.SelectedNotifica.OraInvio}",
                     };
 
-                    string url = $"{Constants.BaseUrl}/api/insegne/modifica-notifica-ente/{Ente.SelectedNotifica.IdNotifica}";
+                    string url = $"{Constants.BaseUrl}/api/ente/modifica-notifica/{Ente.SelectedNotifica.IdNotifica}";
 
                     using (HttpClient client = new HttpClient())
                     {

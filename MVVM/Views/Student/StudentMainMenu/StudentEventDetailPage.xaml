@@ -35,7 +35,7 @@
                 </Label>
 
                 <Label Text="{Binding Studente.SelectedEvento.Titolo}" TextColor="White"
-                       FontSize ="Medium" FontAttributes="Bold"
+                       FontSize ="Large" FontAttributes="Bold"
                        HorizontalOptions="Fill" HorizontalTextAlignment="Center" VerticalOptions="Center"
                        Margin="10" Grid.Column="1"/>
 
