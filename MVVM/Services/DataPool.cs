@@ -2361,7 +2361,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/insegne/elimina-notifica/{deletableNotifica.IdNotifica}/{Seller.SelectedAttività.IdInsegna}";
+                    string url = $"{Constants.BaseUrl}/api/insegne/elimina-notifica/{deletableNotifica.IdNotifica}";
 
                     using (HttpClient client = new HttpClient())
                     {
