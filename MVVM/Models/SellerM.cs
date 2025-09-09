@@ -43,7 +43,11 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         [JsonProperty("promoter")]
-        private string _promoter;
+        private string? _promoter;
+
+        [ObservableProperty]
+        [JsonProperty("referente")]
+        private string? _referente;
 
         [ObservableProperty]
         [JsonProperty("editabile")]

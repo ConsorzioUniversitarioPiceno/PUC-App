@@ -1,45 +1,61 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<toolkit:Popup  xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-                xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-                xmlns:icons="clr-namespace:PUC.CustomResult" 
-                xmlns:page="clr-namespace:PUC.MVVM.Views.Student.StudentMainMenu"
-                xmlns:models="clr-namespace:PUC.MVVM.Models"
-                xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.StudentViewModels"
-                x:DataType="viewmodels:StudentMainMenuVM"
-                x:Class="PUC.MVVM.Views.Student.StudentMainMenu.StudentOffertaDetailPopup"
-                NavigationPage.HasNavigationBar="False"
-                MaximumHeightRequest="500" WidthRequest="300" Margin="10" 
-                BackgroundColor="#F9F9F9">
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               xmlns:icons="clr-namespace:PUC.CustomResult" 
+               xmlns:page="clr-namespace:PUC.MVVM.Views.Student.StudentMainMenu"
+               xmlns:models="clr-namespace:PUC.MVVM.Models"
+               xmlns:converters="clr-namespace:PUC.MVVM.Converters"
+               xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.StudentViewModels"
+               x:DataType="viewmodels:StudentMainMenuVM"
+               x:Class="PUC.MVVM.Views.Student.StudentMainMenu.StudentOffertaDetailPopup"
+               NavigationPage.HasNavigationBar="False"
+               BackgroundColor="#F9F9F9" 
+               HorizontalOptions="Fill" MaximumHeightRequest="500" 
+               Margin="20" Padding="0">
 
-
-    <Grid RowDefinitions="auto,auto,auto,auto,auto" RowSpacing="20"
+    <Grid RowDefinitions="auto,auto,auto,auto,*" RowSpacing="20"
+          ColumnDefinitions="*,auto"
+          MaximumHeightRequest="500" 
           BackgroundColor="#F9F9F9">
 
+        <Label  Text="{x:Static icons:IconFontSolid.Xmark}" TextColor="Black"
+                FontSize="Large" FontFamily="FontAwesomeSolid" 
+                Grid.Row="0" Grid.Column="1">
+
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding ClosePopup_Command}" />
+            </Label.GestureRecognizers>
+
+        </Label>
+
         <Label Text="Dettaglio Offerta" TextColor="Black" 
-               FontAttributes="Bold"  FontSize="Large" 
-               HorizontalOptions="Center" VerticalOptions="Center"
-               Margin="0,0,0,20" Grid.Row="0"/>
+                FontAttributes="Bold"  FontSize="Large" 
+                HorizontalOptions="Center" VerticalOptions="Center"
+                Margin="0,0,0,10" Grid.Row="0"/>
 
         <Label Text="{Binding Studente.SelectedAttività.SelectedOfferta.Titolo}" TextColor="Black" 
-               FontAttributes="Bold"  FontSize="Medium" 
-               HorizontalOptions="Start" VerticalOptions="Center"
-               Grid.Row="1"/>
-
-        <Label Text="{Binding Studente.SelectedAttività.SelectedOfferta.Descrizione}" TextColor="Black" 
-               FontAttributes="Bold"  FontSize="Medium"  
-               HorizontalOptions="Start" VerticalOptions="Center"
-               Grid.Row="2"/>
-
-        <Label Text="{Binding Studente.SelectedAttività.SelectedOfferta.PopupOffertaDurata}" TextColor="Black" 
-               FontAttributes="Bold"  FontSize="Medium"  
-               HorizontalOptions="Start" VerticalOptions="Center"
-               Grid.Row="3"/>
+                FontAttributes="Bold"  FontSize="Medium" 
+                HorizontalOptions="Start" VerticalOptions="Center"
+                Grid.Row="1"/>
 
         <Label Text="{Binding Studente.SelectedAttività.SelectedOfferta.PopupOffertaTipo}" TextColor="Black" 
-               FontAttributes="Bold"  FontSize="Medium"  
-               HorizontalOptions="Start" VerticalOptions="Center"
-               Grid.Row="4"/>
+                FontAttributes="Bold"  FontSize="Medium"  
+                HorizontalOptions="Start" VerticalOptions="Center"
+                Grid.Row="2"/>
+
+        <Label Text="{Binding Studente.SelectedAttività.SelectedOfferta.PopupOffertaDurata}" TextColor="Black" 
+                FontAttributes="Bold"  FontSize="Medium"  
+                HorizontalOptions="Start" VerticalOptions="Center"
+                Grid.Row="3"/>
+
+        <ScrollView Grid.Row="4" HorizontalOptions="Start" VerticalOptions="Start">
+
+            <Label Text="{Binding Studente.SelectedAttività.SelectedOfferta.Descrizione}" TextColor="Black" 
+                   FontAttributes="Bold"  FontSize="Medium"  
+                   HorizontalOptions="Start" VerticalOptions="Center"/>
+
+        </ScrollView>
 
     </Grid>
 

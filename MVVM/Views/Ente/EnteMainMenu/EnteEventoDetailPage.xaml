@@ -78,12 +78,6 @@
 
                 </Grid>
 
-                <!--<BoxView Grid.Row="1"
-                         HeightRequest="0.5"
-                         BackgroundColor="Black"
-                         Opacity="0.3"
-                         HorizontalOptions="Fill" VerticalOptions="Center"/>-->
-
                 <Grid Grid.Row="2"
                       RowDefinitions="auto,auto"
                       Margin="20,0,20,0">
@@ -288,8 +282,8 @@
                       RowDefinitions="auto,auto"
                       Margin="20,0,20,0">
 
-                    <RadioButton Content="  Giorno Singolo" TextColor="Black" 
-                                 FontSize="Small" FontAttributes="Bold"
+                    <RadioButton Content="  Giorno Singolo" TextColor="Black"
+                                 FontSize="Medium" FontAttributes="Bold"
                                  InputTransparent="True"
                                  IsChecked="{Binding Ente.SelectedEvento.IsSingleDay}"
                                  Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
@@ -338,8 +332,8 @@
                       RowDefinitions="auto,auto"
                       Margin="20,0,20,0">
 
-                    <RadioButton Content="  Multi-Giorno" TextColor="Black" 
-                                 FontSize="Small" FontAttributes="Bold"
+                    <RadioButton Content="  Multi-Giorno" TextColor="Black"
+                                 FontSize="Medium" FontAttributes="Bold"
                                  InputTransparent="True"
                                  IsChecked="{Binding Ente.SelectedEvento.IsMultiDay}"
                                  Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>

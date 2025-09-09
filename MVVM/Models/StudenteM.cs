@@ -188,5 +188,6 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         private CameraUpdate _posizioneCamera;
+
     }
 }

@@ -79,12 +79,6 @@
 
                 </Grid>
 
-                <!--<BoxView Grid.Row="2"
-                         HeightRequest="0.5"
-                         BackgroundColor="Black"
-                         Opacity="0.3"
-                         HorizontalOptions="Fill" VerticalOptions="Center"/>-->
-
                 <Grid Grid.Row="3"
                       RowDefinitions="auto,auto"
                       Margin="20,0,20,0">
@@ -290,18 +284,11 @@
                       RowDefinitions="auto,auto"
                       Margin="20,0,20,0">
 
-                    <RadioButton InputTransparent="True"
+                    <RadioButton Content="  Giorno Singolo" TextColor="Black"
+                                 FontSize="Medium" FontAttributes="Bold"
+                                 InputTransparent="True"
                                  IsChecked="{Binding Ente.NewEvento.IsSingleDay}"
-                                 Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
-
-                        <RadioButton.Content>
-                            <Label Text="  Giorno Singolo"
-                                   TextColor="Black"
-                                   FontSize="Medium"
-                                   FontAttributes="Bold" />
-                        </RadioButton.Content>
-
-                    </RadioButton>
+                                 Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
 
                     <Grid Grid.Row="1"
                           RowDefinitions="auto,auto"
@@ -347,18 +334,11 @@
                       RowDefinitions="auto,auto"
                       Margin="20,0,20,0">
 
-                    <RadioButton InputTransparent="True"
+                    <RadioButton Content="  Multi-Giorno" TextColor="Black"
+                                 FontSize="Medium" FontAttributes="Bold"
+                                 InputTransparent="True"
                                  IsChecked="{Binding Ente.NewEvento.IsMultiDay}"
-                                 Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
-
-                        <RadioButton.Content>
-                            <Label Text="  Multi-Giorno"
-                                   TextColor="Black"
-                                   FontSize="Medium"
-                                   FontAttributes="Bold" />
-                        </RadioButton.Content>
-
-                    </RadioButton>
+                                 Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
 
                     <Grid Grid.Row="1"
                           RowDefinitions="auto,auto"
@@ -444,12 +424,12 @@
 
                     <Label Text=" Posti Limitati" TextColor="Black"
                            FontSize="Small" FontAttributes="Bold" 
-                           VerticalOptions="Center"
+                           VerticalOptions="End"
                            Grid.Column="1"/>
 
                     <Border BackgroundColor="LightGray" Stroke="LightGray"
                             Padding="20,0,20,0"
-                            VerticalOptions="Center"
+                            VerticalOptions="End"
                             Grid.Column="2">
 
                         <Entry  Text="{Binding Ente.NewEvento.TotalSeats}" TextColor="White"
@@ -496,11 +476,6 @@
                     </Grid.GestureRecognizers>
 
                 </Grid>
-
-                <!--<BoxView Grid.Row="19" HeightRequest="0.5"
-                         BackgroundColor="Black"
-                         Opacity="0.3"
-                         HorizontalOptions="Fill" VerticalOptions="Center"/>-->
 
                 <Button Grid.Row="20"
                         Command="{Binding AddEvento_Command}"

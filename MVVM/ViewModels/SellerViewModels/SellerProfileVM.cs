@@ -245,6 +245,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 dataPool.Seller.Indirizzo = Seller.Indirizzo;
                 dataPool.Seller.Provincia = Seller.Provincia;
                 dataPool.Seller.Cap = Seller.Cap;
+                dataPool.Seller.Referente = Seller.Referente;
 
                 objRisposta = await dataPool.ModifySeller();
 

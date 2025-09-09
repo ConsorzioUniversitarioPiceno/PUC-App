@@ -704,7 +704,8 @@ namespace PUC.MVVM.Services
                     cap = Seller.Cap,
                     promoter = string.IsNullOrEmpty(Seller.Promoter) ? null : Seller.Promoter.ToUpper(),
                     insegna = string.IsNullOrEmpty(Seller.SelectedAttività.NomeInsegna) ? null : Seller.SelectedAttività.NomeInsegna.ToUpper(),
-                    categoria = new { nomeCategoria = Seller.SelectedAttività.SelectedCategoria.NomeCategoria }
+                    categoria = new { nomeCategoria = Seller.SelectedAttività.SelectedCategoria.NomeCategoria },
+                    referente = Seller.Referente
                 };
 
                 // URL dell'endpoint
@@ -866,6 +867,7 @@ namespace PUC.MVVM.Services
                                 Seller.Indirizzo = tempSeller.Indirizzo;
                                 Seller.Provincia = tempSeller.Provincia;
                                 Seller.Cap = tempSeller.Cap;
+                                Seller.Referente = tempSeller.Referente;
                             }
                         }
                     }
@@ -927,7 +929,8 @@ namespace PUC.MVVM.Services
                         citta = Seller.Città.ToUpper(),
                         indirizzo = Seller.Indirizzo.ToUpper(),
                         provincia = Seller.Provincia.ToUpper(),
-                        cap = Seller.Cap
+                        cap = Seller.Cap,
+                        referente = Seller.Referente
                     };
 
                     string url = $"{Constants.BaseUrl}/api/insegne/modifica-anagrafica";
@@ -1517,7 +1520,7 @@ namespace PUC.MVVM.Services
                                             DataInizio = (DateTime?)offertaJson["dataInizio"],
                                             DataFine = (DateTime?)offertaJson["dataScadenza"],
                                             IsOmaggio = (bool)offertaJson["omaggio"],
-                                            ScontoEuro = (string?)offertaJson["scontovalore"],
+                                            ScontoEuro = (string?)offertaJson["scontoValore"],
                                             ScontoPercentuale = (string?)offertaJson["scontoX100"],
                                         };
 
@@ -2438,7 +2441,8 @@ namespace PUC.MVVM.Services
                     nome = Ente.Nome,
                     descrizione = Ente.Descrizione,
                     indirizzo = Ente.Indirizzo,
-                    telefono = Ente.Telefono,
+                    email = Ente.EmailReferente,
+                    numeroTelefono = Ente.Telefono
                 };
 
                 // URL dell'endpoint
@@ -3326,7 +3330,9 @@ namespace PUC.MVVM.Services
                             {
                                 Ente.Nome = tempEnte.Nome;
                                 Ente.Username = tempEnte.Username;
+                                Ente.Telefono = tempEnte.Telefono;
                                 Ente.CodiceFiscale = tempEnte.CodiceFiscale;
+                                Ente.EmailReferente = tempEnte.EmailReferente;
                             }
                         }
                     }
@@ -3384,7 +3390,8 @@ namespace PUC.MVVM.Services
                     var requestBody = new
                     {
                         password = Ente.Password,
-                        telefono = Ente.Telefono
+                        numeroTelefono = Ente.Telefono,
+                        email = Ente.EmailReferente
                     };
 
                     string url = $"{Constants.BaseUrl}/api/ente/modifica-ente";
@@ -4041,7 +4048,7 @@ namespace PUC.MVVM.Services
                                             DataInizio = (DateTime?)offertaJson["dataInizio"],
                                             DataFine = (DateTime?)offertaJson["dataScadenza"],
                                             IsOmaggio = (bool)offertaJson["omaggio"],
-                                            ScontoEuro = (string?)offertaJson["scontovalore"],
+                                            ScontoEuro = (string?)offertaJson["scontoValore"],
                                             ScontoPercentuale = (string?)offertaJson["scontoX100"],
                                         };
 

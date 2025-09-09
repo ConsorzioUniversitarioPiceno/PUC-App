@@ -1405,20 +1405,21 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
             {
                 IsFotoListLoading = true;
 
-                objRisposta = await LoadDetailAttività();
-                if (!objRisposta.Esito)
+                if (!Seller.SelectedAttività.IsAlreadyLoaded)
                 {
-                    throw new Exception(objRisposta.Errore.Messaggio);
-                }
+                    objRisposta = await LoadDetailAttività();
+                    if (!objRisposta.Esito)
+                    {
+                        throw new Exception(objRisposta.Errore.Messaggio);
+                    }
 
-                objRisposta = await LoadFotoAttività();
-                if (!objRisposta.Esito)
-                {
-                    throw new Exception(objRisposta.Errore.Messaggio);
+                    objRisposta = await LoadFotoAttività();
+                    if (!objRisposta.Esito)
+                    {
+                        throw new Exception(objRisposta.Errore.Messaggio);
+                    }
                 }
-
-                Seller.SelectedAttività.OfferteWSListHeight = 110;
-                Seller.SelectedAttività.OfferteWoSListHeight = 100;
+                else Seller.SelectedAttività.IsAlreadyLoaded = false;
 
                 if (Seller.SelectedAttività is null)
                 {
@@ -1537,48 +1538,53 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         [RelayCommand]
-        public void OffertaWSTapped_(OffertaM selectedOfferta)
+        public async Task<Risposta> OffertaTapped_(OffertaM selectedOfferta)
         {
-            if (selectedOfferta.IsOffertaWSExtended)
+            Risposta objRisposta = new Risposta();
+            try
             {
-                selectedOfferta.IsOffertaWSExtended = false;
-                selectedOfferta.OffertaWSHeight = 110;
+                if (IsFotoListLoading) return objRisposta;
 
-                bool anyExtended = Seller.SelectedAttività.OfferteWSList
-                                   .Any(x => x.IsOffertaWSExtended);
+                Seller.SelectedAttività.IsAlreadyLoaded = true;
 
-                if (!anyExtended) Seller.SelectedAttività.OfferteWSListHeight = 110;
+                if (selectedOfferta.DataFine == null)
+                {
+                    selectedOfferta.PopupOffertaDurata = "Questa offerta non ha scadenza";
+                }
+                else
+                {
+                    selectedOfferta.PopupOffertaDurata = $"Offerta valida dal {selectedOfferta.DataInizio:dd/MM/yyyy} al {selectedOfferta.DataFine:dd/MM/yyyy}";
+                }
+
+                if (string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && selectedOfferta.IsOmaggio)
+                {
+                    selectedOfferta.PopupOffertaTipo = "Offerta: prodotto in omaggio";
+                }
+                else if (!string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && !selectedOfferta.IsOmaggio)
+                {
+                    selectedOfferta.PopupOffertaTipo = $"Offerta: sconto di {selectedOfferta.ScontoEuro} euro";
+                }
+                else if (string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && !string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && !selectedOfferta.IsOmaggio)
+                {
+                    selectedOfferta.PopupOffertaTipo = $"Offerta: sconto del {selectedOfferta.ScontoPercentuale}%";
+                }
+
+                Seller.SelectedAttività.SelectedOfferta = selectedOfferta;
+
+                await navigation.ShowPopupAsync<PreviewOffertaDetailPopup>();
+
             }
-            else
+            catch (Exception ex)
             {
-                Seller.SelectedAttività.OfferteWSListHeight = 200;
-
-                selectedOfferta.IsOffertaWSExtended = true;
-                selectedOfferta.OffertaWSHeight = 200;
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"SeAVM - OffertaTapped: {ex.Message}");
             }
+
+            return objRisposta;
         }
 
-        [RelayCommand]
-        public void OffertaWoSTapped_(OffertaM selectedOfferta)
-        {
-            if (selectedOfferta.IsOffertaWoSExtended)
-            {
-                selectedOfferta.IsOffertaWoSExtended = false;
-                selectedOfferta.OffertaWoSHeight = 100;
+        [RelayCommand] public async Task ClosePopup_() { await navigation.ClosePopupAsync(); }
 
-                bool anyExtended = Seller.SelectedAttività.OfferteWoSList
-                                   .Any(x => x.IsOffertaWoSExtended);
-
-                if (!anyExtended) Seller.SelectedAttività.OfferteWoSListHeight = 100;
-            }
-            else
-            {
-                Seller.SelectedAttività.OfferteWoSListHeight = 200;
-
-                selectedOfferta.IsOffertaWoSExtended = true;
-                selectedOfferta.OffertaWoSHeight = 200;
-            }
-        }
         private void SetIconVisibility(bool website, bool phone, bool whatsapp, bool instagram, bool facebook)
         {
             IsWebSiteIconVisible = website;
@@ -1630,6 +1636,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [RelayCommand]
         private async Task ApriLinkAsync(string social)
         {
+            if (IsFotoListLoading) return;
+
             string? url = social switch
             {
                 "WebSite" => Seller.SelectedAttività?.SitoWeb,
@@ -1650,6 +1658,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [RelayCommand]
         private async Task Chiama_(string? numero)
         {
+            if (IsFotoListLoading) return;
+
             if (string.IsNullOrWhiteSpace(numero)) return;
 
             PhoneDialer.Default.Open(numero);

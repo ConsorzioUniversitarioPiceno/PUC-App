@@ -267,11 +267,27 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                     return;
                 }
 
+                string email = Ente.EmailReferente?.Trim();
+                const string emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+
+                if (string.IsNullOrWhiteSpace(email))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "L'email del referente è obbligatoria.");
+                    return;
+                }
+
+                if (!Regex.IsMatch(email, emailPattern))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Formato email non valido.");
+                    return;
+                }
+
                 dataPool.Ente.CodiceFiscale = Ente.CodiceFiscale;
                 dataPool.Ente.Nome = Ente.Nome;
                 dataPool.Ente.Descrizione = Ente.Descrizione;
                 dataPool.Ente.Indirizzo = Ente.Indirizzo;
                 dataPool.Ente.Telefono = Ente.Telefono;
+                dataPool.Ente.EmailReferente = Ente.EmailReferente;
 
                 await navigation.NavigateToPage<EnteTermsPage>();
             }

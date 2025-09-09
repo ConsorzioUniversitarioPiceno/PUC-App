@@ -47,7 +47,7 @@
         <ScrollView Grid.Row="1"
                     Margin="20,0,20,0">
 
-            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto" RowSpacing="20">
+            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto" RowSpacing="20">
 
                 <Grid   Grid.Row="0"
                         RowDefinitions="*,*"
@@ -339,8 +339,33 @@
 
                 </Grid>
 
+                <Grid Grid.Row="8"
+                      RowDefinitions="auto,auto">
 
-                <Button Grid.Row="8"
+                    <Label Text="Referente" TextColor="#1A2A48" 
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border BackgroundColor="White"
+            		        Stroke="Black"
+                            Margin="0,5,0,0"
+                            Grid.Row="1">
+
+                        <Entry Text="{Binding Seller.Referente}" TextColor="#1A2A48"
+                                Placeholder="Nome Referente" PlaceholderColor="#AAAAAA"
+                                TextTransform="Uppercase" 
+                                FontSize="Small" FontAttributes="Bold"
+                                Margin="10,0,0,0"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                    </Border>
+
+                </Grid>
+
+                <Button Grid.Row="9"
                         Command="{Binding ModifyProfile_Command}"
                         Text="Conferma" TextColor="White"
                         FontAttributes="Bold" FontSize="Medium"
@@ -351,7 +376,7 @@
                         WidthRequest="200"
                         Margin="0,20,0,0"/>
 
-                <Border Grid.Row="9" 
+                <Border Grid.Row="10" 
                         BackgroundColor="White"
             		    Stroke="Red"
                         WidthRequest="200"
@@ -382,7 +407,7 @@
 
                 </Border>
 
-                <Border Grid.Row="10" 
+                <Border Grid.Row="11" 
                         BackgroundColor="Red"
             		    Stroke="Red"
                         WidthRequest="300"
