@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using The49.Maui.BottomSheet;
 
 namespace PUC.MVVM.Services
 {
@@ -13,6 +14,8 @@ namespace PUC.MVVM.Services
         Task NavigateToPage<T>() where T : Page;
         Task ShowPopupAsync<T>() where T : Popup;
         Task ClosePopupAsync();
+        Task ShowBottomSheetAsync<T>() where T : BottomSheet;
+        Task CloseBottomSheetAsync();
         void GoToPage(Page destinationPage);
         Task NavigateToPage(Page destinationPage);
         Task NavigateToPage(Page destinationPage, object viewModel);

@@ -609,7 +609,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 if (safePath == null)
                 {
                     await pucPopupService.ShowAlertAsync("Errore", $"La foto numero {index} è troppo grande anche dopo l'ottimizzazione (max 5MB).");
-                    return false; 
+                    return false;
                 }
 
                 string base64String = await Base64Converter.ConvertToBase64(new FileResult(safePath));
@@ -1022,7 +1022,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
             try
             {
-                var status = await Permissions.RequestAsync < Permissions.Photos > ();
+                var status = await Permissions.RequestAsync<Permissions.Photos>();
                 if (status != PermissionStatus.Granted)
                 {
                     bool openSettings = await pucPopupService.ShowConfirmationAsync(
@@ -1183,7 +1183,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 if (safePath == null)
                 {
                     await pucPopupService.ShowAlertAsync("Errore", $"La foto numero {index} è troppo grande anche dopo l'ottimizzazione (max 5MB).");
-                    return false; 
+                    return false;
                 }
 
                 string base64String = await Base64Converter.ConvertToBase64(new FileResult(safePath));
@@ -1549,16 +1549,18 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                 if (selectedOfferta.DataFine == null)
                 {
-                    selectedOfferta.PopupOffertaDurata = "Questa offerta non ha scadenza";
+                    selectedOfferta.PopupOffertaDurata = "";
+                    selectedOfferta.PopupBgColor = "#E65C00";
                 }
                 else
                 {
-                    selectedOfferta.PopupOffertaDurata = $"Offerta valida dal {selectedOfferta.DataInizio:dd/MM/yyyy} al {selectedOfferta.DataFine:dd/MM/yyyy}";
+                    selectedOfferta.PopupOffertaDurata = $"Offerta valida fino al {selectedOfferta.DataFine:dd/MM/yyyy}";
+                    selectedOfferta.PopupBgColor = "#228B22";
                 }
 
                 if (string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && selectedOfferta.IsOmaggio)
                 {
-                    selectedOfferta.PopupOffertaTipo = "Offerta: prodotto in omaggio";
+                    selectedOfferta.PopupOffertaTipo = "Offerta: prodotto/servizio in omaggio";
                 }
                 else if (!string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && !selectedOfferta.IsOmaggio)
                 {
@@ -1571,8 +1573,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                 Seller.SelectedAttività.SelectedOfferta = selectedOfferta;
 
-                await navigation.ShowPopupAsync<PreviewOffertaDetailPopup>();
-
+                //await navigation.ShowPopupAsync<PreviewOffertaDetailPopup>();
+                await navigation.ShowBottomSheetAsync<PreviewOffertaDetailBottomSheet>();
             }
             catch (Exception ex)
             {
@@ -1584,6 +1586,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         [RelayCommand] public async Task ClosePopup_() { await navigation.ClosePopupAsync(); }
+        [RelayCommand] public async Task CloseBottomSheet_() { await navigation.CloseBottomSheetAsync(); }
 
         private void SetIconVisibility(bool website, bool phone, bool whatsapp, bool instagram, bool facebook)
         {

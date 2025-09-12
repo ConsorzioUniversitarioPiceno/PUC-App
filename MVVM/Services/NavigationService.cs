@@ -3,6 +3,7 @@ using CommunityToolkit.Maui.Views;
 using PUC.CustomResult;
 using PUC.MVVM.Views;
 using PUC.MVVM.Views.SharedView;
+using The49.Maui.BottomSheet;
 
 namespace PUC.MVVM.Services
 {
@@ -13,6 +14,7 @@ namespace PUC.MVVM.Services
         private readonly IPucPopupService pucPopupService;
 
         private Popup activePopup;
+        private BottomSheet activeBottomSheet;
 
         public NavigationService(IServiceProvider cServiceProvider, IPucPopupService cPucPopupService)
         {
@@ -76,6 +78,21 @@ namespace PUC.MVVM.Services
             {
                 await activePopup.CloseAsync();
                 activePopup = null;
+            }
+        }
+
+        public async Task ShowBottomSheetAsync<T>() where T : BottomSheet
+        {
+            activeBottomSheet = serviceProvider.GetRequiredService<T>();
+            await activeBottomSheet.ShowAsync(Application.Current.MainPage.Window);
+        }
+
+        public async Task CloseBottomSheetAsync()
+        {
+            if (activeBottomSheet != null)
+            {
+                await activeBottomSheet.DismissAsync();
+                activeBottomSheet = null;
             }
         }
 

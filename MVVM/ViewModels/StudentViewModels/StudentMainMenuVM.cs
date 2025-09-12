@@ -584,111 +584,111 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             await LoadAttivitàStud_(Studente.SelectedCategoria);
         }
 
-        [RelayCommand]
-        public async Task<Risposta> NextCategoria_()
-        {
-            Risposta objRisposta = new Risposta();
-            try
-            {
-                if(IsLoading) return objRisposta;
+        //[RelayCommand]
+        //public async Task<Risposta> NextCategoria_()
+        //{
+        //    Risposta objRisposta = new Risposta();
+        //    try
+        //    {
+        //        if (IsLoading) return objRisposta;
 
-                IsLoading = true;
+        //        IsLoading = true;
 
-                int delta = +1;
-                var list = Studente?.CategorieList;
-                if (list == null || list.Count == 0) return objRisposta;
+        //        int delta = +1;
+        //        var list = Studente?.CategorieList;
+        //        if (list == null || list.Count == 0) return objRisposta;
 
-                if (Studente.SelectedCategoria == null) return objRisposta;
+        //        if (Studente.SelectedCategoria == null) return objRisposta;
 
-                int currentIndex = list.ToList().FindIndex(c => c.IdCategoria == Studente.SelectedCategoria.IdCategoria);
+        //        int currentIndex = list.ToList().FindIndex(c => c.IdCategoria == Studente.SelectedCategoria.IdCategoria);
 
-                if (currentIndex < 0)
-                {
-                    currentIndex = 0;
-                }
+        //        if (currentIndex < 0)
+        //        {
+        //            currentIndex = 0;
+        //        }
 
-                int newIndex = (currentIndex + delta) % list.Count;
-                if (newIndex < 0) newIndex += list.Count;
+        //        int newIndex = (currentIndex + delta) % list.Count;
+        //        if (newIndex < 0) newIndex += list.Count;
 
-                var newCat = list[newIndex];
+        //        var newCat = list[newIndex];
 
-                objRisposta = await LoadAttivitàStud_(newCat);
-            }
-            catch (Exception ex)
-            {
-                objRisposta.Esito = false;
+        //        objRisposta = await LoadAttivitàStud_(newCat);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        objRisposta.Esito = false;
 
-                if (objRisposta.Errore.Numero == "401")
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
-                    await navigation.NavigateToPage<LoginPage>();
-                }
-                else
-                {
-                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - NextCategoria_: {ex.Message}");
-                }
-            }
-            finally
-            {
-                IsLoading = false;
-            }
+        //        if (objRisposta.Errore.Numero == "401")
+        //        {
+        //            await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+        //            await navigation.NavigateToPage<LoginPage>();
+        //        }
+        //        else
+        //        {
+        //            await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - NextCategoria_: {ex.Message}");
+        //        }
+        //    }
+        //    finally
+        //    {
+        //        IsLoading = false;
+        //    }
 
-            return objRisposta;
-        }
+        //    return objRisposta;
+        //}
 
-        [RelayCommand]
-        public async Task<Risposta> PrevCategoria_()
-        {
-            Risposta objRisposta = new Risposta();
-            try
-            {
-                if (IsLoading) return objRisposta;
+        //[RelayCommand]
+        //public async Task<Risposta> PrevCategoria_()
+        //{
+        //    Risposta objRisposta = new Risposta();
+        //    try
+        //    {
+        //        if (IsLoading) return objRisposta;
 
-                IsLoading = true;
+        //        IsLoading = true;
 
-                int delta = -1;
-                var list = Studente?.CategorieList;
-                if (list == null || list.Count == 0) return objRisposta;
+        //        int delta = -1;
+        //        var list = Studente?.CategorieList;
+        //        if (list == null || list.Count == 0) return objRisposta;
 
-                if (Studente.SelectedCategoria == null) return objRisposta;
+        //        if (Studente.SelectedCategoria == null) return objRisposta;
 
 
-                int currentIndex = list.ToList().FindIndex(c => c.IdCategoria == Studente.SelectedCategoria.IdCategoria);
+        //        int currentIndex = list.ToList().FindIndex(c => c.IdCategoria == Studente.SelectedCategoria.IdCategoria);
 
-                if (currentIndex < 0)
-                {
-                    currentIndex = 0;
-                }
+        //        if (currentIndex < 0)
+        //        {
+        //            currentIndex = 0;
+        //        }
 
-                int newIndex = (currentIndex + delta) % list.Count;
-                if (newIndex < 0) newIndex += list.Count;
+        //        int newIndex = (currentIndex + delta) % list.Count;
+        //        if (newIndex < 0) newIndex += list.Count;
 
-                var newCat = list[newIndex];
+        //        var newCat = list[newIndex];
 
-                objRisposta = await LoadAttivitàStud_(newCat);
-            }
-            catch (Exception ex)
-            {
-                objRisposta.Esito = false;
+        //        objRisposta = await LoadAttivitàStud_(newCat);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        objRisposta.Esito = false;
 
-                if (objRisposta.Errore.Numero == "401")
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
-                    await navigation.NavigateToPage<LoginPage>();
-                }
-                else
-                {
-                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - PrevCategoria_: {ex.Message}");
-                }
-            }
+        //        if (objRisposta.Errore.Numero == "401")
+        //        {
+        //            await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+        //            await navigation.NavigateToPage<LoginPage>();
+        //        }
+        //        else
+        //        {
+        //            await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - PrevCategoria_: {ex.Message}");
+        //        }
+        //    }
 
-            finally
-            {
-                IsLoading = false;
-            }
+        //    finally
+        //    {
+        //        IsLoading = false;
+        //    }
 
-            return objRisposta;
-        }
+        //    return objRisposta;
+        //}
 
         [RelayCommand]
         public async Task<Risposta> LoadAttivitàStud_(CategorieM? categoria = null)
@@ -973,16 +973,18 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                 if (selectedOfferta.DataFine == null)
                 {
-                    selectedOfferta.PopupOffertaDurata = "Questa offerta non ha scadenza";
+                    selectedOfferta.PopupOffertaDurata = "";
+                    selectedOfferta.PopupBgColor = "#E65C00";
                 }
                 else
                 {
-                    selectedOfferta.PopupOffertaDurata = $"Offerta valida dal {selectedOfferta.DataInizio:dd/MM/yyyy} al {selectedOfferta.DataFine:dd/MM/yyyy}";
+                    selectedOfferta.PopupOffertaDurata = $"Offerta valida fino al {selectedOfferta.DataFine:dd/MM/yyyy}";
+                    selectedOfferta.PopupBgColor = "#228B22";
                 }
 
                 if (string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && selectedOfferta.IsOmaggio)
                 {
-                    selectedOfferta.PopupOffertaTipo = "Offerta: prodotto in omaggio";
+                    selectedOfferta.PopupOffertaTipo = "Offerta: prodotto/servizio in omaggio";
                 }
                 else if (!string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && !selectedOfferta.IsOmaggio)
                 {
@@ -995,7 +997,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                 Studente.SelectedAttività.SelectedOfferta = selectedOfferta;
 
-                await navigation.ShowPopupAsync<StudentOffertaDetailPopup>();
+                //await navigation.ShowPopupAsync<StudentOffertaDetailPopup>();
+                await navigation.ShowBottomSheetAsync<StudentOffertaDetailBottomSheet>();
 
             }
             catch (Exception ex)
@@ -1008,6 +1011,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         }
 
         [RelayCommand] public async Task ClosePopup_() { await navigation.ClosePopupAsync(); }
+
+        [RelayCommand] public async Task CloseBottomSheet_() { await navigation.CloseBottomSheetAsync(); }
 
         private void SetIconVisibility(bool website, bool phone, bool whatsapp, bool instagram, bool facebook)
         {

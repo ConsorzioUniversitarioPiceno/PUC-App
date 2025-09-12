@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using CommunityToolkit.Maui;
 using PUC.MVVM.Services;
+using PUC.MVVM.Utilities;
 using PUC.MVVM.ViewModels.SharedViewModels;
 using PUC.MVVM.ViewModels.SellerViewModels;
 using PUC.MVVM.ViewModels.EnteViewModels;
@@ -16,11 +17,7 @@ using Plugin.Firebase.CloudMessaging;
 using Microsoft.Maui.LifecycleEvents;
 using ZXing.Net.Maui.Controls;
 using Maui.GoogleMaps.Hosting;
-using PUC.MVVM.Utilities;
-
-
-
-
+using The49.Maui.BottomSheet;
 
 #if IOS
 using UIKit;
@@ -111,6 +108,7 @@ namespace PUC
                 .UseBarcodeReader()
                 .UseMauiCommunityToolkit()
                 .RegisterFirebaseServices()
+                .UseBottomSheet()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("Poppins-Regular.ttf", "PoppinsRegular");
@@ -185,6 +183,7 @@ namespace PUC
             builder.Services.AddTransient<SellerAttivitàPage>();
             builder.Services.AddTransient<AttivitàPreview>();
             builder.Services.AddTransient<PreviewOffertaDetailPopup>();
+            builder.Services.AddTransient<PreviewOffertaDetailBottomSheet>();
             builder.Services.AddTransient<SellerAddAttivitàPage>();
             builder.Services.AddTransient<SellerOffertePage>();
             builder.Services.AddTransient<SellerAddOffertaPage>();
@@ -226,6 +225,7 @@ namespace PUC
             builder.Services.AddTransient<StudentEventiPage>();
             builder.Services.AddTransient<StudentEventDetailPage>();
             builder.Services.AddTransient<StudentOffertaDetailPopup>();
+            builder.Services.AddTransient<StudentOffertaDetailBottomSheet>();
             builder.Services.AddTransient<StudentBusinessMapPage>();
             builder.Services.AddTransient<StudentMapsPage>();
             builder.Services.AddTransient<StudentQRCodePage>();

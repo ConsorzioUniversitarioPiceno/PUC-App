@@ -164,8 +164,6 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
         #endregion
 
-
-
         public EnteMainMenuVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService, IPlacesService cPlacesService)
         {
             dataPool = cDataPool;
@@ -1658,26 +1656,26 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                         return objRisposta;
                     }
 
-                    string email = Ente.EmailReferente?.Trim();
-                    const string emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
-
-                    if (string.IsNullOrWhiteSpace(email))
-                    {
-                        await pucPopupService.ShowAlertAsync("Errore", "L'email del referente è obbligatoria.");
-                        return objRisposta;
-                    }
-
-                    if (!Regex.IsMatch(email, emailPattern))
-                    {
-                        await pucPopupService.ShowAlertAsync("Errore", "Formato email non valido.");
-                        return objRisposta;
-                    }
-
                     dataPool.Ente.Password = password;
-                    dataPool.Ente.Telefono = telefono;
-                    dataPool.Ente.EmailReferente = email;
-
                 }
+
+                string email = Ente.EmailReferente?.Trim();
+                const string emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+
+                if (string.IsNullOrWhiteSpace(email))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "L'email del referente è obbligatoria.");
+                    return objRisposta;
+                }
+
+                if (!Regex.IsMatch(email, emailPattern))
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Formato email non valido.");
+                    return objRisposta;
+                }
+
+                dataPool.Ente.Telefono = telefono;
+                dataPool.Ente.EmailReferente = email;
 
                 objRisposta = await dataPool.ModifyEnte();
 

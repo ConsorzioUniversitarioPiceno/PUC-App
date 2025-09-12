@@ -1,39 +1,23 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <resources>
-    <!-- TEMA PRINCIPALE --><!--
-    <style name="MainTheme" parent="Theme.AppCompat.Light.DarkActionBar">
-        <item name="windowActionBar">false</item>
-        <item name="windowNoTitle">true</item>
-        <item name="android:windowFullscreen">true</item>
-        
-        --><!-- Modifica per Android 5.0+ --><!--
-        <item name="android:datePickerDialogTheme">@style/MyDatePickerDialogTheme</item>
-        
-        --><!-- Aggiungi per Material Design --><!--
-        <item name="materialButtonStyle">@style/MyButtonStyle</item>
-    </style>
 
-    --><!-- TEMA PERSONALIZZATO PER DATEPICKER --><!--
-    <style name="MyDatePickerDialogTheme" parent="ThemeOverlay.AppCompat.Dialog">
-        --><!-- Colore pulsanti OK/Annulla --><!--
-        <item name="colorAccent">#FF4081</item>
-        
-        --><!-- Colore testo principale --><!--
-        <item name="android:textColorPrimary">#000000</item>
-        
-        --><!-- Colore testo secondario --><!--
-        <item name="android:textColorSecondary">#757575</item>
-        
-        --><!-- Sfondo del dialog --><!--
-        <item name="android:windowBackground">#FFFFFF</item> --><!-- Corretto da background a windowBackground --><!--
-        
-        --><!-- Colore header --><!--
-        <item name="android:colorBackgroundFloating">#F5F5F5</item>
-    </style>
+	<!-- Splash (usato da MAUI all'avvio) -->
+	<style name="Maui.SplashTheme" parent="Theme.Material3.DayNight.NoActionBar">
+		<item name="android:windowBackground">@drawable/maui_splash_image</item>
+		<item name="android:windowNoTitle">true</item>
+		<item name="android:windowFullscreen">true</item>
+	</style>
 
-    --><!-- STILE PER I PULSANTI (opzionale) --><!--
-    <style name="MyButtonStyle" parent="Widget.AppCompat.Button">
-        <item name="android:textColor">#FF4081</item>
-        <item name="android:backgroundTint">#E0E0E0</item>
-    </style>-->
+	<!-- Tema principale (Material 3, necessario per BottomSheet) -->
+	<style name="Maui.MainTheme" parent="Theme.Material3.DayNight.NoActionBar">
+		<item name="android:statusBarColor">@android:color/transparent</item>
+		<item name="android:navigationBarColor">@android:color/transparent</item>
+		<item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+	</style>
+
+	<!-- Base del tema principale (lascia così) -->
+	<style name="Maui.MainTheme.Base" parent="Theme.Material3.DayNight.NoActionBar">
+		<item name="android:forceDarkAllowed">true</item>
+	</style>
+	
 </resources>

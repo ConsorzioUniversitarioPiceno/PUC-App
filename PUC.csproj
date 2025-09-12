@@ -135,7 +135,7 @@
 		<PackageReference Include="Onion.Maui.GoogleMaps.Clustering" Version="6.2.0" />
 
 		<PackageReference Include="QRCoder" Version="1.6.0" />
-		<PackageReference Include="SkiaSharp.Views.Maui.Controls" Version="3.119.0" />
+		<PackageReference Include="SkiaSharp.Views.Maui.Controls" Version="3.119.0" />	
 		<PackageReference Include="Xabe.FFmpeg" Version="6.0.1" />
 
 		<PackageReference Include="Plugin.Firebase.CloudMessaging" Version="3.1.2" />
@@ -149,11 +149,18 @@
 		<!-- Android-specific packages -->
 	<ItemGroup Condition="'$(TargetFramework)' == 'net9.0-android'">
 		
+		<PackageReference Include="Vapolia.The49.Maui.BottomSheet" Version="8.0.4-ci-11839210783" />
 		<PackageReference Include="Xamarin.AndroidX.Browser" Version="1.8.0.8" />
 		<PackageReference Include="Xamarin.GooglePlayServices.SafetyNet" Version="118.1.0.4" />
 		
 	</ItemGroup>
 
+	<ItemGroup Condition="'$(TargetFramework)'=='net9.0-ios'">
+		
+		<PackageReference Include="The49.Maui.BottomSheet" Version="8.0.3" />
+		
+	</ItemGroup>
+	
 	<ItemGroup>
 	  <AndroidResource Update="Platforms\Android\Resources\values\strings.xml">
 	    <Generator></Generator>
@@ -262,6 +269,9 @@
 	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\AttivitàPreview.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\PreviewOffertaDetailBottomSheet.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Seller\SellerMainMenu\SellerAddAttivitàPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
@@ -368,6 +378,9 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentMapsPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentOffertaDetailBottomSheet.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="MVVM\Views\Student\StudentMainMenu\StudentOffertaDetailPopup.xaml">

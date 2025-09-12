@@ -75,6 +75,9 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         private string _popupOffertaTipo;
+
+        [ObservableProperty]
+        private string? _popupBgColor;
     }
 
 

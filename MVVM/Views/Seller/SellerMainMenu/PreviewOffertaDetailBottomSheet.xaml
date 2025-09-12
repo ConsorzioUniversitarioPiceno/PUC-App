@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<the49:BottomSheet xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                   xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+                   xmlns:the49="https://schemas.the49.com/dotnet/2023/maui"
+                   xmlns:icons="clr-namespace:PUC.CustomResult" 
+                   xmlns:page="clr-namespace:PUC.MVVM.Views.Student.StudentMainMenu"
+                   xmlns:models="clr-namespace:PUC.MVVM.Models"
+                   xmlns:converters="clr-namespace:PUC.MVVM.Converters"
+                   xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
+                   x:DataType="viewmodels:SellerAttivitàVM"
+                   x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.PreviewOffertaDetailBottomSheet"
+                   NavigationPage.HasNavigationBar="False"
+                   BackgroundColor="{Binding Seller.SelectedAttività.SelectedOfferta.PopupBgColor}"
+                   HasBackdrop="True" HasHandle="True" CornerRadius="20">
+
+    <the49:BottomSheet.Detents>
+        <the49:ContentDetent IsDefault="True"/>
+        <the49:MediumDetent />
+        <the49:FullscreenDetent/>
+    </the49:BottomSheet.Detents>
+
+    <Border StrokeShape="RoundRectangle 20,20,0,0"
+            Padding="20" Margin="0,0,0,10">
+        
+        <Grid RowDefinitions="auto,auto,auto,*" RowSpacing="10"
+              ColumnDefinitions="*,auto">
+
+            <Label  Text="{x:Static icons:IconFontSolid.Xmark}" TextColor="White"
+                    FontSize="Large" FontFamily="FontAwesomeSolid" 
+                    Grid.Row="0" Grid.Column="1">
+
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding CloseBottomSheet_Command}" />
+                </Label.GestureRecognizers>
+
+            </Label>
+
+            <Label Text="{Binding Seller.SelectedAttività.SelectedOfferta.Titolo}" TextColor="White" 
+                    FontAttributes="Bold"  FontSize="Medium" 
+                    HorizontalOptions="Center" VerticalOptions="Center"
+                    Grid.Row="0"/>
+
+            <Label Text="{Binding Seller.SelectedAttività.SelectedOfferta.PopupOffertaTipo}" TextColor="White" 
+                    FontAttributes="Bold"  FontSize="Medium"  
+                    HorizontalOptions="Start" VerticalOptions="Center"
+                    Grid.Row="1"/>
+
+            <Label Text="{Binding Seller.SelectedAttività.SelectedOfferta.PopupOffertaDurata}" TextColor="White" 
+                    FontAttributes="Bold"  FontSize="Medium"  
+                    HorizontalOptions="Start" VerticalOptions="Center"
+                    Grid.Row="2"/>
+
+            <ScrollView Grid.Row="3" HorizontalOptions="Start" VerticalOptions="Start">
+
+                <Label Text="{Binding Seller.SelectedAttività.SelectedOfferta.Descrizione}" TextColor="White" 
+                       FontAttributes="Bold"  FontSize="Medium"  
+                       HorizontalOptions="Start" VerticalOptions="Center"/>
+
+            </ScrollView>
+
+        </Grid>
+        
+    </Border>
+
+    
+</the49:BottomSheet>

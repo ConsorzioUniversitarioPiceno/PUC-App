@@ -68,7 +68,7 @@
                         <DataTemplate x:DataType="models:MediaM">
 
                             <Image Source="{Binding ImageFile}"
-                                   MaximumHeightRequest="200" Aspect="AspectFit"/>
+                                   MaximumHeightRequest="200" MaximumWidthRequest="300" Aspect="AspectFit"/>
 
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
@@ -254,9 +254,8 @@
                                 </Border.StrokeShape>
 
                                 <Border.GestureRecognizers>
-                                    <TapGestureRecognizer 
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SellerAttivitàVM}}, Path=OffertaTapped_Command}" 
-                                    CommandParameter="{Binding .}" />
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SellerAttivitàVM}}, Path=OffertaTapped_Command}" 
+                                                          CommandParameter="{Binding .}" />
                                 </Border.GestureRecognizers>
 
                             </Border>
