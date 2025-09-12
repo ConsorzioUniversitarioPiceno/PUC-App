@@ -197,7 +197,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
         #endregion
 
-
         public StudentMainMenuVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService, IMapOpener cMapOpener)
         {
             dataPool = cDataPool;
@@ -272,7 +271,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                         case "ente":
 
-                            await Navigate("StudentEventi"); 
+                            await Navigate("StudentEventi");
 
                             var idEvento = dataPool.Push.Id;
                             var evento = Studente.EventsList.FirstOrDefault(e => e.IdEvento == idEvento);
@@ -585,6 +584,112 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             await LoadAttivitàStud_(Studente.SelectedCategoria);
         }
 
+        //[RelayCommand]
+        //public async Task<Risposta> NextCategoria_()
+        //{
+        //    Risposta objRisposta = new Risposta();
+        //    try
+        //    {
+        //        if (IsLoading) return objRisposta;
+
+        //        IsLoading = true;
+
+        //        int delta = +1;
+        //        var list = Studente?.CategorieList;
+        //        if (list == null || list.Count == 0) return objRisposta;
+
+        //        if (Studente.SelectedCategoria == null) return objRisposta;
+
+        //        int currentIndex = list.ToList().FindIndex(c => c.IdCategoria == Studente.SelectedCategoria.IdCategoria);
+
+        //        if (currentIndex < 0)
+        //        {
+        //            currentIndex = 0;
+        //        }
+
+        //        int newIndex = (currentIndex + delta) % list.Count;
+        //        if (newIndex < 0) newIndex += list.Count;
+
+        //        var newCat = list[newIndex];
+
+        //        objRisposta = await LoadAttivitàStud_(newCat);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        objRisposta.Esito = false;
+
+        //        if (objRisposta.Errore.Numero == "401")
+        //        {
+        //            await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+        //            await navigation.NavigateToPage<LoginPage>();
+        //        }
+        //        else
+        //        {
+        //            await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - NextCategoria_: {ex.Message}");
+        //        }
+        //    }
+        //    finally
+        //    {
+        //        IsLoading = false;
+        //    }
+
+        //    return objRisposta;
+        //}
+
+        //[RelayCommand]
+        //public async Task<Risposta> PrevCategoria_()
+        //{
+        //    Risposta objRisposta = new Risposta();
+        //    try
+        //    {
+        //        if (IsLoading) return objRisposta;
+
+        //        IsLoading = true;
+
+        //        int delta = -1;
+        //        var list = Studente?.CategorieList;
+        //        if (list == null || list.Count == 0) return objRisposta;
+
+        //        if (Studente.SelectedCategoria == null) return objRisposta;
+
+
+        //        int currentIndex = list.ToList().FindIndex(c => c.IdCategoria == Studente.SelectedCategoria.IdCategoria);
+
+        //        if (currentIndex < 0)
+        //        {
+        //            currentIndex = 0;
+        //        }
+
+        //        int newIndex = (currentIndex + delta) % list.Count;
+        //        if (newIndex < 0) newIndex += list.Count;
+
+        //        var newCat = list[newIndex];
+
+        //        objRisposta = await LoadAttivitàStud_(newCat);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        objRisposta.Esito = false;
+
+        //        if (objRisposta.Errore.Numero == "401")
+        //        {
+        //            await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+        //            await navigation.NavigateToPage<LoginPage>();
+        //        }
+        //        else
+        //        {
+        //            await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - PrevCategoria_: {ex.Message}");
+        //        }
+        //    }
+
+        //    finally
+        //    {
+        //        IsLoading = false;
+        //    }
+
+        //    return objRisposta;
+        //}
+
         [RelayCommand]
         public async Task<Risposta> LoadAttivitàStud_(CategorieM? categoria = null)
         {
@@ -601,7 +706,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     Studente.AttivitàList = new ObservableCollection<AttivitàM>();
                 }
 
-                if (IsAttivitàLoading || !HasMoreItems) return new Risposta();
+                if (IsAttivitàLoading || !HasMoreItems) return objRisposta;
 
                 IsAttivitàLoading = true;
 
@@ -685,20 +790,21 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 IsLoading = true;
                 IsFotoListLoading = true;
 
-                objRisposta = await LoadDetailAttività();
-                if (!objRisposta.Esito)
+                if (!Studente.SelectedAttività.IsAlreadyLoaded)
                 {
-                    throw new Exception(objRisposta.Errore.Messaggio);
-                }
+                    objRisposta = await LoadDetailAttività();
+                    if (!objRisposta.Esito)
+                    {
+                        throw new Exception(objRisposta.Errore.Messaggio);
+                    }
 
-                objRisposta = await LoadFotoAttività();
-                if (!objRisposta.Esito)
-                {
-                    throw new Exception(objRisposta.Errore.Messaggio);
+                    objRisposta = await LoadFotoAttività();
+                    if (!objRisposta.Esito)
+                    {
+                        throw new Exception(objRisposta.Errore.Messaggio);
+                    }
                 }
-
-                Studente.SelectedAttività.OfferteWSListHeight = 110;
-                Studente.SelectedAttività.OfferteWoSListHeight = 100;
+                else Studente.SelectedAttività.IsAlreadyLoaded = false;
 
                 if (Studente.SelectedAttività is null)
                 {
@@ -823,6 +929,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             Risposta objRisposta = new Risposta();
             try
             {
+                if (IsFotoListLoading) return objRisposta;
+
                 objRisposta = await dataPool.ChangeLikeStatusAttività(!Studente.SelectedAttività.Preferito);
 
                 if (objRisposta.Esito)
@@ -853,92 +961,59 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             return objRisposta;
         }
 
-
-        //[RelayCommand]
-        //public async Task<Risposta> OffertaTapped_(OffertaM selectedOfferta)
-        //{
-        //    Risposta objRisposta = new Risposta();
-        //    try
-        //    {
-        //        Studente.SelectedAttività.SelectedOfferta = selectedOfferta;
-
-        //        if (selectedOfferta.DataFine == null)
-        //        {
-        //            Studente.SelectedAttività.SelectedOfferta.PopupOffertaDurata = "Questa offerta non ha scadenza";
-        //        }
-        //        else
-        //        {
-        //            Studente.SelectedAttività.SelectedOfferta.PopupOffertaDurata = $"Offerta valida dal {selectedOfferta.DataInizio:dd/MM/yyyy} al {selectedOfferta.DataFine:dd/MM/yyyy}";
-        //        }
-
-        //        if (string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && selectedOfferta.IsOmaggio)
-        //        {
-        //            Studente.SelectedAttività.SelectedOfferta.PopupOffertaTipo = "Offerta: prodotto in omaggio";
-        //        }
-        //        else if (!string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && !selectedOfferta.IsOmaggio)
-        //        {
-        //            Studente.SelectedAttività.SelectedOfferta.PopupOffertaTipo = $"Offerta: sconto di {selectedOfferta.ScontoEuro} euro";
-        //        }
-        //        else if (string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && !string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && !selectedOfferta.IsOmaggio)
-        //        {
-        //            Studente.SelectedAttività.SelectedOfferta.PopupOffertaTipo = $"Offerta: sconto del {selectedOfferta.ScontoPercentuale}%";
-        //        }
-
-        //        await navigation.ShowPopupAsync<StudentOffertaDetailPopup>();
-
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        objRisposta.Esito = false;
-        //        await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - OffertaTapped: {ex.Message}");
-        //    }
-
-        //    return objRisposta;
-        //}
-
         [RelayCommand]
-        public void OffertaWSTapped_(OffertaM selectedOfferta)
+        public async Task<Risposta> OffertaTapped_(OffertaM selectedOfferta)
         {
-            if (selectedOfferta.IsOffertaWSExtended)
+            Risposta objRisposta = new Risposta();
+            try
             {
-                selectedOfferta.IsOffertaWSExtended = false;
-                selectedOfferta.OffertaWSHeight = 110;
+                if (IsFotoListLoading) return objRisposta;
 
-                bool anyExtended = Studente.SelectedAttività.OfferteWSList
-                                   .Any(x => x.IsOffertaWSExtended);
+                Studente.SelectedAttività.IsAlreadyLoaded = true;
 
-                if (!anyExtended) Studente.SelectedAttività.OfferteWSListHeight = 110;
+                if (selectedOfferta.DataFine == null)
+                {
+                    selectedOfferta.PopupOffertaDurata = "";
+                    selectedOfferta.PopupBgColor = "#E65C00";
+                }
+                else
+                {
+                    selectedOfferta.PopupOffertaDurata = $"Offerta valida fino al {selectedOfferta.DataFine:dd/MM/yyyy}";
+                    selectedOfferta.PopupBgColor = "#228B22";
+                }
+
+                if (string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && selectedOfferta.IsOmaggio)
+                {
+                    selectedOfferta.PopupOffertaTipo = "Offerta: prodotto/servizio in omaggio";
+                }
+                else if (!string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && !selectedOfferta.IsOmaggio)
+                {
+                    selectedOfferta.PopupOffertaTipo = $"Offerta: sconto di {selectedOfferta.ScontoEuro} euro";
+                }
+                else if (string.IsNullOrEmpty(selectedOfferta.ScontoEuro) && !string.IsNullOrEmpty(selectedOfferta.ScontoPercentuale) && !selectedOfferta.IsOmaggio)
+                {
+                    selectedOfferta.PopupOffertaTipo = $"Offerta: sconto del {selectedOfferta.ScontoPercentuale}%";
+                }
+
+                Studente.SelectedAttività.SelectedOfferta = selectedOfferta;
+
+                //await navigation.ShowPopupAsync<StudentOffertaDetailPopup>();
+                await navigation.ShowBottomSheetAsync<StudentOffertaDetailBottomSheet>();
+
             }
-            else
+            catch (Exception ex)
             {
-                Studente.SelectedAttività.OfferteWSListHeight = 200;
-
-                selectedOfferta.IsOffertaWSExtended = true;
-                selectedOfferta.OffertaWSHeight = 200;
+                objRisposta.Esito = false;
+                await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - OffertaTapped: {ex.Message}");
             }
+
+            return objRisposta;
         }
 
-        [RelayCommand]
-        public void OffertaWoSTapped_(OffertaM selectedOfferta)
-        {
-            if (selectedOfferta.IsOffertaWoSExtended)
-            {
-                selectedOfferta.IsOffertaWoSExtended = false;
-                selectedOfferta.OffertaWoSHeight = 100;
+        [RelayCommand] public async Task ClosePopup_() { await navigation.ClosePopupAsync(); }
 
-                bool anyExtended = Studente.SelectedAttività.OfferteWoSList
-                                   .Any(x => x.IsOffertaWoSExtended);
+        [RelayCommand] public async Task CloseBottomSheet_() { await navigation.CloseBottomSheetAsync(); }
 
-                if (!anyExtended) Studente.SelectedAttività.OfferteWoSListHeight = 100;
-            }
-            else
-            {
-                Studente.SelectedAttività.OfferteWoSListHeight = 200;
-
-                selectedOfferta.IsOffertaWoSExtended = true;
-                selectedOfferta.OffertaWoSHeight = 200;
-            }
-        }
         private void SetIconVisibility(bool website, bool phone, bool whatsapp, bool instagram, bool facebook)
         {
             IsWebSiteIconVisible = website;
@@ -990,6 +1065,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [RelayCommand]
         private async Task ApriLinkAsync(string social)
         {
+            if (IsFotoListLoading) return;
+
             string? url = social switch
             {
                 "WebSite" => Studente.SelectedAttività?.SitoWeb,
@@ -1000,7 +1077,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
             if (string.IsNullOrWhiteSpace(url)) return;
 
-            // se l’utente ha scritto “instagram.com/…”, aggiungiamo lo schema
             if (!url.StartsWith("http", StringComparison.OrdinalIgnoreCase))
                 url = $"https://{url}";
 
@@ -1010,6 +1086,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [RelayCommand]
         private async Task Chiama_(string? numero)
         {
+            if (IsFotoListLoading) return;
+
             if (string.IsNullOrWhiteSpace(numero)) return;
 
             PhoneDialer.Default.Open(numero);
@@ -1023,6 +1101,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [RelayCommand]
         private async Task ChatWhatsappAsync(string? numero)
         {
+            if (IsFotoListLoading) return;
+
             if (string.IsNullOrWhiteSpace(numero)) return;
 
             // WhatsApp richiede il numero in formato internazionale, senza +
@@ -1038,14 +1118,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         #endregion
 
         #region Eventi
-
-        //[RelayCommand]
-        //public async Task ResetChiave_()
-        //{
-        //    ChiaveAttività = string.Empty;
-        //    Studente.ChiaveAttivitàOld = null;
-        //    await LoadAttivitàStud_(Studente.SelectedCategoria);
-        //}
 
         [RelayCommand]
         public async Task<Risposta> LoadEventiStud_()

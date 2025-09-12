@@ -77,7 +77,7 @@
 
             <Grid Grid.Row="1" 
                   IsVisible="{Binding NoApplicationFound}"
-                  RowDefinitions=" auto, auto, auto, auto, auto, auto, auto" RowSpacing="15">
+                  RowDefinitions=" auto, auto, auto, auto, auto, auto, auto, auto" RowSpacing="15">
 
                 <Label Text="Nessun ente risulta candidato con il Codice Fiscale inserito." TextColor="Gray"
                        FontSize="Small"
@@ -111,7 +111,8 @@
                 </Grid>
 
                 <Grid RowDefinitions="auto, *" RowSpacing="1"
-                      Grid.Row="2">
+                      IsVisible="{Binding NoAddressFound}"
+                      Grid.Row="3">
 
                     <Label Text="Indirizzo Ente" TextColor="Black"
                            FontSize="Small" FontAttributes="Bold"
@@ -123,7 +124,6 @@
                         <Entry Text="{Binding Ente.Indirizzo}" TextColor="Black"
                                Placeholder="Indirizzo dell'ente" PlaceholderColor="#AAAAAA"
                                FontSize="Small" FontAttributes="Bold"
-                               IsVisible="{Binding NoAddressFound}"
                                Margin="20,0,20,0"/>
 
                         <Border.StrokeShape>
@@ -134,7 +134,7 @@
                 </Grid>
 
                 <Grid RowDefinitions="auto, auto" RowSpacing="1"
-                      Grid.Row="3">
+                      Grid.Row="4">
 
                     <Label Text="Telefono" TextColor="Black"
                            FontSize="Small" FontAttributes="Bold"
@@ -156,7 +156,7 @@
                 </Grid>
 
                 <Grid RowDefinitions="auto, auto" RowSpacing="1"
-                      Grid.Row="4">
+                      Grid.Row="5">
 
                     <Label Text="Descrizione" TextColor="Black"
                            FontSize="Small" FontAttributes="Bold"
@@ -178,7 +178,29 @@
                     </Border>
 
                 </Grid>
-                
+
+                <Grid RowDefinitions="auto, auto" RowSpacing="1"
+                      Grid.Row="6">
+
+                    <Label Text="E-Mail Referente" TextColor="Black"
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border Stroke="Black"
+                            Grid.Row="1">
+
+                        <Entry Text="{Binding Ente.EmailReferente}" TextColor="Black"
+                                FontSize="Small" FontAttributes="Bold" Keyboard="Email"
+                                HorizontalOptions="Fill" VerticalOptions="Center"
+                                Margin="20,0,20,0"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                    </Border>
+
+                </Grid>
+
                 <Button Command="{Binding GoToRegolamento_Command}"
                         Text="CONTINUA" TextColor="White"
                         FontSize="Medium" FontAttributes="Bold"
@@ -186,13 +208,13 @@
                         HorizontalOptions="Fill" VerticalOptions="Center"
                         WidthRequest="200" CornerRadius="20"
                         Margin="0,30,0,0" 
-                        Grid.Row="5"/>
+                        Grid.Row="7"/>
 
             </Grid>
 
             <Grid Grid.Row="1" 
                   IsVisible="{Binding NoEnteFound}"
-                  RowDefinitions=" auto, auto, auto, auto, auto, auto, auto, auto" RowSpacing="15">
+                  RowDefinitions=" auto, auto, auto, auto, auto, auto, auto, auto, auto" RowSpacing="15">
 
                 <Label Text="Nessun ente risulta candidato con il Codice Fiscale inserito." TextColor="Gray"
                        FontSize="Small"
@@ -314,6 +336,28 @@
 
                 </Grid>
 
+                <Grid RowDefinitions="auto, auto" RowSpacing="1"
+                      Grid.Row="7">
+
+                    <Label Text="E-Mail Referente" TextColor="Black"
+                           FontSize="Small" FontAttributes="Bold"
+                           Grid.Row="0"/>
+
+                    <Border Stroke="Black"
+                            Grid.Row="1">
+
+                        <Entry Text="{Binding Ente.EmailReferente}" TextColor="Black"
+                                FontSize="Small" FontAttributes="Bold" Keyboard="Email"
+                                HorizontalOptions="Fill" VerticalOptions="Center"
+                                Margin="20,0,20,0"/>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                    </Border>
+
+                </Grid>
+
                 <Button Command="{Binding GoToRegolamento_Command}"
                         Text="CONTINUA" TextColor="White"
                         FontSize="Medium" FontAttributes="Bold"
@@ -321,7 +365,7 @@
                         HorizontalOptions="Fill" VerticalOptions="Center"
                         WidthRequest="200" CornerRadius="20"
                         Margin="0,30,0,0" 
-                        Grid.Row="7"/>
+                        Grid.Row="8"/>
 
             </Grid>
 

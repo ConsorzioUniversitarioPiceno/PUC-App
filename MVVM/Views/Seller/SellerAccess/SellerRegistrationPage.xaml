@@ -87,7 +87,9 @@
 
             </Grid>
 
-            <Grid RowDefinitions="auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto" RowSpacing="20"
+            <Grid RowDefinitions="auto, auto, auto, auto, auto, auto,
+                                  auto, auto, auto, auto, auto, auto" 
+                  RowSpacing="20"
                   IsVisible="{Binding IsPIVANotUsed}"
                   Grid.Row="1">
 
@@ -526,9 +528,57 @@
                         <Label.FormattedText>
                             <FormattedString>
 
+                                <Span Text="Referente" TextColor="#1A2A48" FontSize="Small" FontAttributes="Bold"/>
+                                <Span Text=" " />
+                                <Span Text="(Opzionale)" TextColor="#1A2A48" FontSize="Micro" />
+                                
+                            </FormattedString>
+                        </Label.FormattedText>
+
+                    </Label>
+
+                    <Border Stroke="#1A2A48"
+                            Margin="0"
+                            Padding="0"
+                            VerticalOptions="Start"
+                            Grid.Row="1">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+
+                        <Entry Text="{Binding Seller.Referente}" TextColor="#1A2A48"
+                               Placeholder="Nome Referente" PlaceholderColor="#1A2A48"
+                               TextTransform="Uppercase"
+                               FontSize="Small"
+                               HorizontalOptions="Fill"
+                               VerticalOptions="Center"
+                               Margin="20,0,20,0"/>
+
+                    </Border>
+
+                </Grid>
+
+                <Grid Grid.Row="10"
+                      RowDefinitions="auto, *"
+                      RowSpacing="5"
+                      Margin="0"
+                      Padding="0"
+                      VerticalOptions="Start">
+
+                    <Label 
+                           HorizontalOptions="Start"
+                           VerticalOptions="Center"
+                           Margin="5,0,0,0"
+                           Grid.Row="0">
+
+                        <Label.FormattedText>
+                            <FormattedString>
+
                                 <Span Text="Codice Promoter" TextColor="#1A2A48" FontSize="Small" FontAttributes="Bold"/>
                                 <Span Text=" " />
                                 <Span Text="(Opzionale)" TextColor="#1A2A48" FontSize="Micro" />
+                                
                             </FormattedString>
                         </Label.FormattedText>
 
@@ -556,7 +606,7 @@
 
                 </Grid>
 
-                <Button Grid.Row="10"
+                <Button Grid.Row="11"
                         Command="{Binding GoToRegolamento_Command}"
                         Text="Conferma Dati"  TextColor="White"
                         FontAttributes="Bold"

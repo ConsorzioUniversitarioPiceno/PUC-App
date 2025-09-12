@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               xmlns:icons="clr-namespace:PUC.CustomResult" 
+               xmlns:page="clr-namespace:PUC.MVVM.Views.Seller.SellerMainMenu"
+               xmlns:models="clr-namespace:PUC.MVVM.Models"
+               xmlns:converters="clr-namespace:PUC.MVVM.Converters"
+               xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
+               x:DataType="viewmodels:SellerAttivitàVM"
+               x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.PreviewOffertaDetailPopup"
+               NavigationPage.HasNavigationBar="False"
+               BackgroundColor="{Binding Seller.SelectedAttività.SelectedOfferta.PopupBgColor}" 
+               HorizontalOptions="Fill" MaximumHeightRequest="500" 
+               Margin="20" Padding="0">
+
+    <Grid RowDefinitions="auto,auto,auto,*" RowSpacing="10"
+          ColumnDefinitions="*,auto">
+
+        <Label  Text="{x:Static icons:IconFontSolid.Xmark}" TextColor="White"
+                FontSize="Large" FontFamily="FontAwesomeSolid" 
+                Grid.Row="0" Grid.Column="1">
+
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding ClosePopup_Command}" />
+            </Label.GestureRecognizers>
+
+        </Label>
+
+        <Label Text="{Binding Seller.SelectedAttività.SelectedOfferta.Titolo}" TextColor="White" 
+                FontAttributes="Bold"  FontSize="Medium" 
+                HorizontalOptions="Center" VerticalOptions="Center"
+                Grid.Row="1"/>
+
+        <Label Text="{Binding Seller.SelectedAttività.SelectedOfferta.PopupOffertaTipo}" TextColor="White" 
+                FontAttributes="Bold"  FontSize="Medium"  
+                HorizontalOptions="Start" VerticalOptions="Center"
+                Grid.Row="2"/>
+
+        <Label Text="{Binding Seller.SelectedAttività.SelectedOfferta.PopupOffertaDurata}" TextColor="White" 
+                FontAttributes="Bold"  FontSize="Medium"  
+                HorizontalOptions="Start" VerticalOptions="Center"
+                Grid.Row="3"/>
+
+        <ScrollView Grid.Row="4" HorizontalOptions="Start">
+
+            <Label Text="{Binding Seller.SelectedAttività.SelectedOfferta.Descrizione}" TextColor="White" 
+                   FontAttributes="Bold"  FontSize="Medium"  
+                   HorizontalOptions="Start" VerticalOptions="Center"/>
+
+        </ScrollView>
+
+    </Grid>
+
+</toolkit:Popup>

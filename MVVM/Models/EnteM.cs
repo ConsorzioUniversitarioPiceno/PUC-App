@@ -35,11 +35,12 @@ namespace PUC.MVVM.Models
         private string? _indirizzo;
 
         [ObservableProperty]
-        [JsonProperty("telefono")]
+        [JsonProperty("numeroTelefono")]
         private string? _telefono;
 
         [ObservableProperty]
-        private string? _email;
+        [JsonProperty("email")]
+        private string? _emailReferente;
 
         [ObservableProperty]
         private string? _provincia;

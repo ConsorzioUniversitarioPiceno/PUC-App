@@ -28,11 +28,8 @@ namespace PUC.MVVM.Models
         public static int MaxOtpRequest { get; set; }
         public static string CupContatti { get; set; }
 
-        public static double AggiornamentoSogliaMetri;
-        public static double DefaultRadius;
-
-        public static float ZoomMin;
-        public static float ZoomMax;
+        public static double AggiornamentoSogliaMetri { get; set; }
+        public static double DefaultRadius { get; set; }
 
         public static async Task GetSettings()
         {
@@ -101,13 +98,6 @@ namespace PUC.MVVM.Models
                                 case "DEFAULT_RADIUS":
                                     DefaultRadius = string.IsNullOrEmpty(s) ? 1000 : int.Parse(s);
                                     break;
-                                case "ZOOM_MIN":
-                                    ZoomMin = string.IsNullOrEmpty(s) ? 14f : float.Parse(s, CultureInfo.InvariantCulture);
-                                    break;
-                                case "ZOOM_MAX":
-                                    ZoomMax = string.IsNullOrEmpty(s) ? 18f : float.Parse(s, CultureInfo.InvariantCulture);
-                                    break;
-
                             }
                         }
                     }
@@ -119,40 +109,5 @@ namespace PUC.MVVM.Models
                 objRisposta.Errore = new Errore("GetSettings", "1.0", ex.Message);
             }
         }
-
-        //[ObservableProperty]
-        //[JsonProperty("ES_NUM_DAY_PEC_CONFIRM")]
-        //private int _numDayPecConfirm;
-
-        //[ObservableProperty]
-        //[JsonProperty("DURATA_OFFERTE")]
-        //private int _defaultDurationOfferte;
-
-        //[ObservableProperty]
-        //[JsonProperty("MAX_DURATA_OFFERTA")]
-        //private int _maxDurationOfferte;
-
-        //[ObservableProperty]
-        //[JsonProperty("MAX_ANTICIPAZIONE_OFFERTA")]
-        //private int _maxAdvanceOfferte;
     }
-
-    //public static class SettingsM 
-    //{
-    //    [ObservableProperty]
-    //    [JsonProperty("ES_NUM_DAY_PEC_CONFIRM")]
-    //    private int _numDayPecConfirm;
-
-    //    [ObservableProperty]
-    //    [JsonProperty("DURATA_OFFERTE")]
-    //    private int _defaultDurationOfferte;
-
-    //    [ObservableProperty]
-    //    [JsonProperty("MAX_DURATA_OFFERTA")]
-    //    private int _maxDurationOfferte;
-
-    //    [ObservableProperty]
-    //    [JsonProperty("MAX_ANTICIPAZIONE_OFFERTA")]
-    //    private int _maxAdvanceOfferte;
-    //}
 }
