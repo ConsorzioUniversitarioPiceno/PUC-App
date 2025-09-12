@@ -247,7 +247,7 @@
                     <LinearItemsLayout Orientation="Vertical" ItemSpacing="5"/>
                 </CollectionView.ItemsLayout>
 
-                <CollectionView.GestureRecognizers>
+                <!--<CollectionView.GestureRecognizers>
 
                     <SwipeGestureRecognizer Direction="Left"
                                             Threshold="80"
@@ -256,7 +256,7 @@
                                             Threshold="80"
                                             Command="{Binding PrevCategoria_Command}" />
 
-                </CollectionView.GestureRecognizers>
+                </CollectionView.GestureRecognizers>-->
 
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="models:AttivitàM">
