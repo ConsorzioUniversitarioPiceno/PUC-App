@@ -23,10 +23,6 @@ using Maui.GoogleMaps.Hosting;
 using PUC.MVVM.Utilities;
 using Maui.GoogleMaps.Clustering.Hosting;
 
-
-
-
-
 #if IOS
 using UIKit;
 using Foundation;
