@@ -7,5 +7,16 @@ public partial class SellerStatistichePage : ContentView
 	public SellerStatistichePage()
 	{
 		InitializeComponent();
+
+        if (BindingContext is SellerMainMenuVM vm)
+        {
+            vm.StatsLoaded += () =>
+            {
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    TxnGauge.StartAnimation();
+                });
+            };
+        }
     }
 }

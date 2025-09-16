@@ -39,12 +39,17 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         #region feedback
 
         [ObservableProperty]
-        private int _rating = 0;
+        private double _rating = 0;
 
+        public string Star0HalfColor => Rating >= 0.5 ? "#FFD700" : "#D3D3D3";
         public string Star1Color => Rating >= 1 ? "#FFD700" : "#D3D3D3";
+        public string Star1HalfColor => Rating >= 1.5 ? "#FFD700" : "#D3D3D3";
         public string Star2Color => Rating >= 2 ? "#FFD700" : "#D3D3D3";
+        public string Star2HalfColor => Rating >= 2.5 ? "#FFD700" : "#D3D3D3";
         public string Star3Color => Rating >= 3 ? "#FFD700" : "#D3D3D3";
+        public string Star3HalfColor => Rating >= 3.5 ? "#FFD700" : "#D3D3D3";
         public string Star4Color => Rating >= 4 ? "#FFD700" : "#D3D3D3";
+        public string Star4HalfColor => Rating >= 4.5 ? "#FFD700" : "#D3D3D3";
         public string Star5Color => Rating >= 5 ? "#FFD700" : "#D3D3D3";
 
         #endregion
@@ -516,7 +521,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             await navigation.NavigateToPage<StudentFeedbackPage>();
         }
 
-        partial void OnRatingChanged(int value)
+        partial void OnRatingChanged(double value)
         {
             OnPropertyChanged(nameof(Star1Color));
             OnPropertyChanged(nameof(Star2Color));
@@ -528,7 +533,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [RelayCommand]
         private void SetRating(string rating)
         {
-            if (int.TryParse(rating, out int result))
+            if (double.TryParse(rating, NumberStyles.Any, CultureInfo.InvariantCulture, out double result))
             {
                 Rating = result;
             }

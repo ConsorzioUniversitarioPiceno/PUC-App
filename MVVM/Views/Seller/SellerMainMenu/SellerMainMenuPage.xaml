@@ -150,7 +150,6 @@
             </Border>
 
             <Border Grid.Column="4"
-                    IsVisible="False"
                     BackgroundColor="Transparent" Stroke="Transparent"
                     HorizontalOptions="Center" VerticalOptions="Center">
 
