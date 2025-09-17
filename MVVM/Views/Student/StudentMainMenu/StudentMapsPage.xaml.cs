@@ -56,4 +56,13 @@ public partial class StudentMapsPage : ContentView
         }
 
     }
+
+    private async void GoogleMapView_PinClicked(object sender, Maui.GoogleMaps.PinClickedEventArgs e)
+    {
+        e.Handled = true; 
+
+        var pin = e.Pin;  
+                         
+        if (BindingContext is StudentMainMenuVM vm) await vm.ShowInfoView(pin);
+    }
 }

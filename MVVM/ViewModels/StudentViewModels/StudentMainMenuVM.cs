@@ -1670,6 +1670,21 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             return R * c;
         }
 
+        public async Task<Risposta> ShowInfoView(Pin pin)
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+               
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+
+                await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - CameraMoved: {ex.Message}");
+            }
+            return objRisposta;
+        }
         #endregion
 
         #region Profile

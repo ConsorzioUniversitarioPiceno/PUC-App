@@ -140,22 +140,29 @@
 
                     <Label  Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="#E65C00" 
                             FontFamily="FontAwesomeSolid" FontSize ="Medium"
-                            HorizontalOptions="Start"
+                            HorizontalOptions="Start" VerticalOptions="Center"
                             Grid.Row="1" Grid.Column="0"/>
 
-                    <Label  FontSize ="Medium"
-                            HorizontalOptions="Start"
-                            Grid.Row="1" Grid.Column="1">
+                    <Grid RowDefinitions="auto,auto,auto" RowSpacing="5"
+                          HorizontalOptions="Start" VerticalOptions="Center"
+                          Grid.Row="1" Grid.Column="1">
 
-                        <Label.FormattedText>
-                            <FormattedString>
-                                <Span Text="{Binding Studente.SelectedAttività.Città}" TextColor="Gray" />
-                                <Span Text=" - " TextColor="Gray" />
-                                <Span Text="{Binding Studente.SelectedAttività.Indirizzo}" TextColor="Gray" />
-                            </FormattedString>
-                        </Label.FormattedText>
+                        <Label Text="{Binding Studente.SelectedAttività.Indirizzo}" TextColor="Gray"
+                               FontSize ="Medium" FontAttributes="Bold"
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               Grid.Row="0"/>
 
-                    </Label>
+                        <Label Text="{Binding Studente.SelectedAttività.Cap}" TextColor="Gray"
+                               FontSize ="Medium" FontAttributes="Bold"
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               Grid.Row="1"/>
+
+                        <Label Text="{Binding Studente.SelectedAttività.Città}" TextColor="Gray"
+                               FontSize ="Medium" FontAttributes="Bold"
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               Grid.Row="2"/>
+
+                    </Grid>
 
                     <Label Text="{x:Static icons:IconFontSolid.Heart}" TextColor="#A0A0A0"
                            FontFamily="FontAwesomeSolid" FontSize="30"

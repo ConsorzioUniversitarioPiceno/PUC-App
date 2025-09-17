@@ -27,9 +27,9 @@ namespace PUC.MVVM.Models
         public static int OtpTimer { get; set; }
         public static int MaxOtpRequest { get; set; }
         public static string CupContatti { get; set; }
-
         public static double AggiornamentoSogliaMetri { get; set; }
         public static double DefaultRadius { get; set; }
+        public static int MaxIntervalloGiorni { get; set; }
 
         public static async Task GetSettings()
         {
@@ -97,6 +97,9 @@ namespace PUC.MVVM.Models
                                     break;
                                 case "DEFAULT_RADIUS":
                                     DefaultRadius = string.IsNullOrEmpty(s) ? 1000 : int.Parse(s);
+                                    break;
+                                case "MAX_INTERVALLO_GIORNI":
+                                    MaxIntervalloGiorni = string.IsNullOrEmpty(s) ? 90 : int.Parse(s);
                                     break;
                             }
                         }

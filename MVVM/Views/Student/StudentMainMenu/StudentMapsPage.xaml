@@ -18,6 +18,7 @@
                   MyLocationEnabled="True"
                   VerticalOptions="Fill" HorizontalOptions="Fill"
                   CameraIdled="Map_CameraIdled"
+                  PinClicked="GoogleMapView_PinClicked"
                   InitialCameraUpdate="{Binding Studente.PosizioneCamera}"/>
 
     </Grid>

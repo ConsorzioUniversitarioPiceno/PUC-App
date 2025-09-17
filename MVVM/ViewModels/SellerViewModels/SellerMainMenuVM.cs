@@ -7,7 +7,9 @@ using PUC.MVVM.Services;
 using PUC.MVVM.Utilities;
 using PUC.MVVM.Views.Seller.SellerMainMenu;
 using PUC.MVVM.Views.SharedView;
+using System;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Globalization;
 using System.Linq.Expressions;
 
@@ -40,7 +42,8 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         [ObservableProperty]
         private bool _isQrCodeProcessing = false;
 
-        public event Action? StatsLoaded;
+        [ObservableProperty]
+        double _ringProgress = 0;
 
 
         #region IconColor
@@ -106,7 +109,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         #endregion
 
-        #region feedback
+        #region Feedback
 
         [ObservableProperty]
         private double _rating = 0;
@@ -121,6 +124,17 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         public string Star4Color => Rating >= 4 ? "#FFD700" : "#D3D3D3";
         public string Star4HalfColor => Rating >= 4.5 ? "#FFD700" : "#D3D3D3";
         public string Star5Color => Rating >= 5 ? "#FFD700" : "#D3D3D3";
+
+        #endregion
+
+        #region Statistiche
+
+
+        [ObservableProperty]
+        private DateTime? _dataInizioOld;
+
+        [ObservableProperty]
+        private DateTime? _dataFineOld;
 
         #endregion
 
@@ -228,8 +242,11 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                         Seller.SelectedAttività.Statistics = new StatisticsM();
 
-                        Seller.SelectedAttività.Statistics.DataInizio = DateTime.Today.AddYears(-1);
+                        Seller.SelectedAttività.Statistics.DataInizio = DateTime.Today.AddDays(-30);
                         Seller.SelectedAttività.Statistics.DataFine = DateTime.Today.AddDays(-1);
+
+                        DataInizioOld = null;
+                        DataFineOld = null;
 
                         objRisposta = await LoadStats_();
 
@@ -240,6 +257,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                         StatisticheIconColor = "#1A2A48";
                         CurrentPage = navigation.GetPageAsync<SellerStatistichePage>();
+
                         break;
                 }
             }
@@ -1326,9 +1344,24 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                 var dataInizio = Seller.SelectedAttività.Statistics.DataInizio;
                 var dataFine = Seller.SelectedAttività.Statistics.DataFine;
 
+                if (DataInizioOld == dataInizio && DataFineOld == dataFine)
+                {
+                    return objRisposta;
+                }
+
                 if (dataInizio > dataFine)
                 {
                     await pucPopupService.ShowAlertAsync("Attenzione", "La data di inizio non può essere successiva alla data di fine.");
+                    objRisposta.Esito = false;
+                    return objRisposta;
+                }
+
+                int maxGiorni = SettingsM.MaxIntervalloGiorni;
+                double giorni = (dataFine.Date - dataInizio.Date).TotalDays;
+
+                if (giorni > maxGiorni)
+                {
+                    await pucPopupService.ShowAlertAsync("Attenzione", $"L'intervallo non può superare {maxGiorni} giorni.");
                     objRisposta.Esito = false;
                     return objRisposta;
                 }
@@ -1344,10 +1377,19 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                 Seller.SelectedAttività.Statistics = dataPool.Seller.SelectedAttività.Statistics;
 
-                StatsLoaded?.Invoke();
+                DataInizioOld = Seller.SelectedAttività.Statistics.DataInizio;
+                DataFineOld = Seller.SelectedAttività.Statistics.DataFine;
+
+                if (double.TryParse(Seller.SelectedAttività.Statistics.NumeroTransazioni, out var num) &&
+                    double.TryParse(Seller.SelectedAttività.Statistics.NumeroTransazioniTot, out var tot) &&
+                    tot > 0)
+                {
+                    Seller.SelectedAttività.Statistics.PercentualeTransazioni = num / tot;
+                }
+
+                await AnimateTo(1.0, 1200);
 
                 SetRating(Seller.SelectedAttività.Statistics.MediaFeedBack);
-
 
             }
             catch (Exception ex)
@@ -1366,6 +1408,28 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
             return objRisposta;
         }
+        public async Task AnimateTo(double target01, int durationMs = 1200)
+        {
+            await MainThread.InvokeOnMainThreadAsync(() => RingProgress = 0);
+
+            target01 = Math.Clamp(target01, 0, 1);
+            double start = RingProgress;
+            var sw = Stopwatch.StartNew();
+
+            while (sw.ElapsedMilliseconds < durationMs)
+            {
+                double t = sw.ElapsedMilliseconds / (double)durationMs;
+
+                double v = start + (target01 - start) * t;
+
+                // aggiorna sempre sul thread UI
+                await Microsoft.Maui.ApplicationModel.MainThread.InvokeOnMainThreadAsync(() => RingProgress = v);
+
+                await Task.Delay(16); // ~60 FPS
+            }
+
+            await Microsoft.Maui.ApplicationModel.MainThread.InvokeOnMainThreadAsync(() => RingProgress = target01);
+        }
 
         private void SetRating(string rating)
         {
@@ -1377,10 +1441,15 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         partial void OnRatingChanged(double value)
         {
+            OnPropertyChanged(nameof(Star0HalfColor));
             OnPropertyChanged(nameof(Star1Color));
+            OnPropertyChanged(nameof(Star1HalfColor));
             OnPropertyChanged(nameof(Star2Color));
+            OnPropertyChanged(nameof(Star2HalfColor));
             OnPropertyChanged(nameof(Star3Color));
+            OnPropertyChanged(nameof(Star3HalfColor));
             OnPropertyChanged(nameof(Star4Color));
+            OnPropertyChanged(nameof(Star4HalfColor));
             OnPropertyChanged(nameof(Star5Color));
         }
 

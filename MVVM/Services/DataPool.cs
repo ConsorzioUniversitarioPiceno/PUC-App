@@ -2443,7 +2443,14 @@ namespace PUC.MVVM.Services
 
                         if (objRisposta.Esito)
                         {
-                            Seller.SelectedAttività.Statistics = JsonConvert.DeserializeObject<StatisticsM>(objRisposta.Text);
+                            var stat = JsonConvert.DeserializeObject<StatisticsM>(objRisposta.Text);
+
+                            if(stat != null)
+                            {
+                                Seller.SelectedAttività.Statistics.MediaFeedBack = stat.MediaFeedBack;
+                                Seller.SelectedAttività.Statistics.NumeroFeedBack = stat.NumeroFeedBack;
+                                Seller.SelectedAttività.Statistics.NumeroTransazioni = stat.NumeroTransazioni;
+                            }
                         }
                     }
                 }

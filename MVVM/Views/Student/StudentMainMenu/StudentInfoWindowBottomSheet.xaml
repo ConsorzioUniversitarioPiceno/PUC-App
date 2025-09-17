@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<the49:BottomSheet xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                   xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+                   xmlns:the49="https://schemas.the49.com/dotnet/2023/maui"
+                   xmlns:icons="clr-namespace:PUC.CustomResult" 
+                   xmlns:page="clr-namespace:PUC.MVVM.Views.Student.StudentMainMenu"
+                   xmlns:models="clr-namespace:PUC.MVVM.Models"
+                   xmlns:converters="clr-namespace:PUC.MVVM.Converters"
+                   xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.StudentViewModels"
+                   x:DataType="viewmodels:StudentMainMenuVM"
+                   x:Class="PUC.MVVM.Views.Student.StudentMainMenu.StudentInfoWindowBottomSheet"
+                   NavigationPage.HasNavigationBar="False"
+                   BackgroundColor="#F9F9F9"
+                   HasBackdrop="True" HasHandle="True" CornerRadius="20">
+
+    <the49:BottomSheet.Detents>
+        <the49:ContentDetent IsDefault="True"/>
+        <the49:MediumDetent/>
+        <the49:FullscreenDetent/>
+    </the49:BottomSheet.Detents>
+
+    <Grid RowDefinitions="auto,*">
+
+        <Border Grid.Row="0" 
+                BackgroundColor="#E65C00"
+                Stroke="#E65C00"
+                Margin="-2">
+
+            <Grid ColumnDefinitions=" 10*, 80*, 10*"
+                  ColumnSpacing="10"
+                  Margin="20,10,20,10">
+
+                <Label Text="{Binding Studente.SelectedAttività.NomeInsegna}" TextColor="White"
+                       FontSize ="Medium" FontAttributes="Bold"
+                       HorizontalOptions="Center" VerticalOptions="Center"
+                       LineBreakMode="TailTruncation"
+                       Margin="10" Grid.Column="1"/>
+
+            </Grid>
+
+        </Border>
+
+        <ScrollView VerticalScrollBarVisibility="Never" Margin="10" Grid.Row="1">
+
+            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto"
+                  RowSpacing="5">
+
+                <Grid ColumnDefinitions="*, auto"
+                      Grid.Row="1">
+
+                    <Image Source="{Binding Studente.SelectedAttività.Logo.ImageFile}"
+                           HeightRequest="100" Aspect="AspectFit"
+                           HorizontalOptions="Start"
+                           Grid.Column="0"/>
+
+                    <Label FontSize ="Title"
+                           VerticalOptions="Center" HorizontalTextAlignment="Center"
+                           Grid.Column="1">
+
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{x:Static icons:IconFontRegular.Map}" TextColor="#E65C00"
+                                      FontFamily="FontAwesomeRegular" FontSize="30"/>
+                                <Span Text="&#10;"/>
+                                <Span Text=" Apri in Maps " TextColor="Black" FontSize="Micro"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+
+                    </Label>
+
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding OpenInMaps_Command}"/>
+                    </Grid.GestureRecognizers>
+
+                </Grid>
+
+                <BoxView HeightRequest="0.5" Opacity="0.3"
+                         BackgroundColor="Black"
+                         HorizontalOptions="Fill"
+                         Margin="0,10,0,10"
+                         Grid.Row="2"/>
+
+                <Grid RowDefinitions="auto, auto" RowSpacing="10"
+                      ColumnDefinitions="auto,*, auto" ColumnSpacing="5"
+                      Grid.Row="3">
+
+                    <Label Text="{Binding Studente.SelectedAttività.NomeInsegna}" TextColor="Black"
+                           FontSize="Large" 
+                           HorizontalOptions="Start"  Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
+
+                    <Label  Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="#E65C00" 
+                            FontFamily="FontAwesomeSolid" FontSize ="Medium"
+                            HorizontalOptions="Start" VerticalOptions="Center"
+                            Grid.Row="1" Grid.Column="0"/>
+                    
+                    <Grid RowDefinitions="auto,auto,auto" RowSpacing="5"
+                          HorizontalOptions="Start" VerticalOptions="Center"
+                          Grid.Row="1" Grid.Column="1">
+
+                        <Label Text="{Binding Studente.SelectedAttività.Indirizzo}" TextColor="Gray"
+                               FontSize ="Medium" FontAttributes="Bold"
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               Grid.Row="0"/>
+
+                        <Label Text="{Binding Studente.SelectedAttività.Cap}" TextColor="Gray"
+                               FontSize ="Medium" FontAttributes="Bold"
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               Grid.Row="1"/>
+
+                        <Label Text="{Binding Studente.SelectedAttività.Città}" TextColor="Gray"
+                               FontSize ="Medium" FontAttributes="Bold"
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               Grid.Row="2"/>
+
+                    </Grid>
+
+                </Grid>
+
+                <BoxView HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill"
+                         VerticalOptions="Center"
+                         Margin="0,10,0,10"
+                         Grid.Row="6"/>
+
+                <Label  Text="Descrizione" TextColor="Black"
+                        FontSize="Large" FontAttributes="Bold"
+                        Grid.Row="7"/>
+
+                <BoxView IsVisible="{Binding IsAnySocialVisible}"
+                         HeightRequest="0.5"
+                         BackgroundColor="Black"
+                         Opacity="0.3"
+                         HorizontalOptions="Fill"
+                         VerticalOptions="Center"
+                         Margin="0,10,0,10"
+                         Grid.Row="9"/>
+
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never"
+                            IsVisible="{Binding IsAnySocialVisible}"
+                            Grid.Row="10">
+
+                    <Grid ColumnDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto" ColumnSpacing="10">
+
+                        <Label Text="{x:Static icons:IconFontSolid.Globe}" TextColor="#E65C00"
+                                FontFamily="FontAwesomeSolid" FontSize="25"
+                               IsVisible="{Binding IsWebSiteIconVisible}"
+                                Grid.Column="0">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ChangeSocialVisibility_Command}"
+                                                        CommandParameter="WebSite"/>
+                            </Label.GestureRecognizers>
+
+                        </Label>
+
+                        <Label  Text="{Binding Studente.SelectedAttività.SitoWeb}" TextColor="Black"
+                                FontSize="Small" FontAttributes="Bold" 
+                                HorizontalOptions="Center" VerticalOptions="Center"
+                                IsVisible="{Binding IsWebSiteVisible}"
+                                Grid.Column="1">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ApriLinkCommand}" CommandParameter="WebSite" />
+                            </Label.GestureRecognizers>
+
+                        </Label>
+
+                        <Label  Text="{x:Static icons:IconFontSolid.Phone}" TextColor="#E65C00" 
+                                FontFamily="FontAwesomeSolid" FontSize="25" 
+                                IsVisible="{Binding IsPhoneIconVisible}"
+                                Grid.Column="2">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ChangeSocialVisibility_Command}"
+                                                        CommandParameter="Phone"/>
+                            </Label.GestureRecognizers>
+
+                        </Label>
+
+                        <Label  Text="{Binding Studente.SelectedAttività.Telefono}"  TextColor="Black"
+                                FontSize="Small" FontAttributes="Bold" 
+                                HorizontalOptions="Center" VerticalOptions="Center"
+                                IsVisible="{Binding IsPhoneVisible}"
+                                Grid.Column="3" Margin="0,0,10,0">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Chiama_Command}" CommandParameter="{Binding Studente.SelectedAttività.Telefono}" />
+                            </Label.GestureRecognizers>
+
+                        </Label>
+
+                        <Label  Text="{x:Static icons:IconFontBrands.Whatsapp}" TextColor="#E65C00"
+                                IsVisible="{Binding IsWhatsappIconVisible}"
+                                FontFamily="FontAwesomeBrands" FontSize="25" 
+                                Grid.Column="4" Margin="0,0,10,0">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ChangeSocialVisibility_Command}"
+                                CommandParameter="Whatsapp"/>
+                            </Label.GestureRecognizers>
+
+                        </Label>
+
+                        <Label  Text="{Binding Studente.SelectedAttività.WhatsApp}" TextColor="Black"
+                                FontSize="Small" FontAttributes="Bold" 
+                                HorizontalOptions="Center" VerticalOptions="Center"
+                                IsVisible="{Binding IsWhatsappVisible}"
+                                Grid.Column="5">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ChatWhatsappCommand}" CommandParameter="{Binding Studente.SelectedAttività.WhatsApp}" />
+                            </Label.GestureRecognizers>
+
+                        </Label>
+
+                        <Label  Text="{x:Static icons:IconFontBrands.SquareInstagram}" TextColor="#E65C00"
+                                IsVisible="{Binding IsInstagramIconVisible}"
+                                FontFamily="FontAwesomeBrands" FontSize="25" 
+                                Grid.Column="6" Margin="0,0,10,0">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ChangeSocialVisibility_Command}"
+                                                        CommandParameter="Instagram"/>
+                            </Label.GestureRecognizers>
+
+                        </Label>
+
+                        <Label  Text="{Binding Studente.SelectedAttività.Instagram}" TextColor="Black"
+                                FontSize="Small" FontAttributes="Bold" 
+                                HorizontalOptions="Center" VerticalOptions="Center"
+                                IsVisible="{Binding IsInstagramVisible}"
+                                Grid.Column="7">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ApriLinkCommand}" CommandParameter="Instagram" />
+                            </Label.GestureRecognizers>
+
+                        </Label>
+
+                        <Label  Text="{x:Static icons:IconFontBrands.SquareFacebook}" TextColor="#E65C00"
+                                FontFamily="FontAwesomeBrands" FontSize="25" 
+                                IsVisible="{Binding IsFacebookIconVisible}"
+                                Grid.Column="8">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ChangeSocialVisibility_Command}"
+                                                        CommandParameter="Facebook"/>
+                            </Label.GestureRecognizers>
+
+                        </Label>
+
+                        <Label  Text="{Binding Studente.SelectedAttività.Facebook}"  TextColor="Black"
+                                FontSize="Small" FontAttributes="Bold" 
+                                HorizontalOptions="Center" VerticalOptions="Center"
+                                IsVisible="{Binding IsFacebookVisible}"
+                                Grid.Column="9" Margin="0,0,10,0">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ApriLinkCommand}" CommandParameter="Facebook" />
+                            </Label.GestureRecognizers>
+
+                        </Label>
+                    </Grid>
+
+                </ScrollView>
+
+            </Grid>
+
+        </ScrollView>
+
+    </Grid>
+
+</the49:BottomSheet>

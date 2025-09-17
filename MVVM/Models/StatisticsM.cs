@@ -22,5 +22,13 @@ namespace PUC.MVVM.Models
         [ObservableProperty]
         [JsonProperty("transazioni")]
         private string? _numeroTransazioni;
+
+        [ObservableProperty]
+        [JsonProperty("transazioniTot")]
+        private string? _numeroTransazioniTot;
+
+        [ObservableProperty]
+        private double? _percentualeTransazioni;
     }
 }
+
