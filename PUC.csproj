@@ -2,8 +2,8 @@
 
 	<PropertyGroup>
 		<!--<TargetFrameworks>net9.0-android;net9.0-ios;</TargetFrameworks>-->
-		<TargetFrameworks>net9.0-android;</TargetFrameworks>
-		<!--<TargetFrameworks>net9.0-ios;</TargetFrameworks>-->
+		<!--<TargetFrameworks>net9.0-android;</TargetFrameworks>-->
+		<TargetFrameworks>net9.0-ios;</TargetFrameworks>
 		<OutputType>Exe</OutputType>
 		<RootNamespace>PUC</RootNamespace>
 		<UseMaui>true</UseMaui>

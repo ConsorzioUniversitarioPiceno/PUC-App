@@ -123,7 +123,7 @@
                       RowDefinitions="auto,*,auto"
                       Margin="20,0,20,0">
 
-                    <Label Text="Cerca Location" TextColor="Black" 
+                    <Label Text="Luogo Evento" TextColor="Black" 
                            FontSize="Small" FontAttributes="Bold"
                            Grid.Row="0"/>
 
@@ -211,7 +211,7 @@
 
                 </Grid>
                 
-                <Grid Grid.Row="6"
+                <!--<Grid Grid.Row="6"
                       RowDefinitions="auto,auto"
                       Margin="20,0,20,0">
 
@@ -233,7 +233,7 @@
 
                     </Border>
 
-                </Grid>
+                </Grid>-->
 
                 <BoxView Grid.Row="7"
                          HeightRequest="0.5"
@@ -284,7 +284,7 @@
                       RowDefinitions="auto,auto"
                       Margin="20,0,20,0">
 
-                    <RadioButton Content="  Giorno Singolo" TextColor="Black"
+                    <RadioButton Content="  Giorno" TextColor="Black"
                                  FontSize="Medium" FontAttributes="Bold"
                                  InputTransparent="True"
                                  IsChecked="{Binding Ente.NewEvento.IsSingleDay}"
@@ -334,7 +334,7 @@
                       RowDefinitions="auto,auto"
                       Margin="20,0,20,0">
 
-                    <RadioButton Content="  Multi-Giorno" TextColor="Black"
+                    <RadioButton Content="  Periodo" TextColor="Black"
                                  FontSize="Medium" FontAttributes="Bold"
                                  InputTransparent="True"
                                  IsChecked="{Binding Ente.NewEvento.IsMultiDay}"
@@ -422,7 +422,7 @@
                               InputTransparent="True"
                               Grid.Column="0"/>
 
-                    <Label Text=" Posti Limitati" TextColor="Black"
+                    <Label Text=" Num. Posti Riservati" TextColor="Black"
                            FontSize="Small" FontAttributes="Bold" 
                            VerticalOptions="End"
                            Grid.Column="1"/>

@@ -119,11 +119,11 @@
                            FontSize="Small" FontAttributes="Bold"
                            Grid.Row="0"/>
 
-                    <Border BackgroundColor="White"
-            		        Stroke="#BBAA80"
+                    <Border Stroke="#BBAA80"
                             Grid.Row="1">
 
-                        <Entry Text="{Binding Ente.Telefono}" TextColor="#AAAAAA"
+                        <Entry Text="{Binding Ente.Telefono}" TextColor="#AAAAAA" Keyboard="Telephone"
+                               Placeholder="num. telefono" PlaceholderColor="#AAAAAA" 
                                FontSize="Small" FontAttributes="Bold"
                                MaxLength="20"
                                Margin="10,0,0,0"/>
@@ -136,8 +136,8 @@
 
                 </Grid>
 
-                <Grid RowDefinitions="auto, auto" RowSpacing="1"
-                      Grid.Row="4">
+                <Grid Grid.Row="4"
+                      RowDefinitions="auto, auto">
 
                     <Label Text="E-Mail Referente" TextColor="#BBAA80"
                            FontSize="Small" FontAttributes="Bold"
@@ -147,9 +147,10 @@
                             Grid.Row="1">
 
                         <Entry Text="{Binding Ente.EmailReferente}" TextColor="#AAAAAA"
-                                FontSize="Small" FontAttributes="Bold" Keyboard="Email"
-                                HorizontalOptions="Fill" VerticalOptions="Center"
-                                Margin="20,0,20,0"/>
+                               FontSize="Small" FontAttributes="Bold" Keyboard="Email"
+                               Placeholder="emailreferente@gmail.com" PlaceholderColor="#AAAAAA"
+                               HorizontalOptions="Fill" VerticalOptions="Center"
+                               Margin="20,0,20,0"/>
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
