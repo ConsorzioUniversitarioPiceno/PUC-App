@@ -43,6 +43,9 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
         [ObservableProperty]
         private string _recoveryEmail;
 
+        [ObservableProperty]
+        private string _dichiarazioneAccessibilità;
+
         public LoginVM(IDataPool cDataPool, INavigationService cNavigation, IPucPopupService cPucPopupService)
         {
             cDataPool.ClearData();
@@ -233,6 +236,8 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
             await navigation.ClosePopupAsync();
         }
 
+        [RelayCommand] 
+        public async static Task GoTo_DichiarazioneAccessibilità_() { await Launcher.Default.OpenAsync(new Uri(SettingsM.DichiarazioneAccessibilità)); }
 
         #region ChooseRole
 

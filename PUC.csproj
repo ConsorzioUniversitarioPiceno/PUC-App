@@ -2,8 +2,8 @@
 
 	<PropertyGroup>
 		<!--<TargetFrameworks>net9.0-android;net9.0-ios;</TargetFrameworks>-->
-		<!--<TargetFrameworks>net9.0-android;</TargetFrameworks>-->
-		<TargetFrameworks>net9.0-ios;</TargetFrameworks>
+		<TargetFrameworks>net9.0-android;</TargetFrameworks>
+		<!--<TargetFrameworks>net9.0-ios;</TargetFrameworks>-->
 		<OutputType>Exe</OutputType>
 		<RootNamespace>PUC</RootNamespace>
 		<UseMaui>true</UseMaui>
@@ -18,7 +18,7 @@
 		<ApplicationId>it.picenouniversitycard.puc</ApplicationId>
 
 		<!-- Versions -->
-		<ApplicationDisplayVersion>3.5</ApplicationDisplayVersion>
+		<ApplicationDisplayVersion>3.6</ApplicationDisplayVersion>
 		<ApplicationVersion>3</ApplicationVersion>
 
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
