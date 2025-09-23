@@ -30,6 +30,7 @@ namespace PUC.MVVM.Models
         public static double AggiornamentoSogliaMetri { get; set; }
         public static double DefaultRadius { get; set; }
         public static int MaxIntervalloGiorni { get; set; }
+        public static string DichiarazioneAccessibilità { get; set; }
 
         public static async Task GetSettings()
         {
@@ -100,6 +101,9 @@ namespace PUC.MVVM.Models
                                     break;
                                 case "MAX_INTERVALLO_GIORNI":
                                     MaxIntervalloGiorni = string.IsNullOrEmpty(s) ? 90 : int.Parse(s);
+                                    break;
+                                case "DICHIARAZIONE_DI_ACCESSIBILITA":
+                                    DichiarazioneAccessibilità = string.IsNullOrEmpty(s) ? string.Empty : s;
                                     break;
                             }
                         }

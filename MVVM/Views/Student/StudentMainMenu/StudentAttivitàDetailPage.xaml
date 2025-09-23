@@ -143,24 +143,30 @@
                             HorizontalOptions="Start" VerticalOptions="Center"
                             Grid.Row="1" Grid.Column="0"/>
 
-                    <Grid RowDefinitions="auto,auto,auto" RowSpacing="5"
+                    <Grid RowDefinitions="auto,auto" RowSpacing="5"
+                          ColumnDefinitions="auto,auto,auto"
                           HorizontalOptions="Start" VerticalOptions="Center"
                           Grid.Row="1" Grid.Column="1">
 
                         <Label Text="{Binding Studente.SelectedAttività.Indirizzo}" TextColor="Gray"
-                               FontSize ="Medium" FontAttributes="Bold"
-                               HorizontalOptions="Center" VerticalOptions="Center"
-                               Grid.Row="0"/>
+                               FontSize ="Small" FontAttributes="Bold"
+                               HorizontalOptions="Start" VerticalOptions="Center"
+                               Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"/>
 
                         <Label Text="{Binding Studente.SelectedAttività.Cap}" TextColor="Gray"
-                               FontSize ="Medium" FontAttributes="Bold"
-                               HorizontalOptions="Center" VerticalOptions="Center"
-                               Grid.Row="1"/>
+                               FontSize ="Small" FontAttributes="Bold"
+                               HorizontalOptions="Start" VerticalOptions="Center"
+                               Grid.Row="1" Grid.Column="0"/>
+
+                        <Label Text="-" TextColor="Gray"
+                               FontSize ="Small" FontAttributes="Bold"
+                               HorizontalOptions="Start" VerticalOptions="Center"
+                               Grid.Row="1" Grid.Column="1"/>
 
                         <Label Text="{Binding Studente.SelectedAttività.Città}" TextColor="Gray"
-                               FontSize ="Medium" FontAttributes="Bold"
-                               HorizontalOptions="Center" VerticalOptions="Center"
-                               Grid.Row="2"/>
+                               FontSize ="Small" FontAttributes="Bold"
+                               HorizontalOptions="Start" VerticalOptions="Center"
+                               Grid.Row="2" Grid.Column="2"/>
 
                     </Grid>
 

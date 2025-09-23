@@ -2392,6 +2392,8 @@ namespace PUC.MVVM.Services
 
         #endregion
 
+        #region SellerStatistics
+
         public async Task<Risposta> LoadStatistics()
         {
             Risposta objRisposta = new Risposta();
@@ -2431,7 +2433,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/insegne/statistiche/{Seller.SelectedAttività.IdInsegna}?dataInizio={Seller.SelectedAttività.Statistics.DataInizio:yyyy-MM-ddTHH:mm}&dataFine={Seller.SelectedAttività.Statistics.DataFine:yyyy-MM-ddTHH:mm}";
+                    string url = $"{Constants.BaseUrl}/api/insegne/statistiche/{Seller.SelectedAttività.IdInsegna}?da={Seller.SelectedAttività.Statistics.DataInizio:yyyy-MM-ddTHH:mm}&a={Seller.SelectedAttività.Statistics.DataFine:yyyy-MM-ddTHH:mm}";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -2447,9 +2449,10 @@ namespace PUC.MVVM.Services
 
                             if(stat != null)
                             {
-                                Seller.SelectedAttività.Statistics.MediaFeedBack = stat.MediaFeedBack;
+                                Seller.SelectedAttività.Statistics.MediaFeedBack = stat.MediaFeedBack?.Substring(0, Math.Min(3, stat.MediaFeedBack.Length));
                                 Seller.SelectedAttività.Statistics.NumeroFeedBack = stat.NumeroFeedBack;
                                 Seller.SelectedAttività.Statistics.NumeroTransazioni = stat.NumeroTransazioni;
+                                Seller.SelectedAttività.Statistics.NumeroTransazioniTot = stat.NumeroTransazioniTot;
                             }
                         }
                     }
@@ -2464,6 +2467,8 @@ namespace PUC.MVVM.Services
                 return objRisposta;
             }
         }
+
+        #endregion
 
         #endregion
 

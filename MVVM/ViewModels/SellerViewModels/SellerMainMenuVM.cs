@@ -980,7 +980,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         await pucPopupService.ShowAlertAsync("Errore", $"QrCode non valido");
                     }
 
-                    await Navigate("SellerHome");
+                    //await Navigate("SellerHome");
 
                     await Task.Delay(1000);
                     IsQrCodeDetecting = true;
@@ -1387,7 +1387,7 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     Seller.SelectedAttività.Statistics.PercentualeTransazioni = num / tot;
                 }
 
-                await AnimateTo(1.0, 1200);
+                await AnimateTo(Seller.SelectedAttività.Statistics.PercentualeTransazioni, 1200);
 
                 SetRating(Seller.SelectedAttività.Statistics.MediaFeedBack);
 

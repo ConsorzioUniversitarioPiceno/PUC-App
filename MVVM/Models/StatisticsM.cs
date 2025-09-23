@@ -28,7 +28,7 @@ namespace PUC.MVVM.Models
         private string? _numeroTransazioniTot;
 
         [ObservableProperty]
-        private double? _percentualeTransazioni;
+        private double _percentualeTransazioni;
     }
 }
 

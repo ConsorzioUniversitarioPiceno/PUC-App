@@ -11,7 +11,7 @@
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto, auto, auto, auto, auto, auto, auto"
+    <Grid RowDefinitions="auto, 33*, auto, 33*, auto, 33*"
           RowSpacing="20">
 
         <Border  Grid.Row="0"
@@ -33,12 +33,14 @@
         </Border>
 
         <Grid Grid.Row="1"
-              RowDefinitions="auto,auto,auto" RowSpacing="10"
+              RowDefinitions="auto,auto" RowSpacing="10"
+              ColumnDefinitions="auto,auto" ColumnSpacing="5"
+              HorizontalOptions="Center" VerticalOptions="Center"
               Margin="10,0,10,0">
 
             <Grid ColumnDefinitions="auto, auto, auto" ColumnSpacing="5"
                   HorizontalOptions="Start" VerticalOptions="Center"
-                  Grid.Row="0">
+                  Grid.Row="0" Grid.Column="0">
 
                 <Label  Text="Dal  " TextColor="#1A2A48"
                         FontSize="Medium"
@@ -53,6 +55,7 @@
 
                 <Label Text="{x:Static icons:IconFontSolid.Calendar}" TextColor="#1A2A48"
                        FontFamily="FontAwesomeSolid" FontSize="25"
+                       VerticalOptions="Center"
                        Grid.Row="0" Grid.Column="3"/>
 
                 <Grid.GestureRecognizers>
@@ -64,7 +67,7 @@
 
             <Grid ColumnDefinitions="auto, auto, auto" ColumnSpacing="5"
                   HorizontalOptions="Start" VerticalOptions="Center"
-                  Grid.Row="1">
+                  Grid.Row="0" Grid.Column="1">
 
                 <Label  Text="  al  " TextColor="#1A2A48"
                             FontSize="Medium"
@@ -79,6 +82,7 @@
 
                 <Label Text="{x:Static icons:IconFontSolid.Calendar}" TextColor="#1A2A48"
                        FontFamily="FontAwesomeSolid" FontSize="25"
+                       VerticalOptions="Center"
                        Grid.Row="1" Grid.Column="3"/>
 
                 <Grid.GestureRecognizers>
@@ -87,9 +91,10 @@
 
             </Grid>
 
-            <Border Grid.Row="2" 
-                    BackgroundColor="White"
-            		Stroke="#1A2A48"
+            <Border Grid.Row="1"
+                    Grid.Column="0" Grid.ColumnSpan="2"
+                    BackgroundColor="White" Stroke="#1A2A48"
+            		HorizontalOptions="Center" VerticalOptions="Center"
                     WidthRequest="150"
                     Padding="20,0,20,0">
 
@@ -115,31 +120,31 @@
                  BackgroundColor="#1A2A48"
                  Opacity="0.3"
                  HorizontalOptions="Fill" VerticalOptions="Center"
-                 Grid.Row="3"/>
+                 Grid.Row="2"/>
 
-        <Grid Grid.Row="4"
-              RowDefinitions="auto,auto" RowSpacing="10"
-              HorizontalOptions="Center" VerticalOptions="Center">
+        <Grid Grid.Row="3"
+              ColumnDefinitions="auto,auto" ColumnSpacing="10"
+              HorizontalOptions="Start" VerticalOptions="Center"
+              Margin="20,0,20,0">
 
-            <Grid WidthRequest="200" HeightRequest="200" 
-                  HorizontalOptions="Center" VerticalOptions="Center"
-                  Grid.Row="0">
+            <Grid HorizontalOptions="Center" VerticalOptions="Center"
+                  Grid.Column="0">
 
                 <Border Background="#F9F9F9"
-                        WidthRequest="160" HeightRequest="160"    
+                        WidthRequest="130" HeightRequest="130"    
                         HorizontalOptions="Center" VerticalOptions="Center"
                         StrokeThickness="0" 
                         StrokeShape="RoundRectangle 80" />
 
                 <pr:ProgressRing Progress="100"
-                                 Thickness="20" StrokeLineCap="Round" Color="#E65C00"
-                                 WidthRequest="160" HeightRequest="160"   
+                                 Thickness="15" StrokeLineCap="Round" Color="#E65C00"
+                                 WidthRequest="130" HeightRequest="130"   
                                  HorizontalOptions="Center" VerticalOptions="Center"/>
 
 
                 <pr:ProgressRing Progress="{Binding RingProgress}" 
-                                 Thickness="20" StrokeLineCap="Round" Color="#1A2A48"
-                                 WidthRequest="160" HeightRequest="160"  
+                                 Thickness="15" StrokeLineCap="Round" Color="#1A2A48"
+                                 WidthRequest="130" HeightRequest="130"  
                                  HorizontalOptions="Center" VerticalOptions="Center"/>
 
                 <Label VerticalOptions="Center" HorizontalTextAlignment="Center"
@@ -157,7 +162,9 @@
             </Grid>
 
             <Grid RowDefinitions="auto,auto" RowSpacing="10"
-                  ColumnDefinitions="auto,auto,*" ColumnSpacing="5">
+                  ColumnDefinitions="auto,auto,*" ColumnSpacing="5"
+                  HorizontalOptions="Center" VerticalOptions="Center"
+                  Grid.Column="1">
 
                 <BoxView Color="#E65C00"
                          WidthRequest="20" HeightRequest="20"
@@ -170,19 +177,19 @@
                          Grid.Row="1" Grid.Column="0" />
 
                 <Label Text="Transazioni Totali:" TextColor="#1A2A48"
-                       FontSize="Medium" FontAttributes="Bold"
+                       FontSize="Small" FontAttributes="Bold"
                        Grid.Row="0" Grid.Column="1"/>
 
                 <Label Text="Transazioni Trovate:" TextColor="#1A2A48"
-                       FontSize="Medium" FontAttributes="Bold"
+                       FontSize="Small" FontAttributes="Bold"
                        Grid.Row="1" Grid.Column="1"/>
 
                 <Label Text="{Binding Seller.SelectedAttività.Statistics.NumeroTransazioniTot}" TextColor="#E65C00"
-                       FontSize="Medium" FontAttributes="Bold"
+                       FontSize="Small" FontAttributes="Bold"
                        Grid.Row="0" Grid.Column="2"/>
 
                 <Label Text="{Binding Seller.SelectedAttività.Statistics.NumeroTransazioni}" TextColor="#1A2A48"
-                       FontSize="Medium" FontAttributes="Bold"
+                       FontSize="Small" FontAttributes="Bold"
                        Grid.Row="1" Grid.Column="2"/>
             </Grid>
             
@@ -192,9 +199,9 @@
                  BackgroundColor="#1A2A48"
                  Opacity="0.3"
                  HorizontalOptions="Fill" VerticalOptions="Center"
-                 Grid.Row="5"/>
+                 Grid.Row="4"/>
 
-        <Grid Grid.Row="6"
+        <Grid Grid.Row="5"
               RowDefinitions="auto,auto" RowSpacing="10"
               Margin="20">
 
@@ -206,24 +213,20 @@
                   ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="10" 
                   HorizontalOptions="Center" VerticalOptions="Center">
 
-                <Label Grid.Column="0" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star1Color}" FontFamily="FontAwesomeSolid" FontSize="30"/>
-                <Label Grid.Column="0" Text="{x:Static icons:IconFontSolid.StarHalf}" TextColor="{Binding Star0HalfColor}" FontFamily="FontAwesomeSolid" FontSize="30"/>
+                <Label Grid.Column="0" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star1Color}" FontFamily="FontAwesomeSolid" FontSize="25"/>
+                <Label Grid.Column="0" Text="{x:Static icons:IconFontSolid.StarHalf}" TextColor="{Binding Star0HalfColor}" FontFamily="FontAwesomeSolid" FontSize="25"/>
 
-                <Label Grid.Column="1" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star2Color}" FontFamily="FontAwesomeSolid" FontSize="30"/>
-                <Label Grid.Column="1" Text="{x:Static icons:IconFontSolid.StarHalf}" TextColor="{Binding Star1HalfColor}" FontFamily="FontAwesomeSolid" FontSize="30"/>
+                <Label Grid.Column="1" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star2Color}" FontFamily="FontAwesomeSolid" FontSize="25"/>
+                <Label Grid.Column="1" Text="{x:Static icons:IconFontSolid.StarHalf}" TextColor="{Binding Star1HalfColor}" FontFamily="FontAwesomeSolid" FontSize="25"/>
 
-                <Label Grid.Column="2" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star3Color}" FontFamily="FontAwesomeSolid" FontSize="30"/>
-                <Label Grid.Column="2" Text="{x:Static icons:IconFontSolid.StarHalf}" TextColor="{Binding Star2HalfColor}" FontFamily="FontAwesomeSolid" FontSize="30"/>
+                <Label Grid.Column="2" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star3Color}" FontFamily="FontAwesomeSolid" FontSize="25"/>
+                <Label Grid.Column="2" Text="{x:Static icons:IconFontSolid.StarHalf}" TextColor="{Binding Star2HalfColor}" FontFamily="FontAwesomeSolid" FontSize="25"/>
 
-                <Label Grid.Column="3" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star4Color}" FontFamily="FontAwesomeSolid" FontSize="30"/>
-                <Label Grid.Column="3" Text="{x:Static icons:IconFontSolid.StarHalf}" TextColor="{Binding Star3HalfColor}" FontFamily="FontAwesomeSolid" FontSize="30"/>
+                <Label Grid.Column="3" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star4Color}" FontFamily="FontAwesomeSolid" FontSize="25"/>
+                <Label Grid.Column="3" Text="{x:Static icons:IconFontSolid.StarHalf}" TextColor="{Binding Star3HalfColor}" FontFamily="FontAwesomeSolid" FontSize="25"/>
 
-                <Label Grid.Column="4" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star5Color}" FontFamily="FontAwesomeSolid" FontSize="30"/>
-                <Label Grid.Column="4" Text="{x:Static icons:IconFontSolid.StarHalf}" TextColor="{Binding Star4HalfColor}" FontFamily="FontAwesomeSolid" FontSize="30"/>
-
-                <Label Text="{Binding Seller.SelectedAttività.Statistics.NumeroFeedBack, StringFormat= ' ({0})'}" TextColor="#1A2A48"
-                       FontSize ="Medium" FontAttributes="Bold"
-                       VerticalOptions="Center" Grid.Column="5"/>
+                <Label Grid.Column="4" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star5Color}" FontFamily="FontAwesomeSolid" FontSize="25"/>
+                <Label Grid.Column="4" Text="{x:Static icons:IconFontSolid.StarHalf}" TextColor="{Binding Star4HalfColor}" FontFamily="FontAwesomeSolid" FontSize="25"/>
 
                 <Label FontSize ="Medium" FontAttributes="Bold"
                        VerticalOptions="Center" Grid.Column="5">
