@@ -130,6 +130,17 @@ namespace PUC.MVVM.Models
         [ObservableProperty]
         private bool _isAlreadyLoaded;
 
+        [ObservableProperty]
+        private bool _isWebSiteIconVisible;
+        [ObservableProperty]
+        private bool _isPhoneIconVisible;
+        [ObservableProperty]
+        private bool _isWhatsappIconVisible;
+        [ObservableProperty]
+        private bool _isInstagramIconVisible;
+        [ObservableProperty]
+        private bool _isFacebookIconVisible;
+
     }
 
 }

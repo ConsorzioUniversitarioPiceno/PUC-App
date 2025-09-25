@@ -33,23 +33,24 @@
         </Border>
 
         <Grid Grid.Row="1"
-              RowDefinitions="auto,auto" RowSpacing="10"
-              ColumnDefinitions="auto,auto" ColumnSpacing="5"
-              HorizontalOptions="Center" VerticalOptions="Center"
-              Margin="10,0,10,0">
+              RowDefinitions="auto,auto,auto" RowSpacing="5"
+              ColumnDefinitions="*,auto" ColumnSpacing="20"
+              HorizontalOptions="Fill" VerticalOptions="Center"
+              Margin="20,0,20,0">
 
             <Grid ColumnDefinitions="auto, auto, auto" ColumnSpacing="5"
                   HorizontalOptions="Start" VerticalOptions="Center"
                   Grid.Row="0" Grid.Column="0">
 
-                <Label  Text="Dal  " TextColor="#1A2A48"
+                <Label  Text="Dal" TextColor="#1A2A48"
                         FontSize="Medium"
                         VerticalOptions="Center"
                         Grid.Row="0" Grid.Column="0"/>
 
                 <DatePicker x:Name="StartDatePicker"
-                            Date="{Binding Seller.SelectedAttività.Statistics.DataInizio}" TextColor="#1A2A48" 
+                            Date="{Binding Seller.SelectedAttività.Statistics.DataInizio, Mode=TwoWay}" TextColor="#1A2A48" 
                             FontSize="Medium" FontAttributes="Bold"
+                            DateSelected="StartDatePicker_DateSelected"
                             VerticalOptions="Center"
                             Grid.Row="0" Grid.Column="1"/>
 
@@ -61,22 +62,22 @@
                 <Grid.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OpenStartDatePicker" />
                 </Grid.GestureRecognizers>
-                
+
             </Grid>
 
-
-            <Grid ColumnDefinitions="auto, auto, auto" ColumnSpacing="5"
+            <Grid ColumnDefinitions="auto, auto, auto" ColumnSpacing="10"
                   HorizontalOptions="Start" VerticalOptions="Center"
-                  Grid.Row="0" Grid.Column="1">
+                  Grid.Row="1" Grid.Column="0">
 
-                <Label  Text="  al  " TextColor="#1A2A48"
+                <Label  Text="Al " TextColor="#1A2A48"
                             FontSize="Medium"
                             VerticalOptions="Center"
                             Grid.Row="1" Grid.Column="0"/>
 
                 <DatePicker x:Name="EndDatePicker"
-                            Date="{Binding Seller.SelectedAttività.Statistics.DataFine}" TextColor="#1A2A48" 
+                            Date="{Binding Seller.SelectedAttività.Statistics.DataFine, Mode=TwoWay}" TextColor="#1A2A48" 
                             FontSize="Medium" FontAttributes="Bold"
+                            DateSelected="EndDatePicker_DateSelected"
                             VerticalOptions="Center"
                             Grid.Row="1" Grid.Column="1"/>
 
@@ -91,10 +92,9 @@
 
             </Grid>
 
-            <Border Grid.Row="1"
-                    Grid.Column="0" Grid.ColumnSpan="2"
+            <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" 
                     BackgroundColor="White" Stroke="#1A2A48"
-            		HorizontalOptions="Center" VerticalOptions="Center"
+            		HorizontalOptions="End" VerticalOptions="Center"
                     WidthRequest="150"
                     Padding="20,0,20,0">
 
@@ -113,6 +113,18 @@
                 </Border.GestureRecognizers>
 
             </Border>
+
+            <Label HorizontalOptions="Center" Margin="5"
+                   Grid.Row="2"
+                   Grid.Column="0" Grid.ColumnSpan="2" >
+
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="*L'intervallo massimo è di 90 giorni" TextColor="#1A2A48" FontSize="Micro"/>
+                    </FormattedString>
+                </Label.FormattedText>
+
+            </Label>
 
         </Grid>
 
@@ -136,8 +148,8 @@
                         StrokeThickness="0" 
                         StrokeShape="RoundRectangle 80" />
 
-                <pr:ProgressRing Progress="100"
-                                 Thickness="15" StrokeLineCap="Round" Color="#E65C00"
+                <pr:ProgressRing Progress="1"
+                                 Thickness="15" StrokeLineCap="Round" Color="#CCCCCC"
                                  WidthRequest="130" HeightRequest="130"   
                                  HorizontalOptions="Center" VerticalOptions="Center"/>
 
@@ -152,7 +164,8 @@
 
                     <Label.FormattedText>
                         <FormattedString>
-                            <Span Text="{Binding Seller.SelectedAttività.Statistics.NumeroTransazioni}" TextColor="#1A2A48" FontSize="Large" FontAttributes="Bold"/>
+                            <Span Text="{Binding Seller.SelectedAttività.Statistics.PercentualeTransazioni}" TextColor="#1A2A48"
+                                  FontSize="Large" FontAttributes="Bold"/>
                             <Span Text="%" TextColor="#1A2A48" FontSize="Large" FontAttributes="Bold"/>
                         </FormattedString>
                     </Label.FormattedText>
@@ -166,7 +179,7 @@
                   HorizontalOptions="Center" VerticalOptions="Center"
                   Grid.Column="1">
 
-                <BoxView Color="#E65C00"
+                <BoxView Color="#CCCCCC"
                          WidthRequest="20" HeightRequest="20"
                          HorizontalOptions="Center" VerticalOptions="Center"
                          Grid.Row="0" Grid.Column="0" />
@@ -184,7 +197,7 @@
                        FontSize="Small" FontAttributes="Bold"
                        Grid.Row="1" Grid.Column="1"/>
 
-                <Label Text="{Binding Seller.SelectedAttività.Statistics.NumeroTransazioniTot}" TextColor="#E65C00"
+                <Label Text="{Binding Seller.SelectedAttività.Statistics.NumeroTransazioniTot}" TextColor="#1A2A48"
                        FontSize="Small" FontAttributes="Bold"
                        Grid.Row="0" Grid.Column="2"/>
 

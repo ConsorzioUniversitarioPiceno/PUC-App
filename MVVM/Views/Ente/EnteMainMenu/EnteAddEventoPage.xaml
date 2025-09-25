@@ -225,6 +225,7 @@
 
                         <Label Text="{Binding Ente.NewEvento.Location}" TextColor="Black"
                                FontSize="Small" FontAttributes="Bold"
+                               HorizontalOptions="Center" VerticalOptions="Center"
                                Margin="10,0,0,0"/>
 
                         <Border.StrokeShape>
@@ -418,18 +419,18 @@
 
                     <CheckBox IsChecked="{Binding Ente.NewEvento.HasLimitedSeats}" Color="#BBAA80"
                               Scale="1.5"
-                              VerticalOptions="Start"
+                              VerticalOptions="Center"
                               InputTransparent="True"
                               Grid.Column="0"/>
 
                     <Label Text=" Posti Limitati" TextColor="Black"
                            FontSize="Small" FontAttributes="Bold" 
-                           VerticalOptions="End"
+                           VerticalOptions="Center"
                            Grid.Column="1"/>
 
                     <Border BackgroundColor="LightGray" Stroke="LightGray"
                             Padding="20,0,20,0"
-                            VerticalOptions="End"
+                            VerticalOptions="Center"
                             Grid.Column="2">
 
                         <Entry  Text="{Binding Ente.NewEvento.TotalSeats}" TextColor="White"
@@ -461,13 +462,13 @@
 
                     <CheckBox IsChecked="{Binding Ente.NewEvento.SendNotifica}" Color="#BBAA80"
                               Scale="1.5"
-                              VerticalOptions="Start" 
+                              VerticalOptions="Center" 
                               InputTransparent="True"
                               Grid.Column="0"/>
 
                     <Label Text=" Invia Notifica" TextColor="Black"
                            FontSize="Small" FontAttributes="Bold" 
-                           VerticalOptions="End"
+                           VerticalOptions="Center"
                            Grid.Column="1"/>
 
 

@@ -329,7 +329,7 @@
                                 Grid.Column="1">
                             
                             <Label.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding ApriLinkCommand}" CommandParameter="WebSite" />
+                                <TapGestureRecognizer Command="{Binding ApriLink_Command}" CommandParameter="WebSite" />
                             </Label.GestureRecognizers>
                             
                         </Label>
@@ -401,7 +401,7 @@
                                 Grid.Column="7">
                             
                             <Label.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding ApriLinkCommand}" CommandParameter="Instagram" />
+                                <TapGestureRecognizer Command="{Binding ApriLink_Command}" CommandParameter="Instagram" />
                             </Label.GestureRecognizers>
                             
                         </Label>
@@ -425,7 +425,7 @@
                                 Grid.Column="9" Margin="0,0,10,0">
                             
                             <Label.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding ApriLinkCommand}" CommandParameter="Facebook" />
+                                <TapGestureRecognizer Command="{Binding ApriLink_Command}" CommandParameter="Facebook" />
                             </Label.GestureRecognizers>
                             
                         </Label>
@@ -514,7 +514,14 @@
             </Grid>
             
         </ScrollView>
-        
+
+        <ActivityIndicator IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"
+                           Scale="2"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           Color="#E65C00"
+                           Grid.Row="1"/>
+
     </Grid>
     
 </ContentPage>

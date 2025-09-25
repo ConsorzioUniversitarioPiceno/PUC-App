@@ -14,8 +14,9 @@ namespace PUC.MVVM.Services
         Task NavigateToPage<T>() where T : Page;
         Task ShowPopupAsync<T>() where T : Popup;
         Task ClosePopupAsync();
-        Task ShowBottomSheetAsync<T>() where T : BottomSheet;
+        Task ShowBottomSheetAsync<T>(object? bindingContext = null) where T : BottomSheet;
         Task CloseBottomSheetAsync();
+        bool TryDismissCurrentBottomSheet();
         void GoToPage(Page destinationPage);
         Task NavigateToPage(Page destinationPage);
         Task NavigateToPage(Page destinationPage, object viewModel);

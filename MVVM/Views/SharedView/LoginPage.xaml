@@ -175,6 +175,18 @@
                     Margin="5"
                     Grid.Row="3"/>
 
+            <Label Text="Dichiarazione di accessibilità" TextColor="#E65C00"
+                   FontSize="Medium" FontAttributes="Bold" TextDecorations="Underline"
+                   HorizontalOptions="Center" VerticalOptions="Center"
+                   Grid.Row="4">
+
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GoTo_DichiarazioneAccessibilità_Command}" />
+                </Label.GestureRecognizers>
+
+            </Label>
+
+
         </Grid>
 
     </ScrollView>

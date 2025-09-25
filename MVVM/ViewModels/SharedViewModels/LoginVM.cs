@@ -233,6 +233,9 @@ namespace PUC.MVVM.ViewModels.SharedViewModels
             await navigation.ClosePopupAsync();
         }
 
+        [RelayCommand]
+        public async static Task GoTo_DichiarazioneAccessibilità_() { await Launcher.Default.OpenAsync(new Uri(SettingsM.DichiarazioneAccessibilità)); }
+
 
         #region ChooseRole
 

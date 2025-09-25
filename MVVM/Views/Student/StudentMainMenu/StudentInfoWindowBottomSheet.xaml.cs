@@ -10,4 +10,4 @@ public partial class StudentInfoWindowBottomSheet : BottomSheet
 		InitializeComponent();
         BindingContext = viewModel;
     }
-}
+} 

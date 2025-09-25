@@ -227,6 +227,8 @@ namespace PUC
             builder.Services.AddTransient<StudentOffertaDetailPopup>();
             builder.Services.AddTransient<StudentOffertaDetailBottomSheet>();
             builder.Services.AddTransient<StudentMapsPage>();
+            builder.Services.AddTransient<StudentInfoWindowBottomSheet>();
+            builder.Services.AddTransient<StudentEventInfoWindowBottomSheet>();
             builder.Services.AddTransient<StudentQRCodePage>();
             builder.Services.AddTransient<StudentProfilePage>();
 

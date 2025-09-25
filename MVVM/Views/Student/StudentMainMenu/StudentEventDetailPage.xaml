@@ -11,7 +11,7 @@
              NavigationPage.HasNavigationBar="false">
 
 
-    <Grid RowDefinitions="10*,90*">
+    <Grid RowDefinitions="8*,90*">
 
         <Border Grid.Row="0" 
                 BackgroundColor="#E65C00"
@@ -20,7 +20,7 @@
 
             <Grid ColumnDefinitions=" 10*, 80*, 10*"
                   ColumnSpacing="10"
-                  Margin="20,10,20,10">
+                  Margin="20,0,20,0">
 
                 <Label Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
                        FontFamily="FontAwesomeSolid"
@@ -35,8 +35,9 @@
                 </Label>
 
                 <Label Text="{Binding Studente.SelectedEvento.Titolo}" TextColor="White"
-                       FontSize ="Large" FontAttributes="Bold"
+                       FontSize ="Medium" FontAttributes="Bold"
                        HorizontalOptions="Fill" HorizontalTextAlignment="Center" VerticalOptions="Center"
+                       LineBreakMode="TailTruncation"
                        Margin="10" Grid.Column="1"/>
 
             </Grid>
@@ -84,7 +85,7 @@
 
                     </Label>
 
-                    <!--<Label VerticalOptions="Center" HorizontalTextAlignment="Center"
+                    <Label VerticalOptions="Center" HorizontalTextAlignment="Center"
                            Grid.Row="0" Grid.RowSpan="2" Grid.Column="1">
 
                         <Label.FormattedText>
@@ -96,7 +97,11 @@
                             </FormattedString>
                         </Label.FormattedText>
 
-                    </Label>-->
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenEventoInMaps_Command}" />
+                        </Label.GestureRecognizers>
+
+                    </Label>
 
                 </Grid>
 

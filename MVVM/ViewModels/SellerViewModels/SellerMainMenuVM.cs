@@ -242,9 +242,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                         Seller.SelectedAttività.Statistics = new StatisticsM();
 
-                        Seller.SelectedAttività.Statistics.DataInizio = DateTime.Today.AddDays(-30);
-                        Seller.SelectedAttività.Statistics.DataFine = DateTime.Today.AddDays(-1);
-
                         DataInizioOld = null;
                         DataFineOld = null;
 
@@ -1384,10 +1381,10 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                     double.TryParse(Seller.SelectedAttività.Statistics.NumeroTransazioniTot, out var tot) &&
                     tot > 0)
                 {
-                    Seller.SelectedAttività.Statistics.PercentualeTransazioni = num / tot;
+                    Seller.SelectedAttività.Statistics.PercentualeTransazioni = (int)((num / tot) * 100);
                 }
 
-                await AnimateTo(Seller.SelectedAttività.Statistics.PercentualeTransazioni, 1200);
+                await AnimateTo(Seller.SelectedAttività.Statistics.PercentualeTransazioni / 100.0, 1200);
 
                 SetRating(Seller.SelectedAttività.Statistics.MediaFeedBack);
 

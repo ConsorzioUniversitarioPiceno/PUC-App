@@ -61,8 +61,11 @@ public partial class StudentMapsPage : ContentView
     {
         e.Handled = true; 
 
-        var pin = e.Pin;  
-                         
-        if (BindingContext is StudentMainMenuVM vm) await vm.ShowInfoView(pin);
+        var pin = e.Pin;
+
+        if (BindingContext is StudentMainMenuVM vm)
+        {
+            await vm.ShowInfoView(pin);
+        }
     }
 }
