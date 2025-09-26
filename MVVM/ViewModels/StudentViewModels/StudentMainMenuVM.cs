@@ -39,12 +39,17 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         #region feedback
 
         [ObservableProperty]
-        private int _rating = 0;
+        private double _rating = 0;
 
+        public string Star0HalfColor => Rating >= 0.5 ? "#FFD700" : "#D3D3D3";
         public string Star1Color => Rating >= 1 ? "#FFD700" : "#D3D3D3";
+        public string Star1HalfColor => Rating >= 1.5 ? "#FFD700" : "#D3D3D3";
         public string Star2Color => Rating >= 2 ? "#FFD700" : "#D3D3D3";
+        public string Star2HalfColor => Rating >= 2.5 ? "#FFD700" : "#D3D3D3";
         public string Star3Color => Rating >= 3 ? "#FFD700" : "#D3D3D3";
+        public string Star3HalfColor => Rating >= 3.5 ? "#FFD700" : "#D3D3D3";
         public string Star4Color => Rating >= 4 ? "#FFD700" : "#D3D3D3";
+        public string Star4HalfColor => Rating >= 4.5 ? "#FFD700" : "#D3D3D3";
         public string Star5Color => Rating >= 5 ? "#FFD700" : "#D3D3D3";
 
         #endregion
@@ -516,7 +521,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             await navigation.NavigateToPage<StudentFeedbackPage>();
         }
 
-        partial void OnRatingChanged(int value)
+        partial void OnRatingChanged(double value)
         {
             OnPropertyChanged(nameof(Star1Color));
             OnPropertyChanged(nameof(Star2Color));
@@ -528,7 +533,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [RelayCommand]
         private void SetRating(string rating)
         {
-            if (int.TryParse(rating, out int result))
+            if (double.TryParse(rating, NumberStyles.Any, CultureInfo.InvariantCulture, out double result))
             {
                 Rating = result;
             }
@@ -584,111 +589,111 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             await LoadAttivitàStud_(Studente.SelectedCategoria);
         }
 
-        //[RelayCommand]
-        //public async Task<Risposta> NextCategoria_()
-        //{
-        //    Risposta objRisposta = new Risposta();
-        //    try
-        //    {
-        //        if (IsLoading) return objRisposta;
+        [RelayCommand]
+        public async Task<Risposta> NextCategoria_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                if (IsLoading) return objRisposta;
 
-        //        IsLoading = true;
+                IsLoading = true;
 
-        //        int delta = +1;
-        //        var list = Studente?.CategorieList;
-        //        if (list == null || list.Count == 0) return objRisposta;
+                int delta = +1;
+                var list = Studente?.CategorieList;
+                if (list == null || list.Count == 0) return objRisposta;
 
-        //        if (Studente.SelectedCategoria == null) return objRisposta;
+                if (Studente.SelectedCategoria == null) return objRisposta;
 
-        //        int currentIndex = list.ToList().FindIndex(c => c.IdCategoria == Studente.SelectedCategoria.IdCategoria);
+                int currentIndex = list.ToList().FindIndex(c => c.IdCategoria == Studente.SelectedCategoria.IdCategoria);
 
-        //        if (currentIndex < 0)
-        //        {
-        //            currentIndex = 0;
-        //        }
+                if (currentIndex < 0)
+                {
+                    currentIndex = 0;
+                }
 
-        //        int newIndex = (currentIndex + delta) % list.Count;
-        //        if (newIndex < 0) newIndex += list.Count;
+                int newIndex = (currentIndex + delta) % list.Count;
+                if (newIndex < 0) newIndex += list.Count;
 
-        //        var newCat = list[newIndex];
+                var newCat = list[newIndex];
 
-        //        objRisposta = await LoadAttivitàStud_(newCat);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        objRisposta.Esito = false;
+                objRisposta = await LoadAttivitàStud_(newCat);
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
 
-        //        if (objRisposta.Errore.Numero == "401")
-        //        {
-        //            await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
-        //            await navigation.NavigateToPage<LoginPage>();
-        //        }
-        //        else
-        //        {
-        //            await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - NextCategoria_: {ex.Message}");
-        //        }
-        //    }
-        //    finally
-        //    {
-        //        IsLoading = false;
-        //    }
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - NextCategoria_: {ex.Message}");
+                }
+            }
+            finally
+            {
+                IsLoading = false;
+            }
 
-        //    return objRisposta;
-        //}
+            return objRisposta;
+        }
 
-        //[RelayCommand]
-        //public async Task<Risposta> PrevCategoria_()
-        //{
-        //    Risposta objRisposta = new Risposta();
-        //    try
-        //    {
-        //        if (IsLoading) return objRisposta;
+        [RelayCommand]
+        public async Task<Risposta> PrevCategoria_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                if (IsLoading) return objRisposta;
 
-        //        IsLoading = true;
+                IsLoading = true;
 
-        //        int delta = -1;
-        //        var list = Studente?.CategorieList;
-        //        if (list == null || list.Count == 0) return objRisposta;
+                int delta = -1;
+                var list = Studente?.CategorieList;
+                if (list == null || list.Count == 0) return objRisposta;
 
-        //        if (Studente.SelectedCategoria == null) return objRisposta;
+                if (Studente.SelectedCategoria == null) return objRisposta;
 
 
-        //        int currentIndex = list.ToList().FindIndex(c => c.IdCategoria == Studente.SelectedCategoria.IdCategoria);
+                int currentIndex = list.ToList().FindIndex(c => c.IdCategoria == Studente.SelectedCategoria.IdCategoria);
 
-        //        if (currentIndex < 0)
-        //        {
-        //            currentIndex = 0;
-        //        }
+                if (currentIndex < 0)
+                {
+                    currentIndex = 0;
+                }
 
-        //        int newIndex = (currentIndex + delta) % list.Count;
-        //        if (newIndex < 0) newIndex += list.Count;
+                int newIndex = (currentIndex + delta) % list.Count;
+                if (newIndex < 0) newIndex += list.Count;
 
-        //        var newCat = list[newIndex];
+                var newCat = list[newIndex];
 
-        //        objRisposta = await LoadAttivitàStud_(newCat);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        objRisposta.Esito = false;
+                objRisposta = await LoadAttivitàStud_(newCat);
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
 
-        //        if (objRisposta.Errore.Numero == "401")
-        //        {
-        //            await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
-        //            await navigation.NavigateToPage<LoginPage>();
-        //        }
-        //        else
-        //        {
-        //            await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - PrevCategoria_: {ex.Message}");
-        //        }
-        //    }
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - PrevCategoria_: {ex.Message}");
+                }
+            }
 
-        //    finally
-        //    {
-        //        IsLoading = false;
-        //    }
+            finally
+            {
+                IsLoading = false;
+            }
 
-        //    return objRisposta;
-        //}
+            return objRisposta;
+        }
 
         [RelayCommand]
         public async Task<Risposta> LoadAttivitàStud_(CategorieM? categoria = null)
@@ -756,7 +761,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - LoadAttivitàStud: {ex.Message}");
                 }
             }
-
             finally
             {
                 if (categoria != null)
@@ -1063,24 +1067,29 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         }
 
         [RelayCommand]
-        private async Task ApriLinkAsync(string social)
+        private async Task ApriLink_(string social)
         {
             if (IsFotoListLoading) return;
-
-            string? url = social switch
+            try
             {
-                "WebSite" => Studente.SelectedAttività?.SitoWeb,
-                "Instagram" => Studente.SelectedAttività?.Instagram,
-                "Facebook" => Studente.SelectedAttività?.Facebook,
-                _ => null
-            };
+                IsLoading = true;
 
-            if (string.IsNullOrWhiteSpace(url)) return;
+                string? url = social switch
+                {
+                    "WebSite" => Studente.SelectedAttività?.SitoWeb,
+                    "Instagram" => Studente.SelectedAttività?.Instagram,
+                    "Facebook" => Studente.SelectedAttività?.Facebook,
+                    _ => null
+                };
 
-            if (!url.StartsWith("http", StringComparison.OrdinalIgnoreCase))
-                url = $"https://{url}";
+                if (string.IsNullOrWhiteSpace(url)) return;
 
-            await Launcher.Default.OpenAsync(new Uri(url));
+                if (!url.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+                    url = $"https://{url}";
+
+                await Launcher.Default.OpenAsync(new Uri(url));
+            }
+            finally { IsLoading = false; }
         }
 
         [RelayCommand]
@@ -1239,6 +1248,12 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         }
 
         [RelayCommand]
+        public void OpenEventoInMaps_()
+        {
+            mapOpener.OpenAsync(Studente.SelectedEvento.Latitudine, Studente.SelectedEvento.Longitudine, Studente.SelectedEvento.Titolo);
+        }
+
+        [RelayCommand]
         public async Task<Risposta> PrenotaEvento_()
         {
             Risposta objRisposta = new Risposta();
@@ -1313,7 +1328,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             }
             finally
             {
-                if (objRisposta.Errore.Numero != "401") await GoBack_ToMainMenu_("StudentEventi"); await GoBack_ToMainMenu_("StudentEventi");
+                if (objRisposta.Errore.Numero == null || objRisposta.Errore.Numero != "401") await GoBack_ToMainMenu_("StudentEventi");
             }
 
             return objRisposta;
@@ -1364,7 +1379,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                             }
                             else
                             {
-                                await pucPopupService.ShowAlertAsync("Errore", "Impossibile generare nuovo QR Code.");
+                                await pucPopupService.ShowAlertAsync("Errore", "Impossibile generare nuovo QR Code. Riavvia l'App");
                             }
                         });
                     }
@@ -1569,7 +1584,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 var pin = new Pin
                 {
                     Type = PinType.Place,
-                    Tag = a.IdInsegna,
+                    Tag = new MapPinTag { Category = PinCategory.Attivita, Id = a.IdInsegna },
                     Label = a.NomeInsegna,
                     Address = a.Descrizione,
                     Position = new Position(a.Latitudine!.Value, a.Longitudine!.Value),
@@ -1579,17 +1594,17 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 Studente.PinsList.Add(pin);
             }
 
-            foreach (var a in Studente.EventsList)
+            foreach (var e in Studente.EventsList)
             {
-                if (a.Latitudine is null || a.Longitudine is null) continue;
+                if (e.Latitudine is null || e.Longitudine is null) continue;
 
                 var pin = new Pin
                 {
                     Type = PinType.Place,
-                    Tag = a.IdEvento,
-                    Label = a.Titolo,
-                    Address = a.Descrizione,
-                    Position = new Position(a.Latitudine!.Value, a.Longitudine!.Value),
+                    Tag = new MapPinTag { Category = PinCategory.Evento, Id = e.IdEvento },
+                    Label = e.Titolo,
+                    Address = e.Descrizione,
+                    Position = new Position(e.Latitudine!.Value, e.Longitudine!.Value),
                     Icon = BitmapDescriptorFactory.DefaultMarker(Colors.Blue)
                 };
 
@@ -1662,6 +1677,118 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             var c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
 
             return R * c;
+        }
+
+        public async Task<Risposta> ShowInfoView(Pin pin)
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                IsLoading = true;
+
+                if (pin.Tag is not MapPinTag tagPayload)
+                {
+                    await pucPopupService.ShowAlertAsync("Attenzione", "Pin non riconosciuto.");
+                    return objRisposta;
+                }
+
+                switch (tagPayload.Category)
+                {
+                    case PinCategory.Attivita:
+                        {
+                            var att = Studente.AttivitàList.FirstOrDefault(a => a.IdInsegna == tagPayload.Id);
+
+                            if (att is null) break;
+
+                            Studente.InfoWindowAttività = att;
+                            Studente.InfoWindowAttività.IsWebSiteIconVisible = !string.IsNullOrEmpty(att.SitoWeb);
+                            Studente.InfoWindowAttività.IsPhoneIconVisible = !string.IsNullOrEmpty(att.Telefono);
+                            Studente.InfoWindowAttività.IsWhatsappIconVisible = !string.IsNullOrEmpty(att.WhatsApp);
+                            Studente.InfoWindowAttività.IsInstagramIconVisible = !string.IsNullOrEmpty(att.Instagram);
+                            Studente.InfoWindowAttività.IsFacebookIconVisible = !string.IsNullOrEmpty(att.Facebook);
+
+                            await navigation.ShowBottomSheetAsync<StudentInfoWindowBottomSheet>();
+                            break;
+                        }
+
+                    case PinCategory.Evento:
+                        {
+                            var ev = Studente.EventsList.FirstOrDefault(e => e.IdEvento == tagPayload.Id);
+
+                            if (ev is null) break;
+
+                            Studente.InfoWindowEvento = ev;
+
+                            if (Studente.InfoWindowEvento.Orario == null)
+                            {
+                                Studente.InfoWindowEvento.IsSingleDay = false;
+                                Studente.InfoWindowEvento.IsMultiDay = true;
+                            }
+                            else if (Studente.InfoWindowEvento.DataFine == null)
+                            {
+                                Studente.InfoWindowEvento.IsSingleDay = true;
+                                Studente.InfoWindowEvento.IsMultiDay = false;
+                            }
+
+                            //if (!string.IsNullOrEmpty(Studente.SelectedEvento.TotalSeats) && int.Parse(Studente.SelectedEvento.TotalSeats) > 0) Studente.SelectedEvento.HasLimitedSeats = true;
+                            //else Studente.SelectedEvento.HasLimitedSeats = false;
+
+                            await navigation.ShowBottomSheetAsync<StudentEventInfoWindowBottomSheet>();
+                            break;
+                        }
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+
+                await pucPopupService.ShowAlertAsync("Eccezione", $"SVM - ShowInfoView: {ex.Message}");
+            }
+            finally
+            {
+                IsLoading = false;
+            }
+            return objRisposta;
+        }
+
+        [RelayCommand]
+        public void OpenInMapsIW_()
+        {
+            if (IsFotoListLoading) return;
+            mapOpener.OpenAsync(Studente.InfoWindowAttività.Latitudine, Studente.InfoWindowAttività.Longitudine, Studente.InfoWindowAttività.NomeInsegna);
+        }
+
+        [RelayCommand]
+        public void OpenEventoInMapsIW_()
+        {
+            mapOpener.OpenAsync(Studente.InfoWindowEvento.Latitudine, Studente.InfoWindowEvento.Longitudine, Studente.InfoWindowEvento.Titolo);
+        }
+
+        [RelayCommand]
+        private async Task ApriLinkIW_(string social)
+        {
+            try
+            {
+                if (IsFotoListLoading) return;
+
+                IsLoading = true;
+
+                string? url = social switch
+                {
+                    "WebSite" => Studente.InfoWindowAttività?.SitoWeb,
+                    "Instagram" => Studente.InfoWindowAttività?.Instagram,
+                    "Facebook" => Studente.InfoWindowAttività?.Facebook,
+                    _ => null
+                };
+
+                if (string.IsNullOrWhiteSpace(url)) return;
+
+                if (!url.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+                    url = $"https://{url}";
+
+                await Launcher.Default.OpenAsync(new Uri(url));
+            }
+            finally { IsLoading = false; }
         }
 
         #endregion

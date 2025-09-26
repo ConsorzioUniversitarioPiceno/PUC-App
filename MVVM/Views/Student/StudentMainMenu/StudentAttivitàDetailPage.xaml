@@ -140,22 +140,35 @@
 
                     <Label  Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="#E65C00" 
                             FontFamily="FontAwesomeSolid" FontSize ="Medium"
-                            HorizontalOptions="Start"
+                            HorizontalOptions="Start" VerticalOptions="Center"
                             Grid.Row="1" Grid.Column="0"/>
 
-                    <Label  FontSize ="Medium"
-                            HorizontalOptions="Start"
-                            Grid.Row="1" Grid.Column="1">
+                    <Grid RowDefinitions="auto,auto" RowSpacing="5"
+                          ColumnDefinitions="auto,auto,auto"
+                          HorizontalOptions="Start" VerticalOptions="Center"
+                          Grid.Row="1" Grid.Column="1">
 
-                        <Label.FormattedText>
-                            <FormattedString>
-                                <Span Text="{Binding Studente.SelectedAttività.Città}" TextColor="Gray" />
-                                <Span Text=" - " TextColor="Gray" />
-                                <Span Text="{Binding Studente.SelectedAttività.Indirizzo}" TextColor="Gray" />
-                            </FormattedString>
-                        </Label.FormattedText>
+                        <Label Text="{Binding Studente.SelectedAttività.Indirizzo}" TextColor="Gray"
+                               FontSize ="Small" FontAttributes="Bold"
+                               HorizontalOptions="Start" VerticalOptions="Center"
+                               Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"/>
 
-                    </Label>
+                        <Label Text="{Binding Studente.SelectedAttività.Cap}" TextColor="Gray"
+                               FontSize ="Small" FontAttributes="Bold"
+                               HorizontalOptions="Start" VerticalOptions="Center"
+                               Grid.Row="1" Grid.Column="0"/>
+
+                        <Label Text="-" TextColor="Gray"
+                               FontSize ="Small" FontAttributes="Bold"
+                               HorizontalOptions="Start" VerticalOptions="Center"
+                               Grid.Row="1" Grid.Column="1"/>
+
+                        <Label Text="{Binding Studente.SelectedAttività.Città}" TextColor="Gray"
+                               FontSize ="Small" FontAttributes="Bold"
+                               HorizontalOptions="Start" VerticalOptions="Center"
+                               Grid.Row="2" Grid.Column="2"/>
+
+                    </Grid>
 
                     <Label Text="{x:Static icons:IconFontSolid.Heart}" TextColor="#A0A0A0"
                            FontFamily="FontAwesomeSolid" FontSize="30"
@@ -316,7 +329,7 @@
                                 Grid.Column="1">
                             
                             <Label.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding ApriLinkCommand}" CommandParameter="WebSite" />
+                                <TapGestureRecognizer Command="{Binding ApriLink_Command}" CommandParameter="WebSite" />
                             </Label.GestureRecognizers>
                             
                         </Label>
@@ -388,7 +401,7 @@
                                 Grid.Column="7">
                             
                             <Label.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding ApriLinkCommand}" CommandParameter="Instagram" />
+                                <TapGestureRecognizer Command="{Binding ApriLink_Command}" CommandParameter="Instagram" />
                             </Label.GestureRecognizers>
                             
                         </Label>
@@ -412,7 +425,7 @@
                                 Grid.Column="9" Margin="0,0,10,0">
                             
                             <Label.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding ApriLinkCommand}" CommandParameter="Facebook" />
+                                <TapGestureRecognizer Command="{Binding ApriLink_Command}" CommandParameter="Facebook" />
                             </Label.GestureRecognizers>
                             
                         </Label>
@@ -501,7 +514,14 @@
             </Grid>
             
         </ScrollView>
-        
+
+        <ActivityIndicator IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"
+                           Scale="2"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           Color="#E65C00"
+                           Grid.Row="1"/>
+
     </Grid>
     
 </ContentPage>

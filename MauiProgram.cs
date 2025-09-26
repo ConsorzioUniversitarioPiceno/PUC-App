@@ -19,6 +19,7 @@ using ZXing.Net.Maui.Controls;
 using Maui.GoogleMaps.Hosting;
 using The49.Maui.BottomSheet;
 
+
 #if IOS
 using UIKit;
 using Foundation;
@@ -158,7 +159,6 @@ namespace PUC
             //Studente
             builder.Services.AddTransient<StudentSignUpVM>();
             builder.Services.AddTransient<StudentMainMenuVM>();
-            builder.Services.AddTransient<StudentBusinessDetailVM>();
 
             //Views
 
@@ -226,8 +226,9 @@ namespace PUC
             builder.Services.AddTransient<StudentEventDetailPage>();
             builder.Services.AddTransient<StudentOffertaDetailPopup>();
             builder.Services.AddTransient<StudentOffertaDetailBottomSheet>();
-            builder.Services.AddTransient<StudentBusinessMapPage>();
             builder.Services.AddTransient<StudentMapsPage>();
+            builder.Services.AddTransient<StudentInfoWindowBottomSheet>();
+            builder.Services.AddTransient<StudentEventInfoWindowBottomSheet>();
             builder.Services.AddTransient<StudentQRCodePage>();
             builder.Services.AddTransient<StudentProfilePage>();
 

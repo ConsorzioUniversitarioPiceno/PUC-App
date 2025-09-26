@@ -11,7 +11,7 @@
              NavigationPage.HasNavigationBar="false">
 
 
-    <Grid RowDefinitions="10*,90*">
+    <Grid RowDefinitions="8*,90*">
 
         <Border Grid.Row="0" 
                 BackgroundColor="#E65C00"
@@ -20,7 +20,7 @@
 
             <Grid ColumnDefinitions=" 10*, 80*, 10*"
                   ColumnSpacing="10"
-                  Margin="20,10,20,10">
+                  Margin="20,0,20,0">
 
                 <Label Text="{ x:Static icons:IconFontSolid.ArrowLeft }"
                        FontFamily="FontAwesomeSolid"
@@ -35,8 +35,9 @@
                 </Label>
 
                 <Label Text="{Binding Studente.SelectedEvento.Titolo}" TextColor="White"
-                       FontSize ="Large" FontAttributes="Bold"
+                       FontSize ="Medium" FontAttributes="Bold"
                        HorizontalOptions="Fill" HorizontalTextAlignment="Center" VerticalOptions="Center"
+                       LineBreakMode="TailTruncation"
                        Margin="10" Grid.Column="1"/>
 
             </Grid>
@@ -61,31 +62,16 @@
                          Grid.Row="1"/>
 
                 <Grid RowDefinitions="auto, auto" RowSpacing="5"
-                      ColumnDefinitions="*, auto" 
+                      ColumnDefinitions="auto, *, auto" ColumnSpacing="10"
                       Grid.Row="2">
 
                     <Label Text="{Binding Studente.SelectedEvento.Titolo}" TextColor="Black"
                            FontSize ="Medium" FontAttributes="Bold"
                            HorizontalOptions="Start" VerticalOptions="Center"
-                           Grid.Column="0"/>
+                           Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
 
-                    <Label  FontSize ="Medium"
-                            HorizontalOptions="Start"
-                            Grid.Row="1" Grid.Column="0">
-
-                        <Label.FormattedText>
-                            <FormattedString>
-
-                                <Span Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="#E65C00" FontFamily="FontAwesomeSolid"/>
-                                <Span Text=" " TextColor="Gray" />
-                                <Span Text="{Binding Studente.SelectedEvento.Location}" TextColor="Gray" />
-                            </FormattedString>
-                        </Label.FormattedText>
-
-                    </Label>
-
-                    <!--<Label VerticalOptions="Center" HorizontalTextAlignment="Center"
-                           Grid.Row="0" Grid.RowSpan="2" Grid.Column="1">
+                    <Label VerticalOptions="Center" HorizontalTextAlignment="Center"
+                           Grid.Row="0" Grid.RowSpan="2" Grid.Column="2">
 
                         <Label.FormattedText>
                             <FormattedString>
@@ -96,8 +82,21 @@
                             </FormattedString>
                         </Label.FormattedText>
 
-                    </Label>-->
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenEventoInMaps_Command}" />
+                        </Label.GestureRecognizers>
 
+                    </Label>
+
+                    <Label Text="{ x:Static icons:IconFontSolid.LocationDot }" TextColor="#E65C00"
+                           FontFamily="FontAwesomeSolid" FontSize="Small"
+                           HorizontalOptions="Start" VerticalOptions="Center"
+                           Grid.Row="1" Grid.Column="0"/>
+
+                    <Label Text="{Binding Studente.SelectedEvento.Location}" TextColor="Gray" FontSize ="Small"
+                           HorizontalOptions="Start" HorizontalTextAlignment="Start" VerticalOptions="Center"
+                           Grid.Row="1" Grid.Column="1"/>
+                    
                 </Grid>
 
                 <BoxView HeightRequest="0.5" Opacity="0.3"
@@ -119,7 +118,7 @@
                           Grid.Column="1">
 
                         <Label  Text="{Binding Studente.SelectedEvento.Data, StringFormat= '{0:dddd dd MMMM yyyy}'}" TextColor="Black"
-                                FontSize="Medium" FontAttributes="Bold"
+                                FontSize="Small" FontAttributes="Bold"
                                 VerticalOptions="Center" Grid.Row="0"/>
 
                         <Label  Text="{Binding Studente.SelectedEvento.Orario, StringFormat= 'Ore {0:hh\\:mm}'}" TextColor="Black"

@@ -55,7 +55,7 @@
                         Grid.Row="1">
 
                     <Entry Text="{Binding Ente.CodiceFiscale}" TextColor="Black"
-                           FontSize="Medium" FontAttributes="Bold"
+                           FontSize="Medium" FontAttributes="Bold" MaxLength="11"
                            HorizontalOptions="Fill" VerticalOptions="Center"
                            Margin="20,0,20,0"/>
 
@@ -237,7 +237,7 @@
                             Grid.Row="1">
 
                         <Entry Text="{Binding Ente.CodiceFiscale}" TextColor="Black"
-                               FontSize="Small" FontAttributes="Bold" 
+                               FontSize="Small" FontAttributes="Bold" MaxLength="11"
                                Margin="20,0,20,0"/>
 
                         <Border.StrokeShape>

@@ -1637,25 +1637,35 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         }
 
         [RelayCommand]
-        private async Task ApriLinkAsync(string social)
+        private async Task ApriLink_(string social)
         {
             if (IsFotoListLoading) return;
 
-            string? url = social switch
+            try
             {
-                "WebSite" => Seller.SelectedAttività?.SitoWeb,
-                "Instagram" => Seller.SelectedAttività?.Instagram,
-                "Facebook" => Seller.SelectedAttività?.Facebook,
-                _ => null
-            };
 
-            if (string.IsNullOrWhiteSpace(url)) return;
+                IsLoading = true;
 
-            // se l’utente ha scritto “instagram.com/…”, aggiungiamo lo schema
-            if (!url.StartsWith("http", StringComparison.OrdinalIgnoreCase))
-                url = $"https://{url}";
+                string? url = social switch
+                {
+                    "WebSite" => Seller.SelectedAttività?.SitoWeb,
+                    "Instagram" => Seller.SelectedAttività?.Instagram,
+                    "Facebook" => Seller.SelectedAttività?.Facebook,
+                    _ => null
+                };
 
-            await Launcher.Default.OpenAsync(new Uri(url));
+                if (string.IsNullOrWhiteSpace(url)) return;
+
+                // se l’utente ha scritto “instagram.com/…”, aggiungiamo lo schema
+                if (!url.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+                    url = $"https://{url}";
+
+                await Launcher.Default.OpenAsync(new Uri(url));
+
+            }
+            finally { IsLoading = false; }
+
+            
         }
 
         [RelayCommand]

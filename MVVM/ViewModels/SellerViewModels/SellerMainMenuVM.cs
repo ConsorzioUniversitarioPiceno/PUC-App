@@ -1,12 +1,16 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Maui.Controls;
 using PUC.CustomResult;
 using PUC.MVVM.Models;
 using PUC.MVVM.Services;
 using PUC.MVVM.Utilities;
 using PUC.MVVM.Views.Seller.SellerMainMenu;
 using PUC.MVVM.Views.SharedView;
+using System;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.Globalization;
 using System.Linq.Expressions;
 
 namespace PUC.MVVM.ViewModels.SellerViewModels
@@ -37,6 +41,9 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         [ObservableProperty]
         private bool _isQrCodeProcessing = false;
+
+        [ObservableProperty]
+        double _ringProgress = 0;
 
 
         #region IconColor
@@ -99,6 +106,35 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
         private bool _isNotificheLoading;
         [ObservableProperty]
         private bool _hasMoreNotifiche = true;
+
+        #endregion
+
+        #region Feedback
+
+        [ObservableProperty]
+        private double _rating = 0;
+
+        public string Star0HalfColor => Rating >= 0.5 ? "#FFD700" : "#D3D3D3";
+        public string Star1Color => Rating >= 1 ? "#FFD700" : "#D3D3D3";
+        public string Star1HalfColor => Rating >= 1.5 ? "#FFD700" : "#D3D3D3";
+        public string Star2Color => Rating >= 2 ? "#FFD700" : "#D3D3D3";
+        public string Star2HalfColor => Rating >= 2.5 ? "#FFD700" : "#D3D3D3";
+        public string Star3Color => Rating >= 3 ? "#FFD700" : "#D3D3D3";
+        public string Star3HalfColor => Rating >= 3.5 ? "#FFD700" : "#D3D3D3";
+        public string Star4Color => Rating >= 4 ? "#FFD700" : "#D3D3D3";
+        public string Star4HalfColor => Rating >= 4.5 ? "#FFD700" : "#D3D3D3";
+        public string Star5Color => Rating >= 5 ? "#FFD700" : "#D3D3D3";
+
+        #endregion
+
+        #region Statistiche
+
+
+        [ObservableProperty]
+        private DateTime? _dataInizioOld;
+
+        [ObservableProperty]
+        private DateTime? _dataFineOld;
 
         #endregion
 
@@ -204,8 +240,21 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
                     case "SellerStatistiche":
 
+                        Seller.SelectedAttività.Statistics = new StatisticsM();
+
+                        DataInizioOld = null;
+                        DataFineOld = null;
+
+                        objRisposta = await LoadStats_();
+
+                        if (!objRisposta.Esito)
+                        {
+                            throw new Exception(objRisposta.Errore.Messaggio);
+                        }
+
                         StatisticheIconColor = "#1A2A48";
                         CurrentPage = navigation.GetPageAsync<SellerStatistichePage>();
+
                         break;
                 }
             }
@@ -928,7 +977,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         await pucPopupService.ShowAlertAsync("Errore", $"QrCode non valido");
                     }
 
-                    await Navigate("SellerHome");
 
                     await Task.Delay(1000);
                     IsQrCodeDetecting = true;
@@ -1281,5 +1329,126 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
 
         #endregion
 
+        #region Statistiche
+
+        [RelayCommand]
+        public async Task<Risposta> LoadStats_()
+        {
+            Risposta objRisposta = new Risposta();
+            try
+            {
+                var dataInizio = Seller.SelectedAttività.Statistics.DataInizio;
+                var dataFine = Seller.SelectedAttività.Statistics.DataFine;
+
+                if (DataInizioOld == dataInizio && DataFineOld == dataFine)
+                {
+                    return objRisposta;
+                }
+
+                if (dataInizio > dataFine)
+                {
+                    await pucPopupService.ShowAlertAsync("Attenzione", "La data di inizio non può essere successiva alla data di fine.");
+                    objRisposta.Esito = false;
+                    return objRisposta;
+                }
+
+                int maxGiorni = SettingsM.MaxIntervalloGiorni;
+                double giorni = (dataFine.Date - dataInizio.Date).TotalDays;
+
+                if (giorni > maxGiorni)
+                {
+                    await pucPopupService.ShowAlertAsync("Attenzione", $"L'intervallo non può superare {maxGiorni} giorni.");
+                    objRisposta.Esito = false;
+                    return objRisposta;
+                }
+
+                dataPool.Seller.SelectedAttività.Statistics = Seller.SelectedAttività.Statistics;
+
+                objRisposta = await dataPool.LoadStatistics();
+
+                if (!objRisposta.Esito)
+                {
+                    throw new Exception(objRisposta.Errore.Messaggio);
+                }
+
+                Seller.SelectedAttività.Statistics = dataPool.Seller.SelectedAttività.Statistics;
+
+                DataInizioOld = Seller.SelectedAttività.Statistics.DataInizio;
+                DataFineOld = Seller.SelectedAttività.Statistics.DataFine;
+
+                if (double.TryParse(Seller.SelectedAttività.Statistics.NumeroTransazioni, out var num) &&
+                    double.TryParse(Seller.SelectedAttività.Statistics.NumeroTransazioniTot, out var tot) &&
+                    tot > 0)
+                {
+                    Seller.SelectedAttività.Statistics.PercentualeTransazioni = (int)((num / tot) * 100);
+                }
+
+                await AnimateTo(Seller.SelectedAttività.Statistics.PercentualeTransazioni / 100.0, 1200);
+
+                SetRating(Seller.SelectedAttività.Statistics.MediaFeedBack);
+
+            }
+            catch (Exception ex)
+            {
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
+                }
+                else
+                {
+                    objRisposta.Esito = false;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"SMMVM - LoadStat: {ex.Message}");
+                }
+            }
+
+            return objRisposta;
+        }
+        public async Task AnimateTo(double target01, int durationMs = 1200)
+        {
+            await MainThread.InvokeOnMainThreadAsync(() => RingProgress = 0);
+
+            target01 = Math.Clamp(target01, 0, 1);
+            double start = RingProgress;
+            var sw = Stopwatch.StartNew();
+
+            while (sw.ElapsedMilliseconds < durationMs)
+            {
+                double t = sw.ElapsedMilliseconds / (double)durationMs;
+
+                double v = start + (target01 - start) * t;
+
+                // aggiorna sempre sul thread UI
+                await Microsoft.Maui.ApplicationModel.MainThread.InvokeOnMainThreadAsync(() => RingProgress = v);
+
+                await Task.Delay(16); // ~60 FPS
+            }
+
+            await Microsoft.Maui.ApplicationModel.MainThread.InvokeOnMainThreadAsync(() => RingProgress = target01);
+        }
+
+        private void SetRating(string rating)
+        {
+            if (double.TryParse(rating, NumberStyles.Any, CultureInfo.InvariantCulture, out double result))
+            {
+                Rating = result;
+            }
+        }
+
+        partial void OnRatingChanged(double value)
+        {
+            OnPropertyChanged(nameof(Star0HalfColor));
+            OnPropertyChanged(nameof(Star1Color));
+            OnPropertyChanged(nameof(Star1HalfColor));
+            OnPropertyChanged(nameof(Star2Color));
+            OnPropertyChanged(nameof(Star2HalfColor));
+            OnPropertyChanged(nameof(Star3Color));
+            OnPropertyChanged(nameof(Star3HalfColor));
+            OnPropertyChanged(nameof(Star4Color));
+            OnPropertyChanged(nameof(Star4HalfColor));
+            OnPropertyChanged(nameof(Star5Color));
+        }
+
+        #endregion
     }
 }

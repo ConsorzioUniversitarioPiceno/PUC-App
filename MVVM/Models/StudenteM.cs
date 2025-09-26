@@ -119,6 +119,9 @@ namespace PUC.MVVM.Models
         private AttivitàM _selectedAttività;
 
         [ObservableProperty]
+        private AttivitàM _infoWindowAttività;
+
+        [ObservableProperty]
         private ObservableCollection<AttivitàM>? _likedAttivitàList;
 
         [ObservableProperty]
@@ -126,6 +129,9 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         private EventoM _selectedEvento;
+
+        [ObservableProperty]
+        private EventoM _infoWindowEvento;
 
         [ObservableProperty]
         private ObservableCollection<EventoM>? _eventsList;

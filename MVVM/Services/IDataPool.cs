@@ -79,6 +79,7 @@ namespace PUC.MVVM.Services
 
         #endregion
 
+        Task<Risposta> LoadStatistics();
         #endregion
 
         #region Ente Methods

@@ -106,8 +106,6 @@ namespace PUC.MVVM.Models
         [ObservableProperty]
         private ObservableCollection<NotificaM>? _notificheList;
 
-        [ObservableProperty]
-        private ObservableCollection<StatisticaM>? _statisticheList;
 
         [ObservableProperty]
         private OffertaM _selectedOfferta;
@@ -127,7 +125,21 @@ namespace PUC.MVVM.Models
         private ObservableCollection<OffertaM> _offerteWoSList;
 
         [ObservableProperty]
+        private StatisticsM _statistics;
+
+        [ObservableProperty]
         private bool _isAlreadyLoaded;
+
+        [ObservableProperty]
+        private bool _isWebSiteIconVisible;
+        [ObservableProperty]
+        private bool _isPhoneIconVisible;
+        [ObservableProperty]
+        private bool _isWhatsappIconVisible;
+        [ObservableProperty]
+        private bool _isInstagramIconVisible;
+        [ObservableProperty]
+        private bool _isFacebookIconVisible;
 
     }
 

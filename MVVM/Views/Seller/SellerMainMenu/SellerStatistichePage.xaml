@@ -2,148 +2,263 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult" 
+             xmlns:page="clr-namespace:PUC.MVVM.Views.Seller.SellerMainMenu"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.SellerViewModels"
-             x:DataType="viewmodels:SellerStatisticheVM"
+             xmlns:converters="clr-namespace:PUC.MVVM.Converters"
+             xmlns:pr="clr-namespace:MPowerKit.ProgressRing;assembly=MPowerKit.ProgressRing"
+             x:DataType="viewmodels:SellerMainMenuVM"
              x:Class="PUC.MVVM.Views.Seller.SellerMainMenu.SellerStatistichePage"
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="#F9F9F9">
 
-    <Grid RowDefinitions="auto, auto, auto, auto, auto, auto, auto"
+    <Grid RowDefinitions="auto, 33*, auto, 33*, auto, 33*"
           RowSpacing="20">
 
-        <Border  BackgroundColor="#1A2A48" 
+        <Border  Grid.Row="0"
+                 BackgroundColor="#1A2A48" 
                  VerticalOptions="Start"
-                 Grid.Row="0">
+                 Margin="-2">
 
-            <Grid  ColumnDefinitions="*, auto"
+            <Grid  ColumnDefinitions="*"
                    ColumnSpacing="10"
-                   Margin="20,10,20,10">
+                   Margin="10">
 
                 <Label   Text="STATISTICHE" TextColor="White" 
-                         FontSize ="Small" FontAttributes="Bold"
+                         FontSize ="Medium" FontAttributes="Bold"
                          HorizontalOptions="Center" VerticalOptions="Center"
                          Margin="10" 
                          Grid.Column="0"/>
-
-                <Label  Text="{ x:Static icons:IconFontRegular.Bell }"
-                        FontFamily="FontAwesomeRegular"
-                        TextColor="White"
-                        FontSize="25"
-                        VerticalOptions="Center" 
-                        Grid.Column="1">
-
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToNotifiche_Command}"/>
-                    </Label.GestureRecognizers>
-
-                </Label>
-
             </Grid>
 
         </Border>
 
-        <Grid   RowDefinitions="*,*"
-                ColumnDefinitions="auto, *" ColumnSpacing="20"
-                Margin="20,0,20,0"
-                Grid.Row="1">
+        <Grid Grid.Row="1"
+              RowDefinitions="auto,auto,auto" RowSpacing="5"
+              ColumnDefinitions="*,auto" ColumnSpacing="20"
+              HorizontalOptions="Fill" VerticalOptions="Center"
+              Margin="20,0,20,0">
 
-            <Image  Source="statistiche_icona.png" 
-                    WidthRequest="80" Aspect="AspectFit"
-                    Grid.Row="0" Grid.RowSpan="2"
-                    Grid.Column="0"/>
+            <Grid ColumnDefinitions="auto, auto, auto" ColumnSpacing="5"
+                  HorizontalOptions="Start" VerticalOptions="Center"
+                  Grid.Row="0" Grid.Column="0">
 
-            <Label  Text="Visualizza Statistiche" TextColor="#1A2A48"
-                    FontSize="Large" FontAttributes="Bold"
-                    HorizontalOptions="Start" VerticalOptions="Center"
-                    Grid.Row="0" Grid.Column="1"/>
-
-            <Label  Text="Aggiungi qui la tua offertablablablablalblablablablsablablablablalaeaiurh, apeurif,egr5wefwe" TextColor="#1A2A48"
-                    FontSize="Small" FontAttributes="Bold"
-                    HorizontalOptions="Start" VerticalOptions="Start"
-                    Grid.Row="1" Grid.Column="1"/>
-
-        </Grid>
-
-        <Grid   RowDefinitions="auto,auto"
-                Margin="20,0,20,0"
-                Grid.Row="2">
-
-            <Label  Text="Scegli un periodo per le tue statistiche" TextColor="#1A2A48"
-                    FontSize="Medium" FontAttributes="Bold"
-                    HorizontalOptions="Center" VerticalOptions="Center"
-                    Grid.Row="0"/>
-
-            <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center"
-                                   Grid.Row="1">
-
-                <Label  Text="Dal  " TextColor="#1A2A48"
+                <Label  Text="Dal" TextColor="#1A2A48"
                         FontSize="Medium"
-                        VerticalOptions="Center"/>
+                        VerticalOptions="Center"
+                        Grid.Row="0" Grid.Column="0"/>
 
-                <DatePicker TextColor="#1A2A48" 
-                            Date="{Binding StartDate, Mode=TwoWay}"
-                            FontSize="Large" FontAttributes="Bold"
-                            VerticalOptions="Center"/>
+                <DatePicker x:Name="StartDatePicker"
+                            Date="{Binding Seller.SelectedAttività.Statistics.DataInizio, Mode=TwoWay}" TextColor="#1A2A48" 
+                            FontSize="Medium" FontAttributes="Bold"
+                            DateSelected="StartDatePicker_DateSelected"
+                            VerticalOptions="Center"
+                            Grid.Row="0" Grid.Column="1"/>
 
-                <Label  Text="  al  " TextColor="#1A2A48"
-                        FontSize="Medium"
-                        VerticalOptions="Center"/>
+                <Label Text="{x:Static icons:IconFontSolid.Calendar}" TextColor="#1A2A48"
+                       FontFamily="FontAwesomeSolid" FontSize="25"
+                       VerticalOptions="Center"
+                       Grid.Row="0" Grid.Column="3"/>
 
-                <DatePicker TextColor="#1A2A48" 
-                            Date="{Binding EndDate, Mode=TwoWay}"
-                            FontSize="Large" FontAttributes="Bold"
-                            VerticalOptions="Center"/>
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OpenStartDatePicker" />
+                </Grid.GestureRecognizers>
 
-            </HorizontalStackLayout>
+            </Grid>
+
+            <Grid ColumnDefinitions="auto, auto, auto" ColumnSpacing="10"
+                  HorizontalOptions="Start" VerticalOptions="Center"
+                  Grid.Row="1" Grid.Column="0">
+
+                <Label  Text="Al " TextColor="#1A2A48"
+                            FontSize="Medium"
+                            VerticalOptions="Center"
+                            Grid.Row="1" Grid.Column="0"/>
+
+                <DatePicker x:Name="EndDatePicker"
+                            Date="{Binding Seller.SelectedAttività.Statistics.DataFine, Mode=TwoWay}" TextColor="#1A2A48" 
+                            FontSize="Medium" FontAttributes="Bold"
+                            DateSelected="EndDatePicker_DateSelected"
+                            VerticalOptions="Center"
+                            Grid.Row="1" Grid.Column="1"/>
+
+                <Label Text="{x:Static icons:IconFontSolid.Calendar}" TextColor="#1A2A48"
+                       FontFamily="FontAwesomeSolid" FontSize="25"
+                       VerticalOptions="Center"
+                       Grid.Row="1" Grid.Column="3"/>
+
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OpenEndDatePicker" />
+                </Grid.GestureRecognizers>
+
+            </Grid>
+
+            <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" 
+                    BackgroundColor="White" Stroke="#1A2A48"
+            		HorizontalOptions="End" VerticalOptions="Center"
+                    WidthRequest="150"
+                    Padding="20,0,20,0">
+
+                <Label Text="Cerca" TextColor="#1A2A48"
+                       FontSize="Medium" FontAttributes="Bold" 
+                       HorizontalOptions="Center" VerticalOptions="Center"
+                       Margin="10"
+                       Grid.Column="1"/>
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20" />
+                </Border.StrokeShape>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding LoadStats_Command}" />
+                </Border.GestureRecognizers>
+
+            </Border>
+
+            <Label HorizontalOptions="Center" Margin="5"
+                   Grid.Row="2"
+                   Grid.Column="0" Grid.ColumnSpan="2" >
+
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="*L'intervallo massimo è di 90 giorni" TextColor="#1A2A48" FontSize="Micro"/>
+                    </FormattedString>
+                </Label.FormattedText>
+
+            </Label>
 
         </Grid>
 
         <BoxView HeightRequest="0.5"
                  BackgroundColor="#1A2A48"
                  Opacity="0.3"
-                 HorizontalOptions="FillAndExpand" VerticalOptions="Center"
-                 Grid.Row="3"/>
+                 HorizontalOptions="Fill" VerticalOptions="Center"
+                 Grid.Row="2"/>
 
-        <BoxView  HeightRequest="0.5"
-                  BackgroundColor="#1A2A48"
-                  Opacity="0.3"
-                  HorizontalOptions="FillAndExpand" VerticalOptions="Center"
-                  Grid.Row="5"/>
+        <Grid Grid.Row="3"
+              ColumnDefinitions="auto,auto" ColumnSpacing="10"
+              HorizontalOptions="Start" VerticalOptions="Center"
+              Margin="20,0,20,0">
 
-        <HorizontalStackLayout Grid.Row="6">
+            <Grid HorizontalOptions="Center" VerticalOptions="Center"
+                  Grid.Column="0">
 
-            <Label  Text="Stars Feedback" TextColor="#1A2A48"
-                    FontSize ="Large" FontAttributes="Bold"
-                    HorizontalOptions="Start"
-                    VerticalOptions="Center"
-                    Margin="20,0,20,0"/>
+                <Border Background="#F9F9F9"
+                        WidthRequest="130" HeightRequest="130"    
+                        HorizontalOptions="Center" VerticalOptions="Center"
+                        StrokeThickness="0" 
+                        StrokeShape="RoundRectangle 80" />
 
-            <Grid  ColumnDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="5"
-                   HorizontalOptions="End" VerticalOptions="Center" >
+                <pr:ProgressRing Progress="1"
+                                 Thickness="15" StrokeLineCap="Round" Color="#CCCCCC"
+                                 WidthRequest="130" HeightRequest="130"   
+                                 HorizontalOptions="Center" VerticalOptions="Center"/>
 
-                <Label  Grid.Column="0"
-                        Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star1Color}"
-                        FontFamily="FontAwesomeSolid" FontSize="25"/>
 
-                <Label  Grid.Column="1"
-                        Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star2Color}"
-                        FontFamily="FontAwesomeSolid" FontSize="25"/>
+                <pr:ProgressRing Progress="{Binding RingProgress}" 
+                                 Thickness="15" StrokeLineCap="Round" Color="#1A2A48"
+                                 WidthRequest="130" HeightRequest="130"  
+                                 HorizontalOptions="Center" VerticalOptions="Center"/>
 
-                <Label  Grid.Column="2"
-                        Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star3Color}"
-                        FontFamily="FontAwesomeSolid" FontSize="25"/>
+                <Label VerticalOptions="Center" HorizontalTextAlignment="Center"
+                       Grid.Column="1">
 
-                <Label  Grid.Column="3"
-                        Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star4Color}"
-                        FontFamily="FontAwesomeSolid" FontSize="25"/>
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="{Binding Seller.SelectedAttività.Statistics.PercentualeTransazioni}" TextColor="#1A2A48"
+                                  FontSize="Large" FontAttributes="Bold"/>
+                            <Span Text="%" TextColor="#1A2A48" FontSize="Large" FontAttributes="Bold"/>
+                        </FormattedString>
+                    </Label.FormattedText>
 
-                <Label  Grid.Column="4"
-                        Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star5Color}"
-                        FontFamily="FontAwesomeSolid" FontSize="25"/>
+                </Label>
 
             </Grid>
 
-        </HorizontalStackLayout>
+            <Grid RowDefinitions="auto,auto" RowSpacing="10"
+                  ColumnDefinitions="auto,auto,*" ColumnSpacing="5"
+                  HorizontalOptions="Center" VerticalOptions="Center"
+                  Grid.Column="1">
+
+                <BoxView Color="#CCCCCC"
+                         WidthRequest="20" HeightRequest="20"
+                         HorizontalOptions="Center" VerticalOptions="Center"
+                         Grid.Row="0" Grid.Column="0" />
+
+                <BoxView Color="#1A2A48"
+                         WidthRequest="20" HeightRequest="20"
+                         HorizontalOptions="Center" VerticalOptions="Center"
+                         Grid.Row="1" Grid.Column="0" />
+
+                <Label Text="Transazioni Totali:" TextColor="#1A2A48"
+                       FontSize="Small" FontAttributes="Bold"
+                       Grid.Row="0" Grid.Column="1"/>
+
+                <Label Text="Transazioni Trovate:" TextColor="#1A2A48"
+                       FontSize="Small" FontAttributes="Bold"
+                       Grid.Row="1" Grid.Column="1"/>
+
+                <Label Text="{Binding Seller.SelectedAttività.Statistics.NumeroTransazioniTot}" TextColor="#1A2A48"
+                       FontSize="Small" FontAttributes="Bold"
+                       Grid.Row="0" Grid.Column="2"/>
+
+                <Label Text="{Binding Seller.SelectedAttività.Statistics.NumeroTransazioni}" TextColor="#1A2A48"
+                       FontSize="Small" FontAttributes="Bold"
+                       Grid.Row="1" Grid.Column="2"/>
+            </Grid>
+            
+        </Grid>
+        
+        <BoxView HeightRequest="0.5"
+                 BackgroundColor="#1A2A48"
+                 Opacity="0.3"
+                 HorizontalOptions="Fill" VerticalOptions="Center"
+                 Grid.Row="4"/>
+
+        <Grid Grid.Row="5"
+              RowDefinitions="auto,auto" RowSpacing="10"
+              Margin="20">
+
+            <Label Grid.Row="0" Text="Feedback" TextColor="#1A2A48" 
+                   FontSize="Medium" FontAttributes="Bold"
+                   HorizontalOptions="Center" VerticalOptions="Center"/>
+
+            <Grid Grid.Row="1"
+                  ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="10" 
+                  HorizontalOptions="Center" VerticalOptions="Center">
+
+                <Label Grid.Column="0" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star1Color}" FontFamily="FontAwesomeSolid" FontSize="25"/>
+                <Label Grid.Column="0" Text="{x:Static icons:IconFontSolid.StarHalf}" TextColor="{Binding Star0HalfColor}" FontFamily="FontAwesomeSolid" FontSize="25"/>
+
+                <Label Grid.Column="1" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star2Color}" FontFamily="FontAwesomeSolid" FontSize="25"/>
+                <Label Grid.Column="1" Text="{x:Static icons:IconFontSolid.StarHalf}" TextColor="{Binding Star1HalfColor}" FontFamily="FontAwesomeSolid" FontSize="25"/>
+
+                <Label Grid.Column="2" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star3Color}" FontFamily="FontAwesomeSolid" FontSize="25"/>
+                <Label Grid.Column="2" Text="{x:Static icons:IconFontSolid.StarHalf}" TextColor="{Binding Star2HalfColor}" FontFamily="FontAwesomeSolid" FontSize="25"/>
+
+                <Label Grid.Column="3" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star4Color}" FontFamily="FontAwesomeSolid" FontSize="25"/>
+                <Label Grid.Column="3" Text="{x:Static icons:IconFontSolid.StarHalf}" TextColor="{Binding Star3HalfColor}" FontFamily="FontAwesomeSolid" FontSize="25"/>
+
+                <Label Grid.Column="4" Text="{x:Static icons:IconFontSolid.Star}" TextColor="{Binding Star5Color}" FontFamily="FontAwesomeSolid" FontSize="25"/>
+                <Label Grid.Column="4" Text="{x:Static icons:IconFontSolid.StarHalf}" TextColor="{Binding Star4HalfColor}" FontFamily="FontAwesomeSolid" FontSize="25"/>
+
+                <Label FontSize ="Medium" FontAttributes="Bold"
+                       VerticalOptions="Center" Grid.Column="5">
+
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="(" TextColor="#1A2A48"/>
+                            <Span Text="{Binding Seller.SelectedAttività.Statistics.MediaFeedBack}" TextColor="#1A2A48"/>
+                            <Span Text="/" TextColor="#1A2A48"/>
+                            <Span Text="{Binding Seller.SelectedAttività.Statistics.NumeroFeedBack}" TextColor="#1A2A48"/>
+                            <Span Text=")" TextColor="#1A2A48"/>
+                        </FormattedString>
+                    </Label.FormattedText>
+
+                </Label>
+
+            </Grid>
+
+        </Grid>
 
     </Grid>
     

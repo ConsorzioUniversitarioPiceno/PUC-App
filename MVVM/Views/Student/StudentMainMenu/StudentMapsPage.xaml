@@ -18,7 +18,14 @@
                   MyLocationEnabled="True"
                   VerticalOptions="Fill" HorizontalOptions="Fill"
                   CameraIdled="Map_CameraIdled"
+                  PinClicked="GoogleMapView_PinClicked"
                   InitialCameraUpdate="{Binding Studente.PosizioneCamera}"/>
+
+        <ActivityIndicator IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"
+                           Scale="2"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           Color="#E65C00"/>
 
     </Grid>
 

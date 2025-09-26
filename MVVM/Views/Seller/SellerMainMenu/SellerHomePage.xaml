@@ -165,7 +165,6 @@
                    HorizontalOptions="Fill" Aspect="AspectFit"
                    MaximumWidthRequest="{Binding Source={x:Reference SellerHomeMenu}, Path=Width,
                                          Converter={StaticResource MultiplyConverter}, ConverterParameter=0.45}"
-                   IsVisible="False"
                    Grid.Row="1" Grid.Column="1">
 
                 <Image.GestureRecognizers>

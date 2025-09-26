@@ -99,8 +99,5 @@ namespace PUC.MVVM.Models
         [ObservableProperty]
         private ObservableCollection<NotificaM>? _notificheList;
 
-        [ObservableProperty]
-        private ObservableCollection<StatisticaM>? _statisticheList;
-
     }
 }

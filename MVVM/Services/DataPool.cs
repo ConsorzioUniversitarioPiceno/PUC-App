@@ -2133,14 +2133,14 @@ namespace PUC.MVVM.Services
 
                             if (page == 0)
                             {
-                                if(nuoveNotifiche != null && nuoveNotifiche.Any())
+                                if (nuoveNotifiche != null && nuoveNotifiche.Any())
                                 {
                                     foreach (var n in nuoveNotifiche)
                                     {
                                         if (DateTime.TryParse(n.DataOraInvioRaw, out var dt))
                                         {
-                                            n.DataInvio = dt.Date;          
-                                            n.OraInvio = dt.TimeOfDay;     
+                                            n.DataInvio = dt.Date;
+                                            n.OraInvio = dt.TimeOfDay;
                                         }
                                     }
 
@@ -2392,6 +2392,83 @@ namespace PUC.MVVM.Services
 
         #endregion
 
+        #region SellerStatistics
+
+        public async Task<Risposta> LoadStatistics()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("LoadNotifiche", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/insegne/statistiche/{Seller.SelectedAttività.IdInsegna}?da={Seller.SelectedAttività.Statistics.DataInizio:yyyy-MM-ddTHH:mm}&a={Seller.SelectedAttività.Statistics.DataFine:yyyy-MM-ddTHH:mm}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            var stat = JsonConvert.DeserializeObject<StatisticsM>(objRisposta.Text);
+
+                            if(stat != null)
+                            {
+                                Seller.SelectedAttività.Statistics.MediaFeedBack = stat.MediaFeedBack?.Substring(0, Math.Min(3, stat.MediaFeedBack.Length));
+                                Seller.SelectedAttività.Statistics.NumeroFeedBack = stat.NumeroFeedBack;
+                                Seller.SelectedAttività.Statistics.NumeroTransazioni = stat.NumeroTransazioni;
+                                Seller.SelectedAttività.Statistics.NumeroTransazioniTot = stat.NumeroTransazioniTot;
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("LoadNotifiche", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        #endregion
 
         #endregion
 
@@ -3691,7 +3768,7 @@ namespace PUC.MVVM.Services
                         if (objRisposta.Esito)
                         {
                             Studente.FeedbackList = JsonConvert.DeserializeObject<ObservableCollection<FeedbackM>>(objRisposta.Text) ?? new ObservableCollection<FeedbackM>();
-                        
+
                             Studente.NotificationNumber = Studente.FeedbackList.Count;
                         }
                     }
@@ -4373,7 +4450,7 @@ namespace PUC.MVVM.Services
 
                                         if (!string.IsNullOrEmpty(evento.TotalSeats) && int.Parse(evento.TotalSeats) > 0)
                                         {
-                                            if(!string.IsNullOrEmpty(evento.BookedSeats) && int.Parse(evento.TotalSeats) == int.Parse(evento.BookedSeats))
+                                            if (!string.IsNullOrEmpty(evento.BookedSeats) && int.Parse(evento.TotalSeats) == int.Parse(evento.BookedSeats))
                                             {
                                                 evento.SeatsStatus = "Sold Out";
                                                 evento.SeatsStatusColor = "Red";

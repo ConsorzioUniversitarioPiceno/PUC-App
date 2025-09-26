@@ -14,7 +14,9 @@ namespace PUC.MVVM.Services
         private readonly IPucPopupService pucPopupService;
 
         private Popup activePopup;
+
         private BottomSheet activeBottomSheet;
+        public bool IsBottomSheetOpen => activeBottomSheet?.Window is not null;
 
         public NavigationService(IServiceProvider cServiceProvider, IPucPopupService cPucPopupService)
         {
@@ -81,19 +83,62 @@ namespace PUC.MVVM.Services
             }
         }
 
-        public async Task ShowBottomSheetAsync<T>() where T : BottomSheet
+        //public async Task ShowBottomSheetAsync<T>() where T : BottomSheet
+        //{
+        //    activeBottomSheet = serviceProvider.GetRequiredService<T>();
+        //    await activeBottomSheet.ShowAsync(Application.Current.MainPage.Window);
+        //}
+
+        //public async Task CloseBottomSheetAsync()
+        //{
+        //    if (activeBottomSheet != null)
+        //    {
+        //        await activeBottomSheet.DismissAsync();
+        //        activeBottomSheet = null;
+        //    }
+        //}
+
+        public async Task ShowBottomSheetAsync<T>(object? bindingContext = null) where T : BottomSheet
         {
-            activeBottomSheet = serviceProvider.GetRequiredService<T>();
-            await activeBottomSheet.ShowAsync(Application.Current.MainPage.Window);
+            // risolvi dal DI; T dovrebbe essere registrato come Transient
+            var sheet = serviceProvider.GetRequiredService<T>();
+
+            if (bindingContext is not null)
+                sheet.BindingContext = bindingContext;
+
+            // quando lo sheet si chiude (anche via swipe), azzera il riferimento
+            sheet.Dismissed += (_, __) =>
+            {
+                if (activeBottomSheet == sheet) activeBottomSheet = null;
+            };
+
+            activeBottomSheet = sheet;
+
+            // prendi una Window valida (evita NullReference in edge-case all’avvio)
+            var window = Application.Current?.Windows?.FirstOrDefault()
+                         ?? Application.Current?.MainPage?.Window
+                         ?? throw new InvalidOperationException("Nessuna Window disponibile.");
+
+            await sheet.ShowAsync(window);
         }
 
         public async Task CloseBottomSheetAsync()
         {
-            if (activeBottomSheet != null)
-            {
+            if (activeBottomSheet?.Window is not null)
                 await activeBottomSheet.DismissAsync();
-                activeBottomSheet = null;
+
+            activeBottomSheet = null;
+        }
+
+        // Chiude se aperto, ritorna true se ha consumato il back
+        public bool TryDismissCurrentBottomSheet()
+        {
+            if (activeBottomSheet?.Window is not null)
+            {
+                _ = activeBottomSheet.DismissAsync(); 
+                return true;
             }
+            return false;
         }
 
         public void GoToPage(Page destinationPage)

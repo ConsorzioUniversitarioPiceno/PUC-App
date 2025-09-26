@@ -1,13 +1,17 @@
+using PUC.MVVM.Services;
 using PUC.MVVM.ViewModels.StudentViewModels;
 
 namespace PUC.MVVM.Views.Student.StudentMainMenu;
 
 public partial class StudentMainMenuPage : ContentPage
 {
-	public StudentMainMenuPage(StudentMainMenuVM viewModel)
-	{
-		InitializeComponent();
+    private readonly INavigationService navigation;
+
+    public StudentMainMenuPage(StudentMainMenuVM viewModel, INavigationService cNavigation)
+    {
+        InitializeComponent();
         BindingContext = viewModel;
+        navigation = cNavigation;
     }
 
     protected async override void OnAppearing()
@@ -24,6 +28,8 @@ public partial class StudentMainMenuPage : ContentPage
     {
         if (BindingContext is StudentMainMenuVM viewModel)
         {
+            if ( navigation.TryDismissCurrentBottomSheet()) return true;
+
             viewModel.Navigate("StudentHome");
         }
 
