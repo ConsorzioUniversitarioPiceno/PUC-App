@@ -260,17 +260,16 @@
                     </CollectionView.ItemsLayout>
 
 
-                <CollectionView.GestureRecognizers>
+                    <CollectionView.GestureRecognizers>
 
-                    <SwipeGestureRecognizer Direction="Left"
+                        <SwipeGestureRecognizer Direction="Left"
                                             Threshold="80"
                                             Command="{Binding NextCategoria_Command}" />
-                    <SwipeGestureRecognizer Direction="Right"
+                        <SwipeGestureRecognizer Direction="Right"
                                             Threshold="80"
                                             Command="{Binding PrevCategoria_Command}" />
 
-                </CollectionView.GestureRecognizers>
-                </CollectionView.GestureRecognizers>
+                    </CollectionView.GestureRecognizers>
 
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="models:AttivitàM">
