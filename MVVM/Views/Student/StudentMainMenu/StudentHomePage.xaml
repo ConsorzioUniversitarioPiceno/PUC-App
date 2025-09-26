@@ -158,8 +158,11 @@
               RowDefinitions="auto, *" RowSpacing="5" 
               Margin="10,10,10,0">
 
-            <CollectionView Grid.Row="0" 
+            <CollectionView Grid.Row="0"
+                            x:Name="CategorieCV"
                             ItemsSource="{Binding Studente.CategorieList}"
+                            SelectedItem="{Binding Studente.SelectedCategoria, Mode=TwoWay}"
+                            SelectionChanged="CategorieCV_SelectionChanged"
                             HeightRequest="50"
                             HorizontalOptions="Fill" VerticalOptions="Center">
 

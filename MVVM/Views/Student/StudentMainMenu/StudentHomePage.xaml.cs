@@ -44,4 +44,14 @@ public partial class StudentHomePage : ContentView
 
         }
     }
+
+    private void CategorieCV_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        var item = e.CurrentSelection?.FirstOrDefault();
+        if (item is not null)
+        {
+            // Scorri fino all'elemento selezionato
+            CategorieCV.ScrollTo(item, position: ScrollToPosition.Center, animate: true);
+        }
+    }
 }

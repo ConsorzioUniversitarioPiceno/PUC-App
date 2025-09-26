@@ -977,7 +977,6 @@ namespace PUC.MVVM.ViewModels.SellerViewModels
                         await pucPopupService.ShowAlertAsync("Errore", $"QrCode non valido");
                     }
 
-                    //await Navigate("SellerHome");
 
                     await Task.Delay(1000);
                     IsQrCodeDetecting = true;

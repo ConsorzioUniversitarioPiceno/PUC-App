@@ -1380,7 +1380,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                             }
                             else
                             {
-                                await pucPopupService.ShowAlertAsync("Errore", "Impossibile generare nuovo QR Code.");
+                                await pucPopupService.ShowAlertAsync("Errore", "Impossibile generare nuovo QR Code. Riavvia l'App");
                             }
                         });
                     }
@@ -1762,7 +1762,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [RelayCommand]
         public void OpenEventoInMapsIW_()
         {
-            mapOpener.OpenAsync(Studente.SelectedEvento.Latitudine, Studente.SelectedEvento.Longitudine, Studente.SelectedEvento.Titolo);
+            mapOpener.OpenAsync(Studente.InfoWindowEvento.Latitudine, Studente.InfoWindowEvento.Longitudine, Studente.InfoWindowEvento.Titolo);
         }
 
         [RelayCommand]
