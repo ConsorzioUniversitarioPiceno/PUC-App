@@ -122,6 +122,12 @@ namespace PUC.MVVM.Models
         private AttivitàM _infoWindowAttività;
 
         [ObservableProperty]
+        private bool _hasMoreItems;
+
+        [ObservableProperty]
+        private int _currentAttivitàPage = 0;
+
+        [ObservableProperty]
         private ObservableCollection<AttivitàM>? _likedAttivitàList;
 
         [ObservableProperty]
@@ -138,6 +144,12 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         private ObservableCollection<EventoM>? _bookedEvents;
+
+        [ObservableProperty]
+        private bool _hasMoreEventi;
+
+        [ObservableProperty]
+        private int _currentEventoPage = 0;
 
         [ObservableProperty]
         private ObservableCollection<Pin>? _pinsList;
