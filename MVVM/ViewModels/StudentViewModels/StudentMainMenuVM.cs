@@ -73,14 +73,14 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         private bool _zeroInsegneTrovate = false;
         [ObservableProperty]
         private string? _chiaveAttività = string.Empty;
-        [ObservableProperty]
-        private int _currentAttivitàPage = 0;
+        //[ObservableProperty]
+        //private int _Studente.CurrentAttivitàPage = 0;
         [ObservableProperty]
         private int _pageSize = SettingsM.PageSizeAttivitàList;
         [ObservableProperty]
         private bool _isAttivitàLoading;
-        [ObservableProperty]
-        private bool _hasMoreItems;
+        //[ObservableProperty]
+        //private bool _hasMoreItems;
 
         //SearchButton 
 
@@ -135,13 +135,9 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [ObservableProperty]
         private string? _chiaveEvento = string.Empty;
         [ObservableProperty]
-        private int _currentEventoPage = 0;
-        [ObservableProperty]
         private int _pageSizeEventi = SettingsM.PageSizeAttivitàList;
         [ObservableProperty]
         private bool _isEventoLoading;
-        [ObservableProperty]
-        private bool _hasMoreEventi;
         [ObservableProperty]
         private bool _isNotBooked;
 
@@ -316,8 +312,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                             Studente.IsNotificationCircleVisible = Studente.NotificationNumber > 0;
                         }
 
-                        HasMoreItems = true;
-                        CurrentAttivitàPage = 0;
+                        Studente.HasMoreItems = true;
+                        Studente.CurrentAttivitàPage = 0;
                         ChiaveAttività = string.Empty;
                         Studente.ChiaveAttivitàOld = null;
 
@@ -353,8 +349,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                     case "StudentEventi":
 
-                        HasMoreEventi = true;
-                        CurrentEventoPage = 0;
+                        Studente.HasMoreEventi = true;
+                        Studente.CurrentEventoPage = 0;
                         ChiaveEvento = string.Empty;
                         Studente.ChiaveEventoOld = null;
 
@@ -705,13 +701,13 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                 if (Studente.ChiaveAttivitàOld == null || ChiaveAttività.Trim() != Studente.ChiaveAttivitàOld.Trim() || (categoria != null && categoria.IdCategoria != dataPool.Studente.SelectedCategoria.IdCategoria))
                 {
-                    CurrentAttivitàPage = 0;
-                    HasMoreItems = true;
+                    Studente.CurrentAttivitàPage = 0;
+                    Studente.HasMoreItems = true;
                     Studente.ChiaveAttivitàOld = ChiaveAttività;
                     Studente.AttivitàList = new ObservableCollection<AttivitàM>();
                 }
 
-                if (IsAttivitàLoading || !HasMoreItems) return objRisposta;
+                if (IsAttivitàLoading || !Studente.HasMoreItems) return objRisposta;
 
                 IsAttivitàLoading = true;
 
@@ -722,8 +718,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                 ChiaveAttività = ChiaveAttività?.Trim() ?? "";
 
-                objRisposta = await dataPool.LoadAttivitàStud(CurrentAttivitàPage, PageSize, ChiaveAttività);
-
+                objRisposta = await dataPool.LoadAttivitàStud(Studente.CurrentAttivitàPage, PageSize, ChiaveAttività);
 
                 if (objRisposta.Esito)
                 {
@@ -731,11 +726,11 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                     if (loadedItems == null || loadedItems.Count < PageSize)
                     {
-                        HasMoreItems = false;
+                        Studente.HasMoreItems = false;
                     }
                     else
                     {
-                        CurrentAttivitàPage++;
+                        Studente.CurrentAttivitàPage++;
                     }
 
                     Studente.AttivitàList = dataPool.Studente.AttivitàList;
@@ -1138,19 +1133,19 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                 if (Studente.ChiaveEventoOld == null || ChiaveEvento.Trim() != Studente.ChiaveEventoOld.Trim())
                 {
-                    CurrentEventoPage = 0;
-                    HasMoreEventi = true;
+                    Studente.CurrentEventoPage = 0;
+                    Studente.HasMoreEventi = true;
                     Studente.ChiaveEventoOld = ChiaveEvento;
                     Studente.EventsList = new ObservableCollection<EventoM>();
                 }
 
-                if (IsEventoLoading || !HasMoreEventi) return new Risposta();
+                if (IsEventoLoading || !Studente.HasMoreEventi) return new Risposta();
 
                 IsEventoLoading = true;
 
                 ChiaveEvento = ChiaveEvento?.Trim() ?? "";
 
-                objRisposta = await dataPool.LoadEventoStud(CurrentEventoPage, PageSizeEventi, ChiaveEvento);
+                objRisposta = await dataPool.LoadEventoStud(Studente.CurrentEventoPage, PageSizeEventi, ChiaveEvento);
 
 
                 if (objRisposta.Esito)
@@ -1159,11 +1154,11 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                     if (loadedItems == null || loadedItems.Count < PageSizeEventi)
                     {
-                        HasMoreEventi = false;
+                        Studente.HasMoreEventi = false;
                     }
                     else
                     {
-                        CurrentEventoPage++;
+                        Studente.CurrentEventoPage++;
                     }
 
                     Studente.EventsList = dataPool.Studente.EventsList;

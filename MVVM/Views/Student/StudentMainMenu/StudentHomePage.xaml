@@ -259,13 +259,6 @@
                         <LinearItemsLayout Orientation="Vertical" ItemSpacing="5"/>
                     </CollectionView.ItemsLayout>
 
-                    <!--<CollectionView.GestureRecognizers>
-                    
-                        <SwipeGestureRecognizer Direction="Left" Command="{Binding NextCategoria_Command}"/>
-                        <SwipeGestureRecognizer Direction="Right" Command="{Binding PrevCategoria_Command}"/>
-                    
-                    </CollectionView.GestureRecognizers>-->
-
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="models:AttivitàM">
 
