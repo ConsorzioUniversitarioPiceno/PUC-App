@@ -701,11 +701,6 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             {
                 IsLoading = true;
 
-                if (IsAttivitàLoading || !Studente.HasMoreItems) 
-                {
-                    return objRisposta;
-                } 
-
                 if (Studente.ChiaveAttivitàOld == null || ChiaveAttività.Trim() != Studente.ChiaveAttivitàOld.Trim() || (categoria != null && categoria.IdCategoria != dataPool.Studente.SelectedCategoria.IdCategoria))
                 {
                     Studente.CurrentAttivitàPage = 0;
@@ -713,6 +708,11 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     Studente.ChiaveAttivitàOld = ChiaveAttività;
                     Studente.AttivitàList = new ObservableCollection<AttivitàM>();
                 }
+
+                if (IsAttivitàLoading || !Studente.HasMoreItems) 
+                {
+                    return objRisposta;
+                } 
 
                 IsAttivitàLoading = true;
                 entered = true;
