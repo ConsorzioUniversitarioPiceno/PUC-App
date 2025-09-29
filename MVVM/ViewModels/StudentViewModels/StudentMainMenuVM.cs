@@ -694,10 +694,17 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [RelayCommand]
         public async Task<Risposta> LoadAttivitàStud_(CategorieM? categoria = null)
         {
+            bool entered = false;
+
             Risposta objRisposta = new Risposta();
             try
             {
                 IsLoading = true;
+
+                if (IsAttivitàLoading || !Studente.HasMoreItems) 
+                {
+                    return objRisposta;
+                } 
 
                 if (Studente.ChiaveAttivitàOld == null || ChiaveAttività.Trim() != Studente.ChiaveAttivitàOld.Trim() || (categoria != null && categoria.IdCategoria != dataPool.Studente.SelectedCategoria.IdCategoria))
                 {
@@ -707,9 +714,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     Studente.AttivitàList = new ObservableCollection<AttivitàM>();
                 }
 
-                if (IsAttivitàLoading || !Studente.HasMoreItems) return objRisposta;
-
                 IsAttivitàLoading = true;
+                entered = true;
 
                 if (categoria != null)
                 {
@@ -736,14 +742,17 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     Studente.AttivitàList = dataPool.Studente.AttivitàList;
 
                     ZeroInsegneTrovate = Studente.AttivitàList == null || !Studente.AttivitàList.Any();
+
                 }
                 else
                 {
                     throw new Exception(objRisposta.Errore.Messaggio);
                 }
+
             }
             catch (Exception ex)
             {
+
                 objRisposta.Esito = false;
 
                 if (objRisposta.Errore.Numero == "401")
@@ -767,7 +776,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                         categoriaToShow.IsVisible = true;
                 }
 
-                IsAttivitàLoading = false;
+                if (entered) IsAttivitàLoading = false;
                 IsLoading = false;
             }
 
@@ -1126,6 +1135,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         [RelayCommand]
         public async Task<Risposta> LoadEventiStud_()
         {
+            bool entered = false;
+
             Risposta objRisposta = new Risposta();
             try
             {
@@ -1139,9 +1150,10 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     Studente.EventsList = new ObservableCollection<EventoM>();
                 }
 
-                if (IsEventoLoading || !Studente.HasMoreEventi) return new Risposta();
+                if (IsEventoLoading || !Studente.HasMoreEventi) return objRisposta;
 
                 IsEventoLoading = true;
+                entered = true;
 
                 ChiaveEvento = ChiaveEvento?.Trim() ?? "";
 
@@ -1186,7 +1198,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             }
             finally
             {
-                IsEventoLoading = false;
+                if (entered) IsEventoLoading = false;
                 IsLoading = false;
             }
 
