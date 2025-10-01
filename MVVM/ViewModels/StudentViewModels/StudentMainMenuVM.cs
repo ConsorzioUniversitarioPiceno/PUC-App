@@ -235,51 +235,65 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     {
                         case "feedback":
 
-                            await Navigate("StudentHome");
+                            Risposta feedbackRisposta = await Navigate("StudentHome");
 
-                            await GoToBacheca_();
-
-                            var idFeedback = dataPool.Push.Id;
-                            var feedback = Studente.FeedbackList.FirstOrDefault(f => f.Id == idFeedback);
-
-                            if (feedback != null)
+                            if (feedbackRisposta.Esito)
                             {
-                                dataPool.Studente.Feedback = Studente.Feedback = feedback;
+                                await GoToBacheca_();
 
-                                await navigation.NavigateToPage<StudentFeedbackPage>();
-                            }
-                            else
-                            {
-                                await pucPopupService.ShowAlertAsync("Attenzione", $"Feedback non trovato o già valutato");
-                            }
+                                var idFeedback = dataPool.Push.Id;
+                                var feedback = Studente.FeedbackList.FirstOrDefault(f => f.Id == idFeedback);
 
-                            dataPool.Studente.Feedback = Studente.Feedback = feedback;
-                            await navigation.NavigateToPage<StudentFeedbackPage>();
+                                if (feedback != null)
+                                {
+                                    dataPool.Studente.Feedback = Studente.Feedback = feedback;
+
+                                    await navigation.NavigateToPage<StudentFeedbackPage>();
+                                }
+                                else
+                                {
+                                    await pucPopupService.ShowAlertAsync("Attenzione", $"Feedback non trovato o già valutato");
+                                }
+                            }
 
                             break;
 
                         case "insegna":
 
-                            await Navigate("StudentHome");
+                            Risposta insegnaRisposta = await Navigate("StudentHome");
 
-                            var idInsegna = dataPool.Push.Id;
-                            var attività = Studente.AttivitàList.FirstOrDefault(a => a.IdInsegna == idInsegna);
+                            if (insegnaRisposta.Esito)
+                            {
+                                var idInsegna = dataPool.Push.Id;
 
-                            dataPool.Studente.SelectedAttività = Studente.SelectedAttività = attività;
-                            await navigation.NavigateToPage<StudentAttivitàDetailPage>();
+                                Studente.SelectedAttività = new();
+                                dataPool.Studente.SelectedAttività.IdInsegna = Studente.SelectedAttività.IdInsegna = idInsegna;
+
+                                await navigation.NavigateToPage<StudentAttivitàDetailPage>();
+                            }
 
                             break;
 
                         case "ente":
 
-                            await Navigate("StudentEventi");
+                            Risposta enteRisposta = await Navigate("StudentEventi");
 
-                            var idEvento = dataPool.Push.Id;
-                            var evento = Studente.EventsList.FirstOrDefault(e => e.IdEvento == idEvento);
+                            if (enteRisposta.Esito)
+                            {
+                                var idEvento = dataPool.Push.Id;
 
-                            dataPool.Studente.SelectedEvento = Studente.SelectedEvento = evento;
-                            await navigation.NavigateToPage<StudentEventDetailPage>();
+                                Studente.SelectedEvento = new();
 
+                                dataPool.Studente.SelectedEvento.IdEvento = Studente.SelectedEvento.IdEvento = idEvento;
+
+                                enteRisposta = await dataPool.LoadDetailEventoStud();
+
+                                if (!enteRisposta.Esito) throw new Exception(enteRisposta.Errore.Messaggio);
+
+                                Studente.SelectedEvento = dataPool.Studente.SelectedEvento;
+
+                                await navigation.NavigateToPage<StudentEventDetailPage>();
+                            }
 
                             break;
 
@@ -466,6 +480,8 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                         break;
                 }
+
+                objRisposta.Esito = true;
 
             }
             catch (Exception ex)
@@ -709,10 +725,10 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     Studente.AttivitàList = new ObservableCollection<AttivitàM>();
                 }
 
-                if (IsAttivitàLoading || !Studente.HasMoreItems) 
+                if (IsAttivitàLoading || !Studente.HasMoreItems)
                 {
                     return objRisposta;
-                } 
+                }
 
                 IsAttivitàLoading = true;
                 entered = true;

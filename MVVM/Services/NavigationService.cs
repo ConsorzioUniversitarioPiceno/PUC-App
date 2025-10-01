@@ -83,21 +83,6 @@ namespace PUC.MVVM.Services
             }
         }
 
-        //public async Task ShowBottomSheetAsync<T>() where T : BottomSheet
-        //{
-        //    activeBottomSheet = serviceProvider.GetRequiredService<T>();
-        //    await activeBottomSheet.ShowAsync(Application.Current.MainPage.Window);
-        //}
-
-        //public async Task CloseBottomSheetAsync()
-        //{
-        //    if (activeBottomSheet != null)
-        //    {
-        //        await activeBottomSheet.DismissAsync();
-        //        activeBottomSheet = null;
-        //    }
-        //}
-
         public async Task ShowBottomSheetAsync<T>(object? bindingContext = null) where T : BottomSheet
         {
             // risolvi dal DI; T dovrebbe essere registrato come Transient

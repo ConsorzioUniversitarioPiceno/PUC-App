@@ -418,7 +418,7 @@
                       Margin="20,0,20,0">
 
                     <CheckBox IsChecked="{Binding Ente.NewEvento.HasLimitedSeats}" Color="#BBAA80"
-                              Scale="1.5"
+                              Scale="1"
                               VerticalOptions="Center"
                               InputTransparent="True"
                               Grid.Column="0"/>
@@ -461,7 +461,7 @@
                       Margin="20,0,20,0">
 
                     <CheckBox IsChecked="{Binding Ente.NewEvento.SendNotifica}" Color="#BBAA80"
-                              Scale="1.5"
+                              Scale="1"
                               VerticalOptions="Center" 
                               InputTransparent="True"
                               Grid.Column="0"/>

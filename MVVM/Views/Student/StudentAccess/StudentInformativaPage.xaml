@@ -51,7 +51,7 @@
 
             <CheckBox IsChecked="{Binding Studente.Privacy}" 
                       InputTransparent="True"
-                      Color="#E65C00" Scale="1.5"
+                      Color="#E65C00" Scale="1"
                       HorizontalOptions="Center" VerticalOptions="Center"
                       Grid.Row="0" Grid.Column="0" />
 

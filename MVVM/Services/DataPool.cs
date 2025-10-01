@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Microsoft.Extensions.Logging;
 using Microsoft.VisualBasic;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -4517,6 +4518,114 @@ namespace PUC.MVVM.Services
                     // Gestione delle eccezioni
                     objRisposta.Esito = false;
                     objRisposta.Errore = new Errore("LoadEventoStud", "1.0", ex.Message);
+                }
+
+                return objRisposta;
+            }
+        }
+
+        public async Task<Risposta> LoadDetailEventoStud()
+        {
+            Risposta objRisposta = new Risposta();
+
+            try
+            {
+                objRisposta = await ExecuteRequest();
+
+                if (objRisposta.Errore != null && objRisposta.Errore.Numero == "403")
+                {
+                    Risposta refreshResponse = await RefreshToken(Utente.RefreshToken);
+
+                    if (refreshResponse.Esito)
+                    {
+                        objRisposta = await ExecuteRequest();
+                    }
+                    else
+                    {
+                        objRisposta.Esito = false;
+                        objRisposta.Errore.Numero = "401";
+                    }
+                }
+
+                return objRisposta;
+            }
+            catch (Exception ex)
+            {
+                // Gestione delle eccezioni
+                objRisposta.Esito = false;
+                objRisposta.Errore = new Errore("LoadDetailEventoStud", "1.1", ex.Message);
+                return objRisposta;
+            }
+
+            async Task<Risposta> ExecuteRequest()
+            {
+                Risposta objRisposta = new Risposta();
+
+                try
+                {
+                    string url = $"{Constants.BaseUrl}/api/studente/info-evento/{Studente.SelectedEvento.IdEvento}";
+
+                    using (HttpClient client = new HttpClient())
+                    {
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Utente.AuthToken);
+
+                        HttpResponseMessage response = await client.GetAsync(url);
+
+                        objRisposta = await HttpResponseHandler.HandleResponseAsync(response);
+
+                        if (objRisposta.Esito)
+                        {
+                            var evento = JsonConvert.DeserializeObject<EventoM>(objRisposta.Text);
+
+                            if (!string.IsNullOrEmpty(evento.ImmagineBase64))
+                            {
+                                evento.Foto = new MediaM
+                                {
+                                    Base64String = evento.ImmagineBase64,
+                                    ImageFile = Base64Converter.ConvertBase64ToImageSource(evento.ImmagineBase64)
+                                };
+                            }
+                            else
+                            {
+                                evento.Foto = new MediaM
+                                {
+                                    ImageFile = ImageSource.FromFile("nologo_image.png")
+                                };
+                            }
+
+                            if (evento.DataFine == null)
+                            {
+                                evento.Orario = new TimeSpan(evento.Data.Hour, evento.Data.Minute, 0);
+                                evento.Data = evento.Data.Date;
+                            }
+                            else
+                            {
+                                evento.Orario = null;
+                            }
+
+                            if (!string.IsNullOrEmpty(evento.TotalSeats) && int.Parse(evento.TotalSeats) > 0)
+                            {
+                                if (!string.IsNullOrEmpty(evento.BookedSeats) && int.Parse(evento.TotalSeats) == int.Parse(evento.BookedSeats))
+                                {
+                                    evento.SeatsStatus = "Sold Out";
+                                    evento.SeatsStatusColor = "Red";
+                                }
+                                else
+                                {
+                                    evento.SeatsStatus = "Posti Limitati";
+                                    evento.SeatsStatusColor = "Green";
+                                }
+                            }
+
+                            Studente.SelectedEvento = evento;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Gestione delle eccezioni
+                    objRisposta.Esito = false;
+                    objRisposta.Errore = new Errore("LoadDetailEventoStud", "1.0", ex.Message);
                 }
 
                 return objRisposta;
