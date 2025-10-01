@@ -48,7 +48,7 @@
         <Grid ColumnDefinitions="Auto, *" ColumnSpacing="15" 
               Grid.Row="3">
 
-            <CheckBox IsChecked="{Binding IsTermsAccepted}" Color="#1A2A48" Scale="1.5" 
+            <CheckBox IsChecked="{Binding IsTermsAccepted}" Color="#1A2A48" Scale="1" 
                       InputTransparent="True"
                       VerticalOptions="Center"
                       Grid.Column="0"/>

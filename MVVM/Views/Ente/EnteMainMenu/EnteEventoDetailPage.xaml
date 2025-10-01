@@ -416,7 +416,7 @@
                       Margin="20,0,20,0">
 
                     <CheckBox IsChecked="{Binding Ente.SelectedEvento.HasLimitedSeats}" Color="#BBAA80"
-                              Scale="1.5"
+                              Scale="1"
                               VerticalOptions="Center"
                               InputTransparent="True"
                               Grid.Column="0"/>
@@ -435,7 +435,7 @@
                                 Keyboard="Numeric" 
                                 IsEnabled="{Binding Ente.SelectedEvento.HasLimitedSeats}"
                                 FontSize ="Small" FontAttributes="Bold"
-                                HorizontalOptions="Center"/>
+                                HorizontalOptions="Center" VerticalOptions="Center"/>
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />

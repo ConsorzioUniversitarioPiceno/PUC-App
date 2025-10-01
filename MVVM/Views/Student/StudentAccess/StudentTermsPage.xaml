@@ -51,13 +51,13 @@
 
             <CheckBox IsChecked="{Binding IsTermsAccepted}" 
                       InputTransparent="True"
-                      Color="#E65C00" Scale="1.5" 
+                      Color="#E65C00" Scale="1" 
                       HorizontalOptions="Center" VerticalOptions="Center"
                       Grid.Row="0" Grid.Column="0"/>
 
             <Label  Text="Accetto i Termini e Condizioni del regolamento" TextColor="Black"
                     FontSize="Small" FontAttributes="Bold"
-                    HorizontalOptions="Center" VerticalOptions="End" 
+                    HorizontalOptions="Center" VerticalOptions="Center" 
                     Grid.Row="0" Grid.Column="1"/>
 
             <Grid.GestureRecognizers>
