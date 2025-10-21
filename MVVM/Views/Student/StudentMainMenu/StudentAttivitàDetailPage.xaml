@@ -149,7 +149,7 @@
                           Grid.Row="1" Grid.Column="1">
 
                         <Label Text="{Binding Studente.SelectedAttività.Indirizzo}" TextColor="Gray"
-                               FontSize ="Small" FontAttributes="Bold"
+                               FontSize ="Small" FontAttributes="Bold" MaxLines="2" LineBreakMode="TailTruncation"
                                HorizontalOptions="Start" VerticalOptions="Center"
                                Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"/>
 
@@ -164,7 +164,7 @@
                                Grid.Row="1" Grid.Column="1"/>
 
                         <Label Text="{Binding Studente.SelectedAttività.Città}" TextColor="Gray"
-                               FontSize ="Small" FontAttributes="Bold"
+                               FontSize ="Small" FontAttributes="Bold" MaxLines="2" LineBreakMode="TailTruncation"
                                HorizontalOptions="Start" VerticalOptions="Center"
                                Grid.Row="2" Grid.Column="2"/>
 

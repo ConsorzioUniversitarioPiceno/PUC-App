@@ -47,7 +47,7 @@
         <ScrollView VerticalScrollBarVisibility="Never" Grid.Row="1">
 
             <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,
-                                  auto,auto,auto,auto,auto,auto,auto" RowSpacing="5"
+                                  auto,auto,auto,auto,auto,auto,auto,auto" RowSpacing="5"
                   Margin="20,0,20,0">
 
                 <Image Source="{Binding Studente.SelectedEvento.Foto.ImageFile}"
@@ -257,6 +257,23 @@
                             WidthRequest="250" CornerRadius="20"
                             HorizontalOptions="Fill" VerticalOptions="Center"/>
                     
+                </Grid>
+
+                <Grid Grid.Row="12"
+                      RowDefinitions="auto,auto,auto" RowSpacing="5">
+
+                    <Label Text="Organizzatore" TextColor="Black"
+                           FontSize="Large" FontAttributes="Bold"
+                           Grid.Row="0" />
+
+                    <Label Text="{Binding Studente.SelectedEvento.Organizzatore.Nome}" TextColor="Black"
+                           FontSize="Medium"
+                           Grid.Row="1" />
+
+                    <Label Text="{Binding Studente.SelectedEvento.Organizzatore.Indirizzo}" TextColor="Gray"
+                           FontSize="Small"
+                           Grid.Row="2" />
+
                 </Grid>
 
             </Grid>

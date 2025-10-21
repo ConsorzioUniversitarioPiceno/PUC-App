@@ -50,6 +50,7 @@ namespace PUC.MVVM.Utilities
             catch (Exception ex)
             {
                 objRisposta.Esito = false;
+                objRisposta.Text = string.Empty;
                 objRisposta.Errore = new Errore("GenerateToken", "1.0", ex.Message);
 
                 return objRisposta.Text;

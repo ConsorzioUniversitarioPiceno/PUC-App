@@ -19,9 +19,6 @@ using System.Text;
 using System.Threading.Tasks;
 using Constants = PUC.MVVM.Utilities.Constants;
 
-
-
-
 namespace PUC.MVVM.Services
 {
     public partial class DataPool : ObservableObject, IDataPool
@@ -2698,6 +2695,7 @@ namespace PUC.MVVM.Services
                         dataInizio = Ente.NewEvento.IsSingleDay ? Ente.NewEvento.Data.Date.Add(Ente.NewEvento.Orario ?? TimeSpan.Zero).ToString("yyyy-MM-dd'T'HH:mm")
                                    : Ente.NewEvento.Data.ToString("yyyy-MM-dd'T'00:00"),
                         dataFine = Ente.NewEvento.IsSingleDay ? null : Ente.NewEvento.DataFine?.Date.ToString("yyyy-MM-dd'T'00:00:00"),
+                        chiusure = Ente.NewEvento.Chiusure != null ? Ente.NewEvento.Chiusure.Select(d => d.ToString("yyyy-MM-dd")).ToArray() : Array.Empty<string>()
                     };
 
                     string url = $"{Constants.BaseUrl}/api/ente/inserimento-evento";
@@ -2867,6 +2865,7 @@ namespace PUC.MVVM.Services
                         dataInizio = Ente.SelectedEvento.IsSingleDay ? Ente.SelectedEvento.Data.Date.Add(Ente.SelectedEvento.Orario ?? TimeSpan.Zero).ToString("yyyy-MM-dd'T'HH:mm")
                                    : Ente.SelectedEvento.Data.ToString("yyyy-MM-dd'T'00:00"),
                         dataFine = Ente.SelectedEvento.IsSingleDay ? null : Ente.SelectedEvento.DataFine?.Date.ToString("yyyy-MM-dd'T'00:00:00"),
+                        chiusure = Ente.SelectedEvento.Chiusure != null ? Ente.SelectedEvento.Chiusure.Select(d => d.ToString("yyyy-MM-dd")).ToArray() : Array.Empty<string>()
                     };
 
                     string url = $"{Constants.BaseUrl}/api/ente/modifica-evento/{Ente.SelectedEvento.IdEvento}";
@@ -4671,7 +4670,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/studente/prenota-evento/{Studente.SelectedEvento.IdEvento}";
+                    string url = $"{Constants.BaseUrl}/api/studente/prenota-evento/{Studente.SelectedEvento.IdEvento}/{Studente.SelectedEvento.DataPrenotazione}";
 
                     using (HttpClient client = new HttpClient())
                     {

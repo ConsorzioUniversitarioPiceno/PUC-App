@@ -71,13 +71,10 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
         [ObservableProperty]
         private string _percentageBgColor = "#D3D3D3";
-
         [ObservableProperty]
         private string _euroBgColor = "#D3D3D3";
-
         [ObservableProperty]
         private string _prezzoBgColor = "#D3D3D3";
-
 
         #region Place Autocomplete AddPage
 
@@ -95,6 +92,9 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
         [ObservableProperty]
         private bool _xMarkAPVisible;
+
+        [ObservableProperty]
+        private bool _isLocationSelected;
 
         #endregion
 
@@ -423,6 +423,9 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
                         Ente.SelectedEvento.IsSingleDay = false;
                         Ente.SelectedEvento.IsMultiDay = true;
+
+                        Ente.SelectedEvento.IsNewChiusuraModDateEnabled = false;
+                        Ente.SelectedEvento.NewChiusura = DateTime.Today;
                     }
 
                     if (int.TryParse(Ente.SelectedEvento.TotalSeats, out int valore) && valore > 0) Ente.SelectedEvento.HasLimitedSeats = true;
@@ -519,7 +522,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                     Ente.NewEvento.Latitudine = details.Geometry.Location.Lat;
                     Ente.NewEvento.Longitudine = details.Geometry.Location.Lng;
 
-
+                    IsLocationSelected = true;
                 }
             }
             catch (Exception ex)
@@ -536,7 +539,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
         #endregion
 
-        #region Place Autocomplete AddPage
+        #region Place Autocomplete ModPage
 
         partial void OnLocationSearchMPTextChanged(string value)
         {
@@ -643,8 +646,9 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
                         Ente.NewEvento.Data = DateTime.Today.AddDays(1);
                         Ente.NewEvento.Orario = TimeSpan.FromHours(12);
+                        
+                        Ente.NewEvento.Chiusure?.Clear();
                     }
-
                     break;
 
                 case "Modify":
@@ -656,8 +660,9 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
                         Ente.SelectedEvento.Data = DateTime.Today.AddDays(1);
                         Ente.SelectedEvento.Orario = TimeSpan.FromHours(12);
-                    }
 
+                        Ente.SelectedEvento.Chiusure?.Clear();
+                    }
                     break;
             }
 
@@ -677,6 +682,10 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
                         Ente.NewEvento.Data = DateTime.Today.AddDays(1);
                         Ente.NewEvento.DataFine = DateTime.Today.AddDays(8);
+
+                        Ente.NewEvento.IsNewChiusuraAddDateEnabled = false;
+                        Ente.NewEvento.Chiusure = [];
+                        Ente.NewEvento.NewChiusura = DateTime.Today;
                     }
 
                     break;
@@ -690,9 +699,94 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
 
                         Ente.SelectedEvento.Data = DateTime.Today.AddDays(1);
                         Ente.SelectedEvento.DataFine = DateTime.Today.AddDays(8);
+
+                        Ente.SelectedEvento.IsNewChiusuraModDateEnabled = false;
+                        Ente.SelectedEvento.Chiusure = [];
+                        Ente.SelectedEvento.NewChiusura = DateTime.Today;
                     }
 
                     break;
+            }
+        }
+
+        [RelayCommand]
+        public async Task AddChiusura_(string placeHolder)
+        {
+            switch (placeHolder)
+            {
+                case "Add":
+
+                    if (Ente.NewEvento.NewChiusura <= Ente.NewEvento.Data.Date || Ente.NewEvento.NewChiusura >= Ente.NewEvento.DataFine)
+                    {
+                        await pucPopupService.ShowAlertAsync("Attenzione", "La data da escludere deve essere compresa e non coincidente con le date di inizio e fine dell'evento");
+                        return;
+                    }
+
+                    if (Ente.NewEvento.Chiusure.Any(x => x.Date == Ente.NewEvento.NewChiusura))
+                    {
+                        await pucPopupService.ShowAlertAsync("Attenzione", "La data selezionata è già esclusa");
+                        return;
+                    }
+
+                    Ente.NewEvento.Chiusure.Add(Ente.NewEvento.NewChiusura);
+                    
+                    var ordAdd = Ente.NewEvento.Chiusure.OrderBy(d => d).ToList();
+
+                    Ente.NewEvento.Chiusure.Clear();
+
+                    foreach (var d in ordAdd) Ente.NewEvento.Chiusure.Add(d);
+
+                    break;
+
+                case "Modify":
+
+                    if (Ente.SelectedEvento.NewChiusura <= Ente.SelectedEvento.Data.Date || Ente.SelectedEvento.NewChiusura >= Ente.SelectedEvento.DataFine)
+                    {
+                        await pucPopupService.ShowAlertAsync("Attenzione", "La data da escludere deve essere compresa e non coincidente con le date di inizio e fine dell'evento");
+                        return;
+                    }
+
+                    if (Ente.SelectedEvento.Chiusure.Any(x => x.Date == Ente.SelectedEvento.NewChiusura))
+                    {
+                        await pucPopupService.ShowAlertAsync("Attenzione", "La data selezionata è già esclusa");
+                        return;
+                    }
+
+                    Ente.SelectedEvento.Chiusure.Add(Ente.SelectedEvento.NewChiusura);
+
+                    var ordMod = Ente.SelectedEvento.Chiusure.OrderBy(d => d).ToList();
+
+                    Ente.SelectedEvento.Chiusure.Clear();
+
+                    foreach (var d in ordMod) Ente.SelectedEvento.Chiusure.Add(d);
+
+                    break;
+            }
+        }
+
+        [RelayCommand]
+        public async Task RemoveChiusuraAdd_(DateTime d)
+        {
+            if (Ente.NewEvento.Chiusure != null && Ente.NewEvento.Chiusure.Contains(d))
+            {
+                Ente.NewEvento.Chiusure.Remove(d);
+            }
+            else
+            {
+                await pucPopupService.ShowAlertAsync("Errore", "Data non trovata nella lista");
+            }
+        }
+
+        [RelayCommand]
+        public async Task RemoveChiusuraMod_(DateTime d)
+        {
+            if (Ente.SelectedEvento.Chiusure != null && Ente.SelectedEvento.Chiusure.Contains(d))
+            {
+                Ente.SelectedEvento.Chiusure.Remove(d);
+            }
+            else
+            {
+                await pucPopupService.ShowAlertAsync("Errore", "Data non trovata nella lista");
             }
         }
 
@@ -763,15 +857,15 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                             }
                         }
 
-                var status2 = await Permissions.RequestAsync<Permissions.Photos>();
-                if (status2 != PermissionStatus.Granted)
-                {
-                    bool openSettings = await pucPopupService.ShowConfirmationAsync("Permessi", "È necessario concedere i permessi per inserire delle foto. Vuoi aprire le Impostazioni e modificarlo?");
-                    if (openSettings) AppInfo.ShowSettingsUI();
+                        var status2 = await Permissions.RequestAsync<Permissions.Photos>();
+                        if (status2 != PermissionStatus.Granted)
+                        {
+                            bool openSettings = await pucPopupService.ShowConfirmationAsync("Permessi", "È necessario concedere i permessi per inserire delle foto. Vuoi aprire le Impostazioni e modificarlo?");
+                            if (openSettings) AppInfo.ShowSettingsUI();
 
-                    objRisposta.Esito = false;
-                    return objRisposta;
-                }
+                            objRisposta.Esito = false;
+                            return objRisposta;
+                        }
 
                         var photo2 = await MediaPicker.Default.PickPhotoAsync();
                         if (photo2 != null)
@@ -963,7 +1057,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                     return objRisposta;
                 }
 
-                if(!Ente.NewEvento.IsSingleDay && !Ente.NewEvento.IsMultiDay)
+                if (!Ente.NewEvento.IsSingleDay && !Ente.NewEvento.IsMultiDay)
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "Inserisci una durata per l'evento");
                     return objRisposta;
@@ -1048,12 +1142,7 @@ namespace PUC.MVVM.ViewModels.EnteViewModels
                     return objRisposta;
                 }
 
-                if (Ente.SelectedEvento.Data < DateTime.Today)
-                {
-                    await pucPopupService.ShowAlertAsync("Errore", "La data di inizio non può essere precedente a oggi.");
-                    return objRisposta;
-                }
-                else if (Ente.SelectedEvento.Data > DateTime.Today.AddDays(90))
+                if (Ente.SelectedEvento.Data > DateTime.Today.AddDays(90))
                 {
                     await pucPopupService.ShowAlertAsync("Errore", "La data di inizio è troppo lontana");
                     return objRisposta;

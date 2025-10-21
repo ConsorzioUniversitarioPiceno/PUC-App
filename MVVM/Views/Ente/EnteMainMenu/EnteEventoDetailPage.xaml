@@ -5,6 +5,7 @@
              xmlns:icons="clr-namespace:PUC.CustomResult"  
              xmlns:page="clr-namespace:PUC.MVVM.Views.Ente.EnteMainMenu"
              xmlns:models="clr-namespace:PUC.MVVM.Models"
+             xmlns:sys="clr-namespace:System;assembly=System.Runtime"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.EnteViewModels"
              x:DataType="viewmodels:EnteMainMenuVM"
              Title="EnteEventoDetailPage"
@@ -89,10 +90,11 @@
                     <Border BackgroundColor="White" Stroke="Black"
                             Grid.Row="1">
 
-                        <Grid Padding="10,0,10,5">
+                        <Grid Padding="10,0,10,5" VerticalOptions="Center">
 
                             <Entry Text="{Binding Ente.SelectedEvento.Titolo}" TextColor="Black"
                                    FontSize="Small" FontAttributes="Bold" MaxLength="50" 
+                                   VerticalOptions="Center"
                                    Margin="0,0,0,05"/>
 
                             <Label Text="max 50 caratteri" TextColor="#1A2A48" 
@@ -222,7 +224,7 @@
 
                         <Label Text="{Binding Ente.SelectedEvento.Location}" TextColor="Black"
                                FontSize="Small" FontAttributes="Bold"
-                               Margin="10,0,0,0"/>
+                               Margin="10,5,5,5"/>
 
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
@@ -282,37 +284,38 @@
                       RowDefinitions="auto,auto"
                       Margin="20,0,20,0">
 
-                    <RadioButton Content="  Giorno Singolo" TextColor="Black"
-                                 FontSize="Medium" FontAttributes="Bold"
+                    <RadioButton Content="  Singola Data" TextColor="Black"
+                                 FontSize="Small" FontAttributes="Bold"
                                  InputTransparent="True"
                                  IsChecked="{Binding Ente.SelectedEvento.IsSingleDay}"
+                                 HorizontalOptions="Start" VerticalOptions="Center"
                                  Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
 
                     <Grid Grid.Row="1"
-                          RowDefinitions="auto,auto"
-                          ColumnDefinitions="auto, *"
+                          ColumnDefinitions="auto,auto,auto,auto"
                           IsVisible="{Binding Ente.SelectedEvento.IsSingleDay}"
-                          IsEnabled="{Binding Ente.SelectedEvento.IsSingleDay}">
+                          IsEnabled="{Binding Ente.SelectedEvento.IsSingleDay}"
+                          HorizontalOptions="Start" VerticalOptions="Center">
 
                         <Label Text="Data" TextColor="Black"
                                FontSize="Small" FontAttributes="Bold" 
                                VerticalOptions="Center"
-                               Grid.Row="0" Grid.Column="0"/>
+                               Grid.Column="0"/>
 
                         <DatePicker  Date="{Binding Ente.SelectedEvento.Data}" Format="dd-MM-yyyy" TextColor="#BBAA80"
                                      FontSize="Medium" FontAttributes="Bold"
                                      HorizontalOptions="Center" VerticalOptions="Center" 
-                                     Grid.Row="0" Grid.Column="1"/>
+                                     Grid.Column="1"/>
 
                         <Label Text="Orario" TextColor="Black"
                                FontSize="Small" FontAttributes="Bold" 
                                VerticalOptions="Center"
-                               Grid.Row="1" Grid.Column="0"/>
+                               Grid.Column="2"/>
 
                         <TimePicker  Time="{Binding Ente.SelectedEvento.Orario}" TextColor="#BBAA80"
                                      FontSize="Medium" FontAttributes="Bold"
                                      HorizontalOptions="Center" VerticalOptions="Center" 
-                                     Grid.Row="1" Grid.Column="1"/>
+                                     Grid.Column="3"/>
 
                     </Grid>
 
@@ -329,40 +332,157 @@
                          HorizontalOptions="Fill" VerticalOptions="Center"/>
 
                 <Grid Grid.Row="11"
-                      RowDefinitions="auto,auto"
+                      RowDefinitions="auto,auto,auto"
                       Margin="20,0,20,0">
 
-                    <RadioButton Content="  Multi-Giorno" TextColor="Black"
-                                 FontSize="Medium" FontAttributes="Bold"
+                    <RadioButton Content="  Periodo" TextColor="Black"
+                                 FontSize="Small" FontAttributes="Bold"
                                  InputTransparent="True"
                                  IsChecked="{Binding Ente.SelectedEvento.IsMultiDay}"
+                                 HorizontalOptions="Start" VerticalOptions="Center"
                                  Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"/>
 
                     <Grid Grid.Row="1"
-                          RowDefinitions="auto,auto"
-                          ColumnDefinitions="auto, *"
+                          ColumnDefinitions="auto,auto,auto,auto" ColumnSpacing="10"
                           IsVisible="{Binding Ente.SelectedEvento.IsMultiDay}"
-                          IsEnabled="{Binding Ente.SelectedEvento.IsMultiDay}">
+                          IsEnabled="{Binding Ente.SelectedEvento.IsMultiDay}"
+                          HorizontalOptions="Start" VerticalOptions="Center">
 
-                        <Label Text="DataInizio" TextColor="Black"
+                        <Label Text="Dal" TextColor="Black"
                                FontSize="Small" FontAttributes="Bold" 
                                VerticalOptions="Center"
-                               Grid.Row="0" Grid.Column="0"/>
+                               Grid.Column="0"/>
 
                         <DatePicker  Date="{Binding Ente.SelectedEvento.Data}" Format="dd-MM-yyyy" TextColor="#BBAA80"
                                      FontSize="Small" FontAttributes="Bold"
                                      HorizontalOptions="Center" VerticalOptions="Center" 
-                                     Grid.Row="0" Grid.Column="1"/>
+                                     Grid.Column="1"
+                                     DateSelected="OnDataInizioDateSelected"/>
 
-                        <Label Text="DataFine" TextColor="Black"
+                        <Label Text="Al" TextColor="Black"
                                FontSize="Small" FontAttributes="Bold" 
                                VerticalOptions="Center"
-                               Grid.Row="1" Grid.Column="0"/>
+                               Grid.Column="2"/>
 
                         <DatePicker  Date="{Binding Ente.SelectedEvento.DataFine}" Format="dd-MM-yyyy" TextColor="#BBAA80"
                                      FontSize="Small" FontAttributes="Bold"
                                      HorizontalOptions="Center" VerticalOptions="Center" 
-                                     Grid.Row="1" Grid.Column="1"/>
+                                     Grid.Column="3"
+                                     DateSelected="OnDataFineDateSelected"/>
+
+                    </Grid>
+
+                    <Grid Grid.Row="2"
+                          RowDefinitions="auto,auto" ColumnDefinitions="*,auto"
+                          IsVisible="{Binding Ente.SelectedEvento.IsMultiDay}"
+                          IsEnabled="{Binding Ente.SelectedEvento.IsMultiDay}"
+                          Margin="0,10,0,0">
+
+                        <Label Text="Escludi date" Grid.Row="0" Grid.Column="0"
+                               FontSize="Medium" FontAttributes="Bold" TextColor="Black"
+                               HorizontalOptions="Start" VerticalOptions="Center"/>
+
+                        <DatePicker x:Name="AddChiusuraDatePicker"
+                                    Grid.Row="0" Grid.Column="1"
+                                    Date="{Binding Ente.SelectedEvento.NewChiusura}" Format="dd-MM-yyyy"
+                                    Opacity="0"
+                                    HorizontalOptions="Fill" VerticalOptions="Center"
+                                    DateSelected="OnNewChiusuraAddDateSelected"/>
+
+                        <Label  Grid.Row="0" Grid.Column="1" 
+                                Text="Aggiungi" TextColor="#BBAA80" TextDecorations="Underline"
+                                FontSize="Small" FontAttributes="Bold"
+                                HorizontalOptions="Center" VerticalOptions="Center">
+                            
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="AddChiusuraLabelTapped" />
+                            </Label.GestureRecognizers>
+                            
+                        </Label>
+
+                        <!--<CollectionView Grid.Row="1" Grid.ColumnSpan="2"
+                                        ItemsSource="{Binding Ente.SelectedEvento.Chiusure}"
+                                        EmptyView="Nessuna data esclusa">
+
+                            <CollectionView.ItemsLayout>
+                                <LinearItemsLayout Orientation="Vertical" />
+                            </CollectionView.ItemsLayout>
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="sys:DateTime">
+                                    <Grid ColumnDefinitions="*,auto" >
+
+                                        <Label Grid.Column="0"
+                                               Text="{Binding ., StringFormat='{}{0:dd-MM-yyyy}'}"
+                                               FontSize="Small" FontAttributes="Bold" TextColor="Black" />
+
+                                        <Label Text="{x:Static icons:IconFontSolid.Xmark}" TextColor="Red"
+                                               FontSize="Medium" FontFamily="FontAwesomeSolid" FontAttributes="Bold"
+                                               Grid.Column="1" >
+                                            <Label.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:EnteMainMenuVM}},
+                                                                                        Path=RemoveChiusuraMod_Command}"
+                                                                      CommandParameter="{Binding .}" />
+                                            </Label.GestureRecognizers>
+
+                                        </Label>
+
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+
+                        </CollectionView>-->
+
+                        <FlexLayout Grid.Row="1" Grid.ColumnSpan="2"
+                                    Direction="Row" Wrap="Wrap"
+                                    JustifyContent="Start" AlignItems="Center"
+                                    HorizontalOptions="Fill"
+                                    BindableLayout.ItemsSource="{Binding Ente.SelectedEvento.Chiusure}">
+
+                            <BindableLayout.EmptyView>
+                                <Label Text="Nessuna data esclusa" TextColor="Black"
+                                       FontSize="Small"
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       Margin="5"/>
+                            </BindableLayout.EmptyView>
+
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="sys:DateTime">
+                                    
+                                    <Border Margin="0,0,5,5"
+                                            BackgroundColor="#FFFFFF"
+                                            Stroke="#CCCCCC">
+                                        
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="8" />
+                                        </Border.StrokeShape>
+
+                                        <Grid ColumnDefinitions="auto,auto" ColumnSpacing="5" 
+                                              BackgroundColor="White"
+                                              Padding="5">
+
+                                            <Label Text="{Binding ., StringFormat='{}{0:dd-MM-yy}'}" TextColor="Black"
+                                                  FontSize="Small" FontAttributes="Bold"
+                                                  HorizontalOptions="Center" VerticalOptions="Fill" VerticalTextAlignment="Center"
+                                                  Grid.Column="0"/>
+
+                                            <Label Text="{x:Static icons:IconFontSolid.Xmark}" TextColor="Red"
+                                                  FontFamily="FontAwesomeSolid" FontSize="Small"
+                                                  HorizontalOptions="Center" VerticalOptions="Center"
+                                                  Margin="0,0,0,2"
+                                                  Grid.Column="1">
+                                                
+                                                <Label.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:EnteMainMenuVM}}, Path=RemoveChiusuraMod_Command}"
+                                                                          CommandParameter="{Binding .}" />
+                                                </Label.GestureRecognizers>
+                                                
+                                            </Label>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
 
                     </Grid>
 

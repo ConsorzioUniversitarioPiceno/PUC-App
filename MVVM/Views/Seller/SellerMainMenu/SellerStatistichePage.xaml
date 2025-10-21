@@ -95,7 +95,6 @@
             <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" 
                     BackgroundColor="White" Stroke="#1A2A48"
             		HorizontalOptions="End" VerticalOptions="Center"
-                    WidthRequest="150"
                     Padding="20,0,20,0">
 
                 <Label Text="Cerca" TextColor="#1A2A48"

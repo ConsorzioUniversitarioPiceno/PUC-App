@@ -188,7 +188,14 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 ShouldRefocusEntry = false;
 
                 // Estrai il dominio dall'email dello studente
-                string email = Studente.Email;
+                string email = Studente.Email.Trim();
+
+                if (!Regex.IsMatch(email, @"^[A-Za-z0-9!#$%&'*+/=?^_`{|}~.-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$", RegexOptions.CultureInvariant))
+                {
+                    await pucPopupService.ShowAlertAsync("Attenzione", "Formato email non valido.");
+                    return false;
+                }
+
                 int index = email.IndexOf('@');
                 if (index == -1)
                 {
