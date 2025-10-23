@@ -11,6 +11,7 @@ namespace PUC.MVVM.Models
         private string? _idEvento;
 
         [ObservableProperty]
+        [JsonProperty("organizzatore")]
         private EnteM? _organizzatore;
 
         [ObservableProperty]
@@ -44,6 +45,22 @@ namespace PUC.MVVM.Models
         private DateTime? _dataFine;
 
         [ObservableProperty]
+        private EventDayM _dataEvento;
+
+        [ObservableProperty]
+        private ObservableCollection<EventDayM> _dateEventoList;
+
+        [ObservableProperty]
+        private string? _dateEventoTxt;
+
+        [ObservableProperty]
+        private DateTime? _dataPrenotazione;
+
+        [ObservableProperty]
+        [JsonProperty("prenotazioni")]
+        private ObservableCollection<DateTime> _prenotazioni;
+
+        [ObservableProperty]
         private DateTime _newChiusura;
 
         [ObservableProperty]
@@ -55,9 +72,6 @@ namespace PUC.MVVM.Models
 
         [ObservableProperty]
         private bool _isNewChiusuraModDateEnabled;
-
-        [ObservableProperty]
-        private DateTime? _dataPrenotazione;
 
         [ObservableProperty]
         [JsonProperty("luogo")]
@@ -144,4 +158,21 @@ namespace PUC.MVVM.Models
 
     }
 
+    public partial class EventDayM : ObservableObject
+    {
+        [ObservableProperty]
+        private DateTime _dataGiornata;
+
+        [ObservableProperty]
+        private bool _canBook;
+
+        [ObservableProperty]
+        private bool _isBooked;
+
+        [ObservableProperty]
+        private bool _isSoldOut;
+
+        [ObservableProperty]
+        private bool _isClosed;
+    }
 }

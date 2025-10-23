@@ -4442,26 +4442,56 @@ namespace PUC.MVVM.Services
                                         {
                                             evento.Orario = new TimeSpan(evento.Data.Hour, evento.Data.Minute, 0);
                                             evento.Data = evento.Data.Date;
+
+                                            evento.DateEventoTxt = evento.Data.ToString("dd/MM/yy") + " - " + evento.Orario.Value.ToString(@"hh\:mm");
+
+                                            if (int.TryParse(evento.TotalSeats, out var total) && total > 0 && int.TryParse(evento.BookedSeats, out var booked) && booked >= 0)
+                                            {
+                                                if (booked >= total)
+                                                {
+                                                    evento.SeatsStatus = "Sold Out";
+                                                    evento.SeatsStatusColor = "Red";
+                                                }
+                                                else
+                                                {
+                                                    var remaining = total - booked;
+
+                                                    if (remaining <= 10)
+                                                    {
+                                                        evento.SeatsStatus = "Posti Limitati";
+                                                        evento.SeatsStatusColor = "Orange";
+                                                    }
+                                                    else
+                                                    {
+                                                        evento.SeatsStatus = "Posti Limitati";
+                                                        evento.SeatsStatusColor = "Green";
+                                                    }
+                                                }
+                                            }
+                                            else
+                                            {
+                                                evento.SeatsStatus = "Ingresso Libero";
+                                                evento.SeatsStatusColor = "Green";
+                                            }
                                         }
                                         else
                                         {
                                             evento.Orario = null;
-                                        }
 
-                                        if (!string.IsNullOrEmpty(evento.TotalSeats) && int.Parse(evento.TotalSeats) > 0)
-                                        {
-                                            if (!string.IsNullOrEmpty(evento.BookedSeats) && int.Parse(evento.TotalSeats) == int.Parse(evento.BookedSeats))
-                                            {
-                                                evento.SeatsStatus = "Sold Out";
-                                                evento.SeatsStatusColor = "Red";
-                                            }
-                                            else
+                                            var startDisplay = DateTime.Today > evento.Data.Date ? DateTime.Today : evento.Data.Date;
+                                            evento.DateEventoTxt = $"{startDisplay:dd/MM/yy} - {evento.DataFine.Value.Date:dd/MM/yy}";
+
+                                            if (int.TryParse(evento.TotalSeats, out var total) && total > 0)
                                             {
                                                 evento.SeatsStatus = "Posti Limitati";
                                                 evento.SeatsStatusColor = "Green";
                                             }
+                                            else
+                                            {
+                                                evento.SeatsStatus = "Ingresso Libero";
+                                                evento.SeatsStatusColor = "Green";
+                                            }
                                         }
-
                                     }
 
                                     Studente.EventsList = nuoviEventi;
@@ -4471,7 +4501,6 @@ namespace PUC.MVVM.Services
                                     Studente.EventsList = new ObservableCollection<EventoM>();
                                 }
                             }
-                            // Se pagina successiva, aggiungi i nuovi elementi alla lista esistente
                             else if (nuoviEventi != null && nuoviEventi.Count > 0)
                             {
                                 if (Studente.EventsList == null)
@@ -4499,10 +4528,55 @@ namespace PUC.MVVM.Services
                                     {
                                         evento.Orario = new TimeSpan(evento.Data.Hour, evento.Data.Minute, 0);
                                         evento.Data = evento.Data.Date;
+
+                                        evento.DateEventoTxt = evento.Data.ToString("dd/MM/yy") + " - " + evento.Orario.Value.ToString(@"hh\:mm");
+
+                                        if (int.TryParse(evento.TotalSeats, out var total) && total > 0 && int.TryParse(evento.BookedSeats, out var booked) && booked >= 0)
+                                        {
+                                            if (booked >= total)
+                                            {
+                                                evento.SeatsStatus = "Sold Out";
+                                                evento.SeatsStatusColor = "Red";
+                                            }
+                                            else
+                                            {
+                                                var remaining = total - booked;
+
+                                                if (remaining <= 10)
+                                                {
+                                                    evento.SeatsStatus = "Posti Limitati";
+                                                    evento.SeatsStatusColor = "Orange";
+                                                }
+                                                else
+                                                {
+                                                    evento.SeatsStatus = "Posti Limitati";
+                                                    evento.SeatsStatusColor = "Green";
+                                                }
+                                            }
+                                        }
+                                        else
+                                        {
+                                            evento.SeatsStatus = "Ingresso Libero";
+                                            evento.SeatsStatusColor = "Green";
+                                        }
                                     }
                                     else
                                     {
                                         evento.Orario = null;
+
+                                        var startDisplay = DateTime.Today > evento.Data.Date ? DateTime.Today : evento.Data.Date;
+                                        evento.DateEventoTxt = $"{startDisplay:dd/MM/yy} - {evento.DataFine.Value.Date:dd/MM/yy}";
+
+                                        if (int.TryParse(evento.TotalSeats, out var total) && total > 0 && int.TryParse(evento.BookedSeats, out var booked) && booked >= 0)
+                                        {
+                                            evento.SeatsStatus = "Posti Limitati";
+                                            evento.SeatsStatusColor = "Green";
+                                        }
+                                        else
+                                        {
+                                            evento.SeatsStatus = "Ingresso Libero";
+                                            evento.SeatsStatusColor = "Green";
+                                        }
                                     }
 
                                     Studente.EventsList.Add(evento);
@@ -4602,20 +4676,6 @@ namespace PUC.MVVM.Services
                                 evento.Orario = null;
                             }
 
-                            if (!string.IsNullOrEmpty(evento.TotalSeats) && int.Parse(evento.TotalSeats) > 0)
-                            {
-                                if (!string.IsNullOrEmpty(evento.BookedSeats) && int.Parse(evento.TotalSeats) == int.Parse(evento.BookedSeats))
-                                {
-                                    evento.SeatsStatus = "Sold Out";
-                                    evento.SeatsStatusColor = "Red";
-                                }
-                                else
-                                {
-                                    evento.SeatsStatus = "Posti Limitati";
-                                    evento.SeatsStatusColor = "Green";
-                                }
-                            }
-
                             Studente.SelectedEvento = evento;
                         }
                     }
@@ -4670,7 +4730,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/studente/prenota-evento/{Studente.SelectedEvento.IdEvento}/{Studente.SelectedEvento.DataPrenotazione}";
+                    string url = $"{Constants.BaseUrl}/api/studente/prenota-evento/{Studente.SelectedEvento.IdEvento}?dataPrenotazione={Studente.SelectedEvento.DataPrenotazione}";
 
                     using (HttpClient client = new HttpClient())
                     {
@@ -4737,7 +4797,7 @@ namespace PUC.MVVM.Services
 
                 try
                 {
-                    string url = $"{Constants.BaseUrl}/api/studente/cancella-prenotazione/{Studente.SelectedEvento.IdEvento}";
+                    string url = $"{Constants.BaseUrl}/api/studente/cancella-prenotazione/{Studente.SelectedEvento.IdEvento}?dataPrenotazione={Studente.SelectedEvento.DataPrenotazione}";
 
                     using (HttpClient client = new HttpClient())
                     {

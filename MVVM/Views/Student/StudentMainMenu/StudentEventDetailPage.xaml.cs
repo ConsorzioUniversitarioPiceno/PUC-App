@@ -10,13 +10,13 @@ public partial class StudentEventDetailPage : ContentPage
         BindingContext = viewModel;
     }
 
-    protected override void OnAppearing()
+    protected async override void OnAppearing()
     {
         base.OnAppearing();
 
         if (BindingContext is StudentMainMenuVM viewModel)
         {
-           viewModel.InitEventoDetailPage();
+           await viewModel.InitEventoDetailPage();
         }
     }
 

@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:icons="clr-namespace:PUC.CustomResult"
              xmlns:models="clr-namespace:PUC.MVVM.Models"
+             xmlns:converters="clr-namespace:PUC.MVVM.Converters"
              xmlns:viewmodels="clr-namespace:PUC.MVVM.ViewModels.StudentViewModels"
              x:DataType="viewmodels:StudentMainMenuVM"
              x:Class="PUC.MVVM.Views.Student.StudentMainMenu.StudentEventDetailPage"
@@ -10,7 +11,10 @@
              BackgroundColor="#F9F9F9"
              NavigationPage.HasNavigationBar="false">
 
-
+    <ContentPage.Resources>
+        <converters:InverseBooleanConverter x:Key="NotBool"/>
+    </ContentPage.Resources>
+    
     <Grid RowDefinitions="8*,90*">
 
         <Border Grid.Row="0" 
@@ -46,8 +50,8 @@
 
         <ScrollView VerticalScrollBarVisibility="Never" Grid.Row="1">
 
-            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,
-                                  auto,auto,auto,auto,auto,auto,auto,auto" RowSpacing="5"
+            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,
+                                  auto,auto,auto,auto,auto,auto,auto" RowSpacing="5"
                   Margin="20,0,20,0">
 
                 <Image Source="{Binding Studente.SelectedEvento.Foto.ImageFile}"
@@ -122,7 +126,7 @@
                                 VerticalOptions="Center" Grid.Row="0"/>
 
                         <Label  Text="{Binding Studente.SelectedEvento.Orario, StringFormat= 'Ore {0:hh\\:mm}'}" TextColor="Black"
-                                FontSize="Small" 
+                                FontSize="Small" FontAttributes="Bold"
                                 VerticalOptions="Center" Grid.Row="1"/>
 
                     </Grid>
@@ -132,10 +136,10 @@
                           Grid.Column="1">
 
                         <Label  Text="{Binding Studente.SelectedEvento.Data, StringFormat= 'Da {0:dddd dd MMMM yyyy}'}" TextColor="Black"
-                                FontSize="Medium" FontAttributes="Bold"
+                                FontSize="Small" FontAttributes="Bold"
                                 VerticalOptions="Center" Grid.Row="0"/>
 
-                        <Label  Text="{Binding Studente.SelectedEvento.DataFine, StringFormat= 'A  {0:dddd dd MMMM yyyy}'}" TextColor="Black"
+                        <Label  Text="{Binding Studente.SelectedEvento.DataFine, StringFormat= 'A   {0:dddd dd MMMM yyyy}'}" TextColor="Black"
                                 FontSize="Small" FontAttributes="Bold"
                                 VerticalOptions="Center" Grid.Row="1"/>
 
@@ -152,7 +156,7 @@
                          Grid.Row="5"/>
 
                 <Label  Text="Descrizione" TextColor="Black"
-                        FontSize="Large" FontAttributes="Bold"
+                        FontSize="Medium" FontAttributes="Bold"
                         Grid.Row="6"/>
 
                 <Label  Text="{Binding Studente.SelectedEvento.Descrizione}"
@@ -201,7 +205,7 @@
                     </Label>
 
                 </Grid>
-
+                
                 <BoxView HeightRequest="0.5"
                          BackgroundColor="Black"
                          Opacity="0.3"
@@ -211,67 +215,221 @@
                          IsVisible="{Binding Studente.SelectedEvento.HasLimitedSeats}"
                          Grid.Row="10"/>
 
-                <Button Grid.Row="11"
-                        Text="{Binding PrenotaBtnTxt}" TextColor="White" BackgroundColor="{Binding PrenotaBtnColor}"
-                        FontSize="Small" FontAttributes="Bold"
-                        WidthRequest="200" CornerRadius="20"
-                        HorizontalOptions="Center" VerticalOptions="Center"
-                        IsEnabled="{Binding IsNotSoldOut}"
-                        IsVisible="{Binding IsNotBooked}"
-                        Command="{Binding PrenotaEvento_Command}"/>
-
-                <Grid Grid.Row="11" 
-                      RowDefinitions="auto,auto" RowSpacing="20"
-                      IsVisible="{Binding Studente.SelectedEvento.IsBooked}">
+                <Grid Grid.Row="11"
+                      RowDefinitions="auto,auto" RowSpacing="5"
+                      IsVisible="{Binding Studente.SelectedEvento.IsSingleDay}">
 
                     <Grid Grid.Row="0"
-                          RowDefinitions="auto,auto" RowSpacing="5">
-
-                        <Border BackgroundColor="Red"
-                                StrokeShape="Ellipse"
-                                HeightRequest="50" WidthRequest="50"
-                                HorizontalOptions="Center" VerticalOptions="Center"
-                                Grid.Row="0">
-
-                            <Label  Text="{ x:Static icons:IconFontSolid.CalendarXmark }" TextColor="White"
-                                    FontFamily="FontAwesomeSolid"
-                                    FontSize="Large" FontAttributes="Bold"
-                                    HorizontalOptions="Center" VerticalOptions="Center"/>
-
-                        </Border>
-
-                        <Label Text="Cancella Prenotazione" TextColor="Black" 
-                               FontSize="Micro" 
-                               HorizontalOptions="Center" VerticalOptions="Center"
-                               Grid.Row="1"/>
-
-                        <Grid.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding DisdiciEvento_Command}" />
-                        </Grid.GestureRecognizers>
-                        
-                    </Grid>
+                          IsVisible="{Binding Studente.SelectedEvento.HasLimitedSeats}">
                     
-                    <Button Grid.Row="1"
-                            Text="EVENTO PRENOTATO" TextColor="White" BackgroundColor="Green"
-                            FontSize="Small" FontAttributes="Bold"
-                            WidthRequest="250" CornerRadius="20"
-                            HorizontalOptions="Fill" VerticalOptions="Center"/>
+                        <Button Text="{Binding PrenotaBtnTxt}" TextColor="White" BackgroundColor="{Binding PrenotaBtnColor}"
+                                FontSize="Small" FontAttributes="Bold"
+                                WidthRequest="200" CornerRadius="20"
+                                HorizontalOptions="Center" VerticalOptions="Center"
+                                IsEnabled="{Binding IsSoldOut, Converter={StaticResource NotBool},
+                                                    TargetNullValue=false, FallbackValue=false}"
+                                IsVisible="{Binding Studente.SelectedEvento.IsBooked, Converter={StaticResource NotBool},
+                                                    TargetNullValue=false, FallbackValue=false}"
+                                Command="{Binding PrenotaEvento_Command}"/>
+
+                        <Grid RowDefinitions="auto,auto" RowSpacing="20"
+                              IsVisible="{Binding Studente.SelectedEvento.IsBooked}">
+
+                            <Grid Grid.Row="0"
+                                  RowDefinitions="auto,auto" RowSpacing="5">
+
+                                <Border BackgroundColor="Red"
+                                        StrokeShape="Ellipse"
+                                        HeightRequest="50" WidthRequest="50"
+                                        HorizontalOptions="Center" VerticalOptions="Center"
+                                        Grid.Row="0">
+
+                                    <Label  Text="{ x:Static icons:IconFontSolid.CalendarXmark }" TextColor="White"
+                                            FontFamily="FontAwesomeSolid"
+                                            FontSize="Large" FontAttributes="Bold"
+                                            HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                                </Border>
+
+                                <Label Text="Cancella Prenotazione" TextColor="Black" 
+                                       FontSize="Micro" 
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       Grid.Row="1"/>
+
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding DisdiciEvento_Command}" />
+                                </Grid.GestureRecognizers>
+                        
+                            </Grid>
+                    
+                            <Button Grid.Row="1"
+                                    Text="EVENTO PRENOTATO" TextColor="White" BackgroundColor="Green"
+                                    FontSize="Small" FontAttributes="Bold"
+                                    WidthRequest="250" CornerRadius="20"
+                                    HorizontalOptions="Fill" VerticalOptions="Center"/>
+                    
+                        </Grid>
+                    
+                    </Grid>
+
+                    <!--<BoxView Grid.Row="1"
+                             HeightRequest="0.5"
+                             BackgroundColor="Black"
+                             Opacity="0.3"
+                             HorizontalOptions="Fill"
+                             VerticalOptions="Center"
+                             Margin="0,10,0,10"
+                             IsVisible="{Binding Studente.SelectedEvento.HasLimitedSeats}"/>-->
                     
                 </Grid>
 
                 <Grid Grid.Row="12"
-                      RowDefinitions="auto,auto,auto" RowSpacing="5">
+                      RowDefinitions="auto,auto" RowSpacing="5"
+                      IsVisible="{Binding Studente.SelectedEvento.IsMultiDay}">
 
-                    <Label Text="Organizzatore" TextColor="Black"
-                           FontSize="Large" FontAttributes="Bold"
+                    <Label Text="Seleziona una data da prenotare" TextColor="Black"
+                           FontAttributes="Bold" FontSize="Small"
+                           Margin="0,10,0,0"
+                           Grid.Row="0"
+                           IsVisible="{Binding Studente.SelectedEvento.HasLimitedSeats}"/>
+
+                    <CollectionView Grid.Row="1"
+                                    ItemsSource="{Binding Studente.SelectedEvento.DateEventoList}"
+                                    IsVisible="{Binding Studente.SelectedEvento.HasLimitedSeats}">
+                        
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:EventDayM">
+                                <Grid RowDefinitions="auto,Auto" RowSpacing="5">
+
+                                    <Grid Grid.Row="0"
+                                          IsVisible="{Binding CanBook}"
+                                          RowDefinitions="auto,auto" RowSpacing="5"
+                                          ColumnDefinitions="*, auto">
+                                        
+                                        <Label Text="{Binding DataGiornata, StringFormat='{0:dd/MM/yyyy}'}" TextColor="Black"
+                                               FontSize="Medium" FontAttributes="Bold"
+                                               HorizontalOptions="Start" VerticalOptions="Center"
+                                               Grid.Row="0" Grid.Column="0"/>
+
+                                        <Label Text="Posti Limitati" TextColor="Green"
+                                               FontSize="Micro" FontAttributes="Bold"
+                                               HorizontalOptions="Start" VerticalOptions="Center"
+                                               Grid.Row="1" Grid.Column="0"/>
+
+
+                                    </Grid>
+
+                                    <Grid Grid.Row="0"
+                                          IsVisible="{Binding IsBooked}"
+                                          RowDefinitions="auto,auto" RowSpacing="5"
+                                          ColumnDefinitions="*, auto">
+                                        
+                                        
+                                        
+                                    </Grid>
+
+                                    <Grid Grid.Row="0"
+                                          IsVisible="{Binding IsSoldOut}"
+                                          RowDefinitions="auto,auto" RowSpacing="5"
+                                          ColumnDefinitions="*, auto">
+
+
+
+                                    </Grid>
+
+                                    <BoxView Grid.Row="1"
+                                             HeightRequest="0.5"
+                                             BackgroundColor="Black"
+                                             Opacity="0.3"
+                                             HorizontalOptions="Fill"
+                                             VerticalOptions="Center"
+                                             Margin="0,10,0,10"/>
+
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Label Text="Seleziona una data da prenotare" TextColor="Black"
+                           FontAttributes="Bold" FontSize="Small"
+                           Margin="0,10,0,0"
+                           Grid.Row="0"
+                           IsVisible="{Binding Studente.SelectedEvento.HasLimitedSeats}"/>
+
+                    <CollectionView Grid.Row="1"
+                                    ItemsSource="{Binding Studente.SelectedEvento.DateEventoList}"
+                                    IsVisible="{Binding Studente.SelectedEvento.HasLimitedSeats}">
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:EventDayM">
+                                <Grid RowDefinitions="auto,Auto" RowSpacing="5">
+
+                                    <Grid Grid.Row="0"
+                                          ColumnDefinitions="*, auto">
+
+                                        <Label Text="{Binding DataGiornata, StringFormat='{0:dd/MM/yyyy}'}" TextColor="Black"
+                                               FontSize="Medium" FontAttributes="Bold"
+                                               HorizontalOptions="Start" VerticalOptions="Center"
+                                               Grid.Column="0"/>
+
+                                        <Label Text="Ingresso Libero" TextColor="Green"
+                                               FontSize="Micro" FontAttributes="Bold"
+                                               HorizontalOptions="Start" VerticalOptions="Center"
+                                               Grid.Column="1"
+                                               IsVisible="{Binding IsClosed, Converter={StaticResource NotBool},
+                                                                   TargetNullValue=false, FallbackValue=false}"/>
+
+                                        <Label Text="Chiuso" TextColor="Red"
+                                               FontSize="Micro" FontAttributes="Bold"
+                                               HorizontalOptions="Start" VerticalOptions="Center"
+                                               Grid.Column="1"
+                                               IsVisible="{Binding IsClosed}"/>
+
+
+                                    </Grid>
+
+                                    <BoxView Grid.Row="1"
+                                             HeightRequest="0.5"
+                                             BackgroundColor="Black"
+                                             Opacity="0.3"
+                                             HorizontalOptions="Fill"
+                                             VerticalOptions="Center"
+                                             Margin="0,10,0,10"/>
+
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <!--<BoxView Grid.Row="1"
+                             HeightRequest="0.5"
+                             BackgroundColor="Black"
+                             Opacity="0.3"
+                             HorizontalOptions="Fill"
+                             VerticalOptions="Center"
+                             Margin="0,10,0,10"
+                             IsVisible="{Binding Studente.SelectedEvento.HasLimitedSeats}"/>-->
+
+                </Grid>
+
+
+                <Grid Grid.Row="13"
+                      RowDefinitions="auto,auto,auto" RowSpacing="5"
+                      Margin="0,20,0,0">
+
+                    <Label Text="Organizzatore" TextColor="#E65C00"
+                           FontSize="Medium" FontAttributes="Bold"
+                           HorizontalOptions="Center" VerticalOptions="Center"
                            Grid.Row="0" />
 
                     <Label Text="{Binding Studente.SelectedEvento.Organizzatore.Nome}" TextColor="Black"
-                           FontSize="Medium"
+                           FontSize="Medium" FontAttributes="Bold"
+                           HorizontalOptions="Start" VerticalOptions="Center"
                            Grid.Row="1" />
 
-                    <Label Text="{Binding Studente.SelectedEvento.Organizzatore.Indirizzo}" TextColor="Gray"
-                           FontSize="Small"
+                    <Label Text="{Binding Studente.SelectedEvento.Organizzatore.Indirizzo, StringFormat='Sede: {0}'}" TextColor="Black"
+                           FontSize="Medium" FontAttributes="Bold"
+                           HorizontalOptions="Start" VerticalOptions="Center"
                            Grid.Row="2" />
 
                 </Grid>

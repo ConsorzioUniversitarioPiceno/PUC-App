@@ -191,7 +191,16 @@ namespace PUC.MVVM.Models
         private string? _chiaveAttivitàOld;
 
         [ObservableProperty]
+        private string? _chiaveEvento;
+
+        [ObservableProperty]
         private string? _chiaveEventoOld;
+
+        [ObservableProperty]
+        private DateTime? _chiaveDataEvento;
+
+        [ObservableProperty]
+        private DateTime? _chiaveDataEventoOld;
 
         [ObservableProperty]
         [JsonProperty("latitudine")]

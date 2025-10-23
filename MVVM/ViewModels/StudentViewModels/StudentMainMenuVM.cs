@@ -14,6 +14,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -133,21 +134,16 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         #region Eventi
 
         [ObservableProperty]
-        private string? _chiaveEvento = string.Empty;
-        [ObservableProperty]
         private int _pageSizeEventi = SettingsM.PageSizeAttivitàList;
         [ObservableProperty]
         private bool _isEventoLoading;
-        [ObservableProperty]
-        private bool _isNotBooked;
 
         [ObservableProperty]
         private string? _prenotaBtnTxt;
         [ObservableProperty]
-        private bool _isNotSoldOut;
+        private bool _isSoldOut;
         [ObservableProperty]
         private string? _prenotaBtnColor;
-
 
         #endregion
 
@@ -365,7 +361,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
 
                         Studente.HasMoreEventi = true;
                         Studente.CurrentEventoPage = 0;
-                        ChiaveEvento = string.Empty;
+                        Studente.ChiaveEvento = string.Empty;
                         Studente.ChiaveEventoOld = null;
 
                         objRisposta = await LoadEventiStud_();
@@ -725,10 +721,7 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     Studente.AttivitàList = new ObservableCollection<AttivitàM>();
                 }
 
-                if (IsAttivitàLoading || !Studente.HasMoreItems)
-                {
-                    return objRisposta;
-                }
+                if (IsAttivitàLoading || !Studente.HasMoreItems) return objRisposta;
 
                 IsAttivitàLoading = true;
                 entered = true;
@@ -1158,11 +1151,11 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             {
                 IsLoading = true;
 
-                if (Studente.ChiaveEventoOld == null || ChiaveEvento.Trim() != Studente.ChiaveEventoOld.Trim())
+                if (Studente.ChiaveEventoOld == null || Studente.ChiaveEvento != Studente.ChiaveEventoOld)
                 {
                     Studente.CurrentEventoPage = 0;
                     Studente.HasMoreEventi = true;
-                    Studente.ChiaveEventoOld = ChiaveEvento;
+                    Studente.ChiaveEventoOld = Studente.ChiaveEvento;
                     Studente.EventsList = new ObservableCollection<EventoM>();
                 }
 
@@ -1171,9 +1164,9 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 IsEventoLoading = true;
                 entered = true;
 
-                ChiaveEvento = ChiaveEvento?.Trim() ?? "";
+                Studente.ChiaveEvento = Studente.ChiaveEvento?.Trim() ?? "";
 
-                objRisposta = await dataPool.LoadEventoStud(Studente.CurrentEventoPage, PageSizeEventi, ChiaveEvento);
+                objRisposta = await dataPool.LoadEventoStud(Studente.CurrentEventoPage, PageSizeEventi, "");
 
 
                 if (objRisposta.Esito)
@@ -1229,45 +1222,109 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
             await navigation.NavigateToPage<StudentEventDetailPage>();
         }
 
-        public void InitEventoDetailPage()
+        public async Task<Risposta> InitEventoDetailPage()
         {
-            if (Studente.SelectedEvento.Orario == null)
+            Risposta objRisposta = new Risposta();
+            try
             {
-                Studente.SelectedEvento.IsSingleDay = false;
-                Studente.SelectedEvento.IsMultiDay = true;
-            }
-            else if (Studente.SelectedEvento.DataFine == null)
-            {
-                Studente.SelectedEvento.IsSingleDay = true;
-                Studente.SelectedEvento.IsMultiDay = false;
-            }
+                IsLoading = true;
 
-            IsNotBooked = !Studente.SelectedEvento.IsBooked;
+                objRisposta = await dataPool.LoadDetailEventoStud();
 
-            if (!string.IsNullOrEmpty(Studente.SelectedEvento.TotalSeats) && int.Parse(Studente.SelectedEvento.TotalSeats) > 0) Studente.SelectedEvento.HasLimitedSeats = true;
-            else Studente.SelectedEvento.HasLimitedSeats = false;
+                if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
 
-            if (!Studente.SelectedEvento.HasLimitedSeats)
-            {
-                PrenotaBtnTxt = "Partecipa";
-                PrenotaBtnColor = "#E65C00";
-                IsNotSoldOut = true;
-            }
-            else
-            {
-                PrenotaBtnTxt = "Prenota";
+                Studente.SelectedEvento = dataPool.Studente.SelectedEvento;
 
-                if (!string.IsNullOrEmpty(Studente.SelectedEvento.BookedSeats) && int.Parse(Studente.SelectedEvento.TotalSeats) == int.Parse(Studente.SelectedEvento.BookedSeats))
+                if (Studente.SelectedEvento.Orario == null)
                 {
-                    PrenotaBtnColor = "#AAAAAA";
-                    IsNotSoldOut = false;
+                    Studente.SelectedEvento.IsSingleDay = false;
+                    Studente.SelectedEvento.IsMultiDay = true;
+
+                    BuildEventDays();
+                }
+                else if (Studente.SelectedEvento.DataFine == null)
+                {
+                    Studente.SelectedEvento.IsSingleDay = true;
+                    Studente.SelectedEvento.IsMultiDay = false;
+                }
+
+                Studente.SelectedEvento.HasLimitedSeats = int.TryParse(Studente.SelectedEvento.TotalSeats, out var total) && total > 0;
+
+                if (Studente.SelectedEvento.HasLimitedSeats)
+                {
+                    PrenotaBtnTxt = "Prenota";
+
+                    if (!string.IsNullOrEmpty(Studente.SelectedEvento.BookedSeats) && int.Parse(Studente.SelectedEvento.TotalSeats) == int.Parse(Studente.SelectedEvento.BookedSeats))
+                    {
+                        PrenotaBtnColor = "#AAAAAA";
+                        IsSoldOut = true;
+                    }
+                    else
+                    {
+                        PrenotaBtnColor = "#E65C00";
+                        IsSoldOut = false;
+                    }
+
+                }
+            }
+            catch (Exception ex)
+            {
+                objRisposta.Esito = false;
+
+                if (objRisposta.Errore.Numero == "401")
+                {
+                    await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
+                    await navigation.NavigateToPage<LoginPage>();
                 }
                 else
                 {
-                    PrenotaBtnColor = "#E65C00";
-                    IsNotSoldOut = true;
+                    await pucPopupService.ShowAlertAsync("Eccezione", $"Errore SVM - LoadEventiStud: {ex.Message}");
                 }
 
+            }
+            finally
+            {
+                IsLoading = false;
+            }
+
+            return objRisposta;
+
+            void BuildEventDays()
+            {
+                if (Studente.SelectedEvento.DataFine is null) return;
+
+                var start = Studente.SelectedEvento.Data.Date;
+                var end = Studente.SelectedEvento.DataFine.Value.Date;
+
+                // Normalizza liste Chiusure / Prenotazioni (solo parte Data)
+                var chiusure = Studente.SelectedEvento.Chiusure?
+                                    .Select(d => d.Date)
+                                    .ToHashSet() ?? new HashSet<DateTime>();
+
+                var prenotazioni = Studente.SelectedEvento.Prenotazioni?
+                                        .Select(d => d.Date)
+                                        .ToHashSet() ?? new HashSet<DateTime>();
+
+                // Inizializza la collection se nulla
+                Studente.SelectedEvento.DateEventoList = new ObservableCollection<EventDayM>();
+
+                for (var d = start; d <= end; d = d.AddDays(1))
+                {
+                    if (!chiusure.Contains(d))
+                    {
+                        var day = new EventDayM
+                        {
+                            DataGiornata = d,
+                            //IsClosed = chiusure.Contains(d),
+                            IsBooked = prenotazioni.Contains(d)
+                        };
+
+                        if (!day.IsBooked && !day.IsSoldOut) day.CanBook = true;
+                        else { day.CanBook = false; }
+                    
+                        Studente.SelectedEvento.DateEventoList.Add(day);
+                    }
+                }
             }
         }
 
@@ -1278,16 +1335,39 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         }
 
         [RelayCommand]
-        public async Task<Risposta> PrenotaEvento_()
+        public async Task<Risposta> PrenotaEvento_(EventDayM? eventDay)
         {
             Risposta objRisposta = new Risposta();
             try
             {
+                if (Studente.SelectedEvento.IsMultiDay)
+                {
+                    if (eventDay.IsSoldOut)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "L'Evento è SoldOut in questa data");
+                        return objRisposta;
+                    }
+                    else if (eventDay.IsClosed)
+                    {
+                        await pucPopupService.ShowAlertAsync("Errore", "L'Evento non è disponibile in questa data");
+                        return objRisposta;
+                    }
+                    else
+                    {
+                        dataPool.Studente.SelectedEvento.DataPrenotazione = Studente.SelectedEvento.DataPrenotazione = eventDay.DataGiornata;
+                    }
+                }
+                else { dataPool.Studente.SelectedEvento.DataPrenotazione = Studente.SelectedEvento.DataPrenotazione = Studente.SelectedEvento.Data; }
+
                 objRisposta = await dataPool.PrenotaEvento();
                 if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
 
                 Studente.SelectedEvento.IsBooked = true;
-                IsNotBooked = false;
+                if (Studente.SelectedEvento.IsMultiDay)
+                {
+                    eventDay.IsBooked = true;
+                    eventDay.CanBook = false;
+                }
 
                 await pucPopupService.ShowAlertAsync("Prenotazione effettuata", "La prenotazione all'evento è stata effettuata con successo.");
             }
@@ -1300,6 +1380,13 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                     await pucPopupService.ShowAlertAsync("Errore", "Utente non autorizzato");
                     await navigation.NavigateToPage<LoginPage>();
 
+                }
+                else if (objRisposta.Errore.Numero == "400")
+                {
+                    eventDay.IsSoldOut = true;
+                    eventDay.CanBook = false;
+
+                    await pucPopupService.ShowAlertAsync("Errore", objRisposta.Errore.Messaggio);
                 }
                 else
                 {
@@ -1315,11 +1402,15 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
         }
 
         [RelayCommand]
-        public async Task<Risposta> DisdiciEvento_()
+        public async Task<Risposta> DisdiciEvento_(EventDayM? eventDay)
         {
             Risposta objRisposta = new Risposta();
             try
             {
+                if (Studente.SelectedEvento.IsMultiDay) { dataPool.Studente.SelectedEvento.DataPrenotazione = Studente.SelectedEvento.DataPrenotazione = eventDay.DataGiornata; }
+                else { dataPool.Studente.SelectedEvento.DataPrenotazione = Studente.SelectedEvento.DataPrenotazione = Studente.SelectedEvento.Data; }
+
+
                 bool confirmDelete = await pucPopupService.ShowConfirmationAsync("Conferma", "Sei sicuro di voler procedere con l'eliminazione della prenotazione?", "Sì", "No");
 
                 if (!confirmDelete)
@@ -1331,7 +1422,11 @@ namespace PUC.MVVM.ViewModels.StudentViewModels
                 if (!objRisposta.Esito) throw new Exception(objRisposta.Errore.Messaggio);
 
                 Studente.SelectedEvento.IsBooked = false;
-                IsNotBooked = true;
+                if (Studente.SelectedEvento.IsMultiDay)
+                {
+                    eventDay.IsBooked = false;
+                    eventDay.CanBook = true;
+                } 
 
                 await pucPopupService.ShowAlertAsync("Disdetta effettuata", "La disdetta dell'evento è stata effettuata con successo.");
             }
